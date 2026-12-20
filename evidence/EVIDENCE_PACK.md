@@ -10,8 +10,8 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 - **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation
 - **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
 - **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -349,7 +349,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual verification summary with active-turn telemetry snapshot
 **Artifacts** https://job-match-lab.pages.dev/, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979, evidence/benchmarks/accessibility.json
 
-## 017-heldout-posting-validation · Build / Test / Review / Document
+## 017-heldout-posting-validation · Build / Test / Review / Document / Ship / Automate
 
 **Task** Validate location and skill cues on a new posting sample and refine the matcher.
 
@@ -361,18 +361,21 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.
 **Capability fit** Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.
-**Token usage** {"input_tokens":6302625,"cached_input_tokens":6211667,"cache_write_input_tokens":0,"output_tokens":29864,"reasoning_output_tokens":10581,"total_tokens":6332489}
+**Token usage** {"input_tokens":7467799,"cached_input_tokens":7368962,"cache_write_input_tokens":0,"output_tokens":32425,"reasoning_output_tokens":11345,"total_tokens":7500224}
 **Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
 **Telemetry scope** Partial snapshot during the active turn. Final usage and end time are pending.
-**Capabilities** Shell execution, Git history replay, Targeted regression tests, Browser automation, Accessibility audit
+**Capabilities** Shell execution, Git history replay, Targeted regression tests, Browser automation, Accessibility audit, GitHub pull request and CI, Scheduled feed workflow dispatch
 **Chat text** Omitted from public evidence.
-**Response / outcome** On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample was used for tuning and needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed.
+**Response / outcome** On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed. PR #3 merged after CI passed. The feed refresh succeeded with 197 indexed postings and four healthy sources. Production UX and accessibility checks passed.
 **Evidence type** Manual benchmark with active-turn telemetry snapshot
-**Artifacts** docs/HELDOUT-VALIDATION.md, evidence/benchmarks/heldout-baseline.json, evidence/benchmarks/heldout-results.json, evidence/benchmarks/heldout-errata.json, scripts/evaluate-heldout.mjs
+**Artifacts** docs/HELDOUT-VALIDATION.md, evidence/benchmarks/heldout-baseline.json, evidence/benchmarks/heldout-results.json, evidence/benchmarks/heldout-errata.json, scripts/evaluate-heldout.mjs, https://github.com/ErBharatMalhotra/job-match-lab/pull/3, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50614216471, https://job-match-lab.pages.dev/
 
 ## Recent commits
 
 ~~~text
+dd5bd18 data: refresh remote job index
+4b040e0 Merge pull request #3 from ErBharatMalhotra/codex/heldout-validation
+18e9456 docs: record posting validation and Codex evidence
 a659995 fix: validate and refine location and skill evidence cues
 20dc2c4 test: freeze manually labeled held-out posting sample
 f37b28a docs: record production flow and accessibility verification
@@ -382,7 +385,4 @@ f893d17 docs: review winning projects and add private evidence appendix export
 7dc5503 feat: compare explainable learning budgets and validate plans
 e8096c3 docs: audit judging criteria and record capability fit
 fdfcb59 docs: record feed audit and PR review evidence
-0801bac Merge pull request #1 from ErBharatMalhotra/codex/feed-health-audit
-ebe5c7d docs: clarify source attribution in feed audit skill
-075b666 feat: audit feed health in scheduled sync and add Codex skill
 ~~~

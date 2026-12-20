@@ -1,6 +1,6 @@
 {
   "id": "017-heldout-posting-validation",
-  "stage": "Build / Test / Review / Document",
+  "stage": "Build / Test / Review / Document / Ship / Automate",
   "task": "Validate location and skill cues on a new posting sample and refine the matcher.",
   "reviewedForPublic": true,
   "evidenceType": "Manual benchmark with active-turn telemetry snapshot",
@@ -9,31 +9,36 @@
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 6302625,
-    "cached_input_tokens": 6211667,
+    "input_tokens": 7467799,
+    "cached_input_tokens": 7368962,
     "cache_write_input_tokens": 0,
-    "output_tokens": 29864,
-    "reasoning_output_tokens": 10581,
-    "total_tokens": 6332489
+    "output_tokens": 32425,
+    "reasoning_output_tokens": 11345,
+    "total_tokens": 7500224
   },
   "prompt": null,
   "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
   "telemetryScope": "Partial snapshot during the active turn. Final usage and end time are pending.",
   "effortDecision": "Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.",
   "capabilityFit": "Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.",
-  "responseSummary": "On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample was used for tuning and needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed.",
+  "responseSummary": "On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed. PR #3 merged after CI passed. The feed refresh succeeded with 197 indexed postings and four healthy sources. Production UX and accessibility checks passed.",
   "capabilities": [
     "Shell execution",
     "Git history replay",
     "Targeted regression tests",
     "Browser automation",
-    "Accessibility audit"
+    "Accessibility audit",
+    "GitHub pull request and CI",
+    "Scheduled feed workflow dispatch"
   ],
   "artifacts": [
     "docs/HELDOUT-VALIDATION.md",
     "evidence/benchmarks/heldout-baseline.json",
     "evidence/benchmarks/heldout-results.json",
     "evidence/benchmarks/heldout-errata.json",
-    "scripts/evaluate-heldout.mjs"
+    "scripts/evaluate-heldout.mjs",
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/3",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50614216471",
+    "https://job-match-lab.pages.dev/"
   ]
 }
