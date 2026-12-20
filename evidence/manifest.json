@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:30:41.602Z",
+  "generatedAt": "2026-12-20T12:35:08.386Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -825,7 +825,7 @@
       "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
       "effortDecision": "Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.",
       "capabilityFit": "Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.",
-      "responseSummary": "Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured.",
+      "responseSummary": "Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured. PR #9 passed both GitHub CI runs and merged. The public site served the new dashboard build. Live UX, grouped listing, synthetic decision flows, accessibility and synthetic walkthrough checks passed. A separate browser smoke test loaded the real index, changed coverage settings and verified persistence without page errors.",
       "capabilities": [
         "Shell and Git",
         "Browser automation",
@@ -838,7 +838,11 @@
         "src/lib/decision.js",
         "tests/decision.test.js",
         "scripts/decision-ui-check.mjs",
-        "evidence/benchmarks/decision-plans.json"
+        "evidence/benchmarks/decision-plans.json",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/9",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625418071",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625426185",
+        "https://job-match-lab.pages.dev/#decision"
       ],
       "file": "sessions/021-decision-dashboard.json"
     }
