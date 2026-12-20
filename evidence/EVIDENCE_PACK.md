@@ -450,13 +450,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
 **Capabilities** Shell and Git, Browser automation, Accessibility checks, Independent synthetic benchmark, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured.
+**Response / outcome** Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured. PR #9 passed both GitHub CI runs and merged. The public site served the new dashboard build. Live UX, grouped listing, synthetic decision flows, accessibility and synthetic walkthrough checks passed. A separate browser smoke test loaded the real index, changed coverage settings and verified persistence without page errors.
 **Evidence type** Developer-reviewed implementation, synthetic benchmark and browser verification
-**Artifacts** docs/DECISION-PLANNER.md, src/lib/decision.js, tests/decision.test.js, scripts/decision-ui-check.mjs, evidence/benchmarks/decision-plans.json
+**Artifacts** docs/DECISION-PLANNER.md, src/lib/decision.js, tests/decision.test.js, scripts/decision-ui-check.mjs, evidence/benchmarks/decision-plans.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/9, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625418071, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625426185, https://job-match-lab.pages.dev/#decision
 
 ## Recent commits
 
 ~~~text
+3b302ba Merge pull request #9 from ErBharatMalhotra/codex/decision-dashboard
+421c9ee Add explainable apply-or-learn decision dashboard
 77a2db9 Merge pull request #8 from ErBharatMalhotra/codex/quality-production-evidence
 e0dc523 Record live quality audit verification
 03378e7 Merge pull request #7 from ErBharatMalhotra/codex/job-quality-audit
@@ -467,6 +469,4 @@ b2bf2e7 Merge pull request #6 from ErBharatMalhotra/codex/feed-production-verifi
 b61f3e4 Merge pull request #5 from ErBharatMalhotra/codex/all-field-feeds
 66651b4 Expand remote job feeds and discovery across fields
 5199640 docs: record production walkthrough and validation deployment
-1f649c2 data: refresh remote job index
-8e280b7 Merge pull request #4 from ErBharatMalhotra/codex/external-validation
 ~~~
