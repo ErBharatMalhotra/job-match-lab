@@ -8,8 +8,8 @@ Keep raw transcripts in .evidence-private/ or outside the repository.
 Review and redact before publishing any excerpts. Record unavailable fields as
 null. The final pack must distinguish observed telemetry from manual summaries.
 
-Use the workshop's official eight stage names when available. The submission form lists
-Understand, Plan, Build, Test, Refine, Document, Ship and Automate.
+The submission form lists Understand, Plan, Build, Test, Review, Document, Ship
+and Automate. Use these names in the evidence records.
 Keep evidence as work happens. npm run evidence rebuilds the index from
 reviewed session records in evidence/sessions/.
 

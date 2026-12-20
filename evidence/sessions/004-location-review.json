@@ -1,6 +1,6 @@
 {
   "id": "004-location-review",
-  "stage": "Test / Refine",
+  "stage": "Test / Review",
   "task": "Review location labels from a small stored posting sample and fix country-only variants.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with repeatable location cases",

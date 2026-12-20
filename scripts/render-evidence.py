@@ -34,6 +34,12 @@ story = [
     body("Generated", manifest.get("generatedAt", "Unavailable")),
     body("Scope", "Reviewed milestone summaries. Missing telemetry is marked unavailable."),
 ]
+lifecycle = ["Understand", "Plan", "Build", "Test", "Review", "Document", "Ship", "Automate"]
+story.append(Paragraph("Lifecycle coverage", styles["EvidenceHeading"]))
+for stage in lifecycle:
+    ids = [s["id"] for s in sessions if stage in s["stage"].split(" / ")]
+    story.append(body(stage, ", ".join(ids) or "No record"))
+
 for record in sessions:
     heading = Paragraph(safe(record["id"] + " | " + record["stage"]), styles["EvidenceHeading"])
     story.append(KeepTogether([heading, body("Task", record["task"])]))

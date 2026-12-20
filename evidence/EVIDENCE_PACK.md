@@ -2,7 +2,18 @@
 
 Generated from reviewed session records. Missing telemetry is marked unavailable.
 
-## 001-initial-build · Understand / Design / Build / Test / Automate
+## Lifecycle coverage
+
+- **Understand** 001-initial-build, 011-form-alignment-review
+- **Plan** 001-initial-build, 011-form-alignment-review
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review
+- **Document** 011-form-alignment-review
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability
+
+## 001-initial-build · Understand / Plan / Build / Test / Automate
 
 **Task** Initialize the standalone Job Match Lab project and build the first working flow.
 
@@ -53,7 +64,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary from the same conversation
 **Artifacts** scripts/benchmark.mjs, evidence/benchmarks/synthetic.json, scripts/smoke.mjs
 
-## 004-location-review · Test / Refine
+## 004-location-review · Test / Review
 
 **Task** Review location labels from a small stored posting sample and fix country-only variants.
 
@@ -70,7 +81,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with repeatable location cases
 **Artifacts** src/lib/matching.js, tests/matching.test.js, evidence/benchmarks/location-review-cases.json, evidence/benchmarks/location-review.json, scripts/review-locations.mjs
 
-## 005-skill-requirement-signals · Build / Test / Refine / Ship
+## 005-skill-requirement-signals · Build / Test / Review / Ship
 
 **Task** Add conservative requirement cues to the job explorer and publish the reviewed project.
 
@@ -104,7 +115,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with deployment and browser checks
 **Artifacts** https://job-match-lab.pages.dev/, README.md, .nvmrc, scripts/smoke.mjs
 
-## 007-skill-cue-review · Test / Refine / Automate
+## 007-skill-cue-review · Test / Review / Automate
 
 **Task** Review individual skill cues against a small set of real postings.
 
@@ -121,7 +132,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual labels with repeatable private-snapshot evaluation
 **Artifacts** scripts/review-skills.mjs, evidence/benchmarks/skill-review-cases.json, evidence/benchmarks/skill-review.json, src/lib/matching.js
 
-## 008-ux-accessibility-recovery · Build / Test / Refine / Automate
+## 008-ux-accessibility-recovery · Build / Test / Review / Automate
 
 **Task** Simplify the resume workflow and improve mobile, keyboard and failure handling.
 
@@ -138,7 +149,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with browser and axe checks
 **Artifacts** src/App.jsx, src/styles.css, scripts/ux-check.mjs, scripts/accessibility-check.mjs, evidence/benchmarks/accessibility.json, .github/workflows/ci.yml
 
-## 009-requirement-aware-simulator · Build / Test / Refine
+## 009-requirement-aware-simulator · Build / Test / Review
 
 **Task** Connect requirement cues to the skill simulator and learning-budget planner.
 
@@ -155,7 +166,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with automated checks
 **Artifacts** src/lib/matching.js, src/App.jsx, tests/matching.test.js, scripts/benchmark.mjs, scripts/ux-check.mjs
 
-## 010-feed-reliability · Build / Test / Refine / Automate
+## 010-feed-reliability · Build / Test / Review / Automate
 
 **Task** Make feed outages and unverified listing age visible and recoverable.
 
@@ -172,9 +183,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with automated tests and a live feed refresh
 **Artifacts** src/lib/freshness.js, tests/freshness.test.js, scripts/sync.mjs, .github/workflows/sync.yml, src/App.jsx, scripts/ux-check.mjs
 
+## 011-form-alignment-review · Understand / Plan / Review / Document
+
+**Task** Compare the supplied submission form with the repository and align lifecycle documentation.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** Workspace inspection, File editing, Shell commands, Evidence review
+**Chat text** Omitted from public evidence.
+**Response / outcome** Compared the provided form with AGENTS.md, evidence records, product specification and release setup. Corrected lifecycle labels to match the form. Confirmed 47 unit tests and the production build passed in the preceding verification. Model and usage telemetry remain unavailable in the reviewed records.
+**Evidence type** Manual summary of the current review
+**Artifacts** docs/EVIDENCE.md, docs/PRODUCT.md, AGENTS.md, evidence/sessions/, scripts/evidence.mjs
+
 ## Recent commits
 
 ~~~text
+5c0e3e1 feat: track feed freshness and recover safely from source outages
 9ea3fa8 feat: compare required cues and all mentions in skill scenarios
 07a58ae feat: streamline mobile resume flows and verify accessibility recovery
 ba0ff80 fix: scope skill requirement cues to individual skills
@@ -186,5 +215,4 @@ f737bb6 docs: pin Node and configure Cloudflare Pages Git deployment
 f577956 docs: refresh evidence index after public history review
 7d1affb fix: direct readers to original role descriptions
 b8f37ca fix: publish listing metadata without full third-party descriptions
-5b0c189 fix: recognize country-only location labels from reviewed postings
 ~~~

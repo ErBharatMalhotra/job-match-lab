@@ -1,6 +1,6 @@
 {
   "id": "007-skill-cue-review",
-  "stage": "Test / Refine / Automate",
+  "stage": "Test / Review / Automate",
   "task": "Review individual skill cues against a small set of real postings.",
   "reviewedForPublic": true,
   "evidenceType": "Manual labels with repeatable private-snapshot evaluation",

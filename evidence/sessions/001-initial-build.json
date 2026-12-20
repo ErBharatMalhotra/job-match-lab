@@ -1,6 +1,6 @@
 {
   "id": "001-initial-build",
-  "stage": "Understand / Design / Build / Test / Automate",
+  "stage": "Understand / Plan / Build / Test / Automate",
   "task": "Initialize the standalone Job Match Lab project and build the first working flow.",
   "reviewedForPublic": true,
   "evidenceType": "Manual session summary from the current conversation",

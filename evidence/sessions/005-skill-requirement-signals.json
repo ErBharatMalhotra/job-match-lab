@@ -1,6 +1,6 @@
 {
   "id": "005-skill-requirement-signals",
-  "stage": "Build / Test / Refine / Ship",
+  "stage": "Build / Test / Review / Ship",
   "task": "Add conservative requirement cues to the job explorer and publish the reviewed project.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary",

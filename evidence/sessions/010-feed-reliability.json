@@ -1,6 +1,6 @@
 {
   "id": "010-feed-reliability",
-  "stage": "Build / Test / Refine / Automate",
+  "stage": "Build / Test / Review / Automate",
   "task": "Make feed outages and unverified listing age visible and recoverable.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with automated tests and a live feed refresh",

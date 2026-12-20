@@ -1,0 +1,27 @@
+{
+  "id": "011-form-alignment-review",
+  "stage": "Understand / Plan / Review / Document",
+  "task": "Compare the supplied submission form with the repository and align lifecycle documentation.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual summary of the current review",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "prompt": null,
+  "responseSummary": "Compared the provided form with AGENTS.md, evidence records, product specification and release setup. Corrected lifecycle labels to match the form. Confirmed 47 unit tests and the production build passed in the preceding verification. Model and usage telemetry remain unavailable in the reviewed records.",
+  "capabilities": [
+    "Workspace inspection",
+    "File editing",
+    "Shell commands",
+    "Evidence review"
+  ],
+  "artifacts": [
+    "docs/EVIDENCE.md",
+    "docs/PRODUCT.md",
+    "AGENTS.md",
+    "evidence/sessions/",
+    "scripts/evidence.mjs"
+  ]
+}

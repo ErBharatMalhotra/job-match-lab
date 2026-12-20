@@ -4,15 +4,23 @@ import { execFileSync } from 'node:child_process';
 const folder = new URL('../evidence/sessions/', import.meta.url);
 const files = (await readdir(folder)).filter(name => name.endsWith('.json')).sort();
 const sessions = [];
+const lifecycle = ['Understand', 'Plan', 'Build', 'Test', 'Review', 'Document', 'Ship', 'Automate'];
 for (const file of files) {
   const record = JSON.parse(await readFile(new URL(file, folder), 'utf8'));
   if (!record.id || !record.stage || !record.task) throw new Error('Invalid evidence record: ' + file);
+  if (record.stage.split(' / ').some(stage => !lifecycle.includes(stage))) throw new Error('Unknown lifecycle stage: ' + file);
   if (record.reviewedForPublic !== true) throw new Error('Review for public release first: ' + file);
   if (record.prompt || record.rawTranscript) throw new Error('Remove raw chat content before publishing: ' + file);
   sessions.push({ ...record, file: 'sessions/' + file });
 }
 const manifest = { project: 'Job Match Lab', schemaVersion: 1, generatedAt: new Date().toISOString(), sessions };
 const lines = ['# Job Match Lab — Codex Evidence Pack', '', 'Generated from reviewed session records. Missing telemetry is marked unavailable.', ''];
+lines.push('## Lifecycle coverage', '');
+for (const stage of lifecycle) {
+  const ids = sessions.filter(s => s.stage.split(' / ').includes(stage)).map(s => s.id);
+  lines.push('- **' + stage + '** ' + (ids.join(', ') || 'No record'));
+}
+lines.push('');
 for (const s of sessions) {
   lines.push('## ' + s.id + ' · ' + s.stage, '', '**Task** ' + s.task, '',
     '**Recorded start** ' + (s.startedAt || 'Unavailable'),

@@ -1,6 +1,6 @@
 {
   "id": "009-requirement-aware-simulator",
-  "stage": "Build / Test / Refine",
+  "stage": "Build / Test / Review",
   "task": "Connect requirement cues to the skill simulator and learning-budget planner.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with automated checks",

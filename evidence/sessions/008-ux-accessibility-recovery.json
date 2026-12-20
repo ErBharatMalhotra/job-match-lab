@@ -1,6 +1,6 @@
 {
   "id": "008-ux-accessibility-recovery",
-  "stage": "Build / Test / Refine / Automate",
+  "stage": "Build / Test / Review / Automate",
   "task": "Simplify the resume workflow and improve mobile, keyboard and failure handling.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with browser and axe checks",
