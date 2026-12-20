@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import indexUrl from './data/jobs.json?url';
-import { SKILLS, candidateSkills, extractSkills, locationStatus, recommendSkills, safeUrl, simulate, skillCoverage } from './lib/matching.js';
+import { SKILLS, candidateSkills, extractSkills, locationStatus, recommendSkills, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { suggestWording } from './lib/resume.js';
 import './styles.css';
 
@@ -223,40 +223,46 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
 }
 function Simulator({ profile, jobs }) {
   const [added, setAdded] = useState([]);
+  const [mode, setMode] = useState('required');
   const [budget, setBudget] = useState(40);
   const [costs, setCosts] = useState({});
   const [plan, setPlan] = useState(null);
-  const candidates = useMemo(() => candidateSkills(jobs, profile.skills, profile.country), [jobs, profile]);
-  const result = useMemo(() => simulate(jobs, profile.skills, added, profile.country), [jobs, profile, added]);
+  const candidates = useMemo(() => candidateSkills(jobs, profile.skills, profile.country, 8, mode), [jobs, profile, mode]);
+  const result = useMemo(() => simulate(jobs, profile.skills, added, profile.country, mode), [jobs, profile, added, mode]);
   const toggle = skill => { setAdded(a => a.includes(skill) ? a.filter(x => x !== skill) : [...a, skill]); setPlan(null); };
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
     <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
       <p className="muted">Your confirmed skills stay unchanged. Select skills you might learn.</p>
+      <label className="field-label">Coverage basis<select value={mode} onChange={e => { setMode(e.target.value); setPlan(null); }}>
+        <option value="required">Explicit requirement cues</option>
+        <option value="mentions">All detected skill mentions</option>
+      </select></label>
+      <p className="fine">{mode === 'required' ? 'Uses only skills with a detected required cue. Postings without such cues are excluded.' : 'Includes preferred and unclear mentions, which may be optional.'}</p>
       <label className="field-label">Current profile</label><div className="skill-picker compact">{profile.skills.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}</div>
       <label className="field-label">Hypothetical skills</label><div className="skill-picker">{SKILLS.filter(s => !profile.skills.includes(s)).map(s => <button key={s} aria-pressed={added.includes(s)} className={'skill-chip ' + (added.includes(s) ? 'active' : '')} onClick={() => toggle(s)}>{added.includes(s) ? '✓ ' : '+ '}{s}</button>)}</div>
       <button className="button secondary reset" onClick={() => { setAdded([]); setPlan(null); }}>Reset scenario</button>
     </section>
     <section className="panel content-panel"><div className="eyebrow">SCENARIO RESULTS</div><h2>Coverage impact</h2>
-      <div className="impact"><strong>+{result.unlocked.length}</strong><span>additional postings with all detected skills covered</span></div>
+      <div className="impact" aria-live="polite"><strong>+{result.unlocked.length}</strong><span>additional postings with all {mode === 'required' ? 'detected required skills' : 'detected mentions'} covered</span></div>
       <div className="bar-label"><span>Current profile</span><b>{result.before.length}</b></div><div className="progress"><span style={{ width: result.before.length / max * 100 + '%' }}/></div>
       <div className="bar-label"><span>With scenario</span><b>{result.after.length}</b></div><div className="progress teal-bar"><span style={{ width: result.after.length / max * 100 + '%' }}/></div>
-      <p className="fine">Based on {result.eligibleCount} postings with recognized skills and explicit location support for {profile.country}. Mentions may include optional skills. This is not a hiring prediction.</p>
+      <p className="fine">Based on {result.eligibleCount} postings with {mode === 'required' ? 'required cues' : 'skill mentions'} and explicit location support for {profile.country}. {mode === 'required' && `${result.excludedNoSignals} location-supported postings with mentions but no required cues were excluded. `}Cues can be incomplete. This is not a hiring prediction.</p>
     </section></div>
     <section className="panel content-panel unlocked">
       <div className="eyebrow">LEARNING BUDGET</div><h2>Find a skill combination</h2>
-      <p className="muted">Set your available hours and adjust the estimated learning time for each candidate skill. The planner checks combinations of the eight most frequent missing skills.</p>
+      <p className="muted">Set your available hours and adjust the estimated learning time for each candidate skill. The planner checks combinations of the eight most frequent missing skills for the selected coverage basis.</p>
       <label className="field-label budget-input">Available hours<input type="number" min="0" max="1000" value={budget} onChange={e => { setBudget(Math.max(0, Number(e.target.value))); setPlan(null); }}/></label>
       <div className="cost-grid">{candidates.map(skill => <label key={skill}>{skill}<span><input type="number" min="1" max="1000" value={costs[skill] ?? 20} onChange={e => { setCosts(old => ({ ...old, [skill]: Math.max(1, Number(e.target.value)) })); setPlan(null); }}/></span></label>)}</div>
-      <button className="button primary reset" onClick={() => {
-        const recommendation = recommendSkills(jobs, profile.skills, profile.country, budget, costs, candidates);
+      <button className="button primary reset" disabled={!candidates.length} onClick={() => {
+        const recommendation = recommendSkills(jobs, profile.skills, profile.country, budget, costs, candidates, mode);
         setPlan(recommendation); setAdded(recommendation.skills);
       }}>Find best combination <ArrowRight size={15}/></button>
       {plan && <p className="fine" role="status">{plan.skills.length ? plan.skills.join(' + ') + ' · ' + plan.hours + ' estimated hours · ' + plan.unlocked + ' additional postings' : 'No combination improves coverage within this budget.'}</p>}
     </section>
     <section className="panel content-panel unlocked"><h2>Newly covered postings</h2>
-      {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div><b>{j.title}</b><span>{j.company} · {j.location}</span></div><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">Select hypothetical skills to see newly covered postings.</p>}
+      {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div className="grow"><b>{j.title}</b><span>{j.company} · {j.location}</span><span>Compared skills: {simulationSkills(j, mode).join(', ')}</span></div><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">{added.length ? 'No additional postings are covered in this scenario.' : 'Select hypothetical skills to see newly covered postings.'}</p>}
     </section>
   </div>;
 }

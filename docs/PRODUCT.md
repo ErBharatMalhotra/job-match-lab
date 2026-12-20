@@ -38,7 +38,9 @@ not work authorization or hiring outcomes. The sample is not representative.
 The explorer shows conservative cues for required, preferred and optional skills
 when text provides a recognizable phrase or heading. Conflicting cues remain
 mentions. These are heuristic signals and need verification on the original
-listing. The simulator currently uses all detected mentions.
+listing. The simulator defaults to detected required cues and can also compare
+all mentions. Postings without required cues are excluded in required mode.
+The budget planner uses the same selected basis.
 
 ## Skill cue review
 A small hand-labeled review is recorded in

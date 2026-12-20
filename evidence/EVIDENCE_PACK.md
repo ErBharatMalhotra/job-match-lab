@@ -138,9 +138,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with browser and axe checks
 **Artifacts** src/App.jsx, src/styles.css, scripts/ux-check.mjs, scripts/accessibility-check.mjs, evidence/benchmarks/accessibility.json, .github/workflows/ci.yml
 
+## 009-requirement-aware-simulator · Build / Test / Refine
+
+**Task** Connect requirement cues to the skill simulator and learning-budget planner.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Unit testing, Synthetic benchmarking, Browser automation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added a coverage-basis selector. Required-cue mode excludes postings without detected requirements; all-mentions mode includes optional and unclear skills. The planner uses the same basis and reports exclusions. Passed 40 unit tests, 23 synthetic checks, production build, browser UX and accessibility scans.
+**Evidence type** Manual milestone summary with automated checks
+**Artifacts** src/lib/matching.js, src/App.jsx, tests/matching.test.js, scripts/benchmark.mjs, scripts/ux-check.mjs
+
 ## Recent commits
 
 ~~~text
+07a58ae feat: streamline mobile resume flows and verify accessibility recovery
 ba0ff80 fix: scope skill requirement cues to individual skills
 022125a docs: record verified Cloudflare Git deployment
 09879fc docs: link Git-connected Cloudflare Pages deployment
@@ -152,5 +170,4 @@ f577956 docs: refresh evidence index after public history review
 b8f37ca fix: publish listing metadata without full third-party descriptions
 5b0c189 fix: recognize country-only location labels from reviewed postings
 f49dd29 docs: plan monthly milestones and protect public evidence
-e1a6130 docs: record Codex evidence and capture workflow
 ~~~

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T07:44:31.467Z",
+  "generatedAt": "2026-12-20T08:40:11.940Z",
   "dataset": "manually authored synthetic regression cases",
   "limitations": "Small synthetic suite; does not measure real-world eligibility or hiring accuracy.",
-  "passed": 21,
-  "total": 21,
+  "passed": 23,
+  "total": 23,
   "checks": [
     {
       "group": "location",
@@ -194,6 +194,24 @@
       "input": "20-hour synthetic scenario",
       "expected": 2,
       "actual": 2,
+      "passed": true
+    },
+    {
+      "group": "requirements",
+      "input": "Required cues only",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "group": "budget",
+      "input": "Requirement-aware budget",
+      "expected": [
+        "React"
+      ],
+      "actual": [
+        "React"
+      ],
       "passed": true
     }
   ]

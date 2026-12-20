@@ -40,6 +40,14 @@ try {
   assert.equal(await page.getByLabel('Edit resume bullet').first().inputValue(), 'Developed a React dashboard.');
   await page.locator('input[type=file]').setInputFiles({ name: 'unsupported.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('test') });
   await page.getByText('Choose a PDF, DOCX or TXT file.').waitFor();
+  await page.getByRole('button', { name: 'Skill simulator', exact: true }).click();
+  const basis = page.getByLabel('Coverage basis');
+  assert.equal(await basis.inputValue(), 'required');
+  await basis.selectOption('mentions');
+  await page.getByRole('button', { name: 'Find best combination' }).click();
+  await page.getByRole('status').waitFor();
+  await basis.selectOption('required');
+  assert.equal(await page.getByRole('status').count(), 0, 'Changing basis clears the previous plan result');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open menu' }).click();

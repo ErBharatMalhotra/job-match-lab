@@ -103,35 +103,44 @@ export function locationStatus(location, country) {
   return 'unknown';
 }
 
-export function simulate(jobs, baseSkills, addedSkills, country) {
+// Requirement mode excludes postings without an explicit detected requirement.
+// It never treats missing evidence as a satisfied requirement.
+export function simulationSkills(job, mode = 'mentions') {
+  const skills = Array.isArray(job.skills) ? [...new Set(job.skills)] : [];
+  return mode === 'required' ? skills.filter(skill => job.skillEvidence?.[skill] === 'required') : skills;
+}
+
+export function simulate(jobs, baseSkills, addedSkills, country, mode = 'mentions') {
   const expanded = [...new Set([...baseSkills, ...addedSkills])];
-  const eligible = jobs.filter(job => locationStatus(job.location, country) === 'supported' && job.skills.length > 0);
-  const covered = (job, skills) => skillCoverage(job, skills).missing.length === 0;
+  const local = jobs.filter(job => locationStatus(job.location, country) === 'supported' && simulationSkills(job).length > 0);
+  const eligible = local.filter(job => simulationSkills(job, mode).length > 0);
+  const covered = (job, skills) => simulationSkills(job, mode).every(skill => skills.includes(skill));
   const before = eligible.filter(job => covered(job, baseSkills));
   const after = eligible.filter(job => covered(job, expanded));
   const prior = new Set(before.map(job => job.id));
-  return { before, after, unlocked: after.filter(job => !prior.has(job.id)), eligibleCount: eligible.length };
+  return { before, after, unlocked: after.filter(job => !prior.has(job.id)), eligibleCount: eligible.length,
+    excludedNoSignals: local.length - eligible.length };
 }
 
-export function candidateSkills(jobs, baseSkills, country, limit = 8) {
+export function candidateSkills(jobs, baseSkills, country, limit = 8, mode = 'mentions') {
   const counts = new Map();
   for (const job of jobs) {
     if (locationStatus(job.location, country) !== 'supported') continue;
-    for (const skill of new Set(skillCoverage(job, baseSkills).missing)) {
+    for (const skill of simulationSkills(job, mode).filter(skill => !baseSkills.includes(skill))) {
       counts.set(skill, (counts.get(skill) || 0) + 1);
     }
   }
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([skill]) => skill);
 }
 
-export function recommendSkills(jobs, baseSkills, country, budget, costs, candidates) {
+export function recommendSkills(jobs, baseSkills, country, budget, costs, candidates, mode = 'mentions') {
   const options = [...new Set(candidates)].filter(skill => !baseSkills.includes(skill)).slice(0, 10);
   let best = { skills: [], hours: 0, unlocked: 0 };
   for (let mask = 1; mask < 2 ** options.length; mask++) {
     const skills = options.filter((_, i) => (mask & (1 << i)) !== 0);
     const hours = skills.reduce((sum, skill) => sum + Math.max(1, Number(costs[skill]) || 20), 0);
     if (hours > budget) continue;
-    const unlocked = simulate(jobs, baseSkills, skills, country).unlocked.length;
+    const unlocked = simulate(jobs, baseSkills, skills, country, mode).unlocked.length;
     if (unlocked > best.unlocked || (unlocked === best.unlocked && hours < best.hours)) {
       best = { skills, hours, unlocked };
     }

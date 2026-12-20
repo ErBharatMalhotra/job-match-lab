@@ -68,12 +68,13 @@ An absent record in a rolling feed is not proof that a job closed.
 
 The starting profile is an editable sample. Select your profile at the bottom
 of the sidebar to replace its country and skills. The simulator compares
-recognized skill mentions in indexed postings. It excludes postings whose
-location is unclear or restricted for the selected country. Mentions may be
-optional, and the result is not a hiring probability.
+detected required skill cues by default. Switch to all mentions to include
+preferred and unclear skills. Required-cue mode excludes postings without
+a detected required cue. Both modes exclude unclear or restricted locations.
+Cues can be incomplete, and the result is not a hiring probability.
 
 The learning-budget planner evaluates combinations of up to eight frequently
-mentioned missing skills using editable hour estimates. It maximizes newly
+missing skills in the selected coverage basis using editable hour estimates. It maximizes newly
 covered postings in the indexed sample, with lower estimated cost breaking ties.
 The estimates are user inputs and do not predict learning outcomes.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { candidateSkills, classifySkillEvidence, deduplicate, extractSkills, locationStatus, makeJob, normalizeText, recommendSkills, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
+import { candidateSkills, classifySkillEvidence, deduplicate, extractSkills, locationStatus, makeJob, normalizeText, recommendSkills, safeUrl, simulate, simulationSkills, skillCoverage } from '../src/lib/matching.js';
 import { comparePosting } from '../src/lib/changes.js';
 import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from '../src/lib/adapters.js';
 
@@ -68,6 +68,28 @@ describe('location evidence', () => {
 });
 
 describe('simulation', () => {
+  it('compares required cues separately from optional and unclear mentions', () => {
+    const postings = [
+      { ...job('a', ['React', 'SQL', 'Docker']), skillEvidence: { React: 'required', SQL: 'preferred', Docker: 'mentioned' } },
+      { ...job('b', ['Python']), skillEvidence: { Python: 'preferred' } },
+      job('legacy', ['AWS'])
+    ];
+    expect(simulationSkills(postings[0], 'required')).toEqual(['React']);
+    const required = simulate(postings, [], ['React'], 'India', 'required');
+    expect(required.unlocked.map(j => j.id)).toEqual(['a']);
+    expect(required.eligibleCount).toBe(1);
+    expect(required.excludedNoSignals).toBe(2);
+    expect(simulate(postings, [], ['React'], 'India', 'mentions').unlocked).toHaveLength(0);
+    expect(candidateSkills(postings, [], 'India', 8, 'required')).toEqual(['React']);
+  });
+  it('uses the selected basis in the learning-budget planner', () => {
+    const postings = [
+      { ...job('a', ['React', 'SQL']), skillEvidence: { React: 'required', SQL: 'preferred' } },
+      { ...job('b', ['React']), skillEvidence: { React: 'mentioned' } }
+    ];
+    const plan = recommendSkills(postings, [], 'India', 10, { React: 10, SQL: 10 }, ['React', 'SQL'], 'required');
+    expect(plan).toEqual({ skills: ['React'], hours: 10, unlocked: 1 });
+  });
   it('counts only supported postings with detected skills', () => {
     const jobs = [job('a', ['React']), job('b', ['React', 'SQL']), job('c', ['SQL'], 'United States'), job('d', []), job('e', ['SQL'], 'Remote')];
     const result = simulate(jobs, ['React'], ['SQL'], 'India');

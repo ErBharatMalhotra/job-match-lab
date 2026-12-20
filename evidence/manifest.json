@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:31:22.303Z",
+  "generatedAt": "2026-12-20T08:40:46.126Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -228,6 +228,34 @@
         ".github/workflows/ci.yml"
       ],
       "file": "sessions/008-ux-accessibility-recovery.json"
+    },
+    {
+      "id": "009-requirement-aware-simulator",
+      "stage": "Build / Test / Refine",
+      "task": "Connect requirement cues to the skill simulator and learning-budget planner.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual milestone summary with automated checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "responseSummary": "Added a coverage-basis selector. Required-cue mode excludes postings without detected requirements; all-mentions mode includes optional and unclear skills. The planner uses the same basis and reports exclusions. Passed 40 unit tests, 23 synthetic checks, production build, browser UX and accessibility scans.",
+      "capabilities": [
+        "File editing",
+        "Shell commands",
+        "Unit testing",
+        "Synthetic benchmarking",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "src/lib/matching.js",
+        "src/App.jsx",
+        "tests/matching.test.js",
+        "scripts/benchmark.mjs",
+        "scripts/ux-check.mjs"
+      ],
+      "file": "sessions/009-requirement-aware-simulator.json"
     }
   ]
 }

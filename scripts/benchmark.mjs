@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { extractSkills, locationStatus, recommendSkills } from '../src/lib/matching.js';
+import { extractSkills, locationStatus, recommendSkills, simulate } from '../src/lib/matching.js';
 
 // Manually authored synthetic cases. These are regression checks, not a
 // representative sample of the job market.
@@ -44,6 +44,16 @@ const postings = [
 ];
 const plan = recommendSkills(postings, [], 'India', 20, { React: 10, SQL: 10, Docker: 10, AWS: 1 }, ['React', 'SQL', 'Docker', 'AWS']);
 checks.push({ group: 'budget', input: '20-hour synthetic scenario', expected: 2, actual: plan.unlocked, passed: plan.unlocked === 2 && plan.hours === 20 });
+const cuePostings = [
+  { id: 'cue-a', location: 'India', skills: ['React', 'SQL'], skillEvidence: { React: 'required', SQL: 'preferred' } },
+  { id: 'cue-b', location: 'India', skills: ['Python'], skillEvidence: { Python: 'mentioned' } }
+];
+const cueResult = simulate(cuePostings, [], ['React'], 'India', 'required');
+checks.push({ group: 'requirements', input: 'Required cues only', expected: 1, actual: cueResult.unlocked.length,
+  passed: cueResult.unlocked.length === 1 && cueResult.excludedNoSignals === 1 });
+const cuePlan = recommendSkills(cuePostings, [], 'India', 10, { React: 10, SQL: 10 }, ['React', 'SQL'], 'required');
+checks.push({ group: 'budget', input: 'Requirement-aware budget', expected: ['React'], actual: cuePlan.skills,
+  passed: JSON.stringify(cuePlan.skills) === JSON.stringify(['React']) && cuePlan.unlocked === 1 });
 const passed = checks.filter(c => c.passed).length;
 const report = {
   generatedAt: new Date().toISOString(), dataset: 'manually authored synthetic regression cases',
