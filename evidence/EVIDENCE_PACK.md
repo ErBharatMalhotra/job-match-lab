@@ -4,12 +4,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review
 - **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit
 - **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 - **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison
 - **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 
@@ -291,25 +291,47 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Add explainable budget alternatives and validate the planner against an exhaustive oracle.
 
 **Recorded start** 2026-12-20T09:36:30.187Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T09:46:12.340Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No model setting change was recorded. The work included an independent implementation review and bounded exhaustive checks.
 **Capability fit** The job-feed-audit skill checked the stored snapshot. Shell tests and a recursive oracle checked optimization. Browser automation and axe checked the new UI. CI now runs the snapshot evaluation.
-**Token usage** {"input_tokens":2101756,"cached_input_tokens":2064105,"cache_write_input_tokens":0,"output_tokens":10008,"reasoning_output_tokens":3057,"total_tokens":2111764}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Token usage** {"input_tokens":4822395,"cached_input_tokens":4775753,"cache_write_input_tokens":0,"output_tokens":13066,"reasoning_output_tokens":3686,"total_tokens":4835461}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
+**Telemetry scope** Whole completed Codex turn including tool interactions.
 **Capabilities** Project skill, File editing, Shell commands, Unit testing, Independent oracle evaluation, Browser automation, Accessibility checks, GitHub Actions configuration
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative. PR #2 passed CI and was merged. The deployed JavaScript contains the new budget comparison UI. A GitHub Codex review was requested and no bot review was received before merge.
 **Evidence type** Manual milestone summary with active-turn telemetry snapshot
 **Artifacts** src/lib/matching.js, src/App.jsx, tests/learning-plans.test.js, scripts/evaluate-learning-plans.mjs, evidence/benchmarks/learning-plans.json, scripts/ux-check.mjs, scripts/accessibility-check.mjs, .github/workflows/ci.yml, docs/PRODUCT.md, https://github.com/ErBharatMalhotra/job-match-lab/pull/2, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609023649, https://job-match-lab.pages.dev/
 
+## 015-winner-and-evidence-review · Understand / Review / Document
+
+**Task** Review evidence privacy and compare verified winners from a separate OpenAI Build Week.
+
+**Recorded start** 2026-12-20T09:48:04.030Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
+**Capability fit** Web research verified award announcements. GitHub API inspection checked repository structure and documentation. Local inspection checked evidence fields and common secret patterns.
+**Token usage** {"input_tokens":3689489,"cached_input_tokens":3632989,"cache_write_input_tokens":0,"output_tokens":10767,"reasoning_output_tokens":4081,"total_tokens":3700256}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Capabilities** Web research, GitHub API inspection, Shell commands, File editing, Evidence review
+**Chat text** Omitted from public evidence.
+**Response / outcome** Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.
+**Evidence type** Manual research summary with active-turn telemetry snapshot
+**Artifacts** docs/WINNER-ANALYSIS.md, docs/EVIDENCE.md, scripts/export-private-transcript.py, scripts/render-evidence.py, https://developers.openai.com/blog/build-week-winners
+
 ## Recent commits
 
 ~~~text
+4416694 docs: record budget comparison deployment and review results
 9de8818 Merge pull request #2 from ErBharatMalhotra/codex/learning-budget-comparison
 7dc5503 feat: compare explainable learning budgets and validate plans
 e8096c3 docs: audit judging criteria and record capability fit
@@ -321,5 +343,4 @@ ebe5c7d docs: clarify source attribution in feed audit skill
 1024586 docs: align evidence lifecycle with submission form
 5c0e3e1 feat: track feed freshness and recover safely from source outages
 9ea3fa8 feat: compare required cues and all mentions in skill scenarios
-07a58ae feat: streamline mobile resume flows and verify accessibility recovery
 ~~~

@@ -47,3 +47,19 @@ usage records. Reviewed milestone records may include these observed values.
 Usage is per whole turn and can cover several milestones. Count a shared turn
 once when calculating totals. Keep raw session files private and review any
 excerpts for personal data before publishing.
+
+## Private transcript appendix
+
+For an optional submission draft, identify the local Codex JSONL session
+containing the recorded project turns and run
+
+~~~powershell
+python scripts/export-private-transcript.py <local-session.jsonl>
+python scripts/render-evidence.py --include-private-transcript
+~~~
+
+The exporter selects turns matching recorded start timestamps. It includes
+visible user and assistant text and excludes tool outputs, images and internal
+reasoning. Basic redaction can miss sensitive information. Review the private
+JSON and PDF before uploading. The default PDF omits the appendix. Keep both
+drafts in the ignored private folder.

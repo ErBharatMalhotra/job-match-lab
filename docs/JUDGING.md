@@ -23,3 +23,5 @@ This is a self-assessment against the supplied form. It is not a judge score.
 2. Label a fresh, held-out sample of requirement and location cues before tuning. Report errors and uncertainty alongside the development sample.
 3. If participants volunteer, observe whether they can select a learning plan and identify its supporting postings. Record consent and anonymized findings. Until then, report no user-study results.
 4. Before submission, verify the live flow, evidence PDF, links and current telemetry. Do not manufacture activity or usage to fill the month.
+
+See the [competition reference review](WINNER-ANALYSIS.md) for lessons from verified OpenAI Build Week winners.

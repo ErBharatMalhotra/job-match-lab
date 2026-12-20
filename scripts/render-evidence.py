@@ -2,6 +2,7 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 import json
+import sys
 import unicodedata
 
 from reportlab.lib import colors
@@ -57,6 +58,19 @@ for record in sessions:
     story.append(body("Outcome", record.get("responseSummary") or "Unavailable"))
     story.append(body("Artifacts", ", ".join(record.get("artifacts", []))))
     story.append(body("Evidence type", record.get("evidenceType") or "Unspecified"))
+
+if "--include-private-transcript" in sys.argv:
+    transcript = json.loads((root / ".evidence-private/project-transcript.json").read_text(encoding="utf-8"))
+    story.append(Paragraph("Private transcript appendix", styles["Title"]))
+    story.append(body("Review required", transcript["warning"]))
+    for turn in transcript["turns"]:
+        story.append(Paragraph(safe(", ".join(turn["milestones"])), styles["EvidenceHeading"]))
+        story.append(body("Started", turn["startedAt"]))
+        for message in turn["messages"]:
+            story.append(body(message["role"], message.get("timestamp") or "Unavailable"))
+            text = message["text"]
+            for offset in range(0, len(text), 1200):
+                story.append(Paragraph(safe(text[offset:offset + 1200]).replace("\n", "<br/>"), styles["EvidenceBody"]))
 
 def footer(canvas, doc):
     canvas.setFont("Helvetica", 9)
