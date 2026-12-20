@@ -1,36 +1,1134 @@
 {
-  "generatedAt": "2026-12-20T08:51:50.606Z",
+  "generatedAt": "2026-12-20T10:36:46.890Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
       "state": "ok",
-      "records": 91,
-      "checkedAt": "2026-12-20T08:51:47.607Z",
-      "lastSuccessAt": "2026-12-20T08:51:47.607Z"
+      "records": 93,
+      "checkedAt": "2026-12-20T10:36:45.345Z",
+      "lastSuccessAt": "2026-12-20T10:36:45.345Z"
     },
     {
       "source": "Jobicy",
       "state": "ok",
-      "records": 39,
-      "checkedAt": "2026-12-20T08:51:49.000Z",
-      "lastSuccessAt": "2026-12-20T08:51:49.000Z"
+      "records": 31,
+      "checkedAt": "2026-12-20T10:36:45.918Z",
+      "lastSuccessAt": "2026-12-20T10:36:45.918Z"
     },
     {
       "source": "Remotive",
       "state": "ok",
-      "records": 4,
-      "checkedAt": "2026-12-20T08:51:49.129Z",
-      "lastSuccessAt": "2026-12-20T08:51:49.129Z"
+      "records": 5,
+      "checkedAt": "2026-12-20T10:36:46.061Z",
+      "lastSuccessAt": "2026-12-20T10:36:46.061Z"
     },
     {
       "source": "Remote OK",
       "state": "ok",
-      "records": 30,
-      "checkedAt": "2026-12-20T08:51:50.598Z",
-      "lastSuccessAt": "2026-12-20T08:51:50.598Z"
+      "records": 31,
+      "checkedAt": "2026-12-20T10:36:46.885Z",
+      "lastSuccessAt": "2026-12-20T10:36:46.885Z"
     }
   ],
   "jobs": [
+    {
+      "id": "himalayas:https://himalayas.app/companies/nucleus-financial/jobs/senior-ai-developer",
+      "source": "Himalayas",
+      "title": "Senior AI Developer",
+      "company": "Nucleus Financial",
+      "location": "United Kingdom",
+      "url": "https://himalayas.app/companies/nucleus-financial/jobs/senior-ai-developer?utm_source=api",
+      "publishedAt": "2026-12-20T08:57:14.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "SQL",
+        "Azure",
+        "Git",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "08a9d7cf76186d3288164c7b06a099cae6dc509bbaff09062bdee6d6650bd812",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/usa-the-nature-conservancy/jobs/sr-application-development-and-support-engineer",
+      "source": "Himalayas",
+      "title": "Sr. Application Development and Support Engineer",
+      "company": "USA The Nature Conservancy",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/usa-the-nature-conservancy/jobs/sr-application-development-and-support-engineer?utm_source=api",
+      "publishedAt": "2026-12-20T08:56:55.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "Git",
+        "REST",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "C#": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "required",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "required",
+        "Terraform": "required",
+        "Git": "mentioned",
+        "REST": "required",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "a965308c92cafe5f40877980c5ebb6bb08a0b813bf91fa8c9c675bf9281b829d",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/cargill/jobs/senior-full-stack-software-engineer-ai-enablement-remoto-sao-paulo-sao-pau",
+      "source": "Himalayas",
+      "title": "Senior Full Stack Software Engineer - AI Enablement | Remoto (Sao Paulo, Sao Pau",
+      "company": "Cargill",
+      "location": "Brazil",
+      "url": "https://himalayas.app/companies/cargill/jobs/senior-full-stack-software-engineer-ai-enablement-remoto-sao-paulo-sao-pau?utm_source=api",
+      "publishedAt": "2026-12-20T08:55:56.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Python",
+        "PostgreSQL",
+        "Git",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Python": "mentioned",
+        "PostgreSQL": "preferred",
+        "Git": "preferred",
+        "CI/CD": "preferred"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "dcc4b917655eb56e9a935770018b79b55457ba8abfade5085079959c44977a09",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/addepto/jobs/ai-native-test-architect",
+      "source": "Himalayas",
+      "title": "AI-Native Test Architect",
+      "company": "Addepto",
+      "location": "Poland",
+      "url": "https://himalayas.app/companies/addepto/jobs/ai-native-test-architect?utm_source=api",
+      "publishedAt": "2026-12-20T08:54:48.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Python",
+        "Java",
+        "C#",
+        "CI/CD",
+        "Playwright"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "C#": "mentioned",
+        "CI/CD": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "068b1e0e001dab5f2457f9e6245e8fb2556ffe78179ea53d8d0312fbba3c342f",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/greenworks-inspections-engineering/jobs/lead-architect-residential-and-commercial",
+      "source": "Himalayas",
+      "title": "Lead Architect, Residential and Commercial",
+      "company": "GreenWorks Inspections & Engineering",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/greenworks-inspections-engineering/jobs/lead-architect-residential-and-commercial?utm_source=api",
+      "publishedAt": "2026-12-20T08:44:31.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "himalayas",
+      "descriptionHash": "0dd6cd7f24dd98467e08b0f57107d18c6385f110192a8fdc7bf9e30f38708d33",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/upstart/jobs/infrastructure-security-engineer",
+      "source": "Himalayas",
+      "title": "Infrastructure Security Engineer",
+      "company": "Upstart",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/upstart/jobs/infrastructure-security-engineer?utm_source=api",
+      "publishedAt": "2026-12-20T08:39:46.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "Java",
+        "Kubernetes",
+        "AWS",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "Kubernetes": "preferred",
+        "AWS": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "83d0a6f225ce5051d880ec0bda8e6e67b7ea90a0975b529f4cdb0a35a8ec1d95",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/stearns-bank-n-a/jobs/sr-director-of-information-security",
+      "source": "Himalayas",
+      "title": "Sr. Director of Information Security",
+      "company": "Stearns Bank N.A.",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/stearns-bank-n-a/jobs/sr-director-of-information-security?utm_source=api",
+      "publishedAt": "2026-12-20T08:37:39.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "himalayas",
+      "descriptionHash": "746b8a67aac824d3edde94bbfcb0aa8a8cd7aa8b13bf0a24d902d28e38184712",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/inspired-solutions-inc/jobs/technical-delivery-manager",
+      "source": "Himalayas",
+      "title": "Technical Delivery Manager",
+      "company": "Inspired Solutions, Inc.",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/inspired-solutions-inc/jobs/technical-delivery-manager?utm_source=api",
+      "publishedAt": "2026-12-20T08:35:25.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "himalayas",
+      "descriptionHash": "e8a41e26b32dbc333a6ddc36bd775aa419b8fa1f29ca44173c1d75c2c8928527",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/oklo/jobs/senior-instrumentation-and-control-engineer-recycling",
+      "source": "Himalayas",
+      "title": "Senior Instrumentation and Control Engineer - Recycling",
+      "company": "Oklo",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/oklo/jobs/senior-instrumentation-and-control-engineer-recycling?utm_source=api",
+      "publishedAt": "2026-12-20T08:30:41.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "himalayas",
+      "descriptionHash": "e50f68cbdacbf2c3a5e266e221253de80c8e70b1b08cd744d715ac81163072a9",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/starlims-corporation/jobs/engineering-manager-ai",
+      "source": "Himalayas",
+      "title": "Engineering Manager, AI",
+      "company": "Starlims Corporation",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/starlims-corporation/jobs/engineering-manager-ai?utm_source=api",
+      "publishedAt": "2026-12-20T08:27:28.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Python",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "REST",
+        "Playwright"
+      ],
+      "skillEvidence": {
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Python": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "Terraform": "preferred",
+        "REST": "preferred",
+        "Playwright": "preferred"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "cfa9232237fb9aa157c8eab06dff6baf35622a6b96c51b2f0dea3b1436b271e3",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/shipium/jobs/senior-data-scientist",
+      "source": "Himalayas",
+      "title": "Senior Data Scientist",
+      "company": "Shipium",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/shipium/jobs/senior-data-scientist?utm_source=api",
+      "publishedAt": "2026-12-20T08:23:24.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "SQL",
+        "Docker",
+        "AWS",
+        "Git",
+        "CI/CD",
+        "PyTorch"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Docker": "mentioned",
+        "AWS": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned",
+        "PyTorch": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "2f81e5267b55abf32665166a6954f43e80a125534b645d1981b6c495bbd744d2",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/pyramid-systems-inc/jobs/information-systems-security-officer-isso-i",
+      "source": "Himalayas",
+      "title": "Information Systems Security Officer (ISSO) I",
+      "company": "Pyramid Systems, Inc.",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/pyramid-systems-inc/jobs/information-systems-security-officer-isso-i?utm_source=api",
+      "publishedAt": "2026-12-20T08:10:09.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Linux"
+      ],
+      "skillEvidence": {
+        "Linux": "required"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "791b07d8ca9d7fcd8015958d78b895049f6cae9fb2f6d2415c31f918e875dece",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/brivia/jobs/qa-automation-senior-salesforce-remota",
+      "source": "Himalayas",
+      "title": "QA Automation Sênior — Salesforce - Remota",
+      "company": "Brivia",
+      "location": "Brazil",
+      "url": "https://himalayas.app/companies/brivia/jobs/qa-automation-senior-salesforce-remota?utm_source=api",
+      "publishedAt": "2026-12-20T08:09:27.000Z",
+      "type": "Contractor",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "HTML",
+        "CI/CD",
+        "Playwright"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Node.js": "mentioned",
+        "HTML": "mentioned",
+        "CI/CD": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "b34df60be034eead3265dbf70295c066dce3abbf7d31ee769eba5c68964a6cf7",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/fcamara/jobs/pessoa-devops-especialista-em-kubernetes",
+      "source": "Himalayas",
+      "title": "Pessoa Devops Especialista em Kubernetes",
+      "company": "FCamara",
+      "location": "Brazil",
+      "url": "https://himalayas.app/companies/fcamara/jobs/pessoa-devops-especialista-em-kubernetes?utm_source=api",
+      "publishedAt": "2026-12-20T08:08:31.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "MongoDB",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Linux",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "MongoDB": "mentioned",
+        "Docker": "preferred",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "Terraform": "mentioned",
+        "Linux": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "162d3dd47548a7b523460b8ca6a3049de21d3520b63941021eacc9304bb6b7bf",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/satellite-office/jobs/shopify-plus-developer",
+      "source": "Himalayas",
+      "title": "Shopify Plus Developer",
+      "company": "Satellite Office",
+      "location": "Philippines",
+      "url": "https://himalayas.app/companies/satellite-office/jobs/shopify-plus-developer?utm_source=api",
+      "publishedAt": "2026-12-20T08:05:19.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "JavaScript",
+        "React",
+        "Vue",
+        "Git",
+        "CSS",
+        "REST"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "React": "mentioned",
+        "Vue": "mentioned",
+        "Git": "mentioned",
+        "CSS": "mentioned",
+        "REST": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "27677a671e7e0828937f8073d54433c52295b5cab71b1a5c797e42b0bcd3249f",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/avaya/jobs/software-engineer-shipboard-systems-secure-applications-ai-virtual-us",
+      "source": "Himalayas",
+      "title": "Software Engineer - Shipboard Systems, Secure Applications & AI (Virtual, US)",
+      "company": "Avaya",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/avaya/jobs/software-engineer-shipboard-systems-secure-applications-ai-virtual-us?utm_source=api",
+      "publishedAt": "2026-12-20T08:04:33.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Rust",
+        "Linux"
+      ],
+      "skillEvidence": {
+        "TypeScript": "required",
+        "React": "required",
+        "Rust": "required",
+        "Linux": "preferred"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "2b569cb6f76c95ff049eaaea7030a58d112fb2aeae84327d97f7466282e94c44",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems",
+      "source": "Himalayas",
+      "title": "Software Engineer - Agentic Systems",
+      "company": "Starlims Corporation",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems?utm_source=api",
+      "publishedAt": "2026-12-20T07:59:35.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Python",
+        "C#",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "CSS",
+        "Playwright"
+      ],
+      "skillEvidence": {
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Node.js": "preferred",
+        "Python": "preferred",
+        "C#": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "Terraform": "preferred",
+        "CSS": "preferred",
+        "Playwright": "preferred"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "0bd96f26cc65770664004b7dd62c888f858265030b17bc6c9db117d1e86b52e4",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/interplay-learning/jobs/director-of-data-analytics-and-ai",
+      "source": "Himalayas",
+      "title": "Director of Data Analytics and AI",
+      "company": "Interplay Learning",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/interplay-learning/jobs/director-of-data-analytics-and-ai?utm_source=api",
+      "publishedAt": "2026-12-20T07:57:44.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "SQL",
+        "REST"
+      ],
+      "skillEvidence": {
+        "SQL": "required",
+        "REST": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "e5c6c5d1cc26375a78c863f890d02ec4d0698e140e83f91484876f9ab85f7605",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/msq-dx/jobs/senior-enterprise-architect",
+      "source": "Himalayas",
+      "title": "Senior Enterprise Architect",
+      "company": "MSQ DX",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/msq-dx/jobs/senior-enterprise-architect?utm_source=api",
+      "publishedAt": "2026-12-20T07:52:13.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "SQL",
+        "AWS",
+        "Azure",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "73ec865cafb21421fe2a17bba57b988bc8e377d3e33aa1865a25d08c43759dfc",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/mks2-technologies/jobs/data-analyst",
+      "source": "Himalayas",
+      "title": "Data Analyst",
+      "company": "MKS2 Technologies",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/mks2-technologies/jobs/data-analyst?utm_source=api",
+      "publishedAt": "2026-12-20T07:52:07.000Z",
+      "type": "Temporary",
+      "remote": null,
+      "skills": [
+        "SQL"
+      ],
+      "skillEvidence": {
+        "SQL": "required"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "8bf951e1d93d4a1637edcbbc1813e87d432db765c98f92c6354ce9ff57b2be9e",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/therapynotes-com/jobs/senior-software-developer",
+      "source": "Himalayas",
+      "title": "Senior Software Developer",
+      "company": "TherapyNotes.com",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/therapynotes-com/jobs/senior-software-developer?utm_source=api",
+      "publishedAt": "2026-12-20T07:51:32.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "Angular",
+        "C#",
+        "SQL",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes",
+        "HTML",
+        "CSS",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Angular": "mentioned",
+        "C#": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "1b93ab5eabcebf2d5cc256d58c6c1f68160dd2a6bf338e118223c3aca73df74c",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/mindera/jobs/consultant-senior-hyperion-developer-contract-6-months",
+      "source": "Himalayas",
+      "title": "Consultant - Senior Hyperion Developer ( Contract - 6 Months )",
+      "company": "Mindera",
+      "location": "India",
+      "url": "https://himalayas.app/companies/mindera/jobs/consultant-senior-hyperion-developer-contract-6-months?utm_source=api",
+      "publishedAt": "2026-12-20T07:50:14.000Z",
+      "type": "Temporary",
+      "remote": null,
+      "skills": [
+        "Python"
+      ],
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "aee0e7ef16bfdf74f040696f98236baa692fb1e632d175f8c7323d1c2089aa06",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/r1-rcm/jobs/knowledge-engineer-r37",
+      "source": "Himalayas",
+      "title": "Knowledge Engineer (R37)",
+      "company": "R1 RCM",
+      "location": "United States",
+      "url": "https://himalayas.app/companies/r1-rcm/jobs/knowledge-engineer-r37?utm_source=api",
+      "publishedAt": "2026-12-20T07:48:28.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "SQL",
+        "GraphQL",
+        "REST"
+      ],
+      "skillEvidence": {
+        "Python": "required",
+        "SQL": "required",
+        "GraphQL": "mentioned",
+        "REST": "required"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "1717750b873b4b22c270bc7d103e37a2eca529fad8d60625243d9ae75046b808",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170118",
+      "source": "Jobicy",
+      "title": "Forward Deployed Engineer, AI Trust and Reliability",
+      "company": "Hopper",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170118-forward-deployed-engineer-ai-trust-and-reliability",
+      "publishedAt": "2026-12-20T07:27:46.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Python"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "48e835008e802ee5d568e34b1fbc0e5e326678249ab3610e34274adf563f4d1c",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170116",
+      "source": "Jobicy",
+      "title": "Applied AI Architect",
+      "company": "OpenAI",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170116-applied-ai-architect-2",
+      "publishedAt": "2026-12-20T07:27:23.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "JavaScript",
+        "Python"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Python": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "7d5c17d1e53cf97be42cb73862420293737a91c35093a711e7845e32dd26024a",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170112",
+      "source": "Jobicy",
+      "title": "Threat Detection and Response Engineering Manager",
+      "company": "OpenAI",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170112-threat-detection-and-response-engineering-manager",
+      "publishedAt": "2026-12-20T07:26:36.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Kubernetes"
+      ],
+      "skillEvidence": {
+        "Kubernetes": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "56daa7c6106313d8a0c0437f90b0e771713c13c0289cec9353a2beaa9604a0ab",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170108",
+      "source": "Jobicy",
+      "title": "Security Incident Response Team Manager",
+      "company": "OpenAI",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170108-security-incident-response-team-manager",
+      "publishedAt": "2026-12-20T07:26:26.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Kubernetes"
+      ],
+      "skillEvidence": {
+        "Kubernetes": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "e92e51b41d9d02e69d29551a11778151f96cf34b91d4e0c207a04b4949440e11",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170106",
+      "source": "Jobicy",
+      "title": "Growth Engineer",
+      "company": "Pika",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170106-growth-engineer-2",
+      "publishedAt": "2026-12-20T07:26:20.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Node.js": "preferred",
+        "Python": "preferred",
+        "PostgreSQL": "preferred",
+        "Redis": "preferred",
+        "Docker": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "GCP": "preferred"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "8e739165ffdb252f84d56a8694efeecb1fa83cedaaa89e0b82cfb35be0b4bb8f",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170100",
+      "source": "Jobicy",
+      "title": "Senior/Staff Software Engineer, Product",
+      "company": "Pika",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170100-senior-staff-software-engineer-product",
+      "publishedAt": "2026-12-20T07:25:24.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Python"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Python": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "2eddb57b06e1428e7b64b0a70b28fd703f8596391d120d5be78dd1d4b0ac1f0f",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170096",
+      "source": "Jobicy",
+      "title": "Senior Data Engineer",
+      "company": "Mom’s Meals",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170096-senior-data-engineer-14",
+      "publishedAt": "2026-12-20T07:25:14.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Python",
+        "SQL",
+        "Azure",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "9882132ebbb3e25c73e4017aeaeb4d59ae39d153297fd0f243a9a398900c329c",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170094",
+      "source": "Jobicy",
+      "title": "Head of Engineer, Product",
+      "company": "Pika",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170094-head-of-engineer-product",
+      "publishedAt": "2026-12-20T07:24:16.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Node.js",
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP"
+      ],
+      "skillEvidence": {
+        "Node.js": "preferred",
+        "Python": "preferred",
+        "PostgreSQL": "preferred",
+        "Redis": "preferred",
+        "Docker": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "GCP": "preferred"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "c44e1e0e18199df97515035172c9aa7272df04021a1db6ad7ebadb57b8612d1b",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170088",
+      "source": "Jobicy",
+      "title": "Field Service Engineer",
+      "company": "OpenAI",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170088-field-service-engineer-2",
+      "publishedAt": "2026-12-20T07:24:05.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "jobicy",
+      "descriptionHash": "099da79eb9b09b7f94ad59879f87d461b53fc0fdfa3fdd5210c1c18108eb618d",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170085",
+      "source": "Jobicy",
+      "title": "Principal Software Engineer, Product",
+      "company": "Pika",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170085-principal-software-engineer-product",
+      "publishedAt": "2026-12-20T07:23:08.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP",
+        "PyTorch"
+      ],
+      "skillEvidence": {
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Node.js": "mentioned",
+        "Python": "preferred",
+        "PostgreSQL": "preferred",
+        "Redis": "preferred",
+        "Docker": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "GCP": "preferred",
+        "PyTorch": "preferred"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "78f80548145972f849efd1f4a8f39ac575ea514e9aa5cbede52522109acf96e9",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170082",
+      "source": "Jobicy",
+      "title": "Senior Backend Application Engineer",
+      "company": "Manifest Cyber",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170082-senior-backend-application-engineer",
+      "publishedAt": "2026-12-20T07:23:00.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "Python",
+        "MongoDB",
+        "CI/CD"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Python": "mentioned",
+        "MongoDB": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "e9db2408366660d090fb6511fdf1fac28ae4824de19b45e6d39f91b1ff355035",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170081",
+      "source": "Jobicy",
+      "title": "Solution Engineer - SEMEA",
+      "company": "Filigran",
+      "location": "Italy, Spain",
+      "url": "https://jobicy.com/jobs/170081-solution-engineer-semea",
+      "publishedAt": "2026-12-20T07:22:57.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "jobicy",
+      "descriptionHash": "f98c4422673c1610ae50b543f9a8364f977d033a5bd1f0d881dff1691c96cdef",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "jobicy:170065",
+      "source": "Jobicy",
+      "title": "Product Designer (AI Native)",
+      "company": "Pika",
+      "location": "USA",
+      "url": "https://jobicy.com/jobs/170065-product-designer-ai-native",
+      "publishedAt": "2026-12-20T07:20:32.000Z",
+      "type": "Full-Time",
+      "remote": null,
+      "skills": [
+        "Figma"
+      ],
+      "skillEvidence": {
+        "Figma": "mentioned"
+      },
+      "sourceKey": "jobicy",
+      "descriptionHash": "5a5ea2cfbbab82277408b3b9c09c5240de1220069992471c9930960eb778634b",
+      "firstSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
+      "feedState": "seen",
+      "changes": []
+    },
     {
       "id": "himalayas:https://himalayas.app/companies/porch-group/jobs/head-of-engineering-insurance-division",
       "source": "Himalayas",
@@ -48,7 +1146,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -82,7 +1180,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -108,7 +1206,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -138,7 +1236,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -168,7 +1266,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -198,7 +1296,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -228,7 +1326,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -264,7 +1362,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -306,7 +1404,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -334,7 +1432,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -354,7 +1452,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -384,7 +1482,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -410,7 +1508,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -442,7 +1540,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -466,7 +1564,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -508,7 +1606,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -538,7 +1636,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -558,7 +1656,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -594,7 +1692,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -614,7 +1712,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -646,7 +1744,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -678,7 +1776,7 @@
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
       "lastSeenAt": "2026-12-20T08:51:47.607Z",
       "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -708,8 +1806,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "782c34bd2791a24b81a80ebbedf9c5588aca4fc6e0e38c842c0782bc640010dc",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -742,8 +1840,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "c74574b00720fb0cb50ce2c8c0b96673231458b16a774d54bebe971ad1766d96",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -762,8 +1860,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "6cc76677c8c3545dc0b7082cd066bf837c845ba9e80b886b865b0237c2b84e4d",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -782,8 +1880,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "85e73f7fd5746498ff52aed4c63a15f97cdb527afd1834c24ac5d3b08a43bda7",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -802,8 +1900,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "51649ffc49bfc58e74355425c9dbf3ad4a0507739ea294fbdf4d90135d1fa61f",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -826,8 +1924,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "016872f6c1dae81340c24d00c95b0cb6a38681b9f84d76b1844c8047ba6d7565",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -860,8 +1958,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "76ffffa6aa55dff3247e412a97b9701e61beaa85b5a363f6db454f54bc087c5a",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -900,8 +1998,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "aecf53af8f90e6a3962ce959bbec9357073353485c2e11a34618f53bd214ee44",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -924,8 +2022,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "6b557da82284993e56bc29f0665c09b807069978166e814094cb25469ac6275f",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -945,13 +2043,13 @@
       ],
       "skillEvidence": {
         "Git": "mentioned",
-        "CI/CD": "mentioned"
+        "CI/CD": "required"
       },
       "sourceKey": "jobicy",
       "descriptionHash": "0d88f0c4ede46e5e7a7b732b095f7294a23be847f5ce69a2bfd6903910be567e",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -980,8 +2078,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "c843c2746721e92816965d02b5f67b48559a295fe26bba2cbf5e842b034c516c",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1000,8 +2098,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "1309804226982b2db15fcd3d18fe47c0646b4591e28a8c09e4b1fd4d321ff7d3",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1038,8 +2136,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "7adffb11f448b2c4fe66a45602e39a85a4a277603849fd03988e1fb438a6c4bb",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1078,8 +2176,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "dbe8a4f439841c490c0681e52bfa1caeda923196bedc3950f2e2581427985e64",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1114,8 +2212,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "d688fe1a535be8c9c57aeca999b4eaafb032ec20db030b7b8a117071c13426fa",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1134,8 +2232,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "52e8ca5827edbf0add03215e5e1ae3063847453c90b8b1970eaa9187fc3c8420",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1162,8 +2260,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "94a665fe114c3072dc251b649f1245a641811b462bee002316aa780ea5184ba3",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1190,8 +2288,8 @@
       "sourceKey": "jobicy",
       "descriptionHash": "c613521c2d1ff0e87b15690444429635b81a0dcff772ef9663f5f99c0ee2b55f",
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
-      "lastSeenAt": "2026-12-20T08:51:49.000Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.000Z",
+      "lastSeenAt": "2026-12-20T10:36:45.918Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.918Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1212,7 +2310,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1232,7 +2330,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1260,7 +2358,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1280,7 +2378,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1306,7 +2404,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1336,7 +2434,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1356,7 +2454,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1396,7 +2494,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1434,7 +2532,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1460,7 +2558,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1484,7 +2582,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1508,7 +2606,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1528,7 +2626,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1566,7 +2664,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1606,7 +2704,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1632,7 +2730,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1658,7 +2756,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1686,7 +2784,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1706,7 +2804,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1736,7 +2834,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1760,7 +2858,7 @@
       "firstSeenAt": "2026-12-20T08:20:36.471Z",
       "lastSeenAt": "2026-12-20T08:51:49.000Z",
       "lastCheckedAt": "2026-12-20T08:51:49.000Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -1788,8 +2886,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "25df5acd664ccc9ff3a0f09567f19764fa121479cb158512ee5ed40b10134c94",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1816,8 +2914,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "568442091a7c4d4a66b95c1dbcd5e88bbe74a57e4e2cead1838df316ee23e598",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1846,8 +2944,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "09e865c082532f96be9b3807fbd8334d760bf9d18980cc9f6d73212831dd115c",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1876,8 +2974,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "d5d47fc044007b9a78c457d4c072f64a4ecaa2cb2ecad8970cdb4b8d07b24ade",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1910,8 +3008,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "2634bd803aea5250014c548733d0f441b05af45f686f83e0a79a145d4d6a90d0",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1944,8 +3042,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "79ddc5d435ba0370d8d139cb3630bd363ad8a117922caabefd1df6e9b11c53d3",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1978,8 +3076,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "bd32676fec5ca02f1492ab3fcaf50b8192d33e1f1c0c03a446144d9261deee6a",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -1999,15 +3097,15 @@
         "REST"
       ],
       "skillEvidence": {
-        "JavaScript": "mentioned",
+        "JavaScript": "required",
         "AWS": "mentioned",
-        "REST": "mentioned"
+        "REST": "required"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "a5998b03a6a10ea671a6732f24f3cfb3d3069092e287225596d53989fcfdc1d1",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2034,8 +3132,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "bf668fba75a1433a1a1eb9e905d1f20482a6dd6db6156e518536855748ac5adb",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2054,8 +3152,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "fca75431da392efa028c70fb3fb1ea9738128320d86211288bd1aed565477cc3",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2086,8 +3184,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "303eb676e83385ad844e87d822d6860cccf2b895520bcd749468f2814ef4a0b8",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2126,8 +3224,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "1ea896f6fd2c2d9f07249ed15a46a42cf72e9d71dcb7a3072734670f45712d7f",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2160,8 +3258,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "d7bccee9ff5db8e7450146bc8c4ef8842cf61ecc2684501eecd1b5cc6f86b764",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2188,8 +3286,66 @@
       "sourceKey": "himalayas",
       "descriptionHash": "a1df466e30bbcf6df9a3cb156f4e51228112d00afbfceab8ceb4dab4fd0e7c65",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remote ok:1139277",
+      "source": "Remote OK",
+      "title": "Onboarding Engineer - MEXICO",
+      "company": "CDW",
+      "location": "North America",
+      "url": "https://remoteok.com/remote-jobs/remote-onboarding-engineer-mexico-cdw-1139277",
+      "publishedAt": "2026-12-19T10:20:08.000Z",
+      "type": "Not specified",
+      "remote": null,
+      "skills": [
+        "Python",
+        "Java",
+        "AWS",
+        "Terraform",
+        "Linux"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Java": "preferred",
+        "AWS": "mentioned",
+        "Terraform": "mentioned",
+        "Linux": "required"
+      },
+      "sourceKey": "remote ok",
+      "descriptionHash": "9efe30e234bd0e5e548e4cc5cb9cf4759bcf11c41e2ef05cb9c39ffcfe3e4e25",
+      "firstSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remote ok:1139276",
+      "source": "Remote OK",
+      "title": "Software Engineer III - AI SDLC Engineer (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "url": "https://remoteok.com/remote-jobs/remote-software-engineer-iii-ai-sdlc-engineer-remote-crowdstrike-1139276",
+      "publishedAt": "2026-12-19T10:00:07.000Z",
+      "type": "Not specified",
+      "remote": null,
+      "skills": [
+        "Python",
+        "Kubernetes"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Kubernetes": "mentioned"
+      },
+      "sourceKey": "remote ok",
+      "descriptionHash": "fc054ee88c882ea393a50a2ed2c68b5afb1b4b97c2fa51d5604c5fe16b89f78f",
+      "firstSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2206,12 +3362,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "2f1acf3ddc68c3f7acb3892bd4d0337972353eee32202d2283e4dbb8dcec0009",
+      "descriptionHash": "6643352b7fa2ef55ad53b83a0945c8e2e8ff13cb3c898b1b0e845ec90ae8b354",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/bitrise/jobs/growth-marketing-manager-platform-developer-tools",
@@ -2234,8 +3401,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "e173db76785d403d0ce6050abc37f0565d03eb32a4bd6686e20b7e4a029647ca",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2258,8 +3425,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "ede1b26f7ba1cefd43ca64877957517a6775cc2363c333465bb6cbc56eda8217",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2288,12 +3455,23 @@
         "REST": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "db7febbb97a759395001d62ae0feca92fd1eed75f992f316f78c1d5b37b4e196",
+      "descriptionHash": "0f1fc5611e3b5b12559412725e2e204973d7ee20c38eacbadfade83aa623c2e4",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139252",
@@ -2308,12 +3486,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "b3207b17cdcf192d12f355884b14f436de6bf5acae9dcca23a4371236a24c917",
+      "descriptionHash": "74258f1c72bbbd369044d3e092d8d1dfaa4930fc1b961f054ff69720d0f032da",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/circana/jobs/senior-devops-engineer",
@@ -2356,8 +3545,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "5d4a27b1fb4f572680c004d399d9d20a4759d9f5ef7ba079234b485c08dc078c",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2394,8 +3583,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "966f4a9fe4b48bfbe7f7ed7c900f1a760524a54c552ad24f6550229fb98034a1",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2414,8 +3603,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "6afda3b268268cc5014004f5686470f9b34b36842119fd2d6cce1af95e4d4368",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2450,8 +3639,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "f2c44f6e393dd38d725b1598ad5e7b7878efdd1c405f16655f5f737c5950c4c8",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2480,8 +3669,54 @@
       "sourceKey": "himalayas",
       "descriptionHash": "141f17c5299c00a285ee28de9bd49831f607d780e14f32854727821a3e81d313",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotive:2091138",
+      "source": "Remotive",
+      "title": "Senior React Full-stack Developer",
+      "company": "Lemon.io",
+      "location": "USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East)",
+      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+      "publishedAt": "2026-12-18T17:17:18.000Z",
+      "type": "full_time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Vue",
+        "Angular",
+        "Node.js",
+        "Python",
+        "Java",
+        "Go",
+        "Rust",
+        "C++",
+        "AWS"
+      ],
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Vue": "mentioned",
+        "Angular": "mentioned",
+        "Node.js": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "Go": "mentioned",
+        "Rust": "mentioned",
+        "C++": "mentioned",
+        "AWS": "mentioned"
+      },
+      "sourceKey": "remotive",
+      "descriptionHash": "0891f95f4173d2f24d6d4d0da28064d2c59861780a8a42df4bda4191e6dae176",
+      "firstSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.061Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2516,12 +3751,23 @@
         "CI/CD": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "2852bf77c8dba159a67060375036ff02d97a6a219199c4cfc6ccd3a70bee010b",
+      "descriptionHash": "915527003b147f630c156976eb64a4370da7d7514f85158d0d72e91b1729a3bd",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139236",
@@ -2554,12 +3800,23 @@
         "CI/CD": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "89ea6823ee25a8ad20fb084bf8fe432b52ee9c24708d5d72988d4062d20a6ada",
+      "descriptionHash": "ceb243bd8e757de7ee97a5f0c0286148499bc1e171f79a072e65d6333c397b19",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139234",
@@ -2578,12 +3835,23 @@
         "Selenium": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "8e12f9d45a2f1d3bad2f27b36586d8fbf2ca8faf10c7c6f55c96548bc29d439e",
+      "descriptionHash": "c524f049c7a9110c1158ef7b8951938e4656a7a37b07d3247f73ce5b223b4ce3",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/forbes/jobs/data-engineer_level-3",
@@ -2610,8 +3878,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "4be5071721c7c89365bfbeca3c3c16944077dcfb8cee4e4b57b8bf5e3b005d65",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2642,8 +3910,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "e93c40da4d629fd350e9e6a3c682d05351f0e9cd489a4a40353527e26612e925",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2670,12 +3938,23 @@
         "Node.js": "required"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "0ecfe658b7e925b50e90de2d52503b6f50229553692e004bff635390551447b5",
+      "descriptionHash": "624b753f89a0a960e96841f931289bd6aa8e346e61a1f93fa2af94cd5b5b2e95",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/unison-group/jobs/senior-java-backend-engineer",
@@ -2708,8 +3987,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "2ce3ae3c9d832cddffd0cd5ee8412c43ac333463f2837cfc3fb65440d6dc9198",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2726,12 +4005,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "17ea60178679941d59b7fc81d0fdbeeabbe2a4e55f95be8d2cc9be1161cf27a3",
+      "descriptionHash": "e6369c0acf421749b76589b407f9403eb523c3f49ee34a9efab15ae27250ff0d",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139217",
@@ -2756,12 +4046,23 @@
         "AWS": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "e5cb47f99f33991a8bd75e25868d990964ba49ba5f5d18743b1ef7808737a050",
+      "descriptionHash": "925a39fe29fbe669236e4f347f815baed78c56bfd0e7cdf011dc3382f0ee88fc",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/smart-working/jobs/senior-data-engineer-remote-full-time-as359",
@@ -2796,8 +4097,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "a9fbebc19c5a0d2c4db4a6b5ad0b3bc725388fc43e918a68b5d6d272d5844e51",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2822,12 +4123,23 @@
         "GCP": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "8f46e425b8cdafc616b1d6d1d83d292b176fad9524f887b72060ab76469bc58d",
+      "descriptionHash": "e3ef72bd7390d1024432474c917ed2676cdd10092a94f509f6906d7ebae47d1c",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139144",
@@ -2850,12 +4162,23 @@
         "GCP": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "77cafd8cc850c50c3a7b3511c4c4a935c179e90a752e7b8165a5b5563e8139c1",
+      "descriptionHash": "719c3012924ed997235db7d6f41ddc1f5631e24fa0d13a4a5fd6dbe01a7ed3f0",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139138",
@@ -2878,12 +4201,23 @@
         "GCP": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "7abb03ec8365d89934ac4668f49ce029b91e6cb67072bba4ceaedc920a18199f",
+      "descriptionHash": "5d2c4387766145b6bb29ab4305fb827f862a6a7e339e80c7d5d0054c77194158",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/nagarro/jobs/associate-staff-engineer-microsoft-power-automate",
@@ -2910,8 +4244,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "a8f7e7dec84a9680329c87f7b7e1f69aed2e592af50180711e2fd197e12d787b",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -2936,12 +4270,23 @@
         "GCP": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "a3bad570967ddd919f7bbcb9ff5a9206bd80c62453274dc26a8b350d05378467",
+      "descriptionHash": "98234fce7aafcb30b64abf0c7fc05e2303d8d0d982bf2d1f99bf84eb0e08214a",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139128",
@@ -2958,16 +4303,27 @@
         "Git"
       ],
       "skillEvidence": {
-        "Rust": "mentioned",
-        "Git": "mentioned"
+        "Rust": "required",
+        "Git": "required"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "e33546b2f74269db7af0eb5f2f52a8c86c15d150803050cff324ded9764daa3b",
+      "descriptionHash": "76dc503b655c43c7e6b396e2821f7cefa5e594e36f5d5818cfea32b1f7892c25",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139127",
@@ -2990,12 +4346,23 @@
         "REST": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "00f92a381232dc4ad267813aa1e96ee54dbb0f68a3a1bf6394984dc37229d74a",
+      "descriptionHash": "ff9175dc260915d148918b2244b24c2d93b038fdc6af3952f90f7092e5297c91",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139122",
@@ -3010,12 +4377,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "2d4963f817c6621ae7f022323f0c863f749632f7ff19b52e0011c8e6f3afcf50",
+      "descriptionHash": "cd9bff5c72fb6f12960ef8c26d9995ac913529b1ab58fa945a0d1021d3c8202e",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139116",
@@ -3030,12 +4408,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "0048ffdee667c62f4e9fca71d51c4c6d8378c581023906840666e8bf4d965f36",
+      "descriptionHash": "b9b67defe07579cf060ffcdbeffe7edaabf3aaa38f6e8850bad0babfdccc51e1",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/matrix-global/jobs/senior-data-ai-engineer",
@@ -3064,8 +4453,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "14c38a4398f7ba83979cab38c5b84b471132e94642a8651d69f3e2c6399d648f",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3085,15 +4474,45 @@
         "REST"
       ],
       "skillEvidence": {
-        "SQL": "preferred",
+        "SQL": "required",
         "AWS": "preferred",
         "REST": "mentioned"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "7c592e2b87e6482b601970fe776332a4d54efd508b3e8fb54aabfacb1a8fd4a4",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/highlevel/jobs/sr-sde-forward-deployment-engineer",
+      "source": "Himalayas",
+      "title": "Sr. SDE (Forward Deployment Engineer)",
+      "company": "HighLevel",
+      "location": "India",
+      "url": "https://himalayas.app/companies/highlevel/jobs/sr-sde-forward-deployment-engineer?utm_source=api",
+      "publishedAt": "2026-12-17T20:16:35.000Z",
+      "type": "Full Time",
+      "remote": null,
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "REST"
+      ],
+      "skillEvidence": {
+        "TypeScript": "preferred",
+        "Node.js": "preferred",
+        "Python": "preferred",
+        "REST": "required"
+      },
+      "sourceKey": "himalayas",
+      "descriptionHash": "1699a822b24412ca2eb381f828340251b1880bd84e47cb3fc21aafb9ef7377ec",
+      "firstSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3112,8 +4531,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "f09432dcb37cfe0aa8db6f8ae947c1dcb19669d215194d47d8fed27fadb84e78",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3130,12 +4549,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "6c9bfa0227625cfc8d581297ef5047b678a9e1ac31e6b1293f78ff09a3a822b7",
+      "descriptionHash": "bbf159ee034de8c50d5ae8beafe9fcdfa3fa9d9c9c082520adf4b76ece1e1275",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139098",
@@ -3153,15 +4583,26 @@
       ],
       "skillEvidence": {
         "Python": "mentioned",
-        "Azure": "mentioned"
+        "Azure": "required"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "0532677e4bab2e5ea2a0cae69e61725681b6117ed15263e3a75edf4f0a969bfb",
+      "descriptionHash": "512ad7c69fbeb60ed31abc5fa58def93fb3980f08b72861f6df4ae209e452ea6",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139093",
@@ -3204,12 +4645,23 @@
         "CI/CD": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "33194bac62955807e69445884a250add32248cd6a73ed87dd6c44dd4ab8f871b",
+      "descriptionHash": "d26dfc5b730e1cacf66402371d40107c68ac014d6eaf0e9e025426f4afd44642",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/global/jobs/data-center-cad-engineer",
@@ -3226,8 +4678,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "e0fc536a2c8e0eccb332d7f6f1d5e67c925f83e20c534f9bdc2b4bae7680fa26",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3250,20 +4702,31 @@
         "REST"
       ],
       "skillEvidence": {
-        "JavaScript": "required",
-        "TypeScript": "required",
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
         "React": "required",
         "Vue": "required",
-        "Node.js": "required",
+        "Node.js": "preferred",
         "REST": "required"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "c7db1a98ae99bcbbcc3e2363dcb9bde1531dc370633795eddc92e5a0fd604309",
+      "descriptionHash": "89f62bfc837895eb6d37c6ec8d9794a854b3a2be06b4a7e46107d13bf3578879",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/scopic/jobs/remote-machine-learning-engineer",
@@ -3300,22 +4763,22 @@
         "Next.js": "preferred",
         "Node.js": "required",
         "Python": "required",
-        "PostgreSQL": "mentioned",
-        "Docker": "mentioned",
+        "PostgreSQL": "required",
+        "Docker": "required",
         "Kubernetes": "preferred",
-        "AWS": "preferred",
+        "AWS": "mentioned",
         "Azure": "mentioned",
         "GCP": "mentioned",
         "Terraform": "preferred",
         "FastAPI": "mentioned",
-        "CI/CD": "mentioned",
+        "CI/CD": "required",
         "PyTorch": "preferred"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "42f91c4e2b62079db580b9605292e0841c60621312fd1381238dd79f4eac8c77",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3350,12 +4813,23 @@
         "Figma": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "c9bc2bcb0c5d4517fbd3af240961f16235f196fff874fd091da2bab8b1c47e9e",
+      "descriptionHash": "aa474c1157ced7b1d605b31dc2e02e721e7f7464e053fbb6965cb06bebe3c4b3",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/portainer-io/jobs/platform-engineer",
@@ -3392,8 +4866,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "7b5b7dd097beb34f14192d346039f85985e4bbbb3f6637c895f2df819f8e77fa",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3428,12 +4902,23 @@
         "Figma": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "c6a002c87b0142706912eb291f2b0002da92c9105e900ab6384467e12db993ca",
+      "descriptionHash": "07ec7bcd3dd1f69626b6534f7cdb1b9d63a859be246945177f54bae8e8a4e5cd",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/newsweek/jobs/qa-engineer-134570127",
@@ -3458,22 +4943,22 @@
         "Playwright"
       ],
       "skillEvidence": {
-        "JavaScript": "mentioned",
-        "TypeScript": "mentioned",
-        "React": "mentioned",
-        "Next.js": "preferred",
-        "Git": "mentioned",
-        "CSS": "mentioned",
-        "GraphQL": "mentioned",
-        "REST": "preferred",
-        "CI/CD": "mentioned",
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "required",
+        "Next.js": "mentioned",
+        "Git": "required",
+        "CSS": "required",
+        "GraphQL": "required",
+        "REST": "mentioned",
+        "CI/CD": "required",
         "Playwright": "mentioned"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "9ce7385a88389d29e16a7b99c24c85e66744106348254985542156fc0aaa2850",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3498,8 +4983,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "57fe253c7fae76235b260ba6c78176cdcbfbe40931873381b514eba93b4e2a99",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3542,8 +5027,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3566,8 +5051,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "8b6f623660a9b8fef7c85663e4a321fa6f9372d056a38160a615da27cc09a482",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3596,8 +5081,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "fbfba486b2065626642cb6d03b6b70a3e13abb9051dc7b48ebc2e824d796e661",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3626,8 +5111,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "b88248d71a6db758ede5f95fc5cfa6dd3158e72e566cb2a19e236bb35fbbb2ec",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3657,10 +5142,10 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "JavaScript": "required",
-        "TypeScript": "required",
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
         "React": "required",
-        "Python": "required",
+        "Python": "mentioned",
         "SQL": "required",
         "PostgreSQL": "required",
         "Docker": "required",
@@ -3674,8 +5159,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "fbedeb75d0c83de34aa726dc1740f95f780419caf2822715ce72d4a71a176295",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3712,8 +5197,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "ba8ac9f8db6402b15a09a4f1c70157259b231d204437fb7600ade10a8de7153c",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3732,8 +5217,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "106b5e400c8f37fb1c2d65ad3267f70ed8905ef18905eeb79202eede2d6b20d7",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3759,13 +5244,13 @@
         "TypeScript": "mentioned",
         "Python": "mentioned",
         "Java": "mentioned",
-        "CI/CD": "mentioned"
+        "CI/CD": "preferred"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "562231e87b2413d37ec015e842bb2ec8ec84657b677c7f83df6a2cef4de16f9b",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3792,12 +5277,23 @@
         "Linux": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "b2d03e7b62e980765a9a9134119da937a0c9f3632102f4e7d0cb6b9df15f80d8",
+      "descriptionHash": "d1536330dc39824102a431bb996d601f3933c1bd4437e6750a35049a94c3bfd2",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139053",
@@ -3812,12 +5308,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "ec38f38add12c431a50693fd9b2e4ed65c3faeee0cd9b73efe3255162faf7af5",
+      "descriptionHash": "947f988ed0e3e61f4798181cd00c9ab983178a1bb79560776f3c8bff8b9b8d95",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139034",
@@ -3846,12 +5353,23 @@
         "CI/CD": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "b31e47523f92e7de051d6295a4586fd8a4dd9da0d607cca8068f9f233e1367d9",
+      "descriptionHash": "d71d924ad0967147945e47a6cbc875405eed88122f302f5e22f99b097322ed2f",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139028",
@@ -3870,12 +5388,23 @@
         "REST": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "577db3cf6eff1babba80f36fe2c903fbed2f8f9ecfd32e3c0f4f6221f7e786cc",
+      "descriptionHash": "79de21f52839df2858becf493df4888a6943400632e4e2dbd4e1111b4e827af2",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139021",
@@ -3894,12 +5423,23 @@
         "REST": "mentioned"
       },
       "sourceKey": "remote ok",
-      "descriptionHash": "bedd1cd781fd574b719b94c1746fee2a3969e0ca0c8f5f83fc73e4a161aea6d9",
+      "descriptionHash": "c288d1b2061d84851da2bdd142bb4d2200278818b129e84b0a006ed49f6934e9",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "himalayas:https://himalayas.app/companies/gruve/jobs/network-automation-devops-engineer",
@@ -3934,8 +5474,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "adbbf663347d3deca93daaf950bab8285b19445a22f6c6ac88e268caa21a090e",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -3952,12 +5492,23 @@
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remote ok",
-      "descriptionHash": "9bb360daa0ec68f6c4214c8d1c083d7bcd81c4bc800a2b97664ad97fe77cdec8",
+      "descriptionHash": "6c8b3d46079ef5d42b78c4ab8cb95436c2731ec74f120c156955dfdce7ac7c1d",
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
-      "lastSeenAt": "2026-12-20T08:51:50.598Z",
-      "lastCheckedAt": "2026-12-20T08:51:50.598Z",
+      "lastSeenAt": "2026-12-20T10:36:46.885Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.885Z",
       "feedState": "seen",
-      "changes": []
+      "changes": [
+        {
+          "detectedAt": "2026-12-20T10:36:46.885Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": false,
+          "descriptionChanged": true,
+          "titleChanged": false,
+          "previousLocation": null,
+          "currentLocation": null
+        }
+      ]
     },
     {
       "id": "remote ok:1139002",
@@ -3992,7 +5543,7 @@
       "firstSeenAt": "2026-12-20T08:20:38.027Z",
       "lastSeenAt": "2026-12-20T08:51:50.598Z",
       "lastCheckedAt": "2026-12-20T08:51:50.598Z",
-      "feedState": "seen",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -4020,8 +5571,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "c7ef0451f86167b306212d5557bc13e5c813a1713f860b5f0e3345056ccad03f",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4032,7 +5583,7 @@
       "company": "Mitre Media",
       "location": "USA, Canada, USA timezones",
       "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
-      "publishedAt": "2026-12-14T15:04:41.000Z",
+      "publishedAt": "2026-12-14T20:34:41.000Z",
       "type": "full_time",
       "remote": null,
       "skills": [
@@ -4058,8 +5609,8 @@
       "sourceKey": "remotive",
       "descriptionHash": "156b4e59389359c70a0e31bee823cd733c386f3fb300ed15c3ea13b389caa944",
       "firstSeenAt": "2026-12-20T08:20:36.599Z",
-      "lastSeenAt": "2026-12-20T08:51:49.129Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.129Z",
+      "lastSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.061Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4092,8 +5643,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "133fe537c5b22b6438751131239b9585eecbc945031e521c200837be466df9ae",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4112,8 +5663,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "119365ea32365e22eb091c62f0655f02fbee8ce3ae4b9ed81b1a5c0e46bdafd1",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4158,8 +5709,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "8d6628b488726f19eda6d6b4880fb06ccb24c0e8bfc7355c0fd9a8e4d51068bd",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4179,15 +5730,15 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "Python": "mentioned",
-        "SQL": "mentioned",
+        "Python": "required",
+        "SQL": "required",
         "CI/CD": "mentioned"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "518732b966e6d13ac3d06dfb700d4ae4e82b1a300512f3fb798ac0f7e02f4fa7",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4224,8 +5775,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "06b462debe8925691b22c3b1e2978e41a095f07b2ba51f0d94138fee6d202e00",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4248,8 +5799,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "f89a7d14c1e6496b476ec699b7b54e47375efb2c71e7448556fa0f838841f32f",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4292,8 +5843,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4328,8 +5879,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "4847c70a206fdab653cb553e33b1dc58afbc8856e19ed31aef568b893d53e7cf",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4360,8 +5911,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "768ca6f27b5d2c86a1d857e75608e7f96f93e5fe919b1504043076a8faa51dff",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4392,8 +5943,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "3a1aad08bdd2f554b22248727390c6ab67f0fa312091ae8b3916fdaef4d8e4e5",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4426,8 +5977,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "ec062c169b8297b7a62f24193fa4173915626ea2964ac41917515aff83acfe47",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4462,8 +6013,32 @@
       "sourceKey": "himalayas",
       "descriptionHash": "51756cc5b054e4582cb113755b9ee022a7c82a9a3e761f55de53af1d34f2eb1d",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotive:2091045",
+      "source": "Remotive",
+      "title": "Tier III Service Desk Engineer",
+      "company": "Unio Digital",
+      "location": "Worldwide",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "publishedAt": "2026-12-07T01:10:52.000Z",
+      "type": "full_time",
+      "remote": null,
+      "skills": [
+        "Azure"
+      ],
+      "skillEvidence": {
+        "Azure": "mentioned"
+      },
+      "sourceKey": "remotive",
+      "descriptionHash": "472fc1327977e9b59a2db90c1a8c6a32d22e0208fbd06b06744a3f2d99afbf6d",
+      "firstSeenAt": "2026-12-20T08:20:36.599Z",
+      "lastSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.061Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4482,32 +6057,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "e628c53bd716bb10e55baf47969b9c31190423433034740352e7a9ebd5b727ce",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
-      "feedState": "seen",
-      "changes": []
-    },
-    {
-      "id": "remotive:2091045",
-      "source": "Remotive",
-      "title": "Tier III Service Desk Engineer",
-      "company": "Unio Digital",
-      "location": "Worldwide",
-      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
-      "publishedAt": "2026-12-06T19:40:52.000Z",
-      "type": "full_time",
-      "remote": null,
-      "skills": [
-        "Azure"
-      ],
-      "skillEvidence": {
-        "Azure": "mentioned"
-      },
-      "sourceKey": "remotive",
-      "descriptionHash": "472fc1327977e9b59a2db90c1a8c6a32d22e0208fbd06b06744a3f2d99afbf6d",
-      "firstSeenAt": "2026-12-20T08:20:36.599Z",
-      "lastSeenAt": "2026-12-20T08:51:49.129Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.129Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4535,23 +6086,23 @@
         "Playwright"
       ],
       "skillEvidence": {
-        "TypeScript": "preferred",
-        "React": "preferred",
-        "Next.js": "mentioned",
-        "Node.js": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "required",
+        "Node.js": "required",
         "Docker": "mentioned",
         "Kubernetes": "preferred",
         "AWS": "mentioned",
-        "CSS": "preferred",
+        "CSS": "mentioned",
         "REST": "mentioned",
         "Figma": "mentioned",
-        "Playwright": "mentioned"
+        "Playwright": "required"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "1e59d0819ccad707b2488268a92ec38f210867aad1cbb7a668da10eeb2945e92",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4588,8 +6139,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "d5c577533a192b589470096f01a2f2d36fe0a49734c9cb1a5afc58c733fb4223",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4615,19 +6166,19 @@
       ],
       "skillEvidence": {
         "React": "mentioned",
-        "Node.js": "required",
+        "Node.js": "mentioned",
         "Python": "required",
         "AWS": "required",
         "Azure": "required",
         "GCP": "required",
-        "FastAPI": "required",
+        "FastAPI": "mentioned",
         "CI/CD": "required"
       },
       "sourceKey": "himalayas",
       "descriptionHash": "53440ff46628c00a946bd7bcd6b22f818e0ae4838e997bbfa879ce5ca9a12e19",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4674,8 +6225,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "663d94e78f3614a4ad08cecc0d031dba01b3f6a40edc36bfcef98ff358b11595",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4716,8 +6267,8 @@
       "sourceKey": "himalayas",
       "descriptionHash": "b0c57ea54929ffa76405415a6453225aef29b6c3000853df56f147c0ea160b98",
       "firstSeenAt": "2026-12-20T08:20:34.726Z",
-      "lastSeenAt": "2026-12-20T08:51:47.607Z",
-      "lastCheckedAt": "2026-12-20T08:51:47.607Z",
+      "lastSeenAt": "2026-12-20T10:36:45.345Z",
+      "lastCheckedAt": "2026-12-20T10:36:45.345Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4728,7 +6279,7 @@
       "company": "Fluence International, Inc.",
       "location": "Worldwide",
       "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
-      "publishedAt": "2026-11-29T13:26:57.000Z",
+      "publishedAt": "2026-11-29T18:56:57.000Z",
       "type": "contract",
       "remote": null,
       "skills": [
@@ -4752,8 +6303,8 @@
       "sourceKey": "remotive",
       "descriptionHash": "68c738a500c65aef6b5c222eda6d3d2b2ea0835bb2ac60e0508fee18bc654abb",
       "firstSeenAt": "2026-12-20T08:20:36.599Z",
-      "lastSeenAt": "2026-12-20T08:51:49.129Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.129Z",
+      "lastSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.061Z",
       "feedState": "seen",
       "changes": []
     },
@@ -4764,7 +6315,7 @@
       "company": "Steward Web Development",
       "location": "Americas, LATAM, Canada, USA timezones",
       "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
-      "publishedAt": "2026-11-24T05:01:32.000Z",
+      "publishedAt": "2026-11-24T10:31:32.000Z",
       "type": "contract",
       "remote": null,
       "skills": [],
@@ -4772,8 +6323,8 @@
       "sourceKey": "remotive",
       "descriptionHash": "1d8615e81f0587bbab3974f77df56121e8f753b26a8b743d39d39c401b049a1f",
       "firstSeenAt": "2026-12-20T08:20:36.599Z",
-      "lastSeenAt": "2026-12-20T08:51:49.129Z",
-      "lastCheckedAt": "2026-12-20T08:51:49.129Z",
+      "lastSeenAt": "2026-12-20T10:36:46.061Z",
+      "lastCheckedAt": "2026-12-20T10:36:46.061Z",
       "feedState": "seen",
       "changes": []
     }
