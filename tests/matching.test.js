@@ -6,6 +6,21 @@ import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it('recognizes candidate headings and direct qualifications outside a heading', () => {
+    expect(classifySkillEvidence("You're gonna crush it if\nYou have five years of accounting experience.\nWhat you'll do\nUse Excel"))
+      .toEqual({ Excel: 'mentioned', Accounting: 'required' });
+    expect(classifySkillEvidence('You have strong skills in core Java.').Java).toBe('required');
+    expect(classifySkillEvidence('Additional skills we value\nLinux experience').Linux).toBe('preferred');
+    expect(classifySkillEvidence('What we’re looking for in you\nLinux experience').Linux).toBe('required');
+  });
+  it('scopes alternatives to the skills actually offered as alternatives', () => {
+    expect(extractSkills('Python or Go')).toEqual(['Python', 'Go']);
+    expect(extractSkills('go to the office')).not.toContain('Go');
+    expect(classifySkillEvidence('Requirements\nExperience with Python or Go; Linux experience'))
+      .toEqual({ Python: 'mentioned', Go: 'mentioned', Linux: 'required' });
+    expect(classifySkillEvidence('Requirements\nExperience with Python or Java, plus Linux experience').Linux)
+      .toBe('required');
+  });
   it('recognizes qualification headings and Portuguese requirements', () => {
     expect(classifySkillEvidence('Requisitos\nExperiência com React\nConhecimento de SQL'))
       .toEqual({ React: 'required', SQL: 'required' });

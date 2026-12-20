@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-12-20T14:14:42.299Z",
+  "baselineCommit": "3ccf17e11383f884a962a1bc322e1600569f5fd2",
+  "snapshotSha256": "35b5a2e9044928e8853fdd5216425a51f8f033e96c2f245daf77d53b20b9af8f",
+  "source": "Greenhouse public Job Board API",
+  "selection": "Up to two remote-labelled postings per board in descending ID order, excluding previously indexed or reviewed titles and near duplicates (5-word shingle Jaccard >= 0.65).",
+  "boardFailures": [
+    {
+      "board": "notion",
+      "error": "HTTP 404"
+    },
+    {
+      "board": "plaid",
+      "error": "HTTP 404"
+    }
+  ],
+  "labeler": "Assistant labels frozen before matcher changes and evaluation. No independent human adjudication.",
+  "rubric": "Required and preferred apply to explicit individual qualifications. Alternatives and duties are mentioned. Missing means no explicit evidence.",
+  "cases": [
+    {
+      "id": "5552549004",
+      "board": "figma",
+      "title": "Software Engineer - Distributed Systems",
+      "url": "https://boards.greenhouse.io/figma/jobs/5552549004?gh_jid=5552549004",
+      "expected": {
+        "Python": "mentioned",
+        "CI/CD": "mentioned",
+        "AWS": "mentioned"
+      },
+      "rationale": "Languages and cloud providers are examples. CI/CD is a work activity."
+    },
+    {
+      "id": "8981359002",
+      "board": "airtable",
+      "title": "Deal Desk Senior Manager",
+      "url": "https://job-boards.greenhouse.io/airtable/jobs/8981359002",
+      "expected": {
+        "Salesforce": "required",
+        "Sales": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "rationale": "Salesforce experience is required. Sales and compliance appear in work context."
+    },
+    {
+      "id": "8905022002",
+      "board": "airtable",
+      "title": "Renewals Associate",
+      "url": "https://job-boards.greenhouse.io/airtable/jobs/8905022002",
+      "expected": {
+        "Negotiation": "required",
+        "Sales": "mentioned",
+        "Salesforce": "missing"
+      },
+      "rationale": "Strong negotiation skills are requested. Sales is the team context. Salesforce is absent."
+    },
+    {
+      "id": "8500842",
+      "board": "reddit",
+      "title": "Trust & Safety Policy - User Rights Policy Senior Specialist (IE)",
+      "url": "https://job-boards.greenhouse.io/reddit/jobs/8500842",
+      "expected": {
+        "Python": "missing",
+        "SQL": "missing",
+        "Research": "missing"
+      },
+      "rationale": "The selected skills are absent from the posting."
+    },
+    {
+      "id": "8486997",
+      "board": "reddit",
+      "title": "Machine Learning Platform Engineer",
+      "url": "https://job-boards.greenhouse.io/reddit/jobs/8486997",
+      "expected": {
+        "Python": "mentioned",
+        "PyTorch": "mentioned",
+        "Kubernetes": "mentioned",
+        "SQL": "missing"
+      },
+      "rationale": "The listed technologies are examples. SQL is absent."
+    },
+    {
+      "id": "8498908",
+      "board": "coinbase",
+      "title": "Senior Product Manager, Derivatives",
+      "url": "https://www.coinbase.com/careers/positions/8498908?gh_jid=8498908",
+      "expected": {
+        "Product management": "mentioned",
+        "Compliance": "mentioned",
+        "Python": "missing"
+      },
+      "rationale": "Product management has equivalent experience alternatives. Compliance is a partner function. Python is absent."
+    },
+    {
+      "id": "8497265",
+      "board": "coinbase",
+      "title": "Staff Technical Program Manager",
+      "url": "https://www.coinbase.com/careers/positions/8497265?gh_jid=8497265",
+      "expected": {
+        "Product management": "mentioned",
+        "Compliance": "mentioned",
+        "SQL": "missing"
+      },
+      "rationale": "Product management is one of several backgrounds. Compliance is a partner function. SQL is absent."
+    },
+    {
+      "id": "8470379",
+      "board": "asana",
+      "title": "Evangelist",
+      "url": "https://www.asana.com/jobs/apply/8470379?gh_jid=8470379",
+      "expected": {
+        "Sales": "missing",
+        "Python": "missing",
+        "Research": "missing"
+      },
+      "rationale": "The selected skills are absent from the posting."
+    },
+    {
+      "id": "8447897",
+      "board": "asana",
+      "title": "Head of Global Campaigns",
+      "url": "https://www.asana.com/jobs/apply/8447897?gh_jid=8447897",
+      "expected": {
+        "Salesforce": "mentioned",
+        "Sales": "mentioned",
+        "Google Analytics": "missing"
+      },
+      "rationale": "Salesforce is an example GTM tool. Sales is contextual. Google Analytics is absent."
+    },
+    {
+      "id": "8394382",
+      "board": "airbnb",
+      "title": "Engineering Manager, External Search & AI Optimization",
+      "url": "https://careers.airbnb.com/positions/8394382?gh_jid=8394382",
+      "expected": {
+        "SEO": "preferred",
+        "Agile": "preferred",
+        "Python": "missing"
+      },
+      "rationale": "SEO and agile experience appear under preferred qualifications. Python is absent."
+    },
+    {
+      "id": "8374941",
+      "board": "airbnb",
+      "title": "Engineering Manager, Marketing Technology",
+      "url": "https://careers.airbnb.com/positions/8374941?gh_jid=8374941",
+      "expected": {
+        "CI/CD": "mentioned",
+        "Agile": "missing",
+        "SQL": "missing"
+      },
+      "rationale": "CI/CD occurs in a responsibility. Agile and SQL are absent."
+    }
+  ]
+}
