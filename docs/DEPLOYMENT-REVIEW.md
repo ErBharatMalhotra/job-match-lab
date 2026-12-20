@@ -19,3 +19,9 @@ Functions runtime logs to tail. Browser checks cannot establish all-user health.
 
 Run `node scripts/live-smoke.mjs` to check the production alias. Set `APP_URL`
 to inspect a specific deployment. Source refreshes are rate limited by providers.
+
+## Updated release
+
+[Refresh run 50637325016](https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50637325016) succeeded at index commit `0a72ffe`. The audit found 9 available sources, 862 recent postings and 201 retained from unavailable sources. Arbeitnow UK and RemoShift returned HTTP 403. RemoteCategory returned HTML where JSON was expected. The workflow succeeded with these warnings.
+
+[Production deployment](https://ecb218b5.job-match-lab.pages.dev/) and the [production alias](https://job-match-lab.pages.dev/) served the same bundle. Both smoke checks returned HTTP 200, opened the budget panel and reported no page, console or same-origin request errors. The production UX suite also passed before the release. No live Functions logs exist for this static app.
