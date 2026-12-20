@@ -15,6 +15,23 @@ describe('skill extraction', () => {
     expect(classifySkillEvidence('Requirements\nPython\nBenefits\nSQL', 'React Engineer'))
       .toEqual({ React: 'mentioned', Python: 'required', SQL: 'mentioned' });
   });
+  it('does not transfer a preference to other skills in the same sentence', () => {
+    expect(classifySkillEvidence('SQL proficiency for reporting (Python preferred).'))
+      .toEqual({ SQL: 'mentioned', Python: 'preferred' });
+    expect(classifySkillEvidence('SQL for reporting (an unrelated credential is a plus).').SQL)
+      .toBe('mentioned');
+  });
+  it('recognizes bonus headings and stops at unrelated sections', () => {
+    expect(classifySkillEvidence('Bonus Points if you:\nPython experience\nBenefits:\nSQL'))
+      .toEqual({ Python: 'preferred', SQL: 'mentioned' });
+    expect(classifySkillEvidence('No Python required.').Python).toBe('optional');
+  });
+  it('keeps examples and certification providers as mentions', () => {
+    expect(classifySkillEvidence('Preferred Qualifications:\nTools such as Python and SQL'))
+      .toEqual({ Python: 'mentioned', SQL: 'mentioned' });
+    expect(classifySkillEvidence('Preferred Qualifications:\nCertifications from AWS'))
+      .toEqual({ AWS: 'mentioned' });
+  });
   it('recognizes aliases and punctuation without matching Java inside JavaScript', () => {
     expect(extractSkills('JavaScript, Next.js, NodeJS, C++ and k8s')).toEqual(
       expect.arrayContaining(['JavaScript', 'Next.js', 'Node.js', 'C++', 'Kubernetes'])

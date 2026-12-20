@@ -32,7 +32,7 @@ export function extractSkills(text = '') {
   }));
 }
 
-// Conservative, explainable cues. Unclear or conflicting contexts stay mentions.
+// Conservative, explainable cues. Scope inline cues to the named skill.
 export function classifySkillEvidence(description = '', title = '') {
   const evidence = new Map(extractSkills(title + ' ' + description).map(skill => [skill, new Set()]));
   let section = null;
@@ -41,21 +41,30 @@ export function classifySkillEvidence(description = '', title = '') {
     if (/^(requirements|required skills|minimum qualifications|what you need)$/.test(heading)) {
       section = 'required'; continue;
     }
-    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills)$/.test(heading)) {
+    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills|bonus points if you)$/.test(heading)) {
       section = 'preferred'; continue;
     }
-    if (/^(responsibilities|what you will do|about us|benefits|what we offer|about the role)$/.test(heading)) {
+    if ((line.trim().endsWith(':') && heading.split(/\s+/).length <= 8) ||
+        /^(responsibilities|what you will do|about us|benefits|what we offer|about the role)$/.test(heading)) {
       section = null; continue;
     }
     for (const clause of line.split(/;|(?<=[.!?])\s+(?=[A-Z])/)) {
       const skills = extractSkills(clause);
       if (!skills.length) continue;
-      const optional = /\b(not (?:strictly )?required|no .{0,35} required)\b/i.test(clause);
-      const preferred = /\b(preferred|nice to have|bonus|a plus|desirable)\b/i.test(clause);
-      const required = !optional && /\b(required|must have|must know|must be proficient|mandatory)\b/i.test(clause);
-      const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
-      if (!labels.length && section) labels.push(section);
-      for (const skill of skills) for (const label of labels) evidence.get(skill)?.add(label);
+      for (const skill of skills) {
+        const names = (aliases[skill] || [skill.toLowerCase()]).map(escapeRegex).join('|');
+        const name = '(?<![a-z0-9])(?:' + names + ')(?![a-z0-9])';
+        const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
+        const matches = cue => new RegExp(name + after + '(?:' + cue + ')\\b|\\b(?:' + cue + ')\\s+(?:(?:experience|knowledge|skills?|proficiency)\\s+(?:in|with|of)\\s+)?' + name, 'i').test(clause);
+        const noRequirement = new RegExp('\\bno\\s+' + name + after + '(?:required|needed)\\b', 'i').test(clause);
+        const optional = matches('not (?:strictly )?required') || noRequirement;
+        const preferred = matches('preferred|nice to have|a plus|desirable');
+        const required = matches('required|mandatory|must have|must know') && !optional;
+        const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
+        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent)\b|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(clause);
+        if (!labels.length && section && !exampleOrProviderList) labels.push(section);
+        for (const label of labels) evidence.get(skill)?.add(label);
+      }
     }
   }
   return Object.fromEntries([...evidence].map(([skill, labels]) => [

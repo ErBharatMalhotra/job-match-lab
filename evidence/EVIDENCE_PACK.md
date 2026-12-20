@@ -104,9 +104,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with deployment and browser checks
 **Artifacts** https://job-match-lab.pages.dev/, README.md, .nvmrc, scripts/smoke.mjs
 
+## 007-skill-cue-review · Test / Refine / Automate
+
+**Task** Review individual skill cues against a small set of real postings.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** Workspace inspection, Shell commands, File editing, Regression evaluation, Browser smoke testing
+**Chat text** Omitted from public evidence.
+**Response / outcome** Reviewed 11 labels across four selected postings. The previous classifier matched 7 and the revised classifier matched 11 on this development sample. Scoped inline cues to individual skills and avoided inferring requirements from examples or certification providers. The sample is small and assistant-labeled. All 38 unit tests, production build and browser smoke checks passed.
+**Evidence type** Manual labels with repeatable private-snapshot evaluation
+**Artifacts** scripts/review-skills.mjs, evidence/benchmarks/skill-review-cases.json, evidence/benchmarks/skill-review.json, src/lib/matching.js
+
 ## Recent commits
 
 ~~~text
+022125a docs: record verified Cloudflare Git deployment
 09879fc docs: link Git-connected Cloudflare Pages deployment
 f737bb6 docs: pin Node and configure Cloudflare Pages Git deployment
 1289799 ci: update checkout and Node setup actions
@@ -118,5 +136,4 @@ b8f37ca fix: publish listing metadata without full third-party descriptions
 f49dd29 docs: plan monthly milestones and protect public evidence
 e1a6130 docs: record Codex evidence and capture workflow
 57e60f7 feat: optimize skill plans against a learning-hour budget
-2a1fffb feat: save tailored resume versions and verify browser flows
 ~~~

@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-20T08:04:34.648Z",
+  "generatedAt": "2026-12-20T08:20:38.052Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
       "state": "ok",
       "records": 91,
-      "checkedAt": "2026-12-20T08:04:31.852Z"
+      "checkedAt": "2026-12-20T08:20:34.726Z"
     },
     {
       "source": "Jobicy",
       "state": "ok",
       "records": 39,
-      "checkedAt": "2026-12-20T08:04:33.036Z"
+      "checkedAt": "2026-12-20T08:20:36.471Z"
     },
     {
       "source": "Remotive",
       "state": "ok",
       "records": 4,
-      "checkedAt": "2026-12-20T08:04:33.167Z"
+      "checkedAt": "2026-12-20T08:20:36.599Z"
     },
     {
       "source": "Remote OK",
       "state": "ok",
       "records": 30,
-      "checkedAt": "2026-12-20T08:04:34.626Z"
+      "checkedAt": "2026-12-20T08:20:38.027Z"
     }
   ],
   "jobs": [
@@ -39,7 +39,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "d4fc7403a0b06f934b3aead55f8c9b391add45344687ab57adedba2166b83456",
       "changes": []
     },
@@ -63,13 +63,13 @@
       ],
       "skillEvidence": {
         "Python": "preferred",
-        "SQL": "preferred",
+        "SQL": "mentioned",
         "AWS": "mentioned",
         "GCP": "mentioned",
         "Git": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "bb0208578cbd01c47897f1593bbbbd68411910cf090bbe90e851d8004037cb61",
       "changes": []
     },
@@ -88,10 +88,10 @@
         "Linux"
       ],
       "skillEvidence": {
-        "Python": "preferred",
-        "Linux": "preferred"
+        "Python": "mentioned",
+        "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "16488445822832f69de55d85f13b62d7b8631077509a7a2a88253d30919fecf2",
       "changes": []
     },
@@ -117,7 +117,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "5435824a025f4c1ebd9c3f7a922f1e7c546f388826c3740b1611ab74646d75a5",
       "changes": []
     },
@@ -143,7 +143,7 @@
         "PostgreSQL": "mentioned",
         "MongoDB": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "31a05e2d8949cd4428499b415c432a62448f74aa968ae0ee4e78aa2f28600838",
       "changes": []
     },
@@ -169,7 +169,7 @@
         "React": "mentioned",
         "Node.js": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "1c88153474d74ac6e80b86b5c80b0eddeeff02b17f01bc7bbfd55b283b908209",
       "changes": []
     },
@@ -195,7 +195,7 @@
         "Azure": "mentioned",
         "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "ecf7c13f33913ff0a1bc0d3045c0a71fff69ce33979de9f24c3984b8d1e0b598",
       "changes": []
     },
@@ -227,7 +227,7 @@
         "Azure": "preferred",
         "GCP": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "b722e5cb42976150d80aa2efdfdbd73c21ba996c7f7f09b4ed04f56c042c07c4",
       "changes": []
     },
@@ -265,7 +265,7 @@
         "Django": "mentioned",
         "FastAPI": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "64d96aaf0ad38f0a0c9950549d67f437abc3d56b79981214dca79d9751138c83",
       "changes": []
     },
@@ -289,7 +289,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "4a94f9633380b4e67ce287a832c1396ac5488663bb1c52b4b54f3a03a53c6050",
       "changes": []
     },
@@ -305,7 +305,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "4bab19ffc11187861daeb8a20582e0f763aeefae8be942209f94321bac77a839",
       "changes": []
     },
@@ -327,11 +327,11 @@
       ],
       "skillEvidence": {
         "Python": "mentioned",
-        "Kubernetes": "preferred",
-        "GCP": "preferred",
-        "GraphQL": "preferred"
+        "Kubernetes": "mentioned",
+        "GCP": "mentioned",
+        "GraphQL": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "658301ac8c377093198c03939294483d12274d3ac63d744f38de7178366e86a3",
       "changes": []
     },
@@ -353,7 +353,7 @@
         "Python": "mentioned",
         "SQL": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "b41ec8bb50e16bffb09491250344d58c5b2e5be3848c31f31694e9c40d0c7615",
       "changes": []
     },
@@ -377,11 +377,11 @@
       "skillEvidence": {
         "Python": "mentioned",
         "SQL": "mentioned",
-        "Docker": "preferred",
-        "AWS": "preferred",
+        "Docker": "mentioned",
+        "AWS": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "753d328d8214cafb58860a7c913680f41b33a55347d5b3843751ca776746d54f",
       "changes": []
     },
@@ -401,7 +401,7 @@
       "skillEvidence": {
         "Python": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "d1bb31aeb160ba15e4cc67a37844059f26b444d791e6b84f54c32686632a0cfb",
       "changes": []
     },
@@ -428,18 +428,18 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "JavaScript": "required",
+        "JavaScript": "mentioned",
         "TypeScript": "mentioned",
         "React": "mentioned",
         "Node.js": "mentioned",
         "Git": "mentioned",
-        "HTML": "required",
-        "CSS": "required",
+        "HTML": "mentioned",
+        "CSS": "mentioned",
         "GraphQL": "mentioned",
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "048b81721d90fd14e2a9ada7c1997b51abae4ab331735c0a837664c35f34a56c",
       "changes": []
     },
@@ -465,7 +465,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "10ad180c4ef9247a06e26fe9c905d5c2aac488b91d4e5f641f6413d5bed6e8c8",
       "changes": []
     },
@@ -481,7 +481,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "f76985d4f65b9a74f70fc1b73894ce1b1141be6610c313c1fa119809235a8279",
       "changes": []
     },
@@ -513,7 +513,7 @@
         "AWS": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "eb9f00a2b2f03e4b96c130d34319beedef6f750b048662cc799a13fd50e0ca2e",
       "changes": []
     },
@@ -529,7 +529,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "cc693ab8fe6f7882a175d670babd4821b70c1b35155ee6008b5c3b69a91a8c8f",
       "changes": []
     },
@@ -557,7 +557,7 @@
         "Git": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "c02f211d22e3caf83d1550323460368f42142115f20ee7b5c9d6b7e4b8875a6e",
       "changes": []
     },
@@ -579,13 +579,13 @@
         "REST"
       ],
       "skillEvidence": {
-        "JavaScript": "preferred",
-        "Python": "preferred",
+        "JavaScript": "mentioned",
+        "Python": "mentioned",
         "Git": "mentioned",
         "GraphQL": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "1eff7211c9605f6954201c2388e2c442ab5f0d90f7c7384eb550e36ca978dc84",
       "changes": []
     },
@@ -607,13 +607,13 @@
         "GCP"
       ],
       "skillEvidence": {
-        "Go": "preferred",
+        "Go": "mentioned",
         "PostgreSQL": "mentioned",
         "Kubernetes": "mentioned",
         "AWS": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "782c34bd2791a24b81a80ebbedf9c5588aca4fc6e0e38c842c0782bc640010dc",
       "changes": []
     },
@@ -643,7 +643,7 @@
         "Azure": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "c74574b00720fb0cb50ce2c8c0b96673231458b16a774d54bebe971ad1766d96",
       "changes": []
     },
@@ -659,7 +659,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "6cc76677c8c3545dc0b7082cd066bf837c845ba9e80b886b865b0237c2b84e4d",
       "changes": []
     },
@@ -675,7 +675,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "85e73f7fd5746498ff52aed4c63a15f97cdb527afd1834c24ac5d3b08a43bda7",
       "changes": []
     },
@@ -691,7 +691,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "51649ffc49bfc58e74355425c9dbf3ad4a0507739ea294fbdf4d90135d1fa61f",
       "changes": []
     },
@@ -711,7 +711,7 @@
       "skillEvidence": {
         "Python": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "016872f6c1dae81340c24d00c95b0cb6a38681b9f84d76b1844c8047ba6d7565",
       "changes": []
     },
@@ -741,7 +741,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "76ffffa6aa55dff3247e412a97b9701e61beaa85b5a363f6db454f54bc087c5a",
       "changes": []
     },
@@ -777,7 +777,7 @@
         "Linux": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "aecf53af8f90e6a3962ce959bbec9357073353485c2e11a34618f53bd214ee44",
       "changes": []
     },
@@ -797,7 +797,7 @@
       "skillEvidence": {
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "6b557da82284993e56bc29f0665c09b807069978166e814094cb25469ac6275f",
       "changes": []
     },
@@ -819,7 +819,7 @@
         "Git": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "0d88f0c4ede46e5e7a7b732b095f7294a23be847f5ce69a2bfd6903910be567e",
       "changes": []
     },
@@ -845,7 +845,7 @@
         "GCP": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "c843c2746721e92816965d02b5f67b48559a295fe26bba2cbf5e842b034c516c",
       "changes": []
     },
@@ -861,7 +861,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "1309804226982b2db15fcd3d18fe47c0646b4591e28a8c09e4b1fd4d321ff7d3",
       "changes": []
     },
@@ -895,7 +895,7 @@
         "PostgreSQL": "mentioned",
         "GraphQL": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "7adffb11f448b2c4fe66a45602e39a85a4a277603849fd03988e1fb438a6c4bb",
       "changes": []
     },
@@ -931,7 +931,7 @@
         "REST": "mentioned",
         "Spring": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "dbe8a4f439841c490c0681e52bfa1caeda923196bedc3950f2e2581427985e64",
       "changes": []
     },
@@ -963,7 +963,7 @@
         "FastAPI": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "d688fe1a535be8c9c57aeca999b4eaafb032ec20db030b7b8a117071c13426fa",
       "changes": []
     },
@@ -979,7 +979,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "52e8ca5827edbf0add03215e5e1ae3063847453c90b8b1970eaa9187fc3c8420",
       "changes": []
     },
@@ -1003,7 +1003,7 @@
         "TypeScript": "mentioned",
         "Python": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "94a665fe114c3072dc251b649f1245a641811b462bee002316aa780ea5184ba3",
       "changes": []
     },
@@ -1027,7 +1027,7 @@
         "REST": "mentioned",
         "TensorFlow": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "c613521c2d1ff0e87b15690444429635b81a0dcff772ef9663f5f99c0ee2b55f",
       "changes": []
     },
@@ -1043,7 +1043,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "6bf7caf0649730ebaff486fd137657ffdb1d2e1990bab03d5e3dd05cd79fc3f6",
       "changes": []
     },
@@ -1059,7 +1059,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "71b0290942107941830fd5c6fe4030666ec16ff7208ea5c46a36f8643b966421",
       "changes": []
     },
@@ -1083,7 +1083,7 @@
         "REST": "mentioned",
         "TensorFlow": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "272549d3b47a891f0c35b31c2016a423ac16f36a6faa2b16905831a83e9246b9",
       "changes": []
     },
@@ -1099,7 +1099,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "7d9230bb17f0f2742916b21bc6434b7abad4024a59d76c3347a7dc820fd1b3da",
       "changes": []
     },
@@ -1121,7 +1121,7 @@
         "Python": "mentioned",
         "SQL": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "1640999e8bc7da89aa584d3294a819381f9310aa977c4c38eb23c1ee14cdbe31",
       "changes": []
     },
@@ -1147,7 +1147,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "d2a4d12b5bf3ccefc8ad5a775f86f6f515e38de8c4c849df5216e06172fb5db6",
       "changes": []
     },
@@ -1163,7 +1163,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "bba29bd8e34cf979ec0569b0bc7d1b563ef56b4a8afe8a95a858582f2ea18137",
       "changes": []
     },
@@ -1199,7 +1199,7 @@
         "Terraform": "preferred",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "8390ad46e0381f3c691863ee9554293c55f3d4e4f23f980939daec034c251c6f",
       "changes": []
     },
@@ -1233,7 +1233,7 @@
         "Terraform": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "d0c97e89089cdb27106ddbdaaebfcfd5f42dd034eb5cde8409b4dff6e06b68d8",
       "changes": []
     },
@@ -1255,7 +1255,7 @@
         "Python": "preferred",
         "SQL": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "9405fff8e5862bf5cbe3f1f6d74f905c925e5e047259b0d2a55d473eb2f752df",
       "changes": []
     },
@@ -1275,7 +1275,7 @@
       "skillEvidence": {
         "Python": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "64b5ed1d865b76f4deceab12c81cb5a51b58cbb4dc284acfe68966a5876109a3",
       "changes": []
     },
@@ -1295,7 +1295,7 @@
       "skillEvidence": {
         "Python": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "6a8b12d4ecbbc306854189ab189c50332e9278e872b888ade6bf2a26e67e9090",
       "changes": []
     },
@@ -1311,7 +1311,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "52993dfd44f29f21d5f6ca2e1a2d4d0384ba562dcf31e98bc908c9fc2222b5d8",
       "changes": []
     },
@@ -1345,7 +1345,7 @@
         "Selenium": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "5f6a347098d96c8a9bcd36a83d6c81ad8035ca5797a828921c73648d21ab8b61",
       "changes": []
     },
@@ -1381,7 +1381,7 @@
         "CSS": "mentioned",
         "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "8db96f4e09c7b7fd72de9d96b415422f343d6d981c496eb381343b9f4c1a49c0",
       "changes": []
     },
@@ -1403,7 +1403,7 @@
         "TypeScript": "mentioned",
         "PostgreSQL": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "651cf4bb566b26b515c5246d14a148b88c8ba70880219c80017d1b03e384e808",
       "changes": []
     },
@@ -1425,7 +1425,7 @@
         "Java": "preferred",
         "Go": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "088bcb5645cdc95e2acd19f9d4ef91250d90ff69c58147a3cff7913307895fba",
       "changes": []
     },
@@ -1449,7 +1449,7 @@
         "Kubernetes": "preferred",
         "Terraform": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "0604ae7d88f42502bbac6a4e60645f5b7a3676e4a386b053a236648625a0df65",
       "changes": []
     },
@@ -1465,7 +1465,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "a6eadc6459efe62fbd72e63b2a2bcbb956c36dfa59e7c3f5c397f41fe7c77437",
       "changes": []
     },
@@ -1491,7 +1491,7 @@
         "Kubernetes": "mentioned",
         "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "e61c87132e65ae2afd455bf55c2f4e89d9ba3e1ad596653e094d4c0eb43ce1f3",
       "changes": []
     },
@@ -1511,7 +1511,7 @@
       "skillEvidence": {
         "Python": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.471Z",
       "descriptionHash": "75b6fc27be2a3e32d6ad430d980d5215d92414feb9c333d904c27889a2ba4fcc",
       "changes": []
     },
@@ -1537,7 +1537,7 @@
         "PyTorch": "mentioned",
         "TensorFlow": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "25df5acd664ccc9ff3a0f09567f19764fa121479cb158512ee5ed40b10134c94",
       "changes": []
     },
@@ -1561,7 +1561,7 @@
         "TypeScript": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "568442091a7c4d4a66b95c1dbcd5e88bbe74a57e4e2cead1838df316ee23e598",
       "changes": []
     },
@@ -1587,7 +1587,7 @@
         "PostgreSQL": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "09e865c082532f96be9b3807fbd8334d760bf9d18980cc9f6d73212831dd115c",
       "changes": []
     },
@@ -1613,7 +1613,7 @@
         "Next.js": "mentioned",
         "CSS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "d5d47fc044007b9a78c457d4c072f64a4ecaa2cb2ecad8970cdb4b8d07b24ade",
       "changes": []
     },
@@ -1643,7 +1643,7 @@
         "Docker": "mentioned",
         "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "2634bd803aea5250014c548733d0f441b05af45f686f83e0a79a145d4d6a90d0",
       "changes": []
     },
@@ -1673,7 +1673,7 @@
         "PostgreSQL": "mentioned",
         "CSS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "79ddc5d435ba0370d8d139cb3630bd363ad8a117922caabefd1df6e9b11c53d3",
       "changes": []
     },
@@ -1703,7 +1703,7 @@
         "HTML": "mentioned",
         "CSS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "bd32676fec5ca02f1492ab3fcaf50b8192d33e1f1c0c03a446144d9261deee6a",
       "changes": []
     },
@@ -1727,7 +1727,7 @@
         "AWS": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "a5998b03a6a10ea671a6732f24f3cfb3d3069092e287225596d53989fcfdc1d1",
       "changes": []
     },
@@ -1751,7 +1751,7 @@
         "Java": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "bf668fba75a1433a1a1eb9e905d1f20482a6dd6db6156e518536855748ac5adb",
       "changes": []
     },
@@ -1767,7 +1767,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "fca75431da392efa028c70fb3fb1ea9738128320d86211288bd1aed565477cc3",
       "changes": []
     },
@@ -1795,7 +1795,7 @@
         "Git": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "303eb676e83385ad844e87d822d6860cccf2b895520bcd749468f2814ef4a0b8",
       "changes": []
     },
@@ -1824,14 +1824,14 @@
         "Java": "mentioned",
         "SQL": "mentioned",
         "PostgreSQL": "mentioned",
-        "AWS": "preferred",
+        "AWS": "mentioned",
         "Git": "mentioned",
         "REST": "mentioned",
         "CI/CD": "mentioned",
-        "Selenium": "preferred",
+        "Selenium": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "1ea896f6fd2c2d9f07249ed15a46a42cf72e9d71dcb7a3072734670f45712d7f",
       "changes": []
     },
@@ -1861,7 +1861,7 @@
         "REST": "mentioned",
         "Spring": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "d7bccee9ff5db8e7450146bc8c4ef8842cf61ecc2684501eecd1b5cc6f86b764",
       "changes": []
     },
@@ -1882,10 +1882,10 @@
       ],
       "skillEvidence": {
         "Python": "mentioned",
-        "Azure": "preferred",
+        "Azure": "mentioned",
         "Terraform": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "a1df466e30bbcf6df9a3cb156f4e51228112d00afbfceab8ceb4dab4fd0e7c65",
       "changes": []
     },
@@ -1901,7 +1901,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "2f1acf3ddc68c3f7acb3892bd4d0337972353eee32202d2283e4dbb8dcec0009",
       "changes": []
     },
@@ -1923,7 +1923,7 @@
         "Linux": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "e173db76785d403d0ce6050abc37f0565d03eb32a4bd6686e20b7e4a029647ca",
       "changes": []
     },
@@ -1943,7 +1943,7 @@
       "skillEvidence": {
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "ede1b26f7ba1cefd43ca64877957517a6775cc2363c333465bb6cbc56eda8217",
       "changes": []
     },
@@ -1971,7 +1971,7 @@
         "Java": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "db7febbb97a759395001d62ae0feca92fd1eed75f992f316f78c1d5b37b4e196",
       "changes": []
     },
@@ -1987,7 +1987,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "b3207b17cdcf192d12f355884b14f436de6bf5acae9dcca23a4371236a24c917",
       "changes": []
     },
@@ -2016,8 +2016,8 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "Next.js": "preferred",
-        "Python": "mentioned",
+        "Next.js": "mentioned",
+        "Python": "required",
         "SQL": "required",
         "PostgreSQL": "required",
         "Docker": "required",
@@ -2025,11 +2025,11 @@
         "Terraform": "preferred",
         "Git": "required",
         "REST": "mentioned",
-        "FastAPI": "preferred",
+        "FastAPI": "mentioned",
         "Linux": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "5d4a27b1fb4f572680c004d399d9d20a4759d9f5ef7ba079234b485c08dc078c",
       "changes": []
     },
@@ -2063,7 +2063,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "966f4a9fe4b48bfbe7f7ed7c900f1a760524a54c552ad24f6550229fb98034a1",
       "changes": []
     },
@@ -2079,7 +2079,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "6afda3b268268cc5014004f5686470f9b34b36842119fd2d6cce1af95e4d4368",
       "changes": []
     },
@@ -2111,7 +2111,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "f2c44f6e393dd38d725b1598ad5e7b7878efdd1c405f16655f5f737c5950c4c8",
       "changes": []
     },
@@ -2134,10 +2134,10 @@
       "skillEvidence": {
         "Python": "preferred",
         "SQL": "required",
-        "AWS": "mentioned",
+        "AWS": "required",
         "REST": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "141f17c5299c00a285ee28de9bd49831f607d780e14f32854727821a3e81d313",
       "changes": []
     },
@@ -2171,7 +2171,7 @@
         "Linux": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "2852bf77c8dba159a67060375036ff02d97a6a219199c4cfc6ccd3a70bee010b",
       "changes": []
     },
@@ -2205,7 +2205,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "89ea6823ee25a8ad20fb084bf8fe432b52ee9c24708d5d72988d4062d20a6ada",
       "changes": []
     },
@@ -2225,7 +2225,7 @@
       "skillEvidence": {
         "Selenium": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "8e12f9d45a2f1d3bad2f27b36586d8fbf2ca8faf10c7c6f55c96548bc29d439e",
       "changes": []
     },
@@ -2251,7 +2251,7 @@
         "GCP": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "4be5071721c7c89365bfbeca3c3c16944077dcfb8cee4e4b57b8bf5e3b005d65",
       "changes": []
     },
@@ -2279,7 +2279,7 @@
         "Git": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "e93c40da4d629fd350e9e6a3c682d05351f0e9cd489a4a40353527e26612e925",
       "changes": []
     },
@@ -2305,7 +2305,7 @@
         "React": "mentioned",
         "Node.js": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "0ecfe658b7e925b50e90de2d52503b6f50229553692e004bff635390551447b5",
       "changes": []
     },
@@ -2337,7 +2337,7 @@
         "Spring": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "2ce3ae3c9d832cddffd0cd5ee8412c43ac333463f2837cfc3fb65440d6dc9198",
       "changes": []
     },
@@ -2353,7 +2353,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "17ea60178679941d59b7fc81d0fdbeeabbe2a4e55f95be8d2cc9be1161cf27a3",
       "changes": []
     },
@@ -2379,7 +2379,7 @@
         "PostgreSQL": "mentioned",
         "AWS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "e5cb47f99f33991a8bd75e25868d990964ba49ba5f5d18743b1ef7808737a050",
       "changes": []
     },
@@ -2405,15 +2405,15 @@
       ],
       "skillEvidence": {
         "Python": "required",
-        "SQL": "required",
-        "PostgreSQL": "required",
-        "AWS": "preferred",
-        "Azure": "preferred",
-        "GCP": "preferred",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
         "Django": "required",
         "Pandas": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "a9fbebc19c5a0d2c4db4a6b5ad0b3bc725388fc43e918a68b5d6d272d5844e51",
       "changes": []
     },
@@ -2437,7 +2437,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "8f46e425b8cdafc616b1d6d1d83d292b176fad9524f887b72060ab76469bc58d",
       "changes": []
     },
@@ -2461,7 +2461,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "77cafd8cc850c50c3a7b3511c4c4a935c179e90a752e7b8165a5b5563e8139c1",
       "changes": []
     },
@@ -2485,7 +2485,7 @@
         "Azure": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "7abb03ec8365d89934ac4668f49ce029b91e6cb67072bba4ceaedc920a18199f",
       "changes": []
     },
@@ -2511,7 +2511,7 @@
         "Azure": "required",
         "REST": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "a8f7e7dec84a9680329c87f7b7e1f69aed2e592af50180711e2fd197e12d787b",
       "changes": []
     },
@@ -2535,7 +2535,7 @@
         "Kubernetes": "mentioned",
         "GCP": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "a3bad570967ddd919f7bbcb9ff5a9206bd80c62453274dc26a8b350d05378467",
       "changes": []
     },
@@ -2554,10 +2554,10 @@
         "Git"
       ],
       "skillEvidence": {
-        "Rust": "optional",
+        "Rust": "mentioned",
         "Git": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "e33546b2f74269db7af0eb5f2f52a8c86c15d150803050cff324ded9764daa3b",
       "changes": []
     },
@@ -2581,7 +2581,7 @@
         "SQL": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "00f92a381232dc4ad267813aa1e96ee54dbb0f68a3a1bf6394984dc37229d74a",
       "changes": []
     },
@@ -2597,7 +2597,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "2d4963f817c6621ae7f022323f0c863f749632f7ff19b52e0011c8e6f3afcf50",
       "changes": []
     },
@@ -2613,7 +2613,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "0048ffdee667c62f4e9fca71d51c4c6d8378c581023906840666e8bf4d965f36",
       "changes": []
     },
@@ -2641,7 +2641,7 @@
         "Git": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "14c38a4398f7ba83979cab38c5b84b471132e94642a8651d69f3e2c6399d648f",
       "changes": []
     },
@@ -2663,9 +2663,9 @@
       "skillEvidence": {
         "SQL": "preferred",
         "AWS": "preferred",
-        "REST": "preferred"
+        "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "7c592e2b87e6482b601970fe776332a4d54efd508b3e8fb54aabfacb1a8fd4a4",
       "changes": []
     },
@@ -2681,7 +2681,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "f09432dcb37cfe0aa8db6f8ae947c1dcb19669d215194d47d8fed27fadb84e78",
       "changes": []
     },
@@ -2697,7 +2697,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "6c9bfa0227625cfc8d581297ef5047b678a9e1ac31e6b1293f78ff09a3a822b7",
       "changes": []
     },
@@ -2717,9 +2717,9 @@
       ],
       "skillEvidence": {
         "Python": "mentioned",
-        "Azure": "required"
+        "Azure": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "0532677e4bab2e5ea2a0cae69e61725681b6117ed15263e3a75edf4f0a969bfb",
       "changes": []
     },
@@ -2763,7 +2763,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "33194bac62955807e69445884a250add32248cd6a73ed87dd6c44dd4ab8f871b",
       "changes": []
     },
@@ -2779,7 +2779,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "e0fc536a2c8e0eccb332d7f6f1d5e67c925f83e20c534f9bdc2b4bae7680fa26",
       "changes": []
     },
@@ -2806,10 +2806,10 @@
         "TypeScript": "required",
         "React": "required",
         "Vue": "required",
-        "Node.js": "preferred",
+        "Node.js": "required",
         "REST": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "c7db1a98ae99bcbbcc3e2363dcb9bde1531dc370633795eddc92e5a0fd604309",
       "changes": []
     },
@@ -2846,20 +2846,20 @@
         "TypeScript": "required",
         "React": "preferred",
         "Next.js": "preferred",
-        "Node.js": "mentioned",
-        "Python": "mentioned",
-        "PostgreSQL": "required",
-        "Docker": "required",
+        "Node.js": "required",
+        "Python": "required",
+        "PostgreSQL": "mentioned",
+        "Docker": "mentioned",
         "Kubernetes": "preferred",
-        "AWS": "mentioned",
-        "Azure": "required",
-        "GCP": "required",
+        "AWS": "preferred",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
         "Terraform": "preferred",
-        "FastAPI": "preferred",
-        "CI/CD": "required",
+        "FastAPI": "mentioned",
+        "CI/CD": "mentioned",
         "PyTorch": "preferred"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "42f91c4e2b62079db580b9605292e0841c60621312fd1381238dd79f4eac8c77",
       "changes": []
     },
@@ -2893,7 +2893,7 @@
         "CSS": "preferred",
         "Figma": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "c9bc2bcb0c5d4517fbd3af240961f16235f196fff874fd091da2bab8b1c47e9e",
       "changes": []
     },
@@ -2929,7 +2929,7 @@
         "Linux": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "7b5b7dd097beb34f14192d346039f85985e4bbbb3f6637c895f2df819f8e77fa",
       "changes": []
     },
@@ -2963,7 +2963,7 @@
         "CSS": "preferred",
         "Figma": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "c6a002c87b0142706912eb291f2b0002da92c9105e900ab6384467e12db993ca",
       "changes": []
     },
@@ -3001,7 +3001,7 @@
         "CI/CD": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "9ce7385a88389d29e16a7b99c24c85e66744106348254985542156fc0aaa2850",
       "changes": []
     },
@@ -3023,7 +3023,7 @@
         "Python": "required",
         "SQL": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "57fe253c7fae76235b260ba6c78176cdcbfbe40931873381b514eba93b4e2a99",
       "changes": []
     },
@@ -3051,19 +3051,19 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "JavaScript": "preferred",
-        "TypeScript": "preferred",
-        "React": "preferred",
-        "Next.js": "preferred",
-        "Node.js": "preferred",
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Node.js": "mentioned",
         "Git": "mentioned",
         "HTML": "mentioned",
-        "CSS": "preferred",
+        "CSS": "mentioned",
         "GraphQL": "mentioned",
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
       "changes": []
     },
@@ -3083,7 +3083,7 @@
       "skillEvidence": {
         "Python": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "8b6f623660a9b8fef7c85663e4a321fa6f9372d056a38160a615da27cc09a482",
       "changes": []
     },
@@ -3109,7 +3109,7 @@
         "Vue": "mentioned",
         "CSS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "fbfba486b2065626642cb6d03b6b70a3e13abb9051dc7b48ebc2e824d796e661",
       "changes": []
     },
@@ -3135,7 +3135,7 @@
         "GCP": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "b88248d71a6db758ede5f95fc5cfa6dd3158e72e566cb2a19e236bb35fbbb2ec",
       "changes": []
     },
@@ -3179,7 +3179,7 @@
         "Spring": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "fbedeb75d0c83de34aa726dc1740f95f780419caf2822715ce72d4a71a176295",
       "changes": []
     },
@@ -3213,7 +3213,7 @@
         "CSS": "mentioned",
         "FastAPI": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "ba8ac9f8db6402b15a09a4f1c70157259b231d204437fb7600ade10a8de7153c",
       "changes": []
     },
@@ -3229,7 +3229,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "106b5e400c8f37fb1c2d65ad3267f70ed8905ef18905eeb79202eede2d6b20d7",
       "changes": []
     },
@@ -3257,7 +3257,7 @@
         "Java": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "562231e87b2413d37ec015e842bb2ec8ec84657b677c7f83df6a2cef4de16f9b",
       "changes": []
     },
@@ -3283,7 +3283,7 @@
         "Kubernetes": "mentioned",
         "Linux": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "b2d03e7b62e980765a9a9134119da937a0c9f3632102f4e7d0cb6b9df15f80d8",
       "changes": []
     },
@@ -3299,7 +3299,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "ec38f38add12c431a50693fd9b2e4ed65c3faeee0cd9b73efe3255162faf7af5",
       "changes": []
     },
@@ -3323,13 +3323,13 @@
       ],
       "skillEvidence": {
         "Python": "required",
-        "AWS": "mentioned",
-        "Azure": "required",
-        "GCP": "required",
-        "Linux": "required",
-        "CI/CD": "required"
+        "AWS": "required",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "Linux": "mentioned",
+        "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "b31e47523f92e7de051d6295a4586fd8a4dd9da0d607cca8068f9f233e1367d9",
       "changes": []
     },
@@ -3349,7 +3349,7 @@
       "skillEvidence": {
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "577db3cf6eff1babba80f36fe2c903fbed2f8f9ecfd32e3c0f4f6221f7e786cc",
       "changes": []
     },
@@ -3369,7 +3369,7 @@
       "skillEvidence": {
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "bedd1cd781fd574b719b94c1746fee2a3969e0ca0c8f5f83fc73e4a161aea6d9",
       "changes": []
     },
@@ -3403,7 +3403,7 @@
         "Linux": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "adbbf663347d3deca93daaf950bab8285b19445a22f6c6ac88e268caa21a090e",
       "changes": []
     },
@@ -3419,7 +3419,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "9bb360daa0ec68f6c4214c8d1c083d7bcd81c4bc800a2b97664ad97fe77cdec8",
       "changes": []
     },
@@ -3451,7 +3451,7 @@
         "CI/CD": "mentioned",
         "Selenium": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "lastCheckedAt": "2026-12-20T08:20:38.027Z",
       "descriptionHash": "c854f1f685f63c7ce2a87bae488994b4366c33ef5028edad50d7e5bf3bfaf4e4",
       "changes": []
     },
@@ -3477,7 +3477,7 @@
         "Azure": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "c7ef0451f86167b306212d5557bc13e5c813a1713f860b5f0e3345056ccad03f",
       "changes": []
     },
@@ -3511,7 +3511,7 @@
         "HTML": "mentioned",
         "CSS": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.599Z",
       "descriptionHash": "156b4e59389359c70a0e31bee823cd733c386f3fb300ed15c3ea13b389caa944",
       "changes": []
     },
@@ -3541,7 +3541,7 @@
         "Git": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "133fe537c5b22b6438751131239b9585eecbc945031e521c200837be466df9ae",
       "changes": []
     },
@@ -3557,7 +3557,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "119365ea32365e22eb091c62f0655f02fbee8ce3ae4b9ed81b1a5c0e46bdafd1",
       "changes": []
     },
@@ -3599,7 +3599,7 @@
         "Linux": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "8d6628b488726f19eda6d6b4880fb06ccb24c0e8bfc7355c0fd9a8e4d51068bd",
       "changes": []
     },
@@ -3623,7 +3623,7 @@
         "SQL": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "518732b966e6d13ac3d06dfb700d4ae4e82b1a300512f3fb798ac0f7e02f4fa7",
       "changes": []
     },
@@ -3657,7 +3657,7 @@
         "CI/CD": "mentioned",
         "Selenium": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "06b462debe8925691b22c3b1e2978e41a095f07b2ba51f0d94138fee6d202e00",
       "changes": []
     },
@@ -3677,7 +3677,7 @@
       "skillEvidence": {
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "f89a7d14c1e6496b476ec699b7b54e47375efb2c71e7448556fa0f838841f32f",
       "changes": []
     },
@@ -3705,19 +3705,19 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "JavaScript": "preferred",
-        "TypeScript": "preferred",
-        "React": "preferred",
-        "Next.js": "preferred",
-        "Node.js": "preferred",
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Node.js": "mentioned",
         "Git": "mentioned",
         "HTML": "mentioned",
-        "CSS": "preferred",
+        "CSS": "mentioned",
         "GraphQL": "mentioned",
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
       "changes": []
     },
@@ -3741,15 +3741,15 @@
         "CI/CD"
       ],
       "skillEvidence": {
-        "Python": "required",
+        "Python": "mentioned",
         "SQL": "mentioned",
         "PostgreSQL": "mentioned",
-        "Azure": "preferred",
+        "Azure": "mentioned",
         "Terraform": "mentioned",
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "4847c70a206fdab653cb553e33b1dc58afbc8856e19ed31aef568b893d53e7cf",
       "changes": []
     },
@@ -3777,7 +3777,7 @@
         "CSS": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "768ca6f27b5d2c86a1d857e75608e7f96f93e5fe919b1504043076a8faa51dff",
       "changes": []
     },
@@ -3805,7 +3805,7 @@
         "CSS": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "3a1aad08bdd2f554b22248727390c6ab67f0fa312091ae8b3916fdaef4d8e4e5",
       "changes": []
     },
@@ -3835,7 +3835,7 @@
         "CSS": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "ec062c169b8297b7a62f24193fa4173915626ea2964ac41917515aff83acfe47",
       "changes": []
     },
@@ -3862,12 +3862,12 @@
         "TypeScript": "required",
         "React": "required",
         "Next.js": "required",
-        "CSS": "required",
+        "CSS": "mentioned",
         "REST": "required",
         "CI/CD": "required",
         "Playwright": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "51756cc5b054e4582cb113755b9ee022a7c82a9a3e761f55de53af1d34f2eb1d",
       "changes": []
     },
@@ -3883,7 +3883,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "e628c53bd716bb10e55baf47969b9c31190423433034740352e7a9ebd5b727ce",
       "changes": []
     },
@@ -3903,7 +3903,7 @@
       "skillEvidence": {
         "Azure": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.599Z",
       "descriptionHash": "472fc1327977e9b59a2db90c1a8c6a32d22e0208fbd06b06744a3f2d99afbf6d",
       "changes": []
     },
@@ -3937,13 +3937,13 @@
         "Node.js": "mentioned",
         "Docker": "mentioned",
         "Kubernetes": "preferred",
-        "AWS": "preferred",
+        "AWS": "mentioned",
         "CSS": "preferred",
         "REST": "mentioned",
         "Figma": "mentioned",
         "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "1e59d0819ccad707b2488268a92ec38f210867aad1cbb7a668da10eeb2945e92",
       "changes": []
     },
@@ -3977,7 +3977,7 @@
         "Go": "required",
         "Rust": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "d5c577533a192b589470096f01a2f2d36fe0a49734c9cb1a5afc58c733fb4223",
       "changes": []
     },
@@ -4011,7 +4011,7 @@
         "FastAPI": "required",
         "CI/CD": "required"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "53440ff46628c00a946bd7bcd6b22f818e0ae4838e997bbfa879ce5ca9a12e19",
       "changes": []
     },
@@ -4052,10 +4052,10 @@
         "HTML": "mentioned",
         "CSS": "mentioned",
         "CI/CD": "mentioned",
-        "Selenium": "preferred",
-        "Playwright": "preferred"
+        "Selenium": "mentioned",
+        "Playwright": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "663d94e78f3614a4ad08cecc0d031dba01b3f6a40edc36bfcef98ff358b11595",
       "changes": []
     },
@@ -4093,7 +4093,7 @@
         "REST": "mentioned",
         "CI/CD": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "lastCheckedAt": "2026-12-20T08:20:34.726Z",
       "descriptionHash": "b0c57ea54929ffa76405415a6453225aef29b6c3000853df56f147c0ea160b98",
       "changes": []
     },
@@ -4121,11 +4121,11 @@
         "TypeScript": "mentioned",
         "React": "mentioned",
         "Next.js": "mentioned",
-        "Docker": "required",
-        "AWS": "preferred",
+        "Docker": "mentioned",
+        "AWS": "mentioned",
         "REST": "mentioned"
       },
-      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.599Z",
       "descriptionHash": "68c738a500c65aef6b5c222eda6d3d2b2ea0835bb2ac60e0508fee18bc654abb",
       "changes": []
     },
@@ -4141,7 +4141,7 @@
       "remote": null,
       "skills": [],
       "skillEvidence": {},
-      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "lastCheckedAt": "2026-12-20T08:20:36.599Z",
       "descriptionHash": "1d8615e81f0587bbab3974f77df56121e8f753b26a8b743d39d39c401b049a1f",
       "changes": []
     }

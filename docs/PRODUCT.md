@@ -39,3 +39,16 @@ The explorer shows conservative cues for required, preferred and optional skills
 when text provides a recognizable phrase or heading. Conflicting cues remain
 mentions. These are heuristic signals and need verification on the original
 listing. The simulator currently uses all detected mentions.
+
+## Skill cue review
+A small hand-labeled review is recorded in
+`evidence/benchmarks/skill-review.json`. It covers 11 labels across four selected
+Himalayas postings. The sample was labeled during development and has no
+independent review. It is not a market-wide accuracy estimate.
+
+To rerun, supply a privately held JSON snapshot containing records with
+`id`, `title` and `description`. Use
+`node scripts/review-skills.mjs --snapshot <private-file>`. An optional
+`--baseline <module-file>` compares an earlier implementation. The report
+contains labels and posting IDs only. Source text can change and is not
+included in the public repository.

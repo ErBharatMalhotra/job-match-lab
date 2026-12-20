@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-20T08:20:20.303Z",
+  "scope": "Hand-labeled skill cues in four selected Himalayas postings. Labels describe explicit individual skill cues.",
+  "limitations": "Small, non-random, assistant-labeled sample. Raw source text is kept private. No independent validation.",
+  "passed": 11,
+  "total": 11,
+  "baselinePassed": 7,
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/university-of-maryland-global-campus/jobs/artificial-intelligence-bs-program-department-of-information-technology-adj",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/umb-bank/jobs/model-risk-analyst",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/umb-bank/jobs/model-risk-analyst",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "Python",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "GCP",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "Git",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+      "skill": "REST",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/vailexa-technology-llc/jobs/platform-engineer-cloud-emphasis",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/vailexa-technology-llc/jobs/platform-engineer-cloud-emphasis",
+      "skill": "Linux",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    }
+  ]
+}

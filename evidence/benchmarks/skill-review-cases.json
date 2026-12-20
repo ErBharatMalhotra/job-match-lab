@@ -1,0 +1,37 @@
+[
+  {
+    "id": "https://himalayas.app/companies/university-of-maryland-global-campus/jobs/artificial-intelligence-bs-program-department-of-information-technology-adj",
+    "title": "Artificial Intelligence (BS Program), Department of Information Technology - Adj",
+    "expected": {
+      "AWS": "mentioned"
+    }
+  },
+  {
+    "id": "https://himalayas.app/companies/umb-bank/jobs/model-risk-analyst",
+    "title": "Model Risk Analyst",
+    "expected": {
+      "Python": "mentioned",
+      "SQL": "mentioned"
+    }
+  },
+  {
+    "id": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
+    "title": "Security Risk Management Lead (Security Risk & Compliance)",
+    "expected": {
+      "Python": "preferred",
+      "SQL": "mentioned",
+      "AWS": "mentioned",
+      "GCP": "mentioned",
+      "Git": "mentioned",
+      "REST": "mentioned"
+    }
+  },
+  {
+    "id": "https://himalayas.app/companies/vailexa-technology-llc/jobs/platform-engineer-cloud-emphasis",
+    "title": "Platform Engineer, Cloud Emphasis",
+    "expected": {
+      "Python": "mentioned",
+      "Linux": "mentioned"
+    }
+  }
+]
