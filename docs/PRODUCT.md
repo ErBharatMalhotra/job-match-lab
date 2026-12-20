@@ -33,3 +33,9 @@ Run `npm run review:locations` for the small hand-labeled location review.
 Cases use location strings from the stored feed snapshot, with explicit expected
 labels. Repeated postings test different countries. This checks text handling,
 not work authorization or hiring outcomes. The sample is not representative.
+
+## Requirement signals
+The explorer shows conservative cues for required, preferred and optional skills
+when text provides a recognizable phrase or heading. Conflicting cues remain
+mentions. These are heuristic signals and need verification on the original
+listing. The simulator currently uses all detected mentions.

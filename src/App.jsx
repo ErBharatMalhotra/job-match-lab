@@ -115,6 +115,14 @@ function Detail({ job, profile, saved, onSave, onResume }) {
       {!coverage.total && <p className="muted">No recognized skills in this posting.</p>}
       <p className="fine">Based on detected mentions in the posting.</p>
     </div>
+    <div className="detail-section"><h3>Requirement signals</h3>
+      {job.skillEvidence ? <>
+        {Object.entries(job.skillEvidence).filter(([, label]) => label !== 'mentioned').map(([skill, label]) =>
+          <p className="fine" key={skill}><b>{skill}</b> · {label}</p>)}
+        {!Object.values(job.skillEvidence).some(label => label !== 'mentioned') && <p className="fine">No clear requirement cues detected.</p>}
+        <p className="fine">Heuristic cues from the source text. Verify requirements on the original listing.</p>
+      </> : <p className="fine">Requirement cues are unavailable for this indexed listing.</p>}
+    </div>
     <div className="detail-section"><h3>Location evidence</h3><Pill tone={location === 'supported' ? 'green' : 'amber'}>{statusNames[location]}</Pill><p className="fine">Source says “{job.location}”. Work authorization and time zone still need review.</p></div>
     {!!job.changes?.length && <div className="detail-section"><h3>Posting changes</h3>{job.changes.map((change, i) => <p className="fine" key={i}>
       {new Date(change.detectedAt).toLocaleDateString()} · {[

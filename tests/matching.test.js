@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { candidateSkills, deduplicate, extractSkills, locationStatus, makeJob, normalizeText, recommendSkills, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
+import { candidateSkills, classifySkillEvidence, deduplicate, extractSkills, locationStatus, makeJob, normalizeText, recommendSkills, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
 import { comparePosting } from '../src/lib/changes.js';
 import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from '../src/lib/adapters.js';
 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it('separates explicit cues and leaves conflicts as mentions', () => {
+    expect(classifySkillEvidence('Python is required.\nSQL is preferred.\nDocker is not required.'))
+      .toEqual({ Python: 'required', SQL: 'preferred', Docker: 'optional' });
+    expect(classifySkillEvidence('React is required.\nReact is preferred.').React).toBe('mentioned');
+  });
+  it('uses explicit section headings and leaves title-only skills as mentions', () => {
+    expect(classifySkillEvidence('Requirements\nPython\nBenefits\nSQL', 'React Engineer'))
+      .toEqual({ React: 'mentioned', Python: 'required', SQL: 'mentioned' });
+  });
   it('recognizes aliases and punctuation without matching Java inside JavaScript', () => {
     expect(extractSkills('JavaScript, Next.js, NodeJS, C++ and k8s')).toEqual(
       expect.arrayContaining(['JavaScript', 'Next.js', 'Node.js', 'C++', 'Kubernetes'])

@@ -1,0 +1,15 @@
+{
+  "id": "005-skill-requirement-signals",
+  "stage": "Build / Test / Refine / Ship",
+  "task": "Add conservative requirement cues to the job explorer and publish the reviewed project.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual milestone summary",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "responseSummary": "Added heuristic required, preferred and optional skill cues with ambiguous contexts left as mentions. Synced 157 listings without storing full descriptions. Verified 35 unit tests, a production build and browser smoke flows. Created the public repository and verified the initial CI run succeeded. Cue accuracy has not been independently measured.",
+  "capabilities": ["File editing", "Shell commands", "Web documentation research", "Unit testing", "Browser smoke testing", "GitHub CLI"],
+  "artifacts": ["src/lib/matching.js", "src/App.jsx", "scripts/sync.mjs", "tests/matching.test.js", "src/data/jobs.json"]
+}

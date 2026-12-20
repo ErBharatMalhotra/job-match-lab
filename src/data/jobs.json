@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-20T07:31:59.602Z",
+  "generatedAt": "2026-12-20T08:04:34.648Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
       "state": "ok",
       "records": 91,
-      "checkedAt": "2026-12-20T07:31:57.301Z"
+      "checkedAt": "2026-12-20T08:04:31.852Z"
     },
     {
       "source": "Jobicy",
       "state": "ok",
       "records": 39,
-      "checkedAt": "2026-12-20T07:31:58.406Z"
+      "checkedAt": "2026-12-20T08:04:33.036Z"
     },
     {
       "source": "Remotive",
       "state": "ok",
       "records": 4,
-      "checkedAt": "2026-12-20T07:31:58.494Z"
+      "checkedAt": "2026-12-20T08:04:33.167Z"
     },
     {
       "source": "Remote OK",
       "state": "ok",
-      "records": 32,
-      "checkedAt": "2026-12-20T07:31:59.583Z"
+      "records": 30,
+      "checkedAt": "2026-12-20T08:04:34.626Z"
     }
   ],
   "jobs": [
@@ -36,8 +36,12 @@
       "url": "https://himalayas.app/companies/porch-group/jobs/head-of-engineering-insurance-division?utm_source=api",
       "publishedAt": "2026-12-20T07:17:14.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "d4fc7403a0b06f934b3aead55f8c9b391add45344687ab57adedba2166b83456"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "d4fc7403a0b06f934b3aead55f8c9b391add45344687ab57adedba2166b83456",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance",
@@ -48,6 +52,7 @@
       "url": "https://himalayas.app/companies/affirm/jobs/security-risk-management-lead-security-risk-compliance?utm_source=api",
       "publishedAt": "2026-12-20T07:11:49.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -56,7 +61,17 @@
         "Git",
         "REST"
       ],
-      "descriptionHash": "bb0208578cbd01c47897f1593bbbbd68411910cf090bbe90e851d8004037cb61"
+      "skillEvidence": {
+        "Python": "preferred",
+        "SQL": "preferred",
+        "AWS": "mentioned",
+        "GCP": "mentioned",
+        "Git": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "bb0208578cbd01c47897f1593bbbbd68411910cf090bbe90e851d8004037cb61",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/vailexa-technology-llc/jobs/platform-engineer-cloud-emphasis",
@@ -67,11 +82,18 @@
       "url": "https://himalayas.app/companies/vailexa-technology-llc/jobs/platform-engineer-cloud-emphasis?utm_source=api",
       "publishedAt": "2026-12-20T07:11:41.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Linux"
       ],
-      "descriptionHash": "16488445822832f69de55d85f13b62d7b8631077509a7a2a88253d30919fecf2"
+      "skillEvidence": {
+        "Python": "preferred",
+        "Linux": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "16488445822832f69de55d85f13b62d7b8631077509a7a2a88253d30919fecf2",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/teladoc-health/jobs/staff-zero-trust-security-engineer",
@@ -82,13 +104,22 @@
       "url": "https://himalayas.app/companies/teladoc-health/jobs/staff-zero-trust-security-engineer?utm_source=api",
       "publishedAt": "2026-12-20T07:08:37.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "AWS",
         "Azure",
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "5435824a025f4c1ebd9c3f7a922f1e7c546f388826c3740b1611ab74646d75a5"
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "5435824a025f4c1ebd9c3f7a922f1e7c546f388826c3740b1611ab74646d75a5",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/children-s-hospital-of-philadelphia/jobs/data-scientist-ii",
@@ -99,13 +130,22 @@
       "url": "https://himalayas.app/companies/children-s-hospital-of-philadelphia/jobs/data-scientist-ii?utm_source=api",
       "publishedAt": "2026-12-20T07:08:36.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Java",
         "PostgreSQL",
         "MongoDB"
       ],
-      "descriptionHash": "31a05e2d8949cd4428499b415c432a62448f74aa968ae0ee4e78aa2f28600838"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "PostgreSQL": "mentioned",
+        "MongoDB": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "31a05e2d8949cd4428499b415c432a62448f74aa968ae0ee4e78aa2f28600838",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/tether-operations-limited/jobs/developer-relations-manager-wdk-7846140357",
@@ -116,13 +156,22 @@
       "url": "https://himalayas.app/companies/tether-operations-limited/jobs/developer-relations-manager-wdk-7846140357?utm_source=api",
       "publishedAt": "2026-12-20T07:08:25.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
         "React",
         "Node.js"
       ],
-      "descriptionHash": "1c88153474d74ac6e80b86b5c80b0eddeeff02b17f01bc7bbfd55b283b908209"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "mentioned",
+        "Node.js": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "1c88153474d74ac6e80b86b5c80b0eddeeff02b17f01bc7bbfd55b283b908209",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/cloudticity/jobs/lead-aws-cloud-value-architect",
@@ -133,13 +182,22 @@
       "url": "https://himalayas.app/companies/cloudticity/jobs/lead-aws-cloud-value-architect?utm_source=api",
       "publishedAt": "2026-12-20T07:07:40.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Node.js",
         "AWS",
         "Azure",
         "Linux"
       ],
-      "descriptionHash": "ecf7c13f33913ff0a1bc0d3045c0a71fff69ce33979de9f24c3984b8d1e0b598"
+      "skillEvidence": {
+        "Node.js": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "Linux": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "ecf7c13f33913ff0a1bc0d3045c0a71fff69ce33979de9f24c3984b8d1e0b598",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/capital-one/jobs/sr-staff-data-engineer-remote-eligible",
@@ -150,6 +208,7 @@
       "url": "https://himalayas.app/companies/capital-one/jobs/sr-staff-data-engineer-remote-eligible?utm_source=api",
       "publishedAt": "2026-12-20T07:07:20.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Java",
@@ -159,7 +218,18 @@
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "b722e5cb42976150d80aa2efdfdbd73c21ba996c7f7f09b4ed04f56c042c07c4"
+      "skillEvidence": {
+        "Python": "preferred",
+        "Java": "preferred",
+        "SQL": "preferred",
+        "MongoDB": "preferred",
+        "AWS": "preferred",
+        "Azure": "preferred",
+        "GCP": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "b722e5cb42976150d80aa2efdfdbd73c21ba996c7f7f09b4ed04f56c042c07c4",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/cryoport-systems/jobs/senior-software-engineer",
@@ -170,6 +240,7 @@
       "url": "https://himalayas.app/companies/cryoport-systems/jobs/senior-software-engineer?utm_source=api",
       "publishedAt": "2026-12-20T07:07:12.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -182,7 +253,21 @@
         "Django",
         "FastAPI"
       ],
-      "descriptionHash": "64d96aaf0ad38f0a0c9950549d67f437abc3d56b79981214dca79d9751138c83"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Django": "mentioned",
+        "FastAPI": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "64d96aaf0ad38f0a0c9950549d67f437abc3d56b79981214dca79d9751138c83",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/highmark-health/jobs/technical-engineer",
@@ -193,12 +278,20 @@
       "url": "https://himalayas.app/companies/highmark-health/jobs/technical-engineer?utm_source=api",
       "publishedAt": "2026-12-20T07:07:08.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "4a94f9633380b4e67ce287a832c1396ac5488663bb1c52b4b54f3a03a53c6050"
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "4a94f9633380b4e67ce287a832c1396ac5488663bb1c52b4b54f3a03a53c6050",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/cytel/jobs/principal-data-scientist",
@@ -209,8 +302,12 @@
       "url": "https://himalayas.app/companies/cytel/jobs/principal-data-scientist?utm_source=api",
       "publishedAt": "2026-12-20T07:07:07.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "4bab19ffc11187861daeb8a20582e0f763aeefae8be942209f94321bac77a839"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "4bab19ffc11187861daeb8a20582e0f763aeefae8be942209f94321bac77a839",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/gitlab-com/jobs/intermediate-backend-engineer-python-ai-platform-evaluations",
@@ -221,13 +318,22 @@
       "url": "https://himalayas.app/companies/gitlab-com/jobs/intermediate-backend-engineer-python-ai-platform-evaluations?utm_source=api",
       "publishedAt": "2026-12-20T07:02:11.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Kubernetes",
         "GCP",
         "GraphQL"
       ],
-      "descriptionHash": "658301ac8c377093198c03939294483d12274d3ac63d744f38de7178366e86a3"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Kubernetes": "preferred",
+        "GCP": "preferred",
+        "GraphQL": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "658301ac8c377093198c03939294483d12274d3ac63d744f38de7178366e86a3",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/transform-together/jobs/data-analyst-principal-consultant-insurance-contract",
@@ -238,11 +344,18 @@
       "url": "https://himalayas.app/companies/transform-together/jobs/data-analyst-principal-consultant-insurance-contract?utm_source=api",
       "publishedAt": "2026-12-20T06:59:34.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "Python",
         "SQL"
       ],
-      "descriptionHash": "b41ec8bb50e16bffb09491250344d58c5b2e5be3848c31f31694e9c40d0c7615"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "b41ec8bb50e16bffb09491250344d58c5b2e5be3848c31f31694e9c40d0c7615",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/joinroot/jobs/staff-data-scientist-ml-engineer",
@@ -253,6 +366,7 @@
       "url": "https://himalayas.app/companies/joinroot/jobs/staff-data-scientist-ml-engineer?utm_source=api",
       "publishedAt": "2026-12-20T06:54:24.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -260,7 +374,16 @@
         "AWS",
         "CI/CD"
       ],
-      "descriptionHash": "753d328d8214cafb58860a7c913680f41b33a55347d5b3843751ca776746d54f"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Docker": "preferred",
+        "AWS": "preferred",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "753d328d8214cafb58860a7c913680f41b33a55347d5b3843751ca776746d54f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/intero-integrity/jobs/senior-integrity-engineer",
@@ -271,10 +394,16 @@
       "url": "https://himalayas.app/companies/intero-integrity/jobs/senior-integrity-engineer?utm_source=api",
       "publishedAt": "2026-12-20T06:52:04.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "d1bb31aeb160ba15e4cc67a37844059f26b444d791e6b84f54c32686632a0cfb"
+      "skillEvidence": {
+        "Python": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "d1bb31aeb160ba15e4cc67a37844059f26b444d791e6b84f54c32686632a0cfb",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/glass-atlas/jobs/shopify-developer",
@@ -285,6 +414,7 @@
       "url": "https://himalayas.app/companies/glass-atlas/jobs/shopify-developer?utm_source=api",
       "publishedAt": "2026-12-20T06:51:09.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -297,7 +427,21 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "048b81721d90fd14e2a9ada7c1997b51abae4ab331735c0a837664c35f34a56c"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Node.js": "mentioned",
+        "Git": "mentioned",
+        "HTML": "required",
+        "CSS": "required",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "048b81721d90fd14e2a9ada7c1997b51abae4ab331735c0a837664c35f34a56c",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/feedzai/jobs/engineering-manager-performance-reliability-8138102603",
@@ -308,13 +452,22 @@
       "url": "https://himalayas.app/companies/feedzai/jobs/engineering-manager-performance-reliability-8138102603?utm_source=api",
       "publishedAt": "2026-12-20T06:50:57.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Kubernetes",
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "10ad180c4ef9247a06e26fe9c905d5c2aac488b91d4e5f641f6413d5bed6e8c8"
+      "skillEvidence": {
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "10ad180c4ef9247a06e26fe9c905d5c2aac488b91d4e5f641f6413d5bed6e8c8",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/spirit-21/jobs/sap-projektleiter-w-m-d-s-4hana-transformation-public-cloud",
@@ -325,8 +478,12 @@
       "url": "https://himalayas.app/companies/spirit-21/jobs/sap-projektleiter-w-m-d-s-4hana-transformation-public-cloud?utm_source=api",
       "publishedAt": "2026-12-20T06:50:34.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "f76985d4f65b9a74f70fc1b73894ce1b1141be6610c313c1fa119809235a8279"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "f76985d4f65b9a74f70fc1b73894ce1b1141be6610c313c1fa119809235a8279",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/winna/jobs/senior-frontend-engineer",
@@ -337,6 +494,7 @@
       "url": "https://himalayas.app/companies/winna/jobs/senior-frontend-engineer?utm_source=api",
       "publishedAt": "2026-12-20T06:50:22.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -346,7 +504,18 @@
         "AWS",
         "CI/CD"
       ],
-      "descriptionHash": "eb9f00a2b2f03e4b96c130d34319beedef6f750b048662cc799a13fd50e0ca2e"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Node.js": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Redis": "mentioned",
+        "AWS": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "eb9f00a2b2f03e4b96c130d34319beedef6f750b048662cc799a13fd50e0ca2e",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/freudenberg-group/jobs/technical-sales-manager",
@@ -357,8 +526,12 @@
       "url": "https://himalayas.app/companies/freudenberg-group/jobs/technical-sales-manager?utm_source=api",
       "publishedAt": "2026-12-20T06:50:22.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "cc693ab8fe6f7882a175d670babd4821b70c1b35155ee6008b5c3b69a91a8c8f"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "cc693ab8fe6f7882a175d670babd4821b70c1b35155ee6008b5c3b69a91a8c8f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/remote-people/jobs/front-end-developer-react-js-react-native",
@@ -369,6 +542,7 @@
       "url": "https://himalayas.app/companies/remote-people/jobs/front-end-developer-react-js-react-native?utm_source=api",
       "publishedAt": "2026-12-20T06:50:12.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -376,7 +550,16 @@
         "Git",
         "REST"
       ],
-      "descriptionHash": "c02f211d22e3caf83d1550323460368f42142115f20ee7b5c9d6b7e4b8875a6e"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Git": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "c02f211d22e3caf83d1550323460368f42142115f20ee7b5c9d6b7e4b8875a6e",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/corinthian-capital/jobs/software-developer-integrations-automation",
@@ -387,6 +570,7 @@
       "url": "https://himalayas.app/companies/corinthian-capital/jobs/software-developer-integrations-automation?utm_source=api",
       "publishedAt": "2026-12-20T06:10:00.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Python",
@@ -394,7 +578,16 @@
         "GraphQL",
         "REST"
       ],
-      "descriptionHash": "1eff7211c9605f6954201c2388e2c442ab5f0d90f7c7384eb550e36ca978dc84"
+      "skillEvidence": {
+        "JavaScript": "preferred",
+        "Python": "preferred",
+        "Git": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "1eff7211c9605f6954201c2388e2c442ab5f0d90f7c7384eb550e36ca978dc84",
+      "changes": []
     },
     {
       "id": "jobicy:163370",
@@ -405,6 +598,7 @@
       "url": "https://jobicy.com/jobs/163370-senior-backend-software-engineer-identity-experience",
       "publishedAt": "2026-12-20T02:49:53.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Go",
         "PostgreSQL",
@@ -412,7 +606,16 @@
         "AWS",
         "GCP"
       ],
-      "descriptionHash": "782c34bd2791a24b81a80ebbedf9c5588aca4fc6e0e38c842c0782bc640010dc"
+      "skillEvidence": {
+        "Go": "preferred",
+        "PostgreSQL": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "782c34bd2791a24b81a80ebbedf9c5588aca4fc6e0e38c842c0782bc640010dc",
+      "changes": []
     },
     {
       "id": "jobicy:163358",
@@ -423,6 +626,7 @@
       "url": "https://jobicy.com/jobs/163358-software-engineer-ii-full-stack-remote-eligible",
       "publishedAt": "2026-12-20T02:49:32.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "Java",
@@ -431,7 +635,17 @@
         "Azure",
         "REST"
       ],
-      "descriptionHash": "c74574b00720fb0cb50ce2c8c0b96673231458b16a774d54bebe971ad1766d96"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Java": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "c74574b00720fb0cb50ce2c8c0b96673231458b16a774d54bebe971ad1766d96",
+      "changes": []
     },
     {
       "id": "jobicy:163304",
@@ -442,8 +656,12 @@
       "url": "https://jobicy.com/jobs/163304-enterprise-account-executive-cybersecurity",
       "publishedAt": "2026-12-20T02:49:23.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "6cc76677c8c3545dc0b7082cd066bf837c845ba9e80b886b865b0237c2b84e4d"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "6cc76677c8c3545dc0b7082cd066bf837c845ba9e80b886b865b0237c2b84e4d",
+      "changes": []
     },
     {
       "id": "jobicy:163346",
@@ -454,8 +672,12 @@
       "url": "https://jobicy.com/jobs/163346-hydrogen-process-safety-engineers",
       "publishedAt": "2026-12-20T02:49:16.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "85e73f7fd5746498ff52aed4c63a15f97cdb527afd1834c24ac5d3b08a43bda7"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "85e73f7fd5746498ff52aed4c63a15f97cdb527afd1834c24ac5d3b08a43bda7",
+      "changes": []
     },
     {
       "id": "jobicy:163342",
@@ -466,8 +688,12 @@
       "url": "https://jobicy.com/jobs/163342-fire-protection-engineer",
       "publishedAt": "2026-12-20T02:49:12.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "51649ffc49bfc58e74355425c9dbf3ad4a0507739ea294fbdf4d90135d1fa61f"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "51649ffc49bfc58e74355425c9dbf3ad4a0507739ea294fbdf4d90135d1fa61f",
+      "changes": []
     },
     {
       "id": "jobicy:163333",
@@ -478,10 +704,16 @@
       "url": "https://jobicy.com/jobs/163333-chemical-data-scientist",
       "publishedAt": "2026-12-20T02:49:09.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "016872f6c1dae81340c24d00c95b0cb6a38681b9f84d76b1844c8047ba6d7565"
+      "skillEvidence": {
+        "Python": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "016872f6c1dae81340c24d00c95b0cb6a38681b9f84d76b1844c8047ba6d7565",
+      "changes": []
     },
     {
       "id": "jobicy:163303",
@@ -492,6 +724,7 @@
       "url": "https://jobicy.com/jobs/163303-senior-software-engineer-26",
       "publishedAt": "2026-12-20T02:49:04.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "C++",
@@ -500,7 +733,17 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "76ffffa6aa55dff3247e412a97b9701e61beaa85b5a363f6db454f54bc087c5a"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "C++": "mentioned",
+        "SQL": "mentioned",
+        "HTML": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "76ffffa6aa55dff3247e412a97b9701e61beaa85b5a363f6db454f54bc087c5a",
+      "changes": []
     },
     {
       "id": "jobicy:163297",
@@ -511,6 +754,7 @@
       "url": "https://jobicy.com/jobs/163297-site-reliability-engineer-australia-remote",
       "publishedAt": "2026-12-20T02:48:55.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "Java",
@@ -522,7 +766,20 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "aecf53af8f90e6a3962ce959bbec9357073353485c2e11a34618f53bd214ee44"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "C#": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "Terraform": "mentioned",
+        "Linux": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "aecf53af8f90e6a3962ce959bbec9357073353485c2e11a34618f53bd214ee44",
+      "changes": []
     },
     {
       "id": "jobicy:163286",
@@ -533,10 +790,16 @@
       "url": "https://jobicy.com/jobs/163286-customer-success-engineer-singapore-2",
       "publishedAt": "2026-12-20T02:48:52.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "CI/CD"
       ],
-      "descriptionHash": "6b557da82284993e56bc29f0665c09b807069978166e814094cb25469ac6275f"
+      "skillEvidence": {
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "6b557da82284993e56bc29f0665c09b807069978166e814094cb25469ac6275f",
+      "changes": []
     },
     {
       "id": "jobicy:163284",
@@ -547,11 +810,18 @@
       "url": "https://jobicy.com/jobs/163284-customer-success-architect-australia",
       "publishedAt": "2026-12-20T02:48:50.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Git",
         "CI/CD"
       ],
-      "descriptionHash": "0d88f0c4ede46e5e7a7b732b095f7294a23be847f5ce69a2bfd6903910be567e"
+      "skillEvidence": {
+        "Git": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "0d88f0c4ede46e5e7a7b732b095f7294a23be847f5ce69a2bfd6903910be567e",
+      "changes": []
     },
     {
       "id": "jobicy:163269",
@@ -562,13 +832,22 @@
       "url": "https://jobicy.com/jobs/163269-staff-gtm-engineer",
       "publishedAt": "2026-12-20T02:48:36.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "SQL",
         "AWS",
         "GCP",
         "CI/CD"
       ],
-      "descriptionHash": "c843c2746721e92816965d02b5f67b48559a295fe26bba2cbf5e842b034c516c"
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "AWS": "mentioned",
+        "GCP": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "c843c2746721e92816965d02b5f67b48559a295fe26bba2cbf5e842b034c516c",
+      "changes": []
     },
     {
       "id": "jobicy:163264",
@@ -579,8 +858,12 @@
       "url": "https://jobicy.com/jobs/163264-ios-developer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:48:34.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "1309804226982b2db15fcd3d18fe47c0646b4591e28a8c09e4b1fd4d321ff7d3"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "1309804226982b2db15fcd3d18fe47c0646b4591e28a8c09e4b1fd4d321ff7d3",
+      "changes": []
     },
     {
       "id": "jobicy:163277",
@@ -591,6 +874,7 @@
       "url": "https://jobicy.com/jobs/163277-senior-software-engineer-production-support",
       "publishedAt": "2026-12-20T02:48:29.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -601,7 +885,19 @@
         "PostgreSQL",
         "GraphQL"
       ],
-      "descriptionHash": "7adffb11f448b2c4fe66a45602e39a85a4a277603849fd03988e1fb438a6c4bb"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Node.js": "mentioned",
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "GraphQL": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "7adffb11f448b2c4fe66a45602e39a85a4a277603849fd03988e1fb438a6c4bb",
+      "changes": []
     },
     {
       "id": "jobicy:163255",
@@ -612,6 +908,7 @@
       "url": "https://jobicy.com/jobs/163255-senior-java-developer",
       "publishedAt": "2026-12-20T02:48:27.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Java",
         "PostgreSQL",
@@ -623,7 +920,20 @@
         "REST",
         "Spring"
       ],
-      "descriptionHash": "dbe8a4f439841c490c0681e52bfa1caeda923196bedc3950f2e2581427985e64"
+      "skillEvidence": {
+        "Java": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Git": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "Spring": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "dbe8a4f439841c490c0681e52bfa1caeda923196bedc3950f2e2581427985e64",
+      "changes": []
     },
     {
       "id": "jobicy:163249",
@@ -634,6 +944,7 @@
       "url": "https://jobicy.com/jobs/163249-founding-staff-software-engineer-python-fastapi",
       "publishedAt": "2026-12-20T02:48:24.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "PostgreSQL",
@@ -643,7 +954,18 @@
         "FastAPI",
         "CI/CD"
       ],
-      "descriptionHash": "d688fe1a535be8c9c57aeca999b4eaafb032ec20db030b7b8a117071c13426fa"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Redis": "mentioned",
+        "AWS": "mentioned",
+        "REST": "mentioned",
+        "FastAPI": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "d688fe1a535be8c9c57aeca999b4eaafb032ec20db030b7b8a117071c13426fa",
+      "changes": []
     },
     {
       "id": "jobicy:163259",
@@ -654,8 +976,12 @@
       "url": "https://jobicy.com/jobs/163259-backend-software-engineer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:47:57.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "52e8ca5827edbf0add03215e5e1ae3063847453c90b8b1970eaa9187fc3c8420"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "52e8ca5827edbf0add03215e5e1ae3063847453c90b8b1970eaa9187fc3c8420",
+      "changes": []
     },
     {
       "id": "jobicy:163236",
@@ -666,12 +992,20 @@
       "url": "https://jobicy.com/jobs/163236-applied-ai-engineer-4",
       "publishedAt": "2026-12-20T02:47:53.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
         "Python"
       ],
-      "descriptionHash": "94a665fe114c3072dc251b649f1245a641811b462bee002316aa780ea5184ba3"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Python": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "94a665fe114c3072dc251b649f1245a641811b462bee002316aa780ea5184ba3",
+      "changes": []
     },
     {
       "id": "jobicy:163234",
@@ -682,12 +1016,20 @@
       "url": "https://jobicy.com/jobs/163234-android-software-engineer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:47:50.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "SQL",
         "REST",
         "TensorFlow"
       ],
-      "descriptionHash": "c613521c2d1ff0e87b15690444429635b81a0dcff772ef9663f5f99c0ee2b55f"
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "REST": "mentioned",
+        "TensorFlow": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "c613521c2d1ff0e87b15690444429635b81a0dcff772ef9663f5f99c0ee2b55f",
+      "changes": []
     },
     {
       "id": "jobicy:163230",
@@ -698,8 +1040,12 @@
       "url": "https://jobicy.com/jobs/163230-full-stack-software-engineer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:47:46.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "6bf7caf0649730ebaff486fd137657ffdb1d2e1990bab03d5e3dd05cd79fc3f6"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "6bf7caf0649730ebaff486fd137657ffdb1d2e1990bab03d5e3dd05cd79fc3f6",
+      "changes": []
     },
     {
       "id": "jobicy:163227",
@@ -710,8 +1056,12 @@
       "url": "https://jobicy.com/jobs/163227-security-analyst-third-party-ecosystem-risk-management",
       "publishedAt": "2026-12-20T02:47:45.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "71b0290942107941830fd5c6fe4030666ec16ff7208ea5c46a36f8643b966421"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "71b0290942107941830fd5c6fe4030666ec16ff7208ea5c46a36f8643b966421",
+      "changes": []
     },
     {
       "id": "jobicy:163239",
@@ -722,12 +1072,20 @@
       "url": "https://jobicy.com/jobs/163239-mobile-application-developer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:47:35.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "SQL",
         "REST",
         "TensorFlow"
       ],
-      "descriptionHash": "272549d3b47a891f0c35b31c2016a423ac16f36a6faa2b16905831a83e9246b9"
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "REST": "mentioned",
+        "TensorFlow": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "272549d3b47a891f0c35b31c2016a423ac16f36a6faa2b16905831a83e9246b9",
+      "changes": []
     },
     {
       "id": "jobicy:163238",
@@ -738,8 +1096,12 @@
       "url": "https://jobicy.com/jobs/163238-android-developer-ai-finance-agent",
       "publishedAt": "2026-12-20T02:47:34.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "7d9230bb17f0f2742916b21bc6434b7abad4024a59d76c3347a7dc820fd1b3da"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "7d9230bb17f0f2742916b21bc6434b7abad4024a59d76c3347a7dc820fd1b3da",
+      "changes": []
     },
     {
       "id": "jobicy:163215",
@@ -750,11 +1112,18 @@
       "url": "https://jobicy.com/jobs/163215-enterprise-solution-engineer-mid-atlantic",
       "publishedAt": "2026-12-20T02:47:30.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL"
       ],
-      "descriptionHash": "1640999e8bc7da89aa584d3294a819381f9310aa977c4c38eb23c1ee14cdbe31"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "1640999e8bc7da89aa584d3294a819381f9310aa977c4c38eb23c1ee14cdbe31",
+      "changes": []
     },
     {
       "id": "jobicy:163210",
@@ -765,13 +1134,22 @@
       "url": "https://jobicy.com/jobs/163210-senior-sales-engineer-majors-west",
       "publishedAt": "2026-12-20T02:47:27.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Kubernetes",
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "d2a4d12b5bf3ccefc8ad5a775f86f6f515e38de8c4c849df5216e06172fb5db6"
+      "skillEvidence": {
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "d2a4d12b5bf3ccefc8ad5a775f86f6f515e38de8c4c849df5216e06172fb5db6",
+      "changes": []
     },
     {
       "id": "jobicy:163208",
@@ -782,8 +1160,12 @@
       "url": "https://jobicy.com/jobs/163208-director-gtm-operations-architecture",
       "publishedAt": "2026-12-20T02:47:23.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "bba29bd8e34cf979ec0569b0bc7d1b563ef56b4a8afe8a95a858582f2ea18137"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "bba29bd8e34cf979ec0569b0bc7d1b563ef56b4a8afe8a95a858582f2ea18137",
+      "changes": []
     },
     {
       "id": "jobicy:163223",
@@ -794,6 +1176,7 @@
       "url": "https://jobicy.com/jobs/163223-go-to-market-engineer",
       "publishedAt": "2026-12-20T02:47:18.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -805,7 +1188,20 @@
         "Terraform",
         "CI/CD"
       ],
-      "descriptionHash": "8390ad46e0381f3c691863ee9554293c55f3d4e4f23f980939daec034c251c6f"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "AWS": "mentioned",
+        "Terraform": "preferred",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "8390ad46e0381f3c691863ee9554293c55f3d4e4f23f980939daec034c251c6f",
+      "changes": []
     },
     {
       "id": "jobicy:163221",
@@ -816,6 +1212,7 @@
       "url": "https://jobicy.com/jobs/163221-staff-software-engineer-16",
       "publishedAt": "2026-12-20T02:47:16.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -826,7 +1223,19 @@
         "Terraform",
         "CI/CD"
       ],
-      "descriptionHash": "d0c97e89089cdb27106ddbdaaebfcfd5f42dd034eb5cde8409b4dff6e06b68d8"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Python": "mentioned",
+        "PostgreSQL": "mentioned",
+        "AWS": "mentioned",
+        "Terraform": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "d0c97e89089cdb27106ddbdaaebfcfd5f42dd034eb5cde8409b4dff6e06b68d8",
+      "changes": []
     },
     {
       "id": "jobicy:155913",
@@ -837,11 +1246,18 @@
       "url": "https://jobicy.com/jobs/155913-solution-architect-north-america",
       "publishedAt": "2026-12-20T02:47:09.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL"
       ],
-      "descriptionHash": "9405fff8e5862bf5cbe3f1f6d74f905c925e5e047259b0d2a55d473eb2f752df"
+      "skillEvidence": {
+        "Python": "preferred",
+        "SQL": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "9405fff8e5862bf5cbe3f1f6d74f905c925e5e047259b0d2a55d473eb2f752df",
+      "changes": []
     },
     {
       "id": "jobicy:155938",
@@ -852,10 +1268,16 @@
       "url": "https://jobicy.com/jobs/155938-forward-deployed-engineer-software-engineer-mexico",
       "publishedAt": "2026-12-20T02:46:56.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "64b5ed1d865b76f4deceab12c81cb5a51b58cbb4dc284acfe68966a5876109a3"
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "64b5ed1d865b76f4deceab12c81cb5a51b58cbb4dc284acfe68966a5876109a3",
+      "changes": []
     },
     {
       "id": "jobicy:155937",
@@ -866,10 +1288,16 @@
       "url": "https://jobicy.com/jobs/155937-forward-deployed-engineer-software-engineer-argentina",
       "publishedAt": "2026-12-20T02:46:55.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "6a8b12d4ecbbc306854189ab189c50332e9278e872b888ade6bf2a26e67e9090"
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "6a8b12d4ecbbc306854189ab189c50332e9278e872b888ade6bf2a26e67e9090",
+      "changes": []
     },
     {
       "id": "jobicy:155936",
@@ -880,8 +1308,12 @@
       "url": "https://jobicy.com/jobs/155936-developer-experience-engineer",
       "publishedAt": "2026-12-20T02:46:53.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "52993dfd44f29f21d5f6ca2e1a2d4d0384ba562dcf31e98bc908c9fc2222b5d8"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "52993dfd44f29f21d5f6ca2e1a2d4d0384ba562dcf31e98bc908c9fc2222b5d8",
+      "changes": []
     },
     {
       "id": "jobicy:155930",
@@ -892,6 +1324,7 @@
       "url": "https://jobicy.com/jobs/155930-quality-engineer-3",
       "publishedAt": "2026-12-20T02:46:51.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -902,7 +1335,19 @@
         "Selenium",
         "Playwright"
       ],
-      "descriptionHash": "5f6a347098d96c8a9bcd36a83d6c81ad8035ca5797a828921c73648d21ab8b61"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "SQL": "mentioned",
+        "CI/CD": "mentioned",
+        "Selenium": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "5f6a347098d96c8a9bcd36a83d6c81ad8035ca5797a828921c73648d21ab8b61",
+      "changes": []
     },
     {
       "id": "jobicy:155840",
@@ -913,6 +1358,7 @@
       "url": "https://jobicy.com/jobs/155840-full-stack-developer-frontend-focused-canada",
       "publishedAt": "2026-12-20T02:46:48.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "React",
@@ -924,7 +1370,20 @@
         "CSS",
         "Linux"
       ],
-      "descriptionHash": "8db96f4e09c7b7fd72de9d96b415422f343d6d981c496eb381343b9f4c1a49c0"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "React": "mentioned",
+        "Angular": "mentioned",
+        "Docker": "mentioned",
+        "AWS": "mentioned",
+        "Git": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "mentioned",
+        "Linux": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "8db96f4e09c7b7fd72de9d96b415422f343d6d981c496eb381343b9f4c1a49c0",
+      "changes": []
     },
     {
       "id": "jobicy:155854",
@@ -935,11 +1394,18 @@
       "url": "https://jobicy.com/jobs/155854-senior-software-engineer-growth-3",
       "publishedAt": "2026-12-20T02:46:32.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "PostgreSQL"
       ],
-      "descriptionHash": "651cf4bb566b26b515c5246d14a148b88c8ba70880219c80017d1b03e384e808"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "PostgreSQL": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "651cf4bb566b26b515c5246d14a148b88c8ba70880219c80017d1b03e384e808",
+      "changes": []
     },
     {
       "id": "jobicy:155839",
@@ -950,11 +1416,18 @@
       "url": "https://jobicy.com/jobs/155839-staff-engineer-mobile-kotlin",
       "publishedAt": "2026-12-20T02:46:19.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Java",
         "Go"
       ],
-      "descriptionHash": "088bcb5645cdc95e2acd19f9d4ef91250d90ff69c58147a3cff7913307895fba"
+      "skillEvidence": {
+        "Java": "preferred",
+        "Go": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "088bcb5645cdc95e2acd19f9d4ef91250d90ff69c58147a3cff7913307895fba",
+      "changes": []
     },
     {
       "id": "jobicy:155835",
@@ -965,12 +1438,20 @@
       "url": "https://jobicy.com/jobs/155835-staff-engineer-backend-kotlin",
       "publishedAt": "2026-12-20T02:46:15.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Java",
         "Kubernetes",
         "Terraform"
       ],
-      "descriptionHash": "0604ae7d88f42502bbac6a4e60645f5b7a3676e4a386b053a236648625a0df65"
+      "skillEvidence": {
+        "Java": "preferred",
+        "Kubernetes": "preferred",
+        "Terraform": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "0604ae7d88f42502bbac6a4e60645f5b7a3676e4a386b053a236648625a0df65",
+      "changes": []
     },
     {
       "id": "jobicy:155824",
@@ -981,8 +1462,12 @@
       "url": "https://jobicy.com/jobs/155824-software-engineering-manager",
       "publishedAt": "2026-12-20T02:46:13.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "a6eadc6459efe62fbd72e63b2a2bcbb956c36dfa59e7c3f5c397f41fe7c77437"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "a6eadc6459efe62fbd72e63b2a2bcbb956c36dfa59e7c3f5c397f41fe7c77437",
+      "changes": []
     },
     {
       "id": "jobicy:155803",
@@ -993,13 +1478,22 @@
       "url": "https://jobicy.com/jobs/155803-forward-deployed-engineer-7",
       "publishedAt": "2026-12-20T02:46:11.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python",
         "Docker",
         "Kubernetes",
         "Linux"
       ],
-      "descriptionHash": "e61c87132e65ae2afd455bf55c2f4e89d9ba3e1ad596653e094d4c0eb43ce1f3"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "Linux": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "e61c87132e65ae2afd455bf55c2f4e89d9ba3e1ad596653e094d4c0eb43ce1f3",
+      "changes": []
     },
     {
       "id": "jobicy:155802",
@@ -1010,10 +1504,16 @@
       "url": "https://jobicy.com/jobs/155802-forward-deployed-engineer-software-engineer-usa",
       "publishedAt": "2026-12-20T02:45:58.000Z",
       "type": "Full-Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "75b6fc27be2a3e32d6ad430d980d5215d92414feb9c333d904c27889a2ba4fcc"
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.036Z",
+      "descriptionHash": "75b6fc27be2a3e32d6ad430d980d5215d92414feb9c333d904c27889a2ba4fcc",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/sai-group-ltd/jobs/ai-engineer-computer-vision",
@@ -1024,13 +1524,22 @@
       "url": "https://himalayas.app/companies/sai-group-ltd/jobs/ai-engineer-computer-vision?utm_source=api",
       "publishedAt": "2026-12-20T00:43:29.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Git",
         "PyTorch",
         "TensorFlow"
       ],
-      "descriptionHash": "25df5acd664ccc9ff3a0f09567f19764fa121479cb158512ee5ed40b10134c94"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Git": "mentioned",
+        "PyTorch": "mentioned",
+        "TensorFlow": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "25df5acd664ccc9ff3a0f09567f19764fa121479cb158512ee5ed40b10134c94",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/software-testing-intern",
@@ -1041,12 +1550,20 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/software-testing-intern?utm_source=api",
       "publishedAt": "2026-12-19T23:43:58.000Z",
       "type": "Intern",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
         "Playwright"
       ],
-      "descriptionHash": "568442091a7c4d4a66b95c1dbcd5e88bbe74a57e4e2cead1838df316ee23e598"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "568442091a7c4d4a66b95c1dbcd5e88bbe74a57e4e2cead1838df316ee23e598",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/gen-ai-engineer",
@@ -1057,13 +1574,22 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/gen-ai-engineer?utm_source=api",
       "publishedAt": "2026-12-19T23:43:58.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "Python",
         "PostgreSQL",
         "Playwright"
       ],
-      "descriptionHash": "09e865c082532f96be9b3807fbd8334d760bf9d18980cc9f6d73212831dd115c"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Python": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "09e865c082532f96be9b3807fbd8334d760bf9d18980cc9f6d73212831dd115c",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/frontend-web-developer",
@@ -1074,13 +1600,22 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/frontend-web-developer?utm_source=api",
       "publishedAt": "2026-12-19T23:43:57.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
         "Next.js",
         "CSS"
       ],
-      "descriptionHash": "d5d47fc044007b9a78c457d4c072f64a4ecaa2cb2ecad8970cdb4b8d07b24ade"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "CSS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "d5d47fc044007b9a78c457d4c072f64a4ecaa2cb2ecad8970cdb4b8d07b24ade",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/fresher-back-end-developer",
@@ -1091,6 +1626,7 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/fresher-back-end-developer?utm_source=api",
       "publishedAt": "2026-12-19T23:43:57.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "SQL",
@@ -1099,7 +1635,17 @@
         "Docker",
         "Linux"
       ],
-      "descriptionHash": "2634bd803aea5250014c548733d0f441b05af45f686f83e0a79a145d4d6a90d0"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Redis": "mentioned",
+        "Docker": "mentioned",
+        "Linux": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "2634bd803aea5250014c548733d0f441b05af45f686f83e0a79a145d4d6a90d0",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/fresher-software-developer",
@@ -1110,6 +1656,7 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/fresher-software-developer?utm_source=api",
       "publishedAt": "2026-12-19T23:43:56.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1118,7 +1665,17 @@
         "PostgreSQL",
         "CSS"
       ],
-      "descriptionHash": "79ddc5d435ba0370d8d139cb3630bd363ad8a117922caabefd1df6e9b11c53d3"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "CSS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "79ddc5d435ba0370d8d139cb3630bd363ad8a117922caabefd1df6e9b11c53d3",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/rezifi/jobs/fresher-react-js-developer",
@@ -1129,6 +1686,7 @@
       "url": "https://himalayas.app/companies/rezifi/jobs/fresher-react-js-developer?utm_source=api",
       "publishedAt": "2026-12-19T23:43:56.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1137,7 +1695,17 @@
         "HTML",
         "CSS"
       ],
-      "descriptionHash": "bd32676fec5ca02f1492ab3fcaf50b8192d33e1f1c0c03a446144d9261deee6a"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "bd32676fec5ca02f1492ab3fcaf50b8192d33e1f1c0c03a446144d9261deee6a",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/neuraflash/jobs/salesforce-consultant-revenue-cloud-3477039126",
@@ -1148,12 +1716,20 @@
       "url": "https://himalayas.app/companies/neuraflash/jobs/salesforce-consultant-revenue-cloud-3477039126?utm_source=api",
       "publishedAt": "2026-12-19T20:49:32.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "AWS",
         "REST"
       ],
-      "descriptionHash": "a5998b03a6a10ea671a6732f24f3cfb3d3069092e287225596d53989fcfdc1d1"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "AWS": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "a5998b03a6a10ea671a6732f24f3cfb3d3069092e287225596d53989fcfdc1d1",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/first-advantage/jobs/customer-success-solution-engineer",
@@ -1164,12 +1740,20 @@
       "url": "https://himalayas.app/companies/first-advantage/jobs/customer-success-solution-engineer?utm_source=api",
       "publishedAt": "2026-12-19T15:41:16.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Node.js",
         "Java",
         "REST"
       ],
-      "descriptionHash": "bf668fba75a1433a1a1eb9e905d1f20482a6dd6db6156e518536855748ac5adb"
+      "skillEvidence": {
+        "Node.js": "mentioned",
+        "Java": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "bf668fba75a1433a1a1eb9e905d1f20482a6dd6db6156e518536855748ac5adb",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/check-point-software/jobs/managed-services-consultant-network-security-6306891759",
@@ -1180,8 +1764,12 @@
       "url": "https://himalayas.app/companies/check-point-software/jobs/managed-services-consultant-network-security-6306891759?utm_source=api",
       "publishedAt": "2026-12-19T15:39:03.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "fca75431da392efa028c70fb3fb1ea9738128320d86211288bd1aed565477cc3"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "fca75431da392efa028c70fb3fb1ea9738128320d86211288bd1aed565477cc3",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/global-abb/jobs/automation-analytics-solutions-architect",
@@ -1192,6 +1780,7 @@
       "url": "https://himalayas.app/companies/global-abb/jobs/automation-analytics-solutions-architect?utm_source=api",
       "publishedAt": "2026-12-19T14:42:28.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -1199,7 +1788,16 @@
         "Git",
         "CI/CD"
       ],
-      "descriptionHash": "303eb676e83385ad844e87d822d6860cccf2b895520bcd749468f2814ef4a0b8"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "303eb676e83385ad844e87d822d6860cccf2b895520bcd749468f2814ef4a0b8",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/moneygram/jobs/sr-software-engineer-qa-automation",
@@ -1210,6 +1808,7 @@
       "url": "https://himalayas.app/companies/moneygram/jobs/sr-software-engineer-qa-automation?utm_source=api",
       "publishedAt": "2026-12-19T14:41:34.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Java",
         "SQL",
@@ -1221,7 +1820,20 @@
         "Selenium",
         "Playwright"
       ],
-      "descriptionHash": "1ea896f6fd2c2d9f07249ed15a46a42cf72e9d71dcb7a3072734670f45712d7f"
+      "skillEvidence": {
+        "Java": "mentioned",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "AWS": "preferred",
+        "Git": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned",
+        "Selenium": "preferred",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "1ea896f6fd2c2d9f07249ed15a46a42cf72e9d71dcb7a3072734670f45712d7f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/pearson/jobs/senior-quality-assurance-engineer-5075179395",
@@ -1232,6 +1844,7 @@
       "url": "https://himalayas.app/companies/pearson/jobs/senior-quality-assurance-engineer-5075179395?utm_source=api",
       "publishedAt": "2026-12-19T12:51:53.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Angular",
         "Java",
@@ -1240,7 +1853,17 @@
         "REST",
         "Spring"
       ],
-      "descriptionHash": "d7bccee9ff5db8e7450146bc8c4ef8842cf61ecc2684501eecd1b5cc6f86b764"
+      "skillEvidence": {
+        "Angular": "mentioned",
+        "Java": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "mentioned",
+        "REST": "mentioned",
+        "Spring": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "d7bccee9ff5db8e7450146bc8c4ef8842cf61ecc2684501eecd1b5cc6f86b764",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/ergomedplc/jobs/senior-system-cloud-engineer-immediate-joiners-preferred-6206749",
@@ -1251,12 +1874,20 @@
       "url": "https://himalayas.app/companies/ergomedplc/jobs/senior-system-cloud-engineer-immediate-joiners-preferred-6206749?utm_source=api",
       "publishedAt": "2026-12-19T12:51:52.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Azure",
         "Terraform"
       ],
-      "descriptionHash": "a1df466e30bbcf6df9a3cb156f4e51228112d00afbfceab8ceb4dab4fd0e7c65"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Azure": "preferred",
+        "Terraform": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "a1df466e30bbcf6df9a3cb156f4e51228112d00afbfceab8ceb4dab4fd0e7c65",
+      "changes": []
     },
     {
       "id": "remote ok:1139263",
@@ -1267,8 +1898,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-manager-technical-accounting-nielseniq-1139263",
       "publishedAt": "2026-12-19T06:00:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "2f1acf3ddc68c3f7acb3892bd4d0337972353eee32202d2283e4dbb8dcec0009"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "2f1acf3ddc68c3f7acb3892bd4d0337972353eee32202d2283e4dbb8dcec0009",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/bitrise/jobs/growth-marketing-manager-platform-developer-tools",
@@ -1279,11 +1914,18 @@
       "url": "https://himalayas.app/companies/bitrise/jobs/growth-marketing-manager-platform-developer-tools?utm_source=api",
       "publishedAt": "2026-12-19T04:12:45.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "e173db76785d403d0ce6050abc37f0565d03eb32a4bd6686e20b7e4a029647ca"
+      "skillEvidence": {
+        "Linux": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "e173db76785d403d0ce6050abc37f0565d03eb32a4bd6686e20b7e4a029647ca",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/tjx/jobs/senior-engineer-enterprise-engineering-governance",
@@ -1294,10 +1936,16 @@
       "url": "https://himalayas.app/companies/tjx/jobs/senior-engineer-enterprise-engineering-governance?utm_source=api",
       "publishedAt": "2026-12-19T03:25:35.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "CI/CD"
       ],
-      "descriptionHash": "ede1b26f7ba1cefd43ca64877957517a6775cc2363c333465bb6cbc56eda8217"
+      "skillEvidence": {
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "ede1b26f7ba1cefd43ca64877957517a6775cc2363c333465bb6cbc56eda8217",
+      "changes": []
     },
     {
       "id": "remote ok:1139255",
@@ -1308,6 +1956,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-business-engineer-ads-reddit-1139255",
       "publishedAt": "2026-12-19T03:20:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Node.js",
@@ -1315,7 +1964,16 @@
         "Java",
         "REST"
       ],
-      "descriptionHash": "db7febbb97a759395001d62ae0feca92fd1eed75f992f316f78c1d5b37b4e196"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Node.js": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "db7febbb97a759395001d62ae0feca92fd1eed75f992f316f78c1d5b37b4e196",
+      "changes": []
     },
     {
       "id": "remote ok:1139252",
@@ -1326,8 +1984,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-it-compliance-operations-lead-ethena-1139252",
       "publishedAt": "2026-12-19T02:20:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "b3207b17cdcf192d12f355884b14f436de6bf5acae9dcca23a4371236a24c917"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "b3207b17cdcf192d12f355884b14f436de6bf5acae9dcca23a4371236a24c917",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/circana/jobs/senior-devops-engineer",
@@ -1338,6 +2000,7 @@
       "url": "https://himalayas.app/companies/circana/jobs/senior-devops-engineer?utm_source=api",
       "publishedAt": "2026-12-19T01:44:30.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Next.js",
         "Python",
@@ -1352,7 +2015,23 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "5d4a27b1fb4f572680c004d399d9d20a4759d9f5ef7ba079234b485c08dc078c"
+      "skillEvidence": {
+        "Next.js": "preferred",
+        "Python": "mentioned",
+        "SQL": "required",
+        "PostgreSQL": "required",
+        "Docker": "required",
+        "Kubernetes": "mentioned",
+        "Terraform": "preferred",
+        "Git": "required",
+        "REST": "mentioned",
+        "FastAPI": "preferred",
+        "Linux": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "5d4a27b1fb4f572680c004d399d9d20a4759d9f5ef7ba079234b485c08dc078c",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/connexr-solutions/jobs/software-engineer-react-native-developer",
@@ -1363,6 +2042,7 @@
       "url": "https://himalayas.app/companies/connexr-solutions/jobs/software-engineer-react-native-developer?utm_source=api",
       "publishedAt": "2026-12-18T23:40:22.000Z",
       "type": "Temporary",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1373,7 +2053,19 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "966f4a9fe4b48bfbe7f7ed7c900f1a760524a54c552ad24f6550229fb98034a1"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "preferred",
+        "Java": "preferred",
+        "Git": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "966f4a9fe4b48bfbe7f7ed7c900f1a760524a54c552ad24f6550229fb98034a1",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/wansom-ai/jobs/ai-engineer-llm-applications",
@@ -1384,8 +2076,12 @@
       "url": "https://himalayas.app/companies/wansom-ai/jobs/ai-engineer-llm-applications?utm_source=api",
       "publishedAt": "2026-12-18T21:41:01.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "6afda3b268268cc5014004f5686470f9b34b36842119fd2d6cce1af95e4d4368"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "6afda3b268268cc5014004f5686470f9b34b36842119fd2d6cce1af95e4d4368",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/teladoc-health/jobs/staff-full-stack-engineer",
@@ -1396,6 +2092,7 @@
       "url": "https://himalayas.app/companies/teladoc-health/jobs/staff-full-stack-engineer?utm_source=api",
       "publishedAt": "2026-12-18T19:47:27.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Node.js",
         "Kubernetes",
@@ -1405,7 +2102,18 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "f2c44f6e393dd38d725b1598ad5e7b7878efdd1c405f16655f5f737c5950c4c8"
+      "skillEvidence": {
+        "Node.js": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "f2c44f6e393dd38d725b1598ad5e7b7878efdd1c405f16655f5f737c5950c4c8",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/proarch/jobs/aws-data-engineer",
@@ -1416,13 +2124,22 @@
       "url": "https://himalayas.app/companies/proarch/jobs/aws-data-engineer?utm_source=api",
       "publishedAt": "2026-12-18T17:38:09.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
         "AWS",
         "REST"
       ],
-      "descriptionHash": "141f17c5299c00a285ee28de9bd49831f607d780e14f32854727821a3e81d313"
+      "skillEvidence": {
+        "Python": "preferred",
+        "SQL": "required",
+        "AWS": "mentioned",
+        "REST": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "141f17c5299c00a285ee28de9bd49831f607d780e14f32854727821a3e81d313",
+      "changes": []
     },
     {
       "id": "remote ok:1139237",
@@ -1433,6 +2150,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-full-stack-engineer-iii-infrastructure-team-remote-crowdstrike-1139237",
       "publishedAt": "2026-12-18T14:00:12.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1443,7 +2161,19 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "2852bf77c8dba159a67060375036ff02d97a6a219199c4cfc6ccd3a70bee010b"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Go": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "Terraform": "mentioned",
+        "Linux": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "2852bf77c8dba159a67060375036ff02d97a6a219199c4cfc6ccd3a70bee010b",
+      "changes": []
     },
     {
       "id": "remote ok:1139236",
@@ -1454,6 +2184,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-full-stack-software-engineer-c-net-and-angular-motorola-solutions-1139236",
       "publishedAt": "2026-12-18T13:40:09.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "TypeScript",
         "Angular",
@@ -1464,7 +2195,19 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "89ea6823ee25a8ad20fb084bf8fe432b52ee9c24708d5d72988d4062d20a6ada"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "Angular": "mentioned",
+        "C#": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "mentioned",
+        "Git": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "89ea6823ee25a8ad20fb084bf8fe432b52ee9c24708d5d72988d4062d20a6ada",
+      "changes": []
     },
     {
       "id": "remote ok:1139234",
@@ -1475,10 +2218,16 @@
       "url": "https://remoteok.com/remote-jobs/remote-sde-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1139234",
       "publishedAt": "2026-12-18T13:00:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Selenium"
       ],
-      "descriptionHash": "8e12f9d45a2f1d3bad2f27b36586d8fbf2ca8faf10c7c6f55c96548bc29d439e"
+      "skillEvidence": {
+        "Selenium": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "8e12f9d45a2f1d3bad2f27b36586d8fbf2ca8faf10c7c6f55c96548bc29d439e",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/forbes/jobs/data-engineer_level-3",
@@ -1489,13 +2238,22 @@
       "url": "https://himalayas.app/companies/forbes/jobs/data-engineer_level-3?utm_source=api",
       "publishedAt": "2026-12-18T12:51:34.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
         "GCP",
         "CI/CD"
       ],
-      "descriptionHash": "4be5071721c7c89365bfbeca3c3c16944077dcfb8cee4e4b57b8bf5e3b005d65"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "GCP": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "4be5071721c7c89365bfbeca3c3c16944077dcfb8cee4e4b57b8bf5e3b005d65",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/forbes/jobs/data-engineer_level-2",
@@ -1506,6 +2264,7 @@
       "url": "https://himalayas.app/companies/forbes/jobs/data-engineer_level-2?utm_source=api",
       "publishedAt": "2026-12-18T12:42:05.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -1513,7 +2272,16 @@
         "Git",
         "CI/CD"
       ],
-      "descriptionHash": "e93c40da4d629fd350e9e6a3c682d05351f0e9cd489a4a40353527e26612e925"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "GCP": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "e93c40da4d629fd350e9e6a3c682d05351f0e9cd489a4a40353527e26612e925",
+      "changes": []
     },
     {
       "id": "remote ok:1139233",
@@ -1524,13 +2292,22 @@
       "url": "https://remoteok.com/remote-jobs/remote-developer-relations-manager-wdk-tether-operations-limited-1139233",
       "publishedAt": "2026-12-18T12:40:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
         "React",
         "Node.js"
       ],
-      "descriptionHash": "0ecfe658b7e925b50e90de2d52503b6f50229553692e004bff635390551447b5"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "mentioned",
+        "Node.js": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "0ecfe658b7e925b50e90de2d52503b6f50229553692e004bff635390551447b5",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/unison-group/jobs/senior-java-backend-engineer",
@@ -1541,6 +2318,7 @@
       "url": "https://himalayas.app/companies/unison-group/jobs/senior-java-backend-engineer?utm_source=api",
       "publishedAt": "2026-12-18T12:30:25.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Java",
         "SQL",
@@ -1550,7 +2328,18 @@
         "Spring",
         "CI/CD"
       ],
-      "descriptionHash": "2ce3ae3c9d832cddffd0cd5ee8412c43ac333463f2837cfc3fb65440d6dc9198"
+      "skillEvidence": {
+        "Java": "required",
+        "SQL": "required",
+        "AWS": "required",
+        "GraphQL": "required",
+        "REST": "required",
+        "Spring": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "2ce3ae3c9d832cddffd0cd5ee8412c43ac333463f2837cfc3fb65440d6dc9198",
+      "changes": []
     },
     {
       "id": "remote ok:1139232",
@@ -1561,8 +2350,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-engineer-managed-services-mainframe-z-os-isv-cdw-1139232",
       "publishedAt": "2026-12-18T12:20:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "17ea60178679941d59b7fc81d0fdbeeabbe2a4e55f95be8d2cc9be1161cf27a3"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "17ea60178679941d59b7fc81d0fdbeeabbe2a4e55f95be8d2cc9be1161cf27a3",
+      "changes": []
     },
     {
       "id": "remote ok:1139217",
@@ -1573,13 +2366,22 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-engineering-manager-nectar-1139217",
       "publishedAt": "2026-12-18T08:00:16.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
         "PostgreSQL",
         "AWS"
       ],
-      "descriptionHash": "e5cb47f99f33991a8bd75e25868d990964ba49ba5f5d18743b1ef7808737a050"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "PostgreSQL": "mentioned",
+        "AWS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "e5cb47f99f33991a8bd75e25868d990964ba49ba5f5d18743b1ef7808737a050",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/smart-working/jobs/senior-data-engineer-remote-full-time-as359",
@@ -1590,6 +2392,7 @@
       "url": "https://himalayas.app/companies/smart-working/jobs/senior-data-engineer-remote-full-time-as359?utm_source=api",
       "publishedAt": "2026-12-18T06:20:29.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -1600,7 +2403,19 @@
         "Django",
         "Pandas"
       ],
-      "descriptionHash": "a9fbebc19c5a0d2c4db4a6b5ad0b3bc725388fc43e918a68b5d6d272d5844e51"
+      "skillEvidence": {
+        "Python": "required",
+        "SQL": "required",
+        "PostgreSQL": "required",
+        "AWS": "preferred",
+        "Azure": "preferred",
+        "GCP": "preferred",
+        "Django": "required",
+        "Pandas": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "a9fbebc19c5a0d2c4db4a6b5ad0b3bc725388fc43e918a68b5d6d272d5844e51",
+      "changes": []
     },
     {
       "id": "remote ok:1139156",
@@ -1611,12 +2426,20 @@
       "url": "https://remoteok.com/remote-jobs/remote-solutions-architect-united-kingdom-clickhouse-1139156",
       "publishedAt": "2026-12-18T04:40:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "8f46e425b8cdafc616b1d6d1d83d292b176fad9524f887b72060ab76469bc58d"
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "8f46e425b8cdafc616b1d6d1d83d292b176fad9524f887b72060ab76469bc58d",
+      "changes": []
     },
     {
       "id": "remote ok:1139144",
@@ -1627,12 +2450,20 @@
       "url": "https://remoteok.com/remote-jobs/remote-commercial-solutions-architect-united-kingdom-clickhouse-1139144",
       "publishedAt": "2026-12-18T04:20:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "77cafd8cc850c50c3a7b3511c4c4a935c179e90a752e7b8165a5b5563e8139c1"
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "77cafd8cc850c50c3a7b3511c4c4a935c179e90a752e7b8165a5b5563e8139c1",
+      "changes": []
     },
     {
       "id": "remote ok:1139138",
@@ -1643,12 +2474,20 @@
       "url": "https://remoteok.com/remote-jobs/remote-solutions-architect-sweden-clickhouse-1139138",
       "publishedAt": "2026-12-18T04:00:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "AWS",
         "Azure",
         "GCP"
       ],
-      "descriptionHash": "7abb03ec8365d89934ac4668f49ce029b91e6cb67072bba4ceaedc920a18199f"
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "7abb03ec8365d89934ac4668f49ce029b91e6cb67072bba4ceaedc920a18199f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/nagarro/jobs/associate-staff-engineer-microsoft-power-automate",
@@ -1659,13 +2498,22 @@
       "url": "https://himalayas.app/companies/nagarro/jobs/associate-staff-engineer-microsoft-power-automate?utm_source=api",
       "publishedAt": "2026-12-18T03:42:11.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "C#",
         "Azure",
         "REST"
       ],
-      "descriptionHash": "a8f7e7dec84a9680329c87f7b7e1f69aed2e592af50180711e2fd197e12d787b"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "C#": "required",
+        "Azure": "required",
+        "REST": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "a8f7e7dec84a9680329c87f7b7e1f69aed2e592af50180711e2fd197e12d787b",
+      "changes": []
     },
     {
       "id": "remote ok:1139129",
@@ -1676,12 +2524,20 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-backend-engineer-python-ai-platform-ai-model-services-gitlab-1139129",
       "publishedAt": "2026-12-18T03:20:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Python",
         "Kubernetes",
         "GCP"
       ],
-      "descriptionHash": "a3bad570967ddd919f7bbcb9ff5a9206bd80c62453274dc26a8b350d05378467"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Kubernetes": "mentioned",
+        "GCP": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "a3bad570967ddd919f7bbcb9ff5a9206bd80c62453274dc26a8b350d05378467",
+      "changes": []
     },
     {
       "id": "remote ok:1139128",
@@ -1692,11 +2548,18 @@
       "url": "https://remoteok.com/remote-jobs/remote-engineering-manager-architecture-engineering-gitlab-1139128",
       "publishedAt": "2026-12-18T03:00:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Rust",
         "Git"
       ],
-      "descriptionHash": "e33546b2f74269db7af0eb5f2f52a8c86c15d150803050cff324ded9764daa3b"
+      "skillEvidence": {
+        "Rust": "optional",
+        "Git": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "e33546b2f74269db7af0eb5f2f52a8c86c15d150803050cff324ded9764daa3b",
+      "changes": []
     },
     {
       "id": "remote ok:1139127",
@@ -1707,12 +2570,20 @@
       "url": "https://remoteok.com/remote-jobs/remote-director-data-science-calm-com-1139127",
       "publishedAt": "2026-12-18T02:40:18.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
         "REST"
       ],
-      "descriptionHash": "00f92a381232dc4ad267813aa1e96ee54dbb0f68a3a1bf6394984dc37229d74a"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "00f92a381232dc4ad267813aa1e96ee54dbb0f68a3a1bf6394984dc37229d74a",
+      "changes": []
     },
     {
       "id": "remote ok:1139122",
@@ -1723,8 +2594,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-it-procurement-specialist-xsolla-1139122",
       "publishedAt": "2026-12-18T01:00:16.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "2d4963f817c6621ae7f022323f0c863f749632f7ff19b52e0011c8e6f3afcf50"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "2d4963f817c6621ae7f022323f0c863f749632f7ff19b52e0011c8e6f3afcf50",
+      "changes": []
     },
     {
       "id": "remote ok:1139116",
@@ -1735,8 +2610,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-software-engineer-ai-enablement-ninjaone-1139116",
       "publishedAt": "2026-12-18T00:00:40.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "0048ffdee667c62f4e9fca71d51c4c6d8378c581023906840666e8bf4d965f36"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "0048ffdee667c62f4e9fca71d51c4c6d8378c581023906840666e8bf4d965f36",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/matrix-global/jobs/senior-data-ai-engineer",
@@ -1747,6 +2626,7 @@
       "url": "https://himalayas.app/companies/matrix-global/jobs/senior-data-ai-engineer?utm_source=api",
       "publishedAt": "2026-12-17T22:27:50.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -1754,7 +2634,16 @@
         "Git",
         "CI/CD"
       ],
-      "descriptionHash": "14c38a4398f7ba83979cab38c5b84b471132e94642a8651d69f3e2c6399d648f"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Azure": "preferred",
+        "Git": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "14c38a4398f7ba83979cab38c5b84b471132e94642a8651d69f3e2c6399d648f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/planview-gmbh-software-consulting/jobs/integration-developer-support-engineer-i",
@@ -1765,12 +2654,20 @@
       "url": "https://himalayas.app/companies/planview-gmbh-software-consulting/jobs/integration-developer-support-engineer-i?utm_source=api",
       "publishedAt": "2026-12-17T22:07:21.000Z",
       "type": "Other",
+      "remote": null,
       "skills": [
         "SQL",
         "AWS",
         "REST"
       ],
-      "descriptionHash": "7c592e2b87e6482b601970fe776332a4d54efd508b3e8fb54aabfacb1a8fd4a4"
+      "skillEvidence": {
+        "SQL": "preferred",
+        "AWS": "preferred",
+        "REST": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "7c592e2b87e6482b601970fe776332a4d54efd508b3e8fb54aabfacb1a8fd4a4",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/ford/jobs/senior-software-engineer-2834512817",
@@ -1781,8 +2678,12 @@
       "url": "https://himalayas.app/companies/ford/jobs/senior-software-engineer-2834512817?utm_source=api",
       "publishedAt": "2026-12-17T16:00:48.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "f09432dcb37cfe0aa8db6f8ae947c1dcb19669d215194d47d8fed27fadb84e78"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "f09432dcb37cfe0aa8db6f8ae947c1dcb19669d215194d47d8fed27fadb84e78",
+      "changes": []
     },
     {
       "id": "remote ok:1139100",
@@ -1793,8 +2694,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-ai-business-architect-global-performance-solutions-guidewire-1139100",
       "publishedAt": "2026-12-17T11:20:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "6c9bfa0227625cfc8d581297ef5047b678a9e1ac31e6b1293f78ff09a3a822b7"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "6c9bfa0227625cfc8d581297ef5047b678a9e1ac31e6b1293f78ff09a3a822b7",
+      "changes": []
     },
     {
       "id": "remote ok:1139098",
@@ -1805,11 +2710,18 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-teamcenter-application-support-engineer-unisys-1139098",
       "publishedAt": "2026-12-17T10:40:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Python",
         "Azure"
       ],
-      "descriptionHash": "0532677e4bab2e5ea2a0cae69e61725681b6117ed15263e3a75edf4f0a969bfb"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Azure": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "0532677e4bab2e5ea2a0cae69e61725681b6117ed15263e3a75edf4f0a969bfb",
+      "changes": []
     },
     {
       "id": "remote ok:1139093",
@@ -1820,6 +2732,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-staff-software-engineer-full-stack-nvidia-1139093",
       "publishedAt": "2026-12-17T09:00:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -1835,7 +2748,24 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "33194bac62955807e69445884a250add32248cd6a73ed87dd6c44dd4ab8f871b"
+      "skillEvidence": {
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Vue": "mentioned",
+        "Python": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "33194bac62955807e69445884a250add32248cd6a73ed87dd6c44dd4ab8f871b",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/global/jobs/data-center-cad-engineer",
@@ -1846,8 +2776,12 @@
       "url": "https://himalayas.app/companies/global/jobs/data-center-cad-engineer?utm_source=api",
       "publishedAt": "2026-12-17T08:03:10.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "e0fc536a2c8e0eccb332d7f6f1d5e67c925f83e20c534f9bdc2b4bae7680fa26"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "e0fc536a2c8e0eccb332d7f6f1d5e67c925f83e20c534f9bdc2b4bae7680fa26",
+      "changes": []
     },
     {
       "id": "remote ok:1139086",
@@ -1858,6 +2792,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-sde-ii-frontend-contract-netomi-1139086",
       "publishedAt": "2026-12-17T06:40:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1866,7 +2801,17 @@
         "Node.js",
         "REST"
       ],
-      "descriptionHash": "c7db1a98ae99bcbbcc3e2363dcb9bde1531dc370633795eddc92e5a0fd604309"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "required",
+        "Vue": "required",
+        "Node.js": "preferred",
+        "REST": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "c7db1a98ae99bcbbcc3e2363dcb9bde1531dc370633795eddc92e5a0fd604309",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/scopic/jobs/remote-machine-learning-engineer",
@@ -1877,6 +2822,7 @@
       "url": "https://himalayas.app/companies/scopic/jobs/remote-machine-learning-engineer?utm_source=api",
       "publishedAt": "2026-12-17T05:25:06.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1895,7 +2841,27 @@
         "CI/CD",
         "PyTorch"
       ],
-      "descriptionHash": "42f91c4e2b62079db580b9605292e0841c60621312fd1381238dd79f4eac8c77"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Node.js": "mentioned",
+        "Python": "mentioned",
+        "PostgreSQL": "required",
+        "Docker": "required",
+        "Kubernetes": "preferred",
+        "AWS": "mentioned",
+        "Azure": "required",
+        "GCP": "required",
+        "Terraform": "preferred",
+        "FastAPI": "preferred",
+        "CI/CD": "required",
+        "PyTorch": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "42f91c4e2b62079db580b9605292e0841c60621312fd1381238dd79f4eac8c77",
+      "changes": []
     },
     {
       "id": "remote ok:1139082",
@@ -1906,6 +2872,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-software-engineer-ui-ux-finstrat-management-1139082",
       "publishedAt": "2026-12-17T05:20:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1916,7 +2883,19 @@
         "CSS",
         "Figma"
       ],
-      "descriptionHash": "c9bc2bcb0c5d4517fbd3af240961f16235f196fff874fd091da2bab8b1c47e9e"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "preferred",
+        "AWS": "preferred",
+        "HTML": "mentioned",
+        "CSS": "preferred",
+        "Figma": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "c9bc2bcb0c5d4517fbd3af240961f16235f196fff874fd091da2bab8b1c47e9e",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/portainer-io/jobs/platform-engineer",
@@ -1927,6 +2906,7 @@
       "url": "https://himalayas.app/companies/portainer-io/jobs/platform-engineer?utm_source=api",
       "publishedAt": "2026-12-17T05:13:25.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Docker",
@@ -1938,7 +2918,20 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "7b5b7dd097beb34f14192d346039f85985e4bbbb3f6637c895f2df819f8e77fa"
+      "skillEvidence": {
+        "Python": "required",
+        "Docker": "required",
+        "Kubernetes": "required",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "Terraform": "required",
+        "Linux": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "7b5b7dd097beb34f14192d346039f85985e4bbbb3f6637c895f2df819f8e77fa",
+      "changes": []
     },
     {
       "id": "remote ok:1139081",
@@ -1949,6 +2942,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-frontend-engineer-react-finstrat-management-1139081",
       "publishedAt": "2026-12-17T05:00:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1959,7 +2953,19 @@
         "CSS",
         "Figma"
       ],
-      "descriptionHash": "c6a002c87b0142706912eb291f2b0002da92c9105e900ab6384467e12db993ca"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "preferred",
+        "AWS": "preferred",
+        "HTML": "mentioned",
+        "CSS": "preferred",
+        "Figma": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "c6a002c87b0142706912eb291f2b0002da92c9105e900ab6384467e12db993ca",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/newsweek/jobs/qa-engineer-134570127",
@@ -1970,6 +2976,7 @@
       "url": "https://himalayas.app/companies/newsweek/jobs/qa-engineer-134570127?utm_source=api",
       "publishedAt": "2026-12-17T03:05:48.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -1982,7 +2989,21 @@
         "CI/CD",
         "Playwright"
       ],
-      "descriptionHash": "9ce7385a88389d29e16a7b99c24c85e66744106348254985542156fc0aaa2850"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "preferred",
+        "Git": "mentioned",
+        "CSS": "mentioned",
+        "GraphQL": "mentioned",
+        "REST": "preferred",
+        "CI/CD": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "9ce7385a88389d29e16a7b99c24c85e66744106348254985542156fc0aaa2850",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/shuru-technologies-private-limited/jobs/data-modeling-engineer-ontology",
@@ -1993,11 +3014,18 @@
       "url": "https://himalayas.app/companies/shuru-technologies-private-limited/jobs/data-modeling-engineer-ontology?utm_source=api",
       "publishedAt": "2026-12-16T23:56:50.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL"
       ],
-      "descriptionHash": "57fe253c7fae76235b260ba6c78176cdcbfbe40931873381b514eba93b4e2a99"
+      "skillEvidence": {
+        "Python": "required",
+        "SQL": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "57fe253c7fae76235b260ba6c78176cdcbfbe40931873381b514eba93b4e2a99",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/mcfadyen-digital/jobs/senior-adobe-commerce-magento-ui-developer-full-stack-commerce-eds-3801140115",
@@ -2008,6 +3036,7 @@
       "url": "https://himalayas.app/companies/mcfadyen-digital/jobs/senior-adobe-commerce-magento-ui-developer-full-stack-commerce-eds-3801140115?utm_source=api",
       "publishedAt": "2026-12-16T23:16:51.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2021,7 +3050,22 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4"
+      "skillEvidence": {
+        "JavaScript": "preferred",
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Node.js": "preferred",
+        "Git": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "preferred",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/ascendion/jobs/python-ai-engineer",
@@ -2032,10 +3076,16 @@
       "url": "https://himalayas.app/companies/ascendion/jobs/python-ai-engineer?utm_source=api",
       "publishedAt": "2026-12-16T22:26:31.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python"
       ],
-      "descriptionHash": "8b6f623660a9b8fef7c85663e4a321fa6f9372d056a38160a615da27cc09a482"
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "8b6f623660a9b8fef7c85663e4a321fa6f9372d056a38160a615da27cc09a482",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/atlassian/jobs/senior-frontend-software-engineer",
@@ -2046,13 +3096,22 @@
       "url": "https://himalayas.app/companies/atlassian/jobs/senior-frontend-software-engineer?utm_source=api",
       "publishedAt": "2026-12-16T22:17:22.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "React",
         "Vue",
         "CSS"
       ],
-      "descriptionHash": "fbfba486b2065626642cb6d03b6b70a3e13abb9051dc7b48ebc2e824d796e661"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "React": "mentioned",
+        "Vue": "mentioned",
+        "CSS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "fbfba486b2065626642cb6d03b6b70a3e13abb9051dc7b48ebc2e824d796e661",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/forbes/jobs/lead-data-engineer-6557350662",
@@ -2063,13 +3122,22 @@
       "url": "https://himalayas.app/companies/forbes/jobs/lead-data-engineer-6557350662?utm_source=api",
       "publishedAt": "2026-12-16T21:44:30.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
         "GCP",
         "CI/CD"
       ],
-      "descriptionHash": "b88248d71a6db758ede5f95fc5cfa6dd3158e72e566cb2a19e236bb35fbbb2ec"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "GCP": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "b88248d71a6db758ede5f95fc5cfa6dd3158e72e566cb2a19e236bb35fbbb2ec",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/arting-digital/jobs/full-stack-engineer",
@@ -2080,6 +3148,7 @@
       "url": "https://himalayas.app/companies/arting-digital/jobs/full-stack-engineer?utm_source=api",
       "publishedAt": "2026-12-16T21:19:31.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2095,7 +3164,24 @@
         "Spring",
         "CI/CD"
       ],
-      "descriptionHash": "fbedeb75d0c83de34aa726dc1740f95f780419caf2822715ce72d4a71a176295"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "required",
+        "Python": "required",
+        "SQL": "required",
+        "PostgreSQL": "required",
+        "Docker": "required",
+        "GCP": "required",
+        "Git": "required",
+        "REST": "required",
+        "FastAPI": "required",
+        "Spring": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "fbedeb75d0c83de34aa726dc1740f95f780419caf2822715ce72d4a71a176295",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/ubq-group/jobs/python-finance-developer-100-remote-7779478351",
@@ -2106,6 +3192,7 @@
       "url": "https://himalayas.app/companies/ubq-group/jobs/python-finance-developer-100-remote-7779478351?utm_source=api",
       "publishedAt": "2026-12-16T20:51:07.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -2116,7 +3203,19 @@
         "CSS",
         "FastAPI"
       ],
-      "descriptionHash": "ba8ac9f8db6402b15a09a4f1c70157259b231d204437fb7600ade10a8de7153c"
+      "skillEvidence": {
+        "TypeScript": "required",
+        "React": "required",
+        "Python": "required",
+        "SQL": "required",
+        "Redis": "mentioned",
+        "GCP": "required",
+        "CSS": "mentioned",
+        "FastAPI": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "ba8ac9f8db6402b15a09a4f1c70157259b231d204437fb7600ade10a8de7153c",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/global/jobs/senior-electrical-solutions-engineer",
@@ -2127,8 +3226,12 @@
       "url": "https://himalayas.app/companies/global/jobs/senior-electrical-solutions-engineer?utm_source=api",
       "publishedAt": "2026-12-16T20:28:37.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "106b5e400c8f37fb1c2d65ad3267f70ed8905ef18905eeb79202eede2d6b20d7"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "106b5e400c8f37fb1c2d65ad3267f70ed8905ef18905eeb79202eede2d6b20d7",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/highscale/jobs/software-engineer-9134741014",
@@ -2139,6 +3242,7 @@
       "url": "https://himalayas.app/companies/highscale/jobs/software-engineer-9134741014?utm_source=api",
       "publishedAt": "2026-12-16T18:09:07.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2146,7 +3250,16 @@
         "Java",
         "CI/CD"
       ],
-      "descriptionHash": "562231e87b2413d37ec015e842bb2ec8ec84657b677c7f83df6a2cef4de16f9b"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "562231e87b2413d37ec015e842bb2ec8ec84657b677c7f83df6a2cef4de16f9b",
+      "changes": []
     },
     {
       "id": "remote ok:1139062",
@@ -2157,13 +3270,22 @@
       "url": "https://remoteok.com/remote-jobs/remote-principal-technical-support-engineer-red-hat-1139062",
       "publishedAt": "2026-12-16T14:40:08.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Python",
         "Docker",
         "Kubernetes",
         "Linux"
       ],
-      "descriptionHash": "b2d03e7b62e980765a9a9134119da937a0c9f3632102f4e7d0cb6b9df15f80d8"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "Linux": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "b2d03e7b62e980765a9a9134119da937a0c9f3632102f4e7d0cb6b9df15f80d8",
+      "changes": []
     },
     {
       "id": "remote ok:1139053",
@@ -2174,8 +3296,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-manager-solutions-architecture-fsi-solution-architect-manager-nvidia-1139053",
       "publishedAt": "2026-12-16T12:00:39.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "ec38f38add12c431a50693fd9b2e4ed65c3faeee0cd9b73efe3255162faf7af5"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "ec38f38add12c431a50693fd9b2e4ed65c3faeee0cd9b73efe3255162faf7af5",
+      "changes": []
     },
     {
       "id": "remote ok:1139034",
@@ -2186,6 +3312,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-healthshare-engineer-remote-opportunity-vetsez-1139034",
       "publishedAt": "2026-12-16T05:40:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "Python",
         "AWS",
@@ -2194,7 +3321,17 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "b31e47523f92e7de051d6295a4586fd8a4dd9da0d607cca8068f9f233e1367d9"
+      "skillEvidence": {
+        "Python": "required",
+        "AWS": "mentioned",
+        "Azure": "required",
+        "GCP": "required",
+        "Linux": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "b31e47523f92e7de051d6295a4586fd8a4dd9da0d607cca8068f9f233e1367d9",
+      "changes": []
     },
     {
       "id": "remote ok:1139028",
@@ -2205,10 +3342,16 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-sales-engineer-atlanta-ga-saviynt-1139028",
       "publishedAt": "2026-12-16T03:40:06.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "REST"
       ],
-      "descriptionHash": "577db3cf6eff1babba80f36fe2c903fbed2f8f9ecfd32e3c0f4f6221f7e786cc"
+      "skillEvidence": {
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "577db3cf6eff1babba80f36fe2c903fbed2f8f9ecfd32e3c0f4f6221f7e786cc",
+      "changes": []
     },
     {
       "id": "remote ok:1139021",
@@ -2219,10 +3362,16 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-sales-engineer-ohio-saviynt-1139021",
       "publishedAt": "2026-12-16T01:20:07.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "REST"
       ],
-      "descriptionHash": "bedd1cd781fd574b719b94c1746fee2a3969e0ca0c8f5f83fc73e4a161aea6d9"
+      "skillEvidence": {
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "bedd1cd781fd574b719b94c1746fee2a3969e0ca0c8f5f83fc73e4a161aea6d9",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/gruve/jobs/network-automation-devops-engineer",
@@ -2233,6 +3382,7 @@
       "url": "https://himalayas.app/companies/gruve/jobs/network-automation-devops-engineer?utm_source=api",
       "publishedAt": "2026-12-15T22:54:58.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "Docker",
@@ -2243,7 +3393,19 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "adbbf663347d3deca93daaf950bab8285b19445a22f6c6ac88e268caa21a090e"
+      "skillEvidence": {
+        "Python": "required",
+        "Docker": "preferred",
+        "AWS": "preferred",
+        "Azure": "mentioned",
+        "Git": "required",
+        "REST": "required",
+        "Linux": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "adbbf663347d3deca93daaf950bab8285b19445a22f6c6ac88e268caa21a090e",
+      "changes": []
     },
     {
       "id": "remote ok:1139015",
@@ -2254,8 +3416,12 @@
       "url": "https://remoteok.com/remote-jobs/remote-staff-engineer-ai-native-commerce-reign-1139015",
       "publishedAt": "2026-12-15T16:00:22.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "9bb360daa0ec68f6c4214c8d1c083d7bcd81c4bc800a2b97664ad97fe77cdec8"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "9bb360daa0ec68f6c4214c8d1c083d7bcd81c4bc800a2b97664ad97fe77cdec8",
+      "changes": []
     },
     {
       "id": "remote ok:1139002",
@@ -2266,6 +3432,7 @@
       "url": "https://remoteok.com/remote-jobs/remote-senior-sde-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1139002",
       "publishedAt": "2026-12-15T12:20:22.000Z",
       "type": "Not specified",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Python",
@@ -2275,38 +3442,18 @@
         "CI/CD",
         "Selenium"
       ],
-      "descriptionHash": "c854f1f685f63c7ce2a87bae488994b4366c33ef5028edad50d7e5bf3bfaf4e4"
-    },
-    {
-      "id": "remote ok:1138991",
-      "source": "Remote OK",
-      "title": "Senior Reliability Engineer, DGX Cloud",
-      "company": "NVIDIA",
-      "location": "US Only",
-      "url": "https://remoteok.com/remote-jobs/remote-senior-reliability-engineer-dgx-cloud-nvidia-1138991",
-      "publishedAt": "2026-12-15T08:40:21.000Z",
-      "type": "Not specified",
-      "skills": [
-        "Python"
-      ],
-      "descriptionHash": "9c4de376792d8f833f113f3eaf23b979813f2c3933fe6c5058909b1f5fa58011"
-    },
-    {
-      "id": "remote ok:1138990",
-      "source": "Remote OK",
-      "title": "Senior Forward Deployed Engineer, Post-Training",
-      "company": "NVIDIA",
-      "location": "UK Only",
-      "url": "https://remoteok.com/remote-jobs/remote-senior-forward-deployed-engineer-post-training-nvidia-1138990",
-      "publishedAt": "2026-12-15T08:20:21.000Z",
-      "type": "Not specified",
-      "skills": [
-        "Python",
-        "Kubernetes",
-        "Linux",
-        "PyTorch"
-      ],
-      "descriptionHash": "3a8eb9180beb2139548c3745a003659702c40c9cfffd6fab6304eb31c3257281"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "C#": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned",
+        "Selenium": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:34.626Z",
+      "descriptionHash": "c854f1f685f63c7ce2a87bae488994b4366c33ef5028edad50d7e5bf3bfaf4e4",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/csg/jobs/software-development-engineer-i-2",
@@ -2317,13 +3464,22 @@
       "url": "https://himalayas.app/companies/csg/jobs/software-development-engineer-i-2?utm_source=api",
       "publishedAt": "2026-12-15T02:28:25.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Python",
         "Azure",
         "CI/CD"
       ],
-      "descriptionHash": "c7ef0451f86167b306212d5557bc13e5c813a1713f860b5f0e3345056ccad03f"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Python": "mentioned",
+        "Azure": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "c7ef0451f86167b306212d5557bc13e5c813a1713f860b5f0e3345056ccad03f",
+      "changes": []
     },
     {
       "id": "remotive:2069746",
@@ -2334,6 +3490,7 @@
       "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
       "publishedAt": "2026-12-14T15:04:41.000Z",
       "type": "full_time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "React",
@@ -2344,7 +3501,19 @@
         "HTML",
         "CSS"
       ],
-      "descriptionHash": "156b4e59389359c70a0e31bee823cd733c386f3fb300ed15c3ea13b389caa944"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "React": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Redis": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "descriptionHash": "156b4e59389359c70a0e31bee823cd733c386f3fb300ed15c3ea13b389caa944",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/vivantify-technology-solutions-india-pvt-ltd/jobs/specialist-software-engineering",
@@ -2355,6 +3524,7 @@
       "url": "https://himalayas.app/companies/vivantify-technology-solutions-india-pvt-ltd/jobs/specialist-software-engineering?utm_source=api",
       "publishedAt": "2026-12-13T14:33:49.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "Angular",
@@ -2363,7 +3533,17 @@
         "Git",
         "CI/CD"
       ],
-      "descriptionHash": "133fe537c5b22b6438751131239b9585eecbc945031e521c200837be466df9ae"
+      "skillEvidence": {
+        "TypeScript": "required",
+        "Angular": "required",
+        "C#": "required",
+        "PostgreSQL": "required",
+        "Git": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "133fe537c5b22b6438751131239b9585eecbc945031e521c200837be466df9ae",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/xponentiate/jobs/technical-recruiter",
@@ -2374,8 +3554,12 @@
       "url": "https://himalayas.app/companies/xponentiate/jobs/technical-recruiter?utm_source=api",
       "publishedAt": "2026-12-13T04:24:50.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "119365ea32365e22eb091c62f0655f02fbee8ce3ae4b9ed81b1a5c0e46bdafd1"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "119365ea32365e22eb091c62f0655f02fbee8ce3ae4b9ed81b1a5c0e46bdafd1",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/juakali/jobs/senior-devop-s-engineer",
@@ -2386,6 +3570,7 @@
       "url": "https://himalayas.app/companies/juakali/jobs/senior-devop-s-engineer?utm_source=api",
       "publishedAt": "2026-12-12T20:31:22.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -2400,7 +3585,23 @@
         "Linux",
         "CI/CD"
       ],
-      "descriptionHash": "8d6628b488726f19eda6d6b4880fb06ccb24c0e8bfc7355c0fd9a8e4d51068bd"
+      "skillEvidence": {
+        "TypeScript": "required",
+        "React": "mentioned",
+        "Java": "required",
+        "SQL": "mentioned",
+        "PostgreSQL": "required",
+        "Redis": "required",
+        "Docker": "required",
+        "Kubernetes": "required",
+        "GCP": "required",
+        "Spring": "required",
+        "Linux": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "8d6628b488726f19eda6d6b4880fb06ccb24c0e8bfc7355c0fd9a8e4d51068bd",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/ge-vernova/jobs/software-architect",
@@ -2411,12 +3612,20 @@
       "url": "https://himalayas.app/companies/ge-vernova/jobs/software-architect?utm_source=api",
       "publishedAt": "2026-12-12T15:50:29.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
         "CI/CD"
       ],
-      "descriptionHash": "518732b966e6d13ac3d06dfb700d4ae4e82b1a300512f3fb798ac0f7e02f4fa7"
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "518732b966e6d13ac3d06dfb700d4ae4e82b1a300512f3fb798ac0f7e02f4fa7",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/browserstack/jobs/lead-engineer-customer-engineering-automation-testing-selenium-pre-sale",
@@ -2427,6 +3636,7 @@
       "url": "https://himalayas.app/companies/browserstack/jobs/lead-engineer-customer-engineering-automation-testing-selenium-pre-sale?utm_source=api",
       "publishedAt": "2026-12-12T12:43:13.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Python",
@@ -2437,7 +3647,19 @@
         "CI/CD",
         "Selenium"
       ],
-      "descriptionHash": "06b462debe8925691b22c3b1e2978e41a095f07b2ba51f0d94138fee6d202e00"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "C#": "mentioned",
+        "Azure": "mentioned",
+        "Git": "mentioned",
+        "CI/CD": "mentioned",
+        "Selenium": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "06b462debe8925691b22c3b1e2978e41a095f07b2ba51f0d94138fee6d202e00",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iv-senior-cisco-webex-contact-center-developer",
@@ -2448,10 +3670,16 @@
       "url": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iv-senior-cisco-webex-contact-center-developer?utm_source=api",
       "publishedAt": "2026-12-12T05:38:59.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "CI/CD"
       ],
-      "descriptionHash": "f89a7d14c1e6496b476ec699b7b54e47375efb2c71e7448556fa0f838841f32f"
+      "skillEvidence": {
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "f89a7d14c1e6496b476ec699b7b54e47375efb2c71e7448556fa0f838841f32f",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/mcfadyen-digital/jobs/senior-adobe-commerce-magento-ui-developer-full-stack-commerce-eds-remot",
@@ -2462,6 +3690,7 @@
       "url": "https://himalayas.app/companies/mcfadyen-digital/jobs/senior-adobe-commerce-magento-ui-developer-full-stack-commerce-eds-remot?utm_source=api",
       "publishedAt": "2026-12-12T04:15:20.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2475,7 +3704,22 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4"
+      "skillEvidence": {
+        "JavaScript": "preferred",
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Next.js": "preferred",
+        "Node.js": "preferred",
+        "Git": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "preferred",
+        "GraphQL": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "06c5ec3583249f56e27a849037eec3799cc587af8adcc7a2cdd2a686345e2bc4",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/xtglobal-infotech-limited/jobs/data-engineer",
@@ -2486,6 +3730,7 @@
       "url": "https://himalayas.app/companies/xtglobal-infotech-limited/jobs/data-engineer?utm_source=api",
       "publishedAt": "2026-12-11T18:15:52.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Python",
         "SQL",
@@ -2495,7 +3740,18 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "4847c70a206fdab653cb553e33b1dc58afbc8856e19ed31aef568b893d53e7cf"
+      "skillEvidence": {
+        "Python": "required",
+        "SQL": "mentioned",
+        "PostgreSQL": "mentioned",
+        "Azure": "preferred",
+        "Terraform": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "4847c70a206fdab653cb553e33b1dc58afbc8856e19ed31aef568b893d53e7cf",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iii-optimizely-cms-developer",
@@ -2506,6 +3762,7 @@
       "url": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iii-optimizely-cms-developer?utm_source=api",
       "publishedAt": "2026-12-11T15:13:27.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Node.js",
         "C#",
@@ -2513,7 +3770,16 @@
         "CSS",
         "CI/CD"
       ],
-      "descriptionHash": "768ca6f27b5d2c86a1d857e75608e7f96f93e5fe919b1504043076a8faa51dff"
+      "skillEvidence": {
+        "Node.js": "required",
+        "C#": "required",
+        "Azure": "required",
+        "CSS": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "768ca6f27b5d2c86a1d857e75608e7f96f93e5fe919b1504043076a8faa51dff",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iv-optimizely-cms-developer",
@@ -2524,6 +3790,7 @@
       "url": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-agile-dev-team-member-iv-optimizely-cms-developer?utm_source=api",
       "publishedAt": "2026-12-11T13:55:36.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "Node.js",
         "C#",
@@ -2531,7 +3798,16 @@
         "CSS",
         "CI/CD"
       ],
-      "descriptionHash": "3a1aad08bdd2f554b22248727390c6ab67f0fa312091ae8b3916fdaef4d8e4e5"
+      "skillEvidence": {
+        "Node.js": "required",
+        "C#": "required",
+        "Azure": "required",
+        "CSS": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "3a1aad08bdd2f554b22248727390c6ab67f0fa312091ae8b3916fdaef4d8e4e5",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/motu-novu-llc/jobs/front-end-developer-flex-time-global",
@@ -2542,6 +3818,7 @@
       "url": "https://himalayas.app/companies/motu-novu-llc/jobs/front-end-developer-flex-time-global?utm_source=api",
       "publishedAt": "2026-12-10T00:43:07.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2550,7 +3827,17 @@
         "CSS",
         "REST"
       ],
-      "descriptionHash": "ec062c169b8297b7a62f24193fa4173915626ea2964ac41917515aff83acfe47"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Git": "mentioned",
+        "CSS": "mentioned",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "ec062c169b8297b7a62f24193fa4173915626ea2964ac41917515aff83acfe47",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/marrina-decisions/jobs/remote-india-frontend-engineer-saas-maintenance",
@@ -2561,6 +3848,7 @@
       "url": "https://himalayas.app/companies/marrina-decisions/jobs/remote-india-frontend-engineer-saas-maintenance?utm_source=api",
       "publishedAt": "2026-12-09T22:15:03.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -2570,7 +3858,18 @@
         "CI/CD",
         "Playwright"
       ],
-      "descriptionHash": "51756cc5b054e4582cb113755b9ee022a7c82a9a3e761f55de53af1d34f2eb1d"
+      "skillEvidence": {
+        "TypeScript": "required",
+        "React": "required",
+        "Next.js": "required",
+        "CSS": "required",
+        "REST": "required",
+        "CI/CD": "required",
+        "Playwright": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "51756cc5b054e4582cb113755b9ee022a7c82a9a3e761f55de53af1d34f2eb1d",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/unison-group/jobs/software-engineer-lifeasia",
@@ -2581,8 +3880,12 @@
       "url": "https://himalayas.app/companies/unison-group/jobs/software-engineer-lifeasia?utm_source=api",
       "publishedAt": "2026-12-06T22:17:02.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "e628c53bd716bb10e55baf47969b9c31190423433034740352e7a9ebd5b727ce"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "e628c53bd716bb10e55baf47969b9c31190423433034740352e7a9ebd5b727ce",
+      "changes": []
     },
     {
       "id": "remotive:2091045",
@@ -2593,10 +3896,16 @@
       "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
       "publishedAt": "2026-12-06T19:40:52.000Z",
       "type": "full_time",
+      "remote": null,
       "skills": [
         "Azure"
       ],
-      "descriptionHash": "472fc1327977e9b59a2db90c1a8c6a32d22e0208fbd06b06744a3f2d99afbf6d"
+      "skillEvidence": {
+        "Azure": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "descriptionHash": "472fc1327977e9b59a2db90c1a8c6a32d22e0208fbd06b06744a3f2d99afbf6d",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/mirantis/jobs/senior-software-engineer",
@@ -2607,6 +3916,7 @@
       "url": "https://himalayas.app/companies/mirantis/jobs/senior-software-engineer?utm_source=api",
       "publishedAt": "2026-12-06T06:27:09.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "TypeScript",
         "React",
@@ -2620,7 +3930,22 @@
         "Figma",
         "Playwright"
       ],
-      "descriptionHash": "1e59d0819ccad707b2488268a92ec38f210867aad1cbb7a668da10eeb2945e92"
+      "skillEvidence": {
+        "TypeScript": "preferred",
+        "React": "preferred",
+        "Next.js": "mentioned",
+        "Node.js": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "CSS": "preferred",
+        "REST": "mentioned",
+        "Figma": "mentioned",
+        "Playwright": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "1e59d0819ccad707b2488268a92ec38f210867aad1cbb7a668da10eeb2945e92",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/xperteez-technology/jobs/sr-full-stack-software-engineer-remote-contract-4000701241",
@@ -2631,6 +3956,7 @@
       "url": "https://himalayas.app/companies/xperteez-technology/jobs/sr-full-stack-software-engineer-remote-contract-4000701241?utm_source=api",
       "publishedAt": "2026-12-04T19:10:02.000Z",
       "type": "Contractor",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2641,7 +3967,19 @@
         "Go",
         "Rust"
       ],
-      "descriptionHash": "d5c577533a192b589470096f01a2f2d36fe0a49734c9cb1a5afc58c733fb4223"
+      "skillEvidence": {
+        "JavaScript": "required",
+        "TypeScript": "required",
+        "React": "required",
+        "Node.js": "required",
+        "Python": "required",
+        "Java": "required",
+        "Go": "required",
+        "Rust": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "d5c577533a192b589470096f01a2f2d36fe0a49734c9cb1a5afc58c733fb4223",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/nagarro/jobs/associate-principal-engineer-ai-architect",
@@ -2652,6 +3990,7 @@
       "url": "https://himalayas.app/companies/nagarro/jobs/associate-principal-engineer-ai-architect?utm_source=api",
       "publishedAt": "2026-12-04T06:49:55.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "React",
         "Node.js",
@@ -2662,7 +4001,19 @@
         "FastAPI",
         "CI/CD"
       ],
-      "descriptionHash": "53440ff46628c00a946bd7bcd6b22f818e0ae4838e997bbfa879ce5ca9a12e19"
+      "skillEvidence": {
+        "React": "mentioned",
+        "Node.js": "required",
+        "Python": "required",
+        "AWS": "required",
+        "Azure": "required",
+        "GCP": "required",
+        "FastAPI": "required",
+        "CI/CD": "required"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "53440ff46628c00a946bd7bcd6b22f818e0ae4838e997bbfa879ce5ca9a12e19",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/pairsoft/jobs/senior-software-engineer-net-full-stack-developer",
@@ -2673,6 +4024,7 @@
       "url": "https://himalayas.app/companies/pairsoft/jobs/senior-software-engineer-net-full-stack-developer?utm_source=api",
       "publishedAt": "2026-12-03T21:50:23.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "Angular",
@@ -2688,7 +4040,24 @@
         "Selenium",
         "Playwright"
       ],
-      "descriptionHash": "663d94e78f3614a4ad08cecc0d031dba01b3f6a40edc36bfcef98ff358b11595"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Angular": "mentioned",
+        "C#": "mentioned",
+        "SQL": "mentioned",
+        "Docker": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "Git": "mentioned",
+        "HTML": "mentioned",
+        "CSS": "mentioned",
+        "CI/CD": "mentioned",
+        "Selenium": "preferred",
+        "Playwright": "preferred"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "663d94e78f3614a4ad08cecc0d031dba01b3f6a40edc36bfcef98ff358b11595",
+      "changes": []
     },
     {
       "id": "himalayas:https://himalayas.app/companies/miratech/jobs/full-stack-engineer-react-and-python",
@@ -2699,6 +4068,7 @@
       "url": "https://himalayas.app/companies/miratech/jobs/full-stack-engineer-react-and-python?utm_source=api",
       "publishedAt": "2026-12-01T20:13:07.000Z",
       "type": "Full Time",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2711,7 +4081,21 @@
         "REST",
         "CI/CD"
       ],
-      "descriptionHash": "b0c57ea54929ffa76405415a6453225aef29b6c3000853df56f147c0ea160b98"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Node.js": "preferred",
+        "Python": "mentioned",
+        "Java": "preferred",
+        "C#": "preferred",
+        "AWS": "preferred",
+        "REST": "mentioned",
+        "CI/CD": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:31.852Z",
+      "descriptionHash": "b0c57ea54929ffa76405415a6453225aef29b6c3000853df56f147c0ea160b98",
+      "changes": []
     },
     {
       "id": "remotive:2091165",
@@ -2722,6 +4106,7 @@
       "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
       "publishedAt": "2026-11-29T13:26:57.000Z",
       "type": "contract",
+      "remote": null,
       "skills": [
         "JavaScript",
         "TypeScript",
@@ -2731,7 +4116,18 @@
         "AWS",
         "REST"
       ],
-      "descriptionHash": "68c738a500c65aef6b5c222eda6d3d2b2ea0835bb2ac60e0508fee18bc654abb"
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Docker": "required",
+        "AWS": "preferred",
+        "REST": "mentioned"
+      },
+      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "descriptionHash": "68c738a500c65aef6b5c222eda6d3d2b2ea0835bb2ac60e0508fee18bc654abb",
+      "changes": []
     },
     {
       "id": "remotive:2091179",
@@ -2742,8 +4138,12 @@
       "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
       "publishedAt": "2026-11-24T05:01:32.000Z",
       "type": "contract",
+      "remote": null,
       "skills": [],
-      "descriptionHash": "1d8615e81f0587bbab3974f77df56121e8f753b26a8b743d39d39c401b049a1f"
+      "skillEvidence": {},
+      "lastCheckedAt": "2026-12-20T08:04:33.167Z",
+      "descriptionHash": "1d8615e81f0587bbab3974f77df56121e8f753b26a8b743d39d39c401b049a1f",
+      "changes": []
     }
   ]
 }

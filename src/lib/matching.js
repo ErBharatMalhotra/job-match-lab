@@ -32,6 +32,37 @@ export function extractSkills(text = '') {
   }));
 }
 
+// Conservative, explainable cues. Unclear or conflicting contexts stay mentions.
+export function classifySkillEvidence(description = '', title = '') {
+  const evidence = new Map(extractSkills(title + ' ' + description).map(skill => [skill, new Set()]));
+  let section = null;
+  for (const line of String(description).split(/\n+/)) {
+    const heading = line.trim().replace(/[:\s]+$/, '').toLowerCase();
+    if (/^(requirements|required skills|minimum qualifications|what you need)$/.test(heading)) {
+      section = 'required'; continue;
+    }
+    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills)$/.test(heading)) {
+      section = 'preferred'; continue;
+    }
+    if (/^(responsibilities|what you will do|about us|benefits|what we offer|about the role)$/.test(heading)) {
+      section = null; continue;
+    }
+    for (const clause of line.split(/;|(?<=[.!?])\s+(?=[A-Z])/)) {
+      const skills = extractSkills(clause);
+      if (!skills.length) continue;
+      const optional = /\b(not (?:strictly )?required|no .{0,35} required)\b/i.test(clause);
+      const preferred = /\b(preferred|nice to have|bonus|a plus|desirable)\b/i.test(clause);
+      const required = !optional && /\b(required|must have|must know|must be proficient|mandatory)\b/i.test(clause);
+      const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
+      if (!labels.length && section) labels.push(section);
+      for (const skill of skills) for (const label of labels) evidence.get(skill)?.add(label);
+    }
+  }
+  return Object.fromEntries([...evidence].map(([skill, labels]) => [
+    skill, labels.size === 1 ? [...labels][0] : 'mentioned'
+  ]));
+}
+
 export function skillCoverage(job, skills) {
   const known = new Set(skills);
   const mentions = job.skills || [];
@@ -130,7 +161,8 @@ export function makeJob({ source, sourceId, title, company, location, descriptio
     source, title: normalizeText(title), company: normalizeText(company),
     location: normalizeText(location || 'Unspecified'), description: cleanDescription,
     url: cleanUrl, publishedAt: publishedAt || null, type: type || 'Not specified', remote: remote ?? null,
-    skills: extractSkills(title + ' ' + cleanDescription)
+    skills: extractSkills(title + ' ' + cleanDescription),
+    skillEvidence: classifySkillEvidence(cleanDescription, title)
   };
 }
 

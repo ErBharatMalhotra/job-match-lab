@@ -70,9 +70,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with repeatable location cases
 **Artifacts** src/lib/matching.js, tests/matching.test.js, evidence/benchmarks/location-review-cases.json, evidence/benchmarks/location-review.json, scripts/review-locations.mjs
 
+## 005-skill-requirement-signals · Build / Test / Refine / Ship
+
+**Task** Add conservative requirement cues to the job explorer and publish the reviewed project.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Web documentation research, Unit testing, Browser smoke testing, GitHub CLI
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added heuristic required, preferred and optional skill cues with ambiguous contexts left as mentions. Synced 157 listings without storing full descriptions. Verified 35 unit tests, a production build and browser smoke flows. Created the public repository and verified the initial CI run succeeded. Cue accuracy has not been independently measured.
+**Evidence type** Manual milestone summary
+**Artifacts** src/lib/matching.js, src/App.jsx, scripts/sync.mjs, tests/matching.test.js, src/data/jobs.json
+
 ## Recent commits
 
 ~~~text
+f577956 docs: refresh evidence index after public history review
 7d1affb fix: direct readers to original role descriptions
 b8f37ca fix: publish listing metadata without full third-party descriptions
 5b0c189 fix: recognize country-only location labels from reviewed postings
