@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,10 +99,12 @@ const retained = previous.jobs.filter(j => failed.has(j.source) || failed.has(j.
 if (!status.some(s => s.state === 'ok')) throw new Error('All sources failed; keeping existing index');
 const previousById = new Map(previous.jobs.map(job => [job.id, job]));
 const jobs = deduplicate([...results, ...retained]).map(job => {
+  if (job.description) job.descriptionHash = createHash('sha256').update(job.description).digest('hex');
   const old = previousById.get(job.id);
   const change = comparePosting(old, job, job.lastCheckedAt);
   const history = old?.changes || [];
-  return { ...job, changes: change ? [change, ...history].slice(0, 5) : history };
+  const { description, ...metadata } = job;
+  return { ...metadata, changes: change ? [change, ...history].slice(0, 5) : history };
 }).sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
 await mkdir(dirname(output), { recursive: true });
 await writeFile(output, JSON.stringify({ generatedAt: new Date().toISOString(), sourceStatus: status, jobs }, null, 2) + '\n');
