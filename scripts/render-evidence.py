@@ -51,6 +51,8 @@ for record in sessions:
         story.append(body(label, value if value is not None else "Unavailable"))
     story.append(body("Telemetry source", record.get("telemetrySource") or "Unavailable"))
     story.append(body("Telemetry scope", record.get("telemetryScope") or "Unspecified"))
+    story.append(body("Effort decision", record.get("effortDecision") or "Not recorded"))
+    story.append(body("Capability fit", record.get("capabilityFit") or "Not recorded"))
     story.append(body("Capabilities", ", ".join(record.get("capabilities", []))))
     story.append(body("Outcome", record.get("responseSummary") or "Unavailable"))
     story.append(body("Artifacts", ", ".join(record.get("artifacts", []))))

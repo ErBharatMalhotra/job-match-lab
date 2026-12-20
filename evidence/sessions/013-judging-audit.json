@@ -1,0 +1,39 @@
+{
+  "id": "013-judging-audit",
+  "stage": "Understand / Plan / Test / Review / Document",
+  "task": "Audit the project against the five judging criteria and compare related products.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual audit summary",
+  "startedAt": "2026-12-20T09:33:10.075Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 598462,
+    "cached_input_tokens": 582786,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4559,
+    "reasoning_output_tokens": 1534,
+    "total_tokens": 603021
+  },
+  "prompt": null,
+  "telemetryScope": "Partial snapshot during the active turn. End time and final usage are pending.",
+  "responseSummary": "Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.",
+  "capabilities": [
+    "Workspace inspection",
+    "Web research",
+    "Shell commands",
+    "Automated testing",
+    "Live URL verification"
+  ],
+  "artifacts": [
+    "docs/JUDGING.md",
+    "evidence/EVIDENCE_PACK.md",
+    "https://www.tealhq.com/tools/resume-builder",
+    "https://huntr.co/product/resume-tailor",
+    "https://epomio.com/tools/career-roadmap/"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "effortDecision": "Medium effort observed in the session. No explicit setting change was recorded.",
+  "capabilityFit": "Repository inspection and tests verified engineering claims. Web research checked competing products and informed the originality assessment."
+}

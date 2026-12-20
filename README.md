@@ -114,7 +114,7 @@ installed Chromium. Screenshots are saved under the ignored
 ## Challenge evidence
 
 Read [AGENTS.md](AGENTS.md), [the product specification](docs/PRODUCT.md) and
-[the evidence guide](docs/EVIDENCE.md). Add reviewed records in
+[the evidence guide](docs/EVIDENCE.md) and [the judging audit](docs/JUDGING.md). Add reviewed records in
 `evidence/sessions/`, then run
 
 ~~~powershell

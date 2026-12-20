@@ -23,3 +23,11 @@ The signature feature is a transparent what-if skill simulator over indexed jobs
 - Commit coherent changes with descriptive messages. Preserve working history.
 - Run npm run evidence after reviewing records. Prepare the final submission pack near the deadline.
 - Follow the workshop's official lifecycle guidance when available.
+
+## Judging evidence
+
+Use docs/JUDGING.md to review the five judging criteria. For each substantial
+task, record the capabilities used and why they helped. When model or effort
+settings can be selected, record the intended setting and rationale before work,
+then record the observed setting and outcome. Disclose inherited or unavailable
+settings. Reserve deeper review for consequential or uncertain changes.

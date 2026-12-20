@@ -29,6 +29,8 @@ for (const s of sessions) {
     '**Reasoning effort** ' + (s.reasoningEffort || 'Unavailable'),
     '**Requested model** ' + (s.requestedModel || 'Unspecified'),
     '**Configured effort** ' + (s.configuredEffort || 'Unspecified'),
+    '**Effort decision** ' + (s.effortDecision || 'Not recorded'),
+    '**Capability fit** ' + (s.capabilityFit || 'Not recorded'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
     '**Telemetry source** ' + (s.telemetrySource || 'Unavailable'),
     '**Telemetry scope** ' + (s.telemetryScope || 'Unspecified'),

@@ -1,0 +1,25 @@
+# Challenge judging audit
+
+This is a self-assessment against the supplied form. It is not a judge score.
+
+| Criterion | Evidence | Gap and next check |
+| --- | --- | --- |
+| Lifecycle coverage and depth (30) | [Evidence index](../evidence/EVIDENCE_PACK.md), [product plan](PRODUCT.md), [PR #1](https://github.com/ErBharatMalhotra/job-match-lab/pull/1) | All eight labels have records. Link each stage to decisions, outcomes and artifacts. Early planning evidence is retrospective. |
+| Codex capability use and fit (25) | [AGENTS.md](../AGENTS.md), [skill](../.agents/skills/job-feed-audit/SKILL.md), [CI](../.github/workflows/ci.yml), [sync](../.github/workflows/sync.yml) | Shell, browser checks, skill creation, GitHub workflow and scheduled checks are recorded. GitHub `@codex review` was requested; no bot review was received on PR #1. Demonstrate skill invocation when it actually occurs. |
+| Model and reasoning-effort discipline (20) | Local session telemetry records model, effort, timing and usage in the evidence index. | Recorded turns predominantly use medium effort. The logs do not establish deliberate model comparisons or effort selection. Before future tasks, record the intended setting, why it fits, actual observed setting, and outcome. Use deeper effort for difficult correctness reviews when available. |
+| Working result and engineering craft (15) | 49 unit tests, production build, browser UX and automated accessibility checks, [CI](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml), [live app](https://job-match-lab.pages.dev/) | Small development samples and automated accessibility checks have limits. Verify a clean first-time flow and manual keyboard/screen-reader use. |
+| Problem worth solving and originality (10) | Explainable skill cues, location uncertainty, freshness and a learning-hour budget over indexed postings. [Skill review](../evidence/benchmarks/skill-review.json) | Strong overlap with existing products. Test whether the budget comparison helps a job seeker make a better decision. Do not claim a unique market or validated hiring outcomes. |
+
+## Market comparison, 20 December 2026
+
+- [Teal](https://www.tealhq.com/tools/resume-builder) offers free resume creation, job tracking and basic matching, with limits on some advanced features.
+- [Huntr](https://huntr.co/product/resume-tailor) offers resume tailoring and match scoring with a free allowance.
+- [Epomio](https://epomio.com/tools/career-roadmap/) advertises a free roadmap using live job skill frequencies and learning resources. This is close to our skill-planning concept.
+- These are provider descriptions. We have not independently tested feature parity or confirmed the absence of budget optimization elsewhere.
+
+## Validation priorities
+
+1. Run the same profiles and job samples through the simulator with different learning budgets. Check that the chosen plan and newly covered postings can be explained.
+2. Label a fresh, held-out sample of requirement and location cues before tuning. Report errors and uncertainty alongside the development sample.
+3. If participants volunteer, observe whether they can select a learning plan and identify its supporting postings. Record consent and anonymized findings. Until then, report no user-study results.
+4. Before submission, verify the live flow, evidence PDF, links and current telemetry. Do not manufacture activity or usage to fill the month.

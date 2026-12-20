@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:17:11.999Z",
+  "generatedAt": "2026-12-20T09:35:02.313Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -421,19 +421,19 @@
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with local Codex telemetry snapshot",
       "startedAt": "2026-12-20T09:12:23.107Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T09:18:48.013Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 2013938,
-        "cached_input_tokens": 1987439,
+        "input_tokens": 2463019,
+        "cached_input_tokens": 2433324,
         "cache_write_input_tokens": 0,
-        "output_tokens": 7445,
-        "reasoning_output_tokens": 2347,
-        "total_tokens": 2021383
+        "output_tokens": 8062,
+        "reasoning_output_tokens": 2460,
+        "total_tokens": 2471081
       },
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial snapshot taken during the active turn. End time and final usage are pending.",
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole completed Codex turn including tool interactions.",
       "prompt": null,
       "responseSummary": "Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.",
       "capabilities": [
@@ -454,6 +454,46 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/pull/1"
       ],
       "file": "sessions/012-feed-audit-and-pr.json"
+    },
+    {
+      "id": "013-judging-audit",
+      "stage": "Understand / Plan / Test / Review / Document",
+      "task": "Audit the project against the five judging criteria and compare related products.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual audit summary",
+      "startedAt": "2026-12-20T09:33:10.075Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 598462,
+        "cached_input_tokens": 582786,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4559,
+        "reasoning_output_tokens": 1534,
+        "total_tokens": 603021
+      },
+      "prompt": null,
+      "telemetryScope": "Partial snapshot during the active turn. End time and final usage are pending.",
+      "responseSummary": "Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.",
+      "capabilities": [
+        "Workspace inspection",
+        "Web research",
+        "Shell commands",
+        "Automated testing",
+        "Live URL verification"
+      ],
+      "artifacts": [
+        "docs/JUDGING.md",
+        "evidence/EVIDENCE_PACK.md",
+        "https://www.tealhq.com/tools/resume-builder",
+        "https://huntr.co/product/resume-tailor",
+        "https://epomio.com/tools/career-roadmap/"
+      ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+      "effortDecision": "Medium effort observed in the session. No explicit setting change was recorded.",
+      "capabilityFit": "Repository inspection and tests verified engineering claims. Web research checked competing products and informed the originality assessment.",
+      "file": "sessions/013-judging-audit.json"
     }
   ]
 }
