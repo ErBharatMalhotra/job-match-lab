@@ -429,13 +429,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
 **Capabilities** Job feed audit skill, Shell and Git replay, Web documentation research, Live HTTP checks, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Field sample improved from 40/50 to 50/50 after tuning on the same sample, with one exclusion. Selected skill cues improved from 21/23 to 22/23 on a reused external sample. Location exclusions take precedence. The snapshot has 157 India-supported text labels, 646 restricted and 256 unknown among recent records. Cross-source grouping preserves original links and IDs. The existing snapshot had zero groups after earlier deduplication. A 24-link sample returned 20 reachable and four inconclusive. Browser grouping, UX, accessibility, synthetic personas, build and dependency audit passed. Weekly link sampling is configured. CI exposed an outdated synthetic expectation for an explicit country exclusion. The benchmark was corrected and rerun successfully.
+**Response / outcome** Field sample improved from 40/50 to 50/50 after tuning on the same sample, with one exclusion. Selected skill cues improved from 21/23 to 22/23 on a reused external sample. Location exclusions take precedence. The snapshot has 157 India-supported text labels, 646 restricted and 256 unknown among recent records. Cross-source grouping preserves original links and IDs. The existing snapshot had zero groups after earlier deduplication. A 24-link sample returned 20 reachable and four inconclusive. Browser grouping, UX, accessibility, synthetic personas, build and dependency audit passed. Weekly link sampling is configured. CI exposed an outdated synthetic expectation for an explicit country exclusion. The benchmark was corrected and rerun successfully. PR #7 passed both CI checks and merged. The live site served the new build. Production UX, grouped listing and saved-alternate flows passed, along with all nine automated accessibility states.
 **Evidence type** Developer-reviewed regression, bounded live link sample and automated browser checks
-**Artifacts** docs/QUALITY-AUDIT.md, evidence/benchmarks/quality-summary.json, evidence/benchmarks/field-baseline.json, evidence/benchmarks/field-regression.json, evidence/benchmarks/quality-skill-regression.json, evidence/benchmarks/link-health.json, .github/workflows/link-health.yml
+**Artifacts** docs/QUALITY-AUDIT.md, evidence/benchmarks/quality-summary.json, evidence/benchmarks/field-baseline.json, evidence/benchmarks/field-regression.json, evidence/benchmarks/quality-skill-regression.json, evidence/benchmarks/link-health.json, .github/workflows/link-health.yml, https://github.com/ErBharatMalhotra/job-match-lab/pull/7, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50622134713, https://job-match-lab.pages.dev/
 
 ## Recent commits
 
 ~~~text
+03378e7 Merge pull request #7 from ErBharatMalhotra/codex/job-quality-audit
+e60aa70 Align synthetic location benchmark with explicit exclusions
 9e94e4f Audit job quality and preserve cross-source listing evidence
 b2bf2e7 Merge pull request #6 from ErBharatMalhotra/codex/feed-production-verification
 5495ef2 Record production verification for expanded feeds
@@ -446,6 +448,4 @@ b61f3e4 Merge pull request #5 from ErBharatMalhotra/codex/all-field-feeds
 8e280b7 Merge pull request #4 from ErBharatMalhotra/codex/external-validation
 b656141 test: automate persona walkthroughs and record validation evidence
 d534b0c fix: handle encoded job headings and explicit remote country labels
-3f56e17 test: record frozen external-source baseline and label corrections
-1b366fd test: freeze separate Greenhouse validation sample and labels
 ~~~
