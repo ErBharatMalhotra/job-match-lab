@@ -73,9 +73,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
-c465dae docs: plan monthly milestones and protect public evidence
-551e32d docs: record Codex evidence and capture workflow
-890326a feat: optimize skill plans against a learning-hour budget
-b25b165 feat: save tailored resume versions and verify browser flows
-c2fb6e7 feat: build remote job workspace and skill simulator baseline
+7d1affb fix: direct readers to original role descriptions
+b8f37ca fix: publish listing metadata without full third-party descriptions
+5b0c189 fix: recognize country-only location labels from reviewed postings
+f49dd29 docs: plan monthly milestones and protect public evidence
+e1a6130 docs: record Codex evidence and capture workflow
+57e60f7 feat: optimize skill plans against a learning-hour budget
+2a1fffb feat: save tailored resume versions and verify browser flows
+a13ae3c feat: build remote job workspace and skill simulator baseline
 ~~~
