@@ -3,6 +3,8 @@
 A standalone, free-to-use remote job workspace with an explainable skill
 simulator, local resume editor and application tracker.
 
+[Open Job Match Lab](https://job-match-lab.pages.dev/) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
+
 ## Run locally
 
 Requirements are Node.js 24 and npm.
