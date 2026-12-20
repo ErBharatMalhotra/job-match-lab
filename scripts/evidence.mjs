@@ -1,4 +1,5 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 
 const folder = new URL('../evidence/sessions/', import.meta.url);
 const files = (await readdir(folder)).filter(name => name.endsWith('.json')).sort();
@@ -17,6 +18,8 @@ for (const s of sessions) {
     '**Recorded end** ' + (s.endedAt || 'Unavailable'),
     '**Model** ' + (s.model || 'Unavailable'),
     '**Reasoning effort** ' + (s.reasoningEffort || 'Unavailable'),
+    '**Requested model** ' + (s.requestedModel || 'Unspecified'),
+    '**Configured effort** ' + (s.configuredEffort || 'Unspecified'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
     '**Capabilities** ' + (s.capabilities || []).join(', '),
     '**Prompt** ' + (s.prompt || 'Unavailable'),
@@ -25,6 +28,12 @@ for (const s of sessions) {
     '**Artifacts** ' + (s.artifacts || []).join(', '), '');
 }
 if (!sessions.length) lines.push('No reviewed sessions recorded yet.');
+try {
+  const commits = execFileSync('git', ['log', '-12', '--format=%h %s'], { encoding: 'utf8' }).trim();
+  if (commits) lines.push('## Recent commits', '', '~~~text', commits, '~~~', '');
+} catch {
+  lines.push('Git history unavailable during generation.', '');
+}
 await writeFile(new URL('../evidence/manifest.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');
 await writeFile(new URL('../evidence/EVIDENCE_PACK.md', import.meta.url), lines.join('\n'));
 console.log('Generated evidence pack from', sessions.length, 'reviewed records.');

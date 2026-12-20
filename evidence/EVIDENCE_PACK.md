@@ -10,9 +10,53 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Recorded end** Unavailable
 **Model** Unavailable
 **Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
 **Token usage** Unavailable
 **Capabilities** Workspace inspection, File editing, Shell commands, Web documentation research, Browser smoke testing
 **Prompt** Omitted from public evidence.
 **Response / outcome** Inspected the empty workspace, initialized Git and React/Vite, implemented job feeds, browser-local profile and resume tools, skill simulation, tracking, tests and scheduled synchronization. Ran a browser smoke test and production build.
 **Evidence type** Manual session summary from the current conversation
-**Artifacts** AGENTS.md, docs/PRODUCT.md, src/lib/, src/App.jsx, scripts/sync.mjs, tests/matching.test.js, .github/workflows/
+**Artifacts** Commit f812194, AGENTS.md, docs/PRODUCT.md, src/lib/, src/App.jsx, scripts/sync.mjs, tests/matching.test.js, .github/workflows/
+
+## 002-resume-and-capture · Build / Test / Review / Automate
+
+**Task** Preserve Git history and evidence while improving resume tailoring.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Automated testing, Browser smoke testing
+**Prompt** Omitted from public evidence.
+**Response / outcome** Added local per-job resume versions and reviewable wording suggestions, company-board remote filtering, a private CLI evidence capture script, and tests. Verified 24 unit tests, production build, PowerShell syntax and the browser smoke flow including PDF import and version saving.
+**Evidence type** Manual session summary from the current conversation
+**Artifacts** src/lib/resume.js, scripts/run-codex.ps1, scripts/import-evidence.mjs, tests/resume.test.js, scripts/smoke.mjs
+
+## 003-optimizer-validation · Build / Test / Review
+
+**Task** Improve the skill-gap simulator with a learning-hour budget and validate the result.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Unit testing, Synthetic benchmarking, Browser smoke testing
+**Prompt** Omitted from public evidence.
+**Response / outcome** Added a bounded skill-plan optimizer with editable learning costs. Production build passed, 27 unit tests passed, 21 synthetic benchmark checks passed, and browser smoke flows passed. Synthetic checks do not establish real-world accuracy.
+**Evidence type** Manual milestone summary from the same conversation
+**Artifacts** scripts/benchmark.mjs, evidence/benchmarks/synthetic.json, scripts/smoke.mjs
+
+## Recent commits
+
+~~~text
+cecde6b feat: optimize skill plans against a learning-hour budget
+941c08e feat: save tailored resume versions and verify browser flows
+f812194 feat: build remote job workspace and skill simulator baseline
+~~~

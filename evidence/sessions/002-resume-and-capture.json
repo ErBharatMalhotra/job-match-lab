@@ -1,0 +1,27 @@
+{
+  "id": "002-resume-and-capture",
+  "stage": "Build / Test / Review / Automate",
+  "task": "Preserve Git history and evidence while improving resume tailoring.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual session summary from the current conversation",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "prompt": null,
+  "responseSummary": "Added local per-job resume versions and reviewable wording suggestions, company-board remote filtering, a private CLI evidence capture script, and tests. Verified 24 unit tests, production build, PowerShell syntax and the browser smoke flow including PDF import and version saving.",
+  "capabilities": [
+    "File editing",
+    "Shell commands",
+    "Automated testing",
+    "Browser smoke testing"
+  ],
+  "artifacts": [
+    "src/lib/resume.js",
+    "scripts/run-codex.ps1",
+    "scripts/import-evidence.mjs",
+    "tests/resume.test.js",
+    "scripts/smoke.mjs"
+  ]
+}
