@@ -1,0 +1,181 @@
+{
+  "checkedAt": "2026-12-20T11:50:18.043Z",
+  "snapshotAt": "2026-12-20T11:23:59.524Z",
+  "method": "Deterministic per-source sample, bounded HEAD requests with limited redirects. HTTP reachability does not establish vacancy.",
+  "perSource": 2,
+  "counts": {
+    "reachable": 20,
+    "missing": 0,
+    "inconclusive": 4
+  },
+  "results": [
+    {
+      "source": "Himalayas",
+      "postingHash": "003c9aeb218abe9f5ad998ce30a37f5d9536245bdd7f80f8ff04adf2827dd1e4",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Himalayas",
+      "postingHash": "003d745e97ca86ec51b9d7b948ab90a0a045144827a394074e6c10ce13e91abe",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Arbeitnow",
+      "postingHash": "044e86e951e42b4e745d45848d957fe7926db40849557fb82037655b3a7be8ec",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Arbeitnow",
+      "postingHash": "0820d59fc5f3c6e65f725d7243baa7d1f1c024480808928546ed50d5e26d5845",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Jobicy",
+      "postingHash": "051aed0f2db35ad8f0182feadd3c2b4c801741b935b719448939f5e73adc103b",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Jobicy",
+      "postingHash": "065d028bd76b871187632348e37aa44ce54dc037c83b1961bbe94fe790243ed2",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoteCategory",
+      "postingHash": "00cd0f559a36e08d4e63cd7bf629b9287bec3ca0568c7749a5b152b5cf407e86",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoteCategory",
+      "postingHash": "014de96347d1a8f5896d156ccdc2cf0ee3a9e27cf80f9b3b72baff3d14a0559d",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "We Work Remotely",
+      "postingHash": "024dc952d204f0738d8eb55f3b71292c234649bacdbe9fd29bba2e8391f28e1f",
+      "status": 403,
+      "result": "inconclusive",
+      "redirects": 0
+    },
+    {
+      "source": "We Work Remotely",
+      "postingHash": "025e17c8d8b4582af177cb43ffc325dcc66acfffb0f34ae1bcfa0c0e74e614f8",
+      "status": 403,
+      "result": "inconclusive",
+      "redirects": 0
+    },
+    {
+      "source": "Remote OK",
+      "postingHash": "070725316923cd270a9123d02d9612b013b388ae37ae39f3b2f9946c1c58bfd9",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Remote OK",
+      "postingHash": "0a54b08c1aaec76f83804668d369f6394f1e36cf88426f9c0d5c502426ae5318",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Arbeitnow UK",
+      "postingHash": "84b1e07440effebbe518b274ac8fce17b5377fcd0d34858c657a4c212b039158",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Arbeitnow UK",
+      "postingHash": "a1d74b49879eb6410c5c0fbf7747c3d5d9209d23cbe847f6efee02d3347c49bc",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Remote First Jobs",
+      "postingHash": "0088d1119797ae0419fa6373b44374ad3c682f438ac5e11ed6961c9eb731ac8d",
+      "status": 403,
+      "result": "inconclusive",
+      "redirects": 0
+    },
+    {
+      "source": "Remote First Jobs",
+      "postingHash": "0153081a0e4fc68c8bfeb43aea80b5619b320992041159877ffa3c59a183cda7",
+      "status": 403,
+      "result": "inconclusive",
+      "redirects": 0
+    },
+    {
+      "source": "Remotive",
+      "postingHash": "00276df9562abc6ce99211d95cf76f27524c031daaa5654d68ce8d3081653084",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Remotive",
+      "postingHash": "05a659453f5ae1edf463c87f0533467c943324b96449d9c38d3df3dc792b1a5f",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoShift",
+      "postingHash": "007f32908b6809a3a93a9f991ee7d1429e25a58399df2ad85d2de0ebfea25b60",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoShift",
+      "postingHash": "03c51e400cc3fbac772ee92e915d738c76fa4c94dbd5d7b93c768e98c68941ea",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "postingHash": "0026591f58658319e44e1239d9163877b5e9ea67b33ee7226065c39eb5b75f6c",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "postingHash": "0473130161170d58235010722e62295c5fcc025ac68c9e4f7d4e75bbf475835c",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Dev Global Jobs",
+      "postingHash": "b0efe48220a0e674b7bd5596ebfb7848229bb8aa617c77b5118497313be93844",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    },
+    {
+      "source": "Dev Global Jobs",
+      "postingHash": "b64107268117a9d4d21617f71f5f049fa89bbe4583d327007910fb84c58d5120",
+      "status": 200,
+      "result": "reachable",
+      "redirects": 0
+    }
+  ]
+}

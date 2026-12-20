@@ -1,0 +1,25 @@
+name: Sample job link health
+on:
+  schedule:
+    - cron: '43 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Check a bounded sample of public listing links
+        run: npm run audit:links -- --fail-on-missing
+      - name: Save sampled results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-link-health
+          path: evidence/benchmarks/link-health.json
+          if-no-files-found: warn
+          retention-days: 14

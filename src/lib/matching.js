@@ -53,7 +53,7 @@ export function classifySkillEvidence(description = '', title = '') {
     if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring)$/.test(heading)) {
       section = 'required'; continue;
     }
-    if (/^(preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|nice to have|bonus skills|bonus points|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
+    if (/^(preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
@@ -89,7 +89,7 @@ export function classifySkillEvidence(description = '', title = '') {
         if (!extractSkills(withoutExamples).includes(skill)) continue;
         const skillNames = skills.flatMap(s => aliases[s] || [s.toLowerCase()]).map(escapeRegex).join('|');
         const alternatives = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'i').test(clause);
-        if (alternatives && !optional && section !== 'preferred') continue;
+        if (alternatives && !optional) continue;
         if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
         if (!labels.length && section && !exampleOrProviderList) labels.push(section);
         for (const label of labels) evidence.get(skill)?.add(label);
@@ -126,9 +126,17 @@ export function locationStatus(location, country) {
   const text = String(location || '').trim().toLowerCase();
   const target = String(country || '').trim().toLowerCase();
   if (!text || !target) return 'unknown';
-  if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
   const canonical = value => Object.entries(countryAliases)
     .find(([, aliases]) => aliases.includes(value))?.[0] || value;
+  const exclusion = text.match(/\b(?:except|excluding|excluding residents of|not (?:available|eligible|open|hiring) (?:in|to|from)|not in)\b(.*)/);
+  if (exclusion) {
+    const aliases = countryAliases[canonical(target)] || [target];
+    const escaped = aliases.filter(alias => alias.length > 2 || alias === 'us' || alias === 'uk' || alias === 'gb')
+      .map(escapeRegex).join('|');
+    if (escaped && new RegExp('(^|[^a-z])(?:' + escaped + ')(?=$|[^a-z])', 'i').test(exclusion[1])) return 'restricted';
+    return 'unknown';
+  }
+  if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
   const parts = text.split(/[,;|]/).map(part => part.trim().replace(/\s+only$/, '')
     .replace(/^remote\s*[-–—]\s*/, '').replace(/\s*[-–—]\s*remote$/, '').replace(/^the netherlands$/, 'netherlands'));
   if (parts.includes(canonical(target)) || parts.some(part =>

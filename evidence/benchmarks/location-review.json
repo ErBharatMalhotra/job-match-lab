@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:26:49.024Z",
+  "generatedAt": "2026-12-20T11:54:41.066Z",
   "scope": "Hand-reviewed location labels from the stored job feed snapshot. Labels describe location text only, not work authorization.",
   "limitations": "Small, non-random sample. Repeated postings test different countries. No independent human review.",
   "passed": 12,

@@ -94,7 +94,7 @@ describe('location evidence', () => {
     ['UK Only', 'United Kingdom', 'supported'],
     ['United States', 'US', 'supported'],
     ['USA, Canada, USA timezones', 'India', 'unknown'],
-    ['Worldwide except India', 'India', 'unknown'],
+    ['Worldwide except India', 'India', 'restricted'],
     ['Remote', 'India', 'unknown'],
     ['Europe', 'India', 'unknown'],
     ['', 'India', 'unknown']

@@ -10,6 +10,7 @@ const hash = createHash('sha256').update(bytes).digest('hex');
 if (hash !== frozen.snapshotSha256) throw new Error('Snapshot hash mismatch');
 const current = process.argv.includes('--current');
 const matcherCommit = current ? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() : frozen.baselineCommit;
+const workingTreeModified = current && Boolean(execFileSync('git', ['status', '--porcelain', '--', 'src/lib/matching.js'], { encoding: 'utf8' }).trim());
 const source = current ? await readFile('src/lib/matching.js') :
   execFileSync('git', ['show', matcherCommit + ':src/lib/matching.js']);
 const matcher = current ? await import('../src/lib/matching.js') :
@@ -35,7 +36,7 @@ const results = frozen.cases.map(item => {
   return { id: item.id, expectedLocation: item.expectedLocation, actualLocation, skills };
 });
 const report = {
-  schemaVersion: 1, evaluatedAt: new Date().toISOString(), matcherCommit,
+  schemaVersion: 1, evaluatedAt: new Date().toISOString(), matcherCommit, workingTreeModified,
   mode: current ? 'Post-tuning regression replay of normalized snapshot' : 'Frozen baseline',
   matcherSha256: createHash('sha256').update(source).digest('hex'), snapshotSha256: hash,
   scope: frozen.scope, labeler: frozen.labeler,

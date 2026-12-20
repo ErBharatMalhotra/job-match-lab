@@ -78,12 +78,12 @@
   },
   "fields": {
     "Technology": {
-      "total": 238,
-      "recent": 157
+      "total": 249,
+      "recent": 167
     },
     "Design & Creative": {
-      "total": 50,
-      "recent": 50
+      "total": 45,
+      "recent": 45
     },
     "Marketing & Content": {
       "total": 70,
@@ -94,20 +94,20 @@
       "recent": 165
     },
     "Customer Support": {
-      "total": 62,
-      "recent": 61
+      "total": 60,
+      "recent": 59
     },
     "Finance & Accounting": {
-      "total": 65,
-      "recent": 61
+      "total": 62,
+      "recent": 59
     },
     "People & HR": {
       "total": 33,
       "recent": 32
     },
     "Operations & Administration": {
-      "total": 34,
-      "recent": 33
+      "total": 33,
+      "recent": 32
     },
     "Product & Project": {
       "total": 49,
@@ -126,16 +126,16 @@
       "recent": 34
     },
     "Engineering & Manufacturing": {
-      "total": 89,
-      "recent": 66
+      "total": 88,
+      "recent": 65
     },
     "Logistics & Supply Chain": {
       "total": 10,
       "recent": 10
     },
     "Science & Research": {
-      "total": 18,
-      "recent": 15
+      "total": 19,
+      "recent": 16
     },
     "Languages & Translation": {
       "total": 4,

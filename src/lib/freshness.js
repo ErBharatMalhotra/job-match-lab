@@ -1,5 +1,5 @@
 import { comparePosting } from './changes.js';
-import { deduplicate } from './matching.js';
+import { uniquePostingIds } from './listings.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 export const RECENT_WINDOW_MS = 2 * DAY;
@@ -64,6 +64,6 @@ export function mergeFeedSnapshots(previous, incoming, statuses, now = new Date(
       firstSeenAt: job.firstSeenAt || seenAt,
       feedState: failed ? 'source_unavailable' : 'not_in_latest_feed' });
   }
-  return { generatedAt: now, sourceStatus, jobs: deduplicate([...fresh, ...retained])
+  return { generatedAt: now, sourceStatus, jobs: uniquePostingIds([...fresh, ...retained])
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '')) };
 }

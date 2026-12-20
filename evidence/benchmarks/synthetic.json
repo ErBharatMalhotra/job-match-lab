@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T08:40:11.940Z",
+  "generatedAt": "2026-12-20T11:58:53.643Z",
   "dataset": "manually authored synthetic regression cases",
   "limitations": "Small synthetic suite; does not measure real-world eligibility or hiring accuracy.",
   "passed": 23,
@@ -78,8 +78,8 @@
     {
       "group": "location",
       "input": "Worldwide except India / India",
-      "expected": "unknown",
-      "actual": "unknown",
+      "expected": "restricted",
+      "actual": "restricted",
       "passed": true
     },
     {
