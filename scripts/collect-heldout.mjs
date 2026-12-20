@@ -1,4 +1,4 @@
-import { readFile, writeFile, access } from 'node:fs/promises';
+import { readFile, writeFile, access, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { normalizeText } from '../src/lib/matching.js';
 
@@ -53,5 +53,6 @@ const snapshot = {
   selection: 'First five unique unseen postings per fixed query, up to two pages per query; existing index and prior review IDs excluded.',
   queries, requests, jobs
 };
-await writeFile(output, JSON.stringify(snapshot, null, 2) + '\n');
+await mkdir(new URL('../.evidence-private/', import.meta.url), { recursive: true });
+await writeFile(output, JSON.stringify(snapshot, null, 2) + '\n', { flag: 'wx' });
 console.log('Private held-out snapshot:', jobs.length, 'postings from', requests, 'requests.');

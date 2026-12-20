@@ -6,6 +6,20 @@ import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it('recognizes qualification headings and keeps preferred examples scoped', () => {
+    expect(classifySkillEvidence('Must have\nPython experience\nStrong plus\nDocker experience'))
+      .toEqual({ Python: 'required', Docker: 'preferred' });
+    expect(classifySkillEvidence('Requirements\nExperience with infrastructure tooling (e.g. Terraform)'))
+      .toEqual({ Terraform: 'mentioned' });
+  });
+  it('handles alternatives, explicit optional lists and grouped advantages', () => {
+    expect(classifySkillEvidence('Requirements\nPython or Java experience'))
+      .toEqual({ Java: 'mentioned', Python: 'mentioned' });
+    expect(classifySkillEvidence('We use Redis and JavaScript, but expertise in these is not required.'))
+      .toEqual({ JavaScript: 'optional', Redis: 'optional' });
+    expect(classifySkillEvidence('Requirements\nFamiliarity with Docker and Kubernetes is an advantage.'))
+      .toEqual({ Docker: 'preferred', Kubernetes: 'preferred' });
+  });
   it('separates explicit cues and leaves conflicts as mentions', () => {
     expect(classifySkillEvidence('Python is required.\nSQL is preferred.\nDocker is not required.'))
       .toEqual({ Python: 'required', SQL: 'preferred', Docker: 'optional' });
@@ -47,6 +61,11 @@ describe('skill extraction', () => {
 });
 
 describe('location evidence', () => {
+  it('recognizes explicit country lists while preserving uncertainty for regions', () => {
+    expect(locationStatus('Poland, Estonia', 'India')).toBe('restricted');
+    expect(locationStatus('Canada, United States', 'US')).toBe('supported');
+    expect(locationStatus('Poland, Europe', 'India')).toBe('unknown');
+  });
   it.each([
     ['Worldwide', 'India', 'supported'],
     ['Anywhere', 'India', 'supported'],

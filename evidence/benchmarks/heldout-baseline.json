@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-20T10:32:24.365Z",
+  "codeCommit": "f37b28a2b05dacb0859b08dabebdb4ff417d5a59",
+  "matcherSha256": "589aac4a189c2329e220f8f1532e5e95ce74bfedb09aa9407344b2e81dbc2558",
+  "baselineCommit": "f37b28a2b05dacb0859b08dabebdb4ff417d5a59",
+  "snapshotSha256": "c8e12412c3c0c1679a6a67e51d8f78e2745d520b45f4a72bdca6c221a4c2a82d",
+  "scope": "Selected skill cues only, not exhaustive extraction recall. Location labels concern explicit source country eligibility. Duplicate text excluded from skill scoring.",
+  "labeler": "Codex assistant, manually from descriptions before running classifier; no independent human adjudication",
+  "location": {
+    "correct": 17,
+    "total": 25
+  },
+  "selectedSkillCues": {
+    "correct": 35,
+    "total": 58,
+    "confusion": {
+      "required": {
+        "mentioned": 14,
+        "required": 17,
+        "preferred": 3
+      },
+      "preferred": {
+        "preferred": 3,
+        "required": 1,
+        "mentioned": 2
+      },
+      "optional": {
+        "mentioned": 3
+      },
+      "mentioned": {
+        "mentioned": 15
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/newfire-global-partners/jobs/senior-aqa-engineer",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "Playwright",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "actual": "preferred"
+        },
+        {
+          "skill": "Figma",
+          "expected": "preferred",
+          "actual": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/10pearls/jobs/senior-software-developer",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "C#",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "expected": "required",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/netvendor/jobs/engineering-lead",
+      "country": "United Kingdom",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "Redis",
+          "expected": "optional",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "JavaScript",
+          "expected": "optional",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/wiredpeople-inc/jobs/software-engineer-ii",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "REST",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Git",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "React",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/commit/jobs/senior-full-stack-engineer-initiative-lead-6757455894",
+      "country": "United States",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "Java",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "React",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "Docker",
+          "expected": "preferred",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/xanadu/jobs/metrology-engineer-remote-usa",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": []
+    },
+    {
+      "id": "https://himalayas.app/companies/angel-studios/jobs/senior-software-engineer",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "React",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Node.js",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/mks2-technologies/jobs/ai-ml-data-scientist",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "required",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/r1-rcm/jobs/knowledge-engineer-r37",
+      "country": "United Kingdom",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "SQL",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "REST",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/r1-rcm/jobs/clinical-informaticist-37",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "SQL",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "REST",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/stefanini/jobs/desarrollador-fullstack-8415647107",
+      "country": "United States",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "JavaScript",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "SQL",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Git",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/description-ciklum/jobs/full-stack-engineer-2282207418",
+      "country": "United Kingdom",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "TypeScript",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "React",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "SQL",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/commit/jobs/senior-full-stack-engineer-initiative-lead",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "duplicateOf": 4,
+      "skills": []
+    },
+    {
+      "id": "https://himalayas.app/companies/twilio/jobs/software-engineer-l2-supernetwork-7135221325",
+      "country": "United States",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "Java",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/twilio/jobs/software-engineer-supernetwork",
+      "country": "United Kingdom",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "duplicateOf": 13,
+      "skills": []
+    },
+    {
+      "id": "https://himalayas.app/companies/betterhelp/jobs/senior-cloud-security-engineer",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "AWS",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/starlims-corporation/jobs/agentic-devops-lead",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "C#",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/usa-the-nature-conservancy/jobs/sr-application-development-and-support-engineer",
+      "country": "United Kingdom",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "CI/CD",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/cargill/jobs/senior-full-stack-software-engineer-ai-enablement-remoto-sao-paulo-sao-pau",
+      "country": "Brazil",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "PostgreSQL",
+          "expected": "required",
+          "actual": "preferred"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "preferred",
+          "actual": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/fcamara/jobs/pessoa-devops-especialista-em-kubernetes",
+      "country": "United States",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "Docker",
+          "expected": "preferred",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/gitlab-com/jobs/staff-backend-engineer-python-ai-platform-evaluations",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "optional",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "restricted",
+      "skills": [
+        {
+          "skill": "C#",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/bigcommerce-inc/jobs/lead-software-engineer-billing-platform-team",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Docker",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/quartile/jobs/senior-backend-engineer-9901716366",
+      "country": "Brazil",
+      "expectedLocation": "supported",
+      "locationActual": "supported",
+      "skills": [
+        {
+          "skill": "Node.js",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "TypeScript",
+          "expected": "required",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "required",
+          "actual": "preferred"
+        },
+        {
+          "skill": "MongoDB",
+          "expected": "required",
+          "actual": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "https://himalayas.app/companies/learntastic/jobs/laravel-developer",
+      "country": "India",
+      "expectedLocation": "restricted",
+      "locationActual": "unknown",
+      "skills": [
+        {
+          "skill": "HTML",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "CSS",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "JavaScript",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "Git",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    }
+  ],
+  "adjudicatedSkillCues": {
+    "correct": 37,
+    "total": 58,
+    "errata": "heldout-errata.json"
+  }
+}
