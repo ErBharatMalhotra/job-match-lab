@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -433,9 +433,32 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Developer-reviewed regression, bounded live link sample and automated browser checks
 **Artifacts** docs/QUALITY-AUDIT.md, evidence/benchmarks/quality-summary.json, evidence/benchmarks/field-baseline.json, evidence/benchmarks/field-regression.json, evidence/benchmarks/quality-skill-regression.json, evidence/benchmarks/link-health.json, .github/workflows/link-health.yml, https://github.com/ErBharatMalhotra/job-match-lab/pull/7, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50622134713, https://job-match-lab.pages.dev/
 
+## 021-decision-dashboard · Understand / Plan / Build / Test / Review / Document / Ship / Automate
+
+**Task** Build and verify the Apply now or learn first dashboard and its transparent learning-budget planner.
+
+**Recorded start** 2026-12-20T12:17:11.904Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.
+**Capability fit** Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.
+**Token usage** {"input_tokens":9181362,"cached_input_tokens":9101137,"cache_write_input_tokens":0,"output_tokens":30591,"reasoning_output_tokens":9151,"total_tokens":9211953}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Capabilities** Shell and Git, Browser automation, Accessibility checks, Independent synthetic benchmark, CI workflow
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured.
+**Evidence type** Developer-reviewed implementation, synthetic benchmark and browser verification
+**Artifacts** docs/DECISION-PLANNER.md, src/lib/decision.js, tests/decision.test.js, scripts/decision-ui-check.mjs, evidence/benchmarks/decision-plans.json
+
 ## Recent commits
 
 ~~~text
+77a2db9 Merge pull request #8 from ErBharatMalhotra/codex/quality-production-evidence
+e0dc523 Record live quality audit verification
 03378e7 Merge pull request #7 from ErBharatMalhotra/codex/job-quality-audit
 e60aa70 Align synthetic location benchmark with explicit exclusions
 9e94e4f Audit job quality and preserve cross-source listing evidence
@@ -446,6 +469,4 @@ b61f3e4 Merge pull request #5 from ErBharatMalhotra/codex/all-field-feeds
 5199640 docs: record production walkthrough and validation deployment
 1f649c2 data: refresh remote job index
 8e280b7 Merge pull request #4 from ErBharatMalhotra/codex/external-validation
-b656141 test: automate persona walkthroughs and record validation evidence
-d534b0c fix: handle encoded job headings and explicit remote country labels
 ~~~

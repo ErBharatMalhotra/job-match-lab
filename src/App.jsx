@@ -7,6 +7,7 @@ import { suggestWording } from './lib/resume.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { groupListings } from './lib/listings.js';
+import { buildDecision, decisionSettings } from './lib/decision.js';
 import './styles.css';
 
 const initialProfile = {
@@ -16,10 +17,15 @@ const initialProfile = {
 };
 const pages = [
   ['discover', 'Job explorer', Compass],
+  ['decision', 'Apply or learn', Target],
   ['simulator', 'Skill simulator', FlaskConical],
   ['applications', 'Applications', BriefcaseBusiness],
   ['resume', 'Resume studio', FileText]
 ];
+function pageFromHash() {
+  const id = window.location.hash.slice(1);
+  return pages.some(([key]) => key === id) ? id : 'discover';
+}
 const countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
 const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
 const freshnessNames = {
@@ -118,7 +124,7 @@ function Hero({ onExplore }) {
       <div className="eyebrow light"><span className="spark-dot"/> CAREER WORKSPACE</div>
       <h1>Your next role, mapped.</h1>
       <p>Discover remote jobs and explore how your skills change the opportunities you can pursue.</p>
-      <button className="hero-button" onClick={onExplore}>Explore skill simulator <ArrowRight size={16}/></button>
+      <button className="hero-button" onClick={onExplore}>Compare apply and learn <ArrowRight size={16}/></button>
     </div>
     <OrbitGraphic/>
   </section>;
@@ -233,7 +239,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const active = filtered.find(j => j.id === selected) || filtered[0];
   const sources = [...new Set(jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]))].sort();
   return <>
-    <Hero onExplore={() => setPage('simulator')}/>
+    <Hero onExplore={() => setPage('decision')}/>
     <div className="stats">
       <div className="stat"><span className="stat-icon violet"><BriefcaseBusiness size={19}/></span><div><strong>{recentCount}</strong><span>Recently observed</span></div></div>
       <div className="stat"><span className="stat-icon teal"><Globe2 size={19}/></span><div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length}</strong><span>Location supported</span></div></div>
@@ -257,6 +263,102 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     </div>
   </>;
 }
+function DecisionJobs({ title, description, jobs, skills, basis, saved, onSave, onResume, empty }) {
+  const [limit, setLimit] = useState(5);
+  return <section className="panel content-panel decision-list">
+    <h2>{title} <span className="decision-count">{jobs.length}</span></h2>
+    <p className="muted">{description}</p>
+    {!jobs.length && <p className="empty">{empty}</p>}
+    {jobs.slice(0, limit).map(job => {
+      const savedId = savedListingId(job, saved);
+      const required = simulationSkills(job, basis);
+      const missing = required.filter(skill => !skills.includes(skill));
+      return <article className="decision-job" key={job.id}>
+        <div className="mini-job"><CompanyMark name={job.company}/><div className="grow">
+          <b>{job.title}</b><span>{job.company} · {job.location}</span>
+        </div></div>
+        <p className="fine">{basis === 'required' ? 'Detected required cues' : 'Detected mentions'} · {required.join(', ')}</p>
+        {!!missing.length && <p className="fine">Missing from profile · {missing.join(', ')}</p>}
+        <p className="fine">{job.source} · Observed {observedDate(job)}</p>
+        <div className="decision-actions">
+          <a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">Source <ArrowUpRight size={14}/></a>
+          <button className="button secondary" onClick={() => onResume(savedId || job.id)}>Tailor resume</button>
+          <button className="button secondary" disabled={!!savedId} onClick={() => onSave(job)}>{savedId ? 'Saved' : 'Save'}</button>
+        </div>
+      </article>;
+    })}
+    {jobs.length > limit && <button className="button secondary more" onClick={() => setLimit(n => n + 5)}>Show more</button>}
+  </section>;
+}
+
+function Decision({ profile, jobs, saved, now, settings, setSettings, loading, loadError, onSave, onResume, onEdit, onExplore }) {
+  const { field, query, budget, costs, basis } = settings;
+  const update = (key, value) => setSettings(old => ({ ...old, [key]: typeof value === 'function' ? value(old[key]) : value }));
+  const setField = value => update('field', value);
+  const setQuery = value => update('query', value.slice(0, 120));
+  const setBudget = value => update('budget', value);
+  const setCosts = value => update('costs', value);
+  const [notice, setNotice] = useState('');
+  const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, now }),
+    [jobs, profile, field, query, budget, costs, basis, now]);
+  const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
+  const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };
+  if (!jobs.length && (loading || loadError)) return <div className="subpage">
+    <h1>Apply now or learn first</h1><p role="status">{loading ? 'Loading job index…' : 'Job index unavailable. Retry using the message above.'}</p>
+  </div>;
+  return <div className="subpage decision-page">
+    <div className="page-intro"><div className="eyebrow">CAREER DECISIONS</div><h1>Apply now or learn first</h1>
+      <p>Compare your current skills with recent remote listings and plan your learning time.</p></div>
+    <section className="panel content-panel decision-controls" aria-label="Decision settings">
+      <div className="section-heading"><h2>Your scope</h2><div className="decision-actions">
+        <button className="button secondary" onClick={() => { setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>
+        <button className="button secondary" onClick={onEdit}>Edit profile</button>
+      </div></div>
+      {profile.isSample && <p className="notice">You are viewing a sample profile. Edit and confirm your own skills for useful results.</p>}
+      <div className="decision-filters">
+        <label className="field-label">Job field<select value={field} onChange={e => setField(e.target.value)}>
+          <option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select></label>
+        <label className="field-label">Role title<input value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. Data Analyst"/></label>
+        <label className="field-label">Learning hours<input type="number" min="0" max="1000" value={budget} onChange={e => setBudget(e.target.value === '' ? '' : Math.max(0, Math.min(1000, Number(e.target.value))))} onBlur={() => setBudget(budget === '' ? 0 : budget)}/></label>
+        <label className="field-label">Coverage basis<select value={basis} onChange={e => update('basis', e.target.value)}>
+          <option value="required">Explicit required cues</option><option value="mentions">All detected mentions</option></select></label>
+      </div>
+      <p className="fine">Country: {profile.country} · {profile.skills.length} confirmed skills · Only recently observed listings are compared.</p>
+      {field === 'all' && !query && <p className="fine">Choose a field or role title for a focused plan. All fields can mix unrelated careers.</p>}
+      {basis === 'mentions' && <p className="notice">Mentions can be optional. Review each original listing before making a decision.</p>}
+    </section>
+    <div className="decision-stats" aria-live="polite">
+      <div className="decision-stat"><strong>{result.apply.length}</strong><span>{basis === 'required' ? 'Apply now · cues covered' : 'Review now · mentions covered'}</span></div>
+      <div className="decision-stat"><strong>+{result.newly.length}</strong><span>With selected skills</span></div>
+      <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
+    </div>
+    <section className="panel content-panel">
+      <h2>Learning plan</h2>
+      <p className="muted">The planner checks combinations of up to eight frequent missing skills. Adjust the estimated hours to match your situation.</p>
+      {!!result.candidates.length && <div className="cost-grid">{result.candidates.map(candidate =>
+        <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"
+          value={costs[candidate.skill] ?? 20} onChange={e => setCosts(old => ({ ...old, [candidate.skill]: e.target.value === '' ? '' : Math.max(1, Math.min(1000, Number(e.target.value))) }))}
+          onBlur={() => setCosts(old => ({ ...old, [candidate.skill]: old[candidate.skill] === '' ? 20 : old[candidate.skill] }))}/></span></label>)}</div>}
+      {result.selected.length ? <div className="plan-explanation"><h3>Recommended combination</h3>
+        <ul>{result.contributions.map(c => <li key={c.skill}><b>{c.skill}</b> · {c.postingsLost} additional postings depend on it in this plan</li>)}</ul>
+        <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
+        : <p className="fine">{result.candidates.length ? 'No combination adds coverage within this budget.' : 'No missing required cues found in this scope.'}</p>}
+    </section>
+    <div className="notice"><p>Of {result.counts.recent} recent listings in scope, {result.counts.restricted} have restricted location text, {result.counts.unknown} have unclear location text and {result.counts.noCues} location-supported listings lack {basis === 'required' ? 'detected required cues' : 'detected skill mentions'}. {result.counts.comparable} can be compared.</p>
+      {basis === 'required' && result.counts.noCues > 0 && <button className="text-button" onClick={() => update('basis', 'mentions')}>Compare all detected mentions</button>}
+      <p>Verify experience, credentials, work authorization and the original listing before applying.</p></div>
+    <p role="status" className="fine">{notice}</p>
+    <div className="decision-columns" key={scopeKey}>
+      <DecisionJobs title={basis === 'required' ? 'Apply now' : 'Review now'} description={basis === 'required' ? 'Your confirmed skills cover all detected required cues.' : 'Your profile covers the detected mentions. Some may be optional.'} jobs={result.apply} skills={profile.skills} basis={basis} saved={saved} onSave={save} onResume={onResume}
+        empty={basis === 'required' ? 'No listings with all detected required cues covered in this scope.' : 'No listings with all detected mentions covered in this scope.'}/>
+      <DecisionJobs title="Learn first" description="These postings gain coverage if you learn the selected skills." jobs={result.newly} skills={profile.skills} basis={basis} saved={saved} onSave={save} onResume={onResume}
+        empty="No additional postings are covered by the current plan."/>
+    </div>
+    <button className="button secondary more" onClick={onExplore}>Browse all listings <ArrowRight size={15}/></button>
+    <p className="fine">Coverage uses detected cues, which may be incomplete. This comparison does not predict hiring outcomes.</p>
+  </div>;
+}
+
 function Simulator({ profile, jobs, now }) {
   const [added, setAdded] = useState([]);
   const [mode, setMode] = useState('required');
@@ -455,8 +557,14 @@ export default function App() {
     }).finally(() => { clearTimeout(timeout); if (active) setLoading(false); });
     return () => { active = false; clearTimeout(timeout); controller.abort(); };
   }, [reload]);
-  const [page, setPage] = useState('discover');
+  const [page, setPage] = useState(pageFromHash);
+  useEffect(() => {
+    const onHashChange = () => { setPage(pageFromHash()); setMenu(false); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
   const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
+  const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
   const [versions, setVersions] = useState(() => readLocal('jml-versions', {}));
   const [selected, setSelected] = useState(null);
@@ -468,9 +576,10 @@ export default function App() {
   const [storageWarning, setStorageWarning] = useState(false);
   const [removed, setRemoved] = useState(null);
   useEffect(() => {
-    const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions)];
+    const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
+      writeLocal('jml-decision', decisionPlan)];
     setStorageWarning(results.some(ok => !ok));
-  }, [profile, saved, versions]);
+  }, [profile, saved, versions, decisionPlan]);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -496,7 +605,11 @@ export default function App() {
     return [...byId.values()];
   }, [index.jobs, saved]);
   const toggleSave = job => changeSaved(old => { const next = { ...old }; if (next[job.id]) delete next[job.id]; else next[job.id] = { status: 'Saved', job }; return next; });
-  const navigate = p => { setPage(p); setMenu(false); window.scrollTo(0, 0); };
+  const navigate = p => {
+    setPage(p); setMenu(false);
+    if (window.location.hash !== '#' + p) window.location.hash = p;
+    window.scrollTo(0, 0);
+  };
   const startResume = id => { setResumeJob(id); navigate('resume'); };
   const title = pages.find(p => p[0] === page)?.[1];
   const syncDate = new Date(index.generatedAt);
@@ -505,7 +618,9 @@ export default function App() {
   const indexStale = Number.isFinite(syncDate.getTime()) && now - syncDate.getTime() > RECENT_WINDOW_MS;
   const syncLabel = 'Index checked ' + syncDateLabel + (sourceFailed ? ' · Feed issue' : indexStale ? ' · Refresh overdue' : '');
   return <div className="app-shell">
-    <a className="skip-link" href="#main-content">Skip to main content</a>
+    <a className="skip-link" href="#main-content" onClick={e => {
+      e.preventDefault(); document.getElementById('main-content')?.focus();
+    }}>Skip to main content</a>
     <aside ref={sidebarRef} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar ' + (menu ? 'open' : '')}>
       <div className="brand"><span className="brand-mark"><Layers3 size={23}/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
       <div className="nav-label">WORKSPACE</div>
@@ -524,6 +639,9 @@ export default function App() {
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
       {page === 'discover' && <Discover profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} loading={loading} now={now}/>}
+      {page === 'decision' && <Decision profile={profile} jobs={displayJobs} saved={saved} now={now}
+        settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
+        onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}

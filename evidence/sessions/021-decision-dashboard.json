@@ -1,0 +1,39 @@
+{
+  "id": "021-decision-dashboard",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Build and verify the Apply now or learn first dashboard and its transparent learning-budget planner.",
+  "reviewedForPublic": true,
+  "evidenceType": "Developer-reviewed implementation, synthetic benchmark and browser verification",
+  "startedAt": "2026-12-20T12:17:11.904Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 9181362,
+    "cached_input_tokens": 9101137,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 30591,
+    "reasoning_output_tokens": 9151,
+    "total_tokens": 9211953
+  },
+  "prompt": null,
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "effortDecision": "Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.",
+  "capabilityFit": "Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.",
+  "responseSummary": "Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured.",
+  "capabilities": [
+    "Shell and Git",
+    "Browser automation",
+    "Accessibility checks",
+    "Independent synthetic benchmark",
+    "CI workflow"
+  ],
+  "artifacts": [
+    "docs/DECISION-PLANNER.md",
+    "src/lib/decision.js",
+    "tests/decision.test.js",
+    "scripts/decision-ui-check.mjs",
+    "evidence/benchmarks/decision-plans.json"
+  ]
+}

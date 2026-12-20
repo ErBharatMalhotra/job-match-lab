@@ -99,3 +99,8 @@ The report uses assumed learning costs and does not establish real user outcomes
 
 See [the quality audit](QUALITY-AUDIT.md) for field and skill benchmarks,
 conservative cross-source grouping, location exclusions and sampled link checks.
+
+## Decision dashboard
+
+The [Apply now or learn first dashboard](DECISION-PLANNER.md) compares current
+coverage with a budgeted skill plan and links to the underlying listings.

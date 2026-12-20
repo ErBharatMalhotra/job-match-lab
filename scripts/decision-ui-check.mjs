@@ -1,0 +1,67 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { setReferenceTime } from './browser-test-clock.mjs';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const now = process.env.TEST_REFERENCE_TIME || new Date().toISOString();
+const make = (id, skills, location = 'India') => ({
+  id, title: 'Software Engineer ' + id, company: 'Example ' + id, source: 'Test',
+  url: 'https://example.com/jobs/' + id, field: 'Technology', location,
+  feedState: 'seen', lastSeenAt: now, skills,
+  skillEvidence: Object.fromEntries(skills.map(skill => [skill, 'required']))
+});
+const jobs = [make('a', ['React']), make('b', ['React', 'SQL']),
+  make('c', ['React', 'Python']), make('d', ['React', 'SQL', 'Python']),
+  make('e', ['React'], 'US'), make('f', ['React'], 'Remote')];
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await setReferenceTime(page);
+  await page.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Test profile', country: 'India', skills: ['React'], bullets: [], isSample: false
+  })));
+  await page.route('**/assets/jobs-*.json', route => route.fulfill({
+    json: { generatedAt: now, jobs, sourceStatus: [] }
+  }));
+  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Compare apply and learn' }).click();
+  await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  assert.equal(await page.locator('.decision-list').nth(0).locator('article').count(), 1);
+  await page.getByLabel('Learning hours', { exact: true }).fill('25');
+  await page.getByLabel('SQL learning hours').fill('10');
+  await page.getByLabel('Python learning hours').fill('15');
+  assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
+  await page.getByLabel('Coverage basis').selectOption('mentions');
+  await page.getByRole('heading', { name: /Review now/ }).waitFor();
+  await page.getByLabel('Coverage basis').selectOption('required');
+  assert.ok(page.url().endsWith('#decision'));
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await page.getByLabel('Learning hours', { exact: true }).inputValue(), '25');
+  assert.equal(await page.getByLabel('SQL learning hours').inputValue(), '10');
+  assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
+  await page.getByLabel('Learning hours', { exact: true }).fill('0');
+  assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 0);
+  await page.getByLabel('Role title').fill('nurse');
+  await page.getByText('No listings with all detected required cues covered in this scope.').waitFor();
+  await page.getByLabel('Role title').fill('');
+  await page.locator('.decision-list').first().getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('status').filter({ hasText: 'saved to Applications' }).waitFor();
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  assert.equal(await page.locator('.mini-job').count(), 1);
+  await page.goBack();
+  await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  await page.getByRole('button', { name: 'Reset plan' }).click();
+  assert.equal(await page.getByLabel('Learning hours', { exact: true }).inputValue(), '40');
+  await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
+  await page.locator('.decision-list').first().getByRole('button', { name: 'Tailor resume' }).click();
+  await page.getByRole('heading', { name: 'Resume studio' }).waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log('Decision dashboard budget, filters, uncertainty, save, resume and mobile flows passed.');
+} finally { await browser.close(); }

@@ -30,6 +30,12 @@ try {
   await page.locator('.profile-button').click();
   await scan(page, 'Profile dialog');
   await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
+  await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  await scan(page, 'Apply or learn');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await scan(page, 'Mobile apply or learn');
+  await page.setViewportSize({ width: 1440, height: 900 });
   for (const name of ['Resume studio', 'Applications', 'Skill simulator']) {
     await page.getByRole('button', { name, exact: true }).click();
     await scan(page, name);

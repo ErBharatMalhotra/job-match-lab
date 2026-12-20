@@ -36,6 +36,7 @@ try {
     [job.id]: { status: 'Applied', job }
   })), jobs[1]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
   await page.getByRole('button', { name: 'Unsave application' }).waitFor();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
   assert.equal(await page.locator('.mini-job').count(), 1);
