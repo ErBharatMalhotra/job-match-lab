@@ -1,0 +1,83 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const url = process.env.APP_URL || 'http://127.0.0.1:5173/';
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.locator('.job-row').first().waitFor();
+
+  await page.locator('.profile-button').click();
+  const dialog = page.getByRole('dialog', { name: 'Edit your profile' });
+  await dialog.waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'INPUT');
+  await dialog.getByRole('button', { name: 'Save profile' }).focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Close');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+
+  await page.getByRole('button', { name: 'Save application' }).click();
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByRole('button', { name: /^Remove application for / }).first().click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  assert.equal(await page.locator('.mini-job').count(), 1);
+  await page.getByRole('button', { name: /^Open resume studio for / }).first().click();
+  const target = page.getByLabel('Target job');
+  const original = await target.inputValue();
+  assert.ok(original);
+  await page.getByText('Review wording').first().click();
+  await page.getByLabel('Edit resume bullet').first().fill('Developed a React dashboard.');
+  await target.selectOption('');
+  await target.selectOption(original);
+  await page.getByText('Review wording').first().click();
+  assert.equal(await page.getByLabel('Edit resume bullet').first().inputValue(), 'Developed a React dashboard.');
+  await page.locator('input[type=file]').setInputFiles({ name: 'unsupported.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('test') });
+  await page.getByText('Choose a PDF, DOCX or TXT file.').waitFor();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.locator('.job-row').first().click();
+  await page.getByRole('button', { name: 'Back to results' }).waitFor();
+  assert.equal(await page.locator('.results').isVisible(), false);
+  await page.getByRole('button', { name: 'Back to results' }).click();
+  await page.locator('.job-row').first().waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Open menu' }).waitFor();
+
+  const offline = await browser.newPage();
+  const blockIndex = async route => {
+    const request = route.request();
+    if (request.resourceType() === 'fetch' && /jobs.*\.json/.test(request.url())) await route.abort();
+    else await route.continue();
+  };
+  await offline.route('**/*', blockIndex);
+  await offline.goto(url, { waitUntil: 'networkidle' });
+  await offline.getByRole('button', { name: 'Retry loading' }).waitFor();
+  await offline.unroute('**/*', blockIndex);
+  await offline.getByRole('button', { name: 'Retry loading' }).click();
+  await offline.locator('.job-row').first().waitFor();
+  await offline.route('**/*', blockIndex);
+  await offline.reload({ waitUntil: 'networkidle' });
+  await offline.getByRole('button', { name: 'Retry loading' }).waitFor();
+  assert.ok(await offline.locator('.job-row').count() > 0, 'Cached results remain available');
+
+  const noStorage = await browser.newPage();
+  await noStorage.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Storage unavailable', 'QuotaExceededError'); };
+  });
+  await noStorage.goto(url, { waitUntil: 'networkidle' });
+  await noStorage.getByText(/Browser storage is unavailable or full/).waitFor();
+  console.log('UX checks passed: dialog keyboard focus, undo, resume switching, import errors, mobile details, retry, cache and storage failures.');
+} finally {
+  await browser.close();
+}

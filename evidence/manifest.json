@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:21:00.190Z",
+  "generatedAt": "2026-12-20T08:31:22.303Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -199,6 +199,35 @@
         "src/lib/matching.js"
       ],
       "file": "sessions/007-skill-cue-review.json"
+    },
+    {
+      "id": "008-ux-accessibility-recovery",
+      "stage": "Build / Test / Refine / Automate",
+      "task": "Simplify the resume workflow and improve mobile, keyboard and failure handling.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual milestone summary with browser and axe checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "responseSummary": "Added mobile job details and back navigation, resume target draft preservation, application removal undo, storage warnings and index retry with cached results. Added dialog focus handling and improved contrast. Production-preview UX checks, seven axe states, browser smoke checks, 38 unit tests and the build passed. Automated scans do not establish full accessibility conformance.",
+      "capabilities": [
+        "File editing",
+        "Shell commands",
+        "Browser automation",
+        "Accessibility audit",
+        "Unit testing"
+      ],
+      "artifacts": [
+        "src/App.jsx",
+        "src/styles.css",
+        "scripts/ux-check.mjs",
+        "scripts/accessibility-check.mjs",
+        "evidence/benchmarks/accessibility.json",
+        ".github/workflows/ci.yml"
+      ],
+      "file": "sessions/008-ux-accessibility-recovery.json"
     }
   ]
 }

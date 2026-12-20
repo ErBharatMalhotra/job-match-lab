@@ -52,3 +52,15 @@ To rerun, supply a privately held JSON snapshot containing records with
 `--baseline <module-file>` compares an earlier implementation. The report
 contains labels and posting IDs only. Source text can change and is not
 included in the public repository.
+
+## Browser quality checks
+With the dev server running, run `npm run test:ux` and `npm run test:a11y`.
+Set `APP_URL` to check a preview or deployed site. Playwright needs Chromium
+or a supported local Chrome/Edge executable. Install Chromium with
+`npx playwright install chromium` if needed.
+
+The UX checks cover keyboard dialog handling, application undo, resume target
+switching, invalid imports, mobile details, network retry, cached results and
+blocked browser storage. Axe scans seven rendered states. Its report is
+`evidence/benchmarks/accessibility.json`. Automated checks cover only part of
+accessibility. Screen-reader and broader manual testing remain useful.

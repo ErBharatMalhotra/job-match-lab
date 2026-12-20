@@ -18,3 +18,17 @@ jobs:
       - run: npm run benchmark
       - run: npm run review:locations
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check production user flows and accessibility
+        env:
+          APP_URL: http://127.0.0.1:4173/
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/job-match-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$APP_URL" > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:ux
+          npm run test:a11y

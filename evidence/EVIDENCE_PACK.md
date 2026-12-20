@@ -121,9 +121,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual labels with repeatable private-snapshot evaluation
 **Artifacts** scripts/review-skills.mjs, evidence/benchmarks/skill-review-cases.json, evidence/benchmarks/skill-review.json, src/lib/matching.js
 
+## 008-ux-accessibility-recovery · Build / Test / Refine / Automate
+
+**Task** Simplify the resume workflow and improve mobile, keyboard and failure handling.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Browser automation, Accessibility audit, Unit testing
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added mobile job details and back navigation, resume target draft preservation, application removal undo, storage warnings and index retry with cached results. Added dialog focus handling and improved contrast. Production-preview UX checks, seven axe states, browser smoke checks, 38 unit tests and the build passed. Automated scans do not establish full accessibility conformance.
+**Evidence type** Manual milestone summary with browser and axe checks
+**Artifacts** src/App.jsx, src/styles.css, scripts/ux-check.mjs, scripts/accessibility-check.mjs, evidence/benchmarks/accessibility.json, .github/workflows/ci.yml
+
 ## Recent commits
 
 ~~~text
+ba0ff80 fix: scope skill requirement cues to individual skills
 022125a docs: record verified Cloudflare Git deployment
 09879fc docs: link Git-connected Cloudflare Pages deployment
 f737bb6 docs: pin Node and configure Cloudflare Pages Git deployment
@@ -135,5 +153,4 @@ b8f37ca fix: publish listing metadata without full third-party descriptions
 5b0c189 fix: recognize country-only location labels from reviewed postings
 f49dd29 docs: plan monthly milestones and protect public evidence
 e1a6130 docs: record Codex evidence and capture workflow
-57e60f7 feat: optimize skill plans against a learning-hour budget
 ~~~

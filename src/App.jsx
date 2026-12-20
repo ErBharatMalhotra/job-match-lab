@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import indexUrl from './data/jobs.json?url';
-import { SKILLS, candidateSkills, locationStatus, recommendSkills, safeUrl, simulate, skillCoverage } from './lib/matching.js';
+import { SKILLS, candidateSkills, extractSkills, locationStatus, recommendSkills, safeUrl, simulate, skillCoverage } from './lib/matching.js';
 import { suggestWording } from './lib/resume.js';
 import './styles.css';
 
@@ -18,14 +18,47 @@ const pages = [
 ];
 const countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
 const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
-const colors = ['#6558c7', '#177e89', '#bd654e', '#3f69ba', '#9270ac', '#347663'];
+const colors = ['#6558c7', '#176e78', '#a34e38', '#3f69ba', '#72518a', '#347663'];
 
 function readLocal(key, fallback) {
-  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  try {
+    const value = localStorage.getItem(key);
+    const parsed = value ? JSON.parse(value) : null;
+    return parsed && typeof parsed === typeof fallback && !Array.isArray(parsed) ? parsed : fallback;
+  }
   catch { return fallback; }
 }
 function writeLocal(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be disabled. */ }
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+function useDialogFocus(ref, onClose, active = true) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!active) return;
+    const previous = document.activeElement;
+    const dialog = ref.current;
+    if (!dialog) return;
+    const focusable = () => [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]')];
+    (dialog.querySelector('input') || focusable()[0])?.focus();
+    const handleKey = event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      if (!items.length) { event.preventDefault(); return; }
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      requestAnimationFrame(() => {
+        if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+        if (previous?.isConnected && getComputedStyle(previous).visibility !== 'hidden') previous.focus();
+        else document.querySelector('.mobile-menu')?.focus();
+      });
+    };
+  }, [ref, active]);
 }
 function initials(name) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
@@ -75,22 +108,24 @@ function Hero({ onExplore }) {
 }
 function ProfileModal({ profile, onClose, onSave }) {
   const [draft, setDraft] = useState(profile);
+  const dialogRef = useRef(null);
+  useDialogFocus(dialogRef, onClose);
   const toggle = skill => setDraft(d => ({ ...d, skills: d.skills.includes(skill) ? d.skills.filter(x => x !== skill) : [...d.skills, skill] }));
   return <div className="overlay" onMouseDown={onClose}>
-    <section className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
+    <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
       <div className="modal-head"><div><div className="eyebrow">LOCAL PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
       <p className="muted">Your profile stays in this browser. Confirm only skills you actually have.</p>
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
-      <div className="skill-picker">{SKILLS.map(skill => <button key={skill} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
+      <div className="skill-picker">{SKILLS.map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
       <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
     </section>
   </div>;
 }
 function JobRow({ job, profile, selected, onSelect, saved }) {
   const coverage = skillCoverage(job, profile.skills);
-  return <button className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
+  return <button aria-pressed={selected} className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
     <CompanyMark name={job.company}/>
     <span className="job-row-content">
       <span className="job-title">{job.title}</span>
@@ -100,11 +135,12 @@ function JobRow({ job, profile, selected, onSelect, saved }) {
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume }) {
+function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
-  return <aside className="detail panel">
+  return <aside ref={detailRef} tabIndex={-1} aria-label="Job details" className="detail panel">
+    <button className="text-button mobile-back" onClick={onBack}>← Back to results</button>
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill></div>
@@ -135,11 +171,23 @@ function Detail({ job, profile, saved, onSave, onResume }) {
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
-function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume }) {
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, loading }) {
   const [query, setQuery] = useState('');
   const [locationFilter, setLocationFilter] = useState('all');
   const [source, setSource] = useState('all');
   const [limit, setLimit] = useState(15);
+  const [mobileDetail, setMobileDetail] = useState(false);
+  const detailRef = useRef(null);
+  const resultsRef = useRef(null);
+  useEffect(() => { if (mobileDetail) detailRef.current?.focus(); }, [mobileDetail]);
+  const selectJob = id => {
+    setSelected(id);
+    if (window.matchMedia('(max-width: 640px)').matches) setMobileDetail(true);
+  };
+  const backToResults = () => {
+    setMobileDetail(false);
+    requestAnimationFrame(() => resultsRef.current?.querySelector('.job-row.selected')?.focus());
+  };
   const filtered = useMemo(() => jobs.filter(j => {
     const text = (j.title + ' ' + j.company + ' ' + j.skills.join(' ')).toLowerCase();
     return text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source);
@@ -158,18 +206,18 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       <div className="stat"><span className="stat-icon orange"><Bookmark size={19}/></span><div><strong>{Object.keys(saved).length}</strong><span>Saved applications</span></div></div>
     </div>
     <div className="workspace-heading"><div><div className="eyebrow">DISCOVER</div><h2>Explore remote jobs</h2></div><Pill tone="purple"><Layers3 size={13}/> {sources.length} sources</Pill></div>
-    <div className="explore-grid"><div className="results">
+    <div className={'explore-grid ' + (mobileDetail ? 'mobile-detail-open' : '')}><div className="results" ref={resultsRef}>
       <div className="filters panel">
-        <div className="search-box"><Search size={18}/><input placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
+        <div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
         <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option><option value="mine">{profile.country} supported</option></select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
         <span className="result-count">{filtered.length} results</span></div>
       </div>
-      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!saved[job.id]} onSelect={() => setSelected(job.id)}/>)}
-      {!filtered.length && <div className="empty">No jobs match these filters. Try a different search.</div>}</div>
+      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!saved[job.id]} onSelect={() => selectJob(job.id)}/>)}
+      {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!saved[active?.id]} onSave={() => active && toggleSave(active)} onResume={() => active && startResume(active.id)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!saved[active?.id]} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(active)} onResume={() => active && startResume(active.id)}/>
     </div>
   </>;
 }
@@ -187,7 +235,7 @@ function Simulator({ profile, jobs }) {
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
       <p className="muted">Your confirmed skills stay unchanged. Select skills you might learn.</p>
       <label className="field-label">Current profile</label><div className="skill-picker compact">{profile.skills.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}</div>
-      <label className="field-label">Hypothetical skills</label><div className="skill-picker">{SKILLS.filter(s => !profile.skills.includes(s)).map(s => <button key={s} className={'skill-chip ' + (added.includes(s) ? 'active' : '')} onClick={() => toggle(s)}>{added.includes(s) ? '✓ ' : '+ '}{s}</button>)}</div>
+      <label className="field-label">Hypothetical skills</label><div className="skill-picker">{SKILLS.filter(s => !profile.skills.includes(s)).map(s => <button key={s} aria-pressed={added.includes(s)} className={'skill-chip ' + (added.includes(s) ? 'active' : '')} onClick={() => toggle(s)}>{added.includes(s) ? '✓ ' : '+ '}{s}</button>)}</div>
       <button className="button secondary reset" onClick={() => { setAdded([]); setPlan(null); }}>Reset scenario</button>
     </section>
     <section className="panel content-panel"><div className="eyebrow">SCENARIO RESULTS</div><h2>Coverage impact</h2>
@@ -221,10 +269,10 @@ function Applications({ saved, jobs, update, remove, onOpen }) {
       if (!job) return null;
       return <div className="mini-job" key={id}><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span></div>
       <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{['Saved', 'Preparing', 'Applied', 'Interview', 'Offer', 'Closed'].map(s => <option key={s}>{s}</option>)}</select>
-      <button className="icon-button" onClick={() => onOpen(id)} aria-label="Open resume studio"><FileText size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label="Remove application"><X size={16}/></button></div>;
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>;
     })}</section></div>;
 }
-function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion }) {
+function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning }) {
   const versionKey = resumeJob || 'general';
   const previous = versions[versionKey];
   const compatible = previous && JSON.stringify(previous.sourceBullets) === JSON.stringify(profile.bullets);
@@ -233,10 +281,20 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
   const [savedNotice, setSavedNotice] = useState('');
   const [draft, setDraft] = useState(profile.bullets.join('\n'));
   const [importStatus, setImportStatus] = useState('');
+  const workingVersions = useRef({});
   const job = jobs.find(j => j.id === resumeJob);
   const bullets = profile.bullets.filter(Boolean);
   const included = selected || bullets.map((_, i) => i);
-  const ranked = bullets.map((text, i) => ({ text, i, score: job ? skillCoverage(job, SKILLS.filter(s => text.toLowerCase().includes(s.toLowerCase()))).matched.length : 0 })).sort((a, b) => b.score - a.score);
+  const ranked = bullets.map((text, i) => ({ text, i, score: job ? skillCoverage(job, extractSkills(text)).matched.length : 0 })).sort((a, b) => b.score - a.score);
+  const switchTarget = id => {
+    workingVersions.current[versionKey] = { selected, overrides, sourceBullets: [...profile.bullets] };
+    const next = workingVersions.current[id || 'general'] || versions[id || 'general'];
+    const usable = next && JSON.stringify(next.sourceBullets) === JSON.stringify(profile.bullets);
+    setSelected(usable ? next.selected : null);
+    setOverrides(usable ? next.overrides : {});
+    setSavedNotice('');
+    setResumeJob(id);
+  };
   const toggle = i => setSelected(included.includes(i) ? included.filter(n => n !== i) : [...included, i]);
   const editBullet = (i, text) => {
     setOverrides(old => ({ ...old, [i]: text }));
@@ -261,15 +319,16 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">APPLICATION MATERIALS</div><h1>Resume studio</h1><p>Select and reorder your own confirmed experience for a target role.</p></div>
     <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
       {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
+      <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => switchTarget(e.target.value)}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
+      {job && <p className="fine">Target skills · {job.skills.join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
       <label className="field-label">Name<input value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}/></label>
       <label className="field-label">Professional headline<input placeholder="e.g. Frontend Developer" value={profile.headline || ''} onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}/></label>
       <label className="field-label">Contact or portfolio link<input placeholder="Email · portfolio URL" value={profile.contact || ''} onChange={e => setProfile(p => ({ ...p, contact: e.target.value }))}/></label>
       <label className="field-label">Education<input placeholder="Degree · institution · year" value={profile.education || ''} onChange={e => setProfile(p => ({ ...p, education: e.target.value }))}/></label>
-      <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => { setResumeJob(e.target.value); setSelected(null); }}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
       <label className="field-label">Import resume locally<input type="file" accept=".pdf,.docx,.txt" onChange={importFile}/></label>
       {importStatus && <p className="fine" role="status">{importStatus}</p>}
       <label className="field-label">Confirmed experience, one bullet per line<textarea rows="7" value={draft} onChange={e => setDraft(e.target.value)}/></label>
-      <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); setSelected(null); setOverrides({}); setSavedNotice(''); }}>Update evidence</button>
+      <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); workingVersions.current = {}; setSelected(null); setOverrides({}); setSavedNotice('Experience updated.'); }}>Update evidence</button>
       <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>
     </section>
     <section className="panel content-panel resume-preview"><div className="section-heading no-print"><h2>Resume preview</h2><button className="button secondary" onClick={() => window.print()}>Print / PDF</button></div>
@@ -291,23 +350,35 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       <h3>Skills</h3><p>{[...profile.skills].sort((a, b) => Number(job?.skills.includes(b) || false) - Number(job?.skills.includes(a) || false)).join(' · ')}</p>
       {profile.education && <><h3>Education</h3><p>{profile.education}</p></>}</div>
       <div className="modal-actions no-print"><button className="button primary" onClick={save}>Save tailored version</button></div>
-      {savedNotice && <p className="fine no-print" role="status">{savedNotice}</p>}
+      {savedNotice && <p className="fine no-print" role="status">{storageWarning ? 'Changes are only in memory until browser storage is available.' : savedNotice}</p>}
     </section></div></div>;
 }
 export default function App() {
-  const [index, setIndex] = useState({ jobs: [], sourceStatus: [] });
+  const [index, setIndex] = useState(() => {
+    const cached = readLocal('jml-index-cache', { jobs: [], sourceStatus: [] });
+    return Array.isArray(cached.jobs) && Array.isArray(cached.sourceStatus) ? cached : { jobs: [], sourceStatus: [] };
+  });
   const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [reload, setReload] = useState(0);
   const [health, setHealth] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch(indexUrl, { signal: controller.signal }).then(response => {
+    const timeout = setTimeout(() => controller.abort('timeout'), 20000);
+    let active = true;
+    setLoading(true);
+    setLoadError('');
+    fetch(indexUrl, { signal: controller.signal, cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
-    }).then(setIndex).catch(error => {
-      if (error.name !== 'AbortError') setLoadError('Job index could not be loaded. Please refresh the page.');
-    });
-    return () => controller.abort();
-  }, []);
+    }).then(data => {
+      if (!Array.isArray(data.jobs) || !Array.isArray(data.sourceStatus)) throw new Error('Invalid index');
+      if (active) { setIndex(data); writeLocal('jml-index-cache', data); }
+    }).catch(() => {
+      if (active) setLoadError('The latest job index could not be loaded. Any cached results remain available.');
+    }).finally(() => { clearTimeout(timeout); if (active) setLoading(false); });
+    return () => { active = false; clearTimeout(timeout); controller.abort(); };
+  }, [reload]);
   const [page, setPage] = useState('discover');
   const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
@@ -316,32 +387,65 @@ export default function App() {
   const [resumeJob, setResumeJob] = useState('');
   const [modal, setModal] = useState(false);
   const [menu, setMenu] = useState(false);
-  const setProfile = value => setProfileState(old => { const next = typeof value === 'function' ? value(old) : value; writeLocal('jml-profile', next); return next; });
-  const changeSaved = fn => setSaved(old => { const next = fn(old); writeLocal('jml-saved', next); return next; });
+  const sidebarRef = useRef(null);
+  useDialogFocus(sidebarRef, () => setMenu(false), menu);
+  const [storageWarning, setStorageWarning] = useState(false);
+  const [removed, setRemoved] = useState(null);
+  useEffect(() => {
+    const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions)];
+    setStorageWarning(results.some(ok => !ok));
+  }, [profile, saved, versions]);
+  useEffect(() => {
+    if (!menu) return;
+    const media = window.matchMedia('(min-width: 851px)');
+    const close = () => { if (media.matches) setMenu(false); };
+    media.addEventListener('change', close);
+    return () => media.removeEventListener('change', close);
+  }, [menu]);
+  const setProfile = value => setProfileState(value);
+  const changeSaved = fn => setSaved(fn);
+  const removeApplication = id => {
+    if (!saved[id]) return;
+    setRemoved({ id, entry: saved[id] });
+    changeSaved(old => { const next = { ...old }; delete next[id]; return next; });
+  };
+  const undoRemove = () => {
+    if (!removed) return;
+    changeSaved(old => ({ ...old, [removed.id]: old[removed.id] || removed.entry }));
+    setRemoved(null);
+  };
+  const resumeJobs = useMemo(() => {
+    const byId = new Map(index.jobs.map(job => [job.id, job]));
+    for (const entry of Object.values(saved)) if (entry.job && !byId.has(entry.job.id)) byId.set(entry.job.id, entry.job);
+    return [...byId.values()];
+  }, [index.jobs, saved]);
   const toggleSave = job => changeSaved(old => { const next = { ...old }; if (next[job.id]) delete next[job.id]; else next[job.id] = { status: 'Saved', job }; return next; });
   const navigate = p => { setPage(p); setMenu(false); window.scrollTo(0, 0); };
   const startResume = id => { setResumeJob(id); navigate('resume'); };
   const title = pages.find(p => p[0] === page)?.[1];
   const syncDate = new Date(index.generatedAt);
   return <div className="app-shell">
-    <aside className={'sidebar ' + (menu ? 'open' : '')}>
+    <a className="skip-link" href="#main-content">Skip to main content</a>
+    <aside ref={sidebarRef} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar ' + (menu ? 'open' : '')}>
       <div className="brand"><span className="brand-mark"><Layers3 size={23}/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
       <div className="nav-label">WORKSPACE</div>
-      <nav>{pages.map(([id, label, Icon]) => <button key={id} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={19}/><span>{label}</span>{page === id && <i/>}</button>)}</nav>
+      <nav aria-label="Workspace">{pages.map(([id, label, Icon]) => <button key={id} aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={19}/><span>{label}</span>{page === id && <i/>}</button>)}</nav>
       <div className="sidebar-bottom"><div className="local-indicator"><span/> Local workspace</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
     </aside>
     {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
-    <main className="main">
-      <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
+    <main id="main-content" className="main" tabIndex={-1}>
+      <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
       <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health}><span className="sync-dot"/> Index updated {Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</button></header>
       <div className="main-content">
       {health && <section className="panel content-panel source-health"><h2>Source health</h2>{index.sourceStatus.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {new Date(s.checkedAt).toLocaleString()}</span></div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
-      {loadError && <p className="notice" role="alert">{loadError}</p>}
-      {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume}/>}
+      {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
+      {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
+      {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
+      {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} loading={loading}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={index.jobs}/>}
-      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={id => changeSaved(old => { const n = { ...old }; delete n[id]; return n; })} onOpen={startResume}/>}
-      {page === 'resume' && <ResumeStudio key={resumeJob || 'general'} profile={profile} setProfile={setProfile} jobs={index.jobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
-        versions={versions} saveVersion={(key, version) => setVersions(old => { const next = { ...old, [key]: version }; writeLocal('jml-versions', next); return next; })}/>}
+      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume}/>}
+      {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
+        versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
       </div>
     </main>

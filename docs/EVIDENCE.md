@@ -8,8 +8,8 @@ Keep raw transcripts in .evidence-private/ or outside the repository.
 Review and redact before publishing any excerpts. Record unavailable fields as
 null. The final pack must distinguish observed telemetry from manual summaries.
 
-Use the workshop's official eight stage names when available. Proposed working
-stages are Understand, Design, Build, Test, Review, Deploy, Operate and Automate.
+Use the workshop's official eight stage names when available. The submission form lists
+Understand, Plan, Build, Test, Refine, Document, Ship and Automate.
 Keep evidence as work happens. npm run evidence rebuilds the index from
 reviewed session records in evidence/sessions/.
 
@@ -26,8 +26,16 @@ the emitted JSONL, prompt, wall-clock timestamps and requested settings privatel
 The generated draft includes recorded usage and completed event types when
 available. Requested settings do not prove the model actually used.
 
-Review the draft and raw log, remove secrets and personal data, then copy the
-reviewed draft to `evidence/sessions/`, set `reviewedForPublic` to true, and run
+Review the draft and raw log, remove secrets and personal data, remove the
+raw prompt and replace raw responses with a task summary. Copy the reviewed
+record to `evidence/sessions/`, set `reviewedForPublic` to true, and run
 `npm run evidence`. Keep private logs out of Git. CLI capture covers only that
 invocation. For desktop chats, record available metadata and redacted excerpts
 manually. Do not infer hidden reasoning or unavailable token counts.
+
+## Private PDF draft
+
+After reviewing the manifest and running `npm run evidence`, install ReportLab
+in a local Python environment and run `python scripts/render-evidence.py`.
+The PDF draft is written to the ignored `.evidence-private/` directory.
+Review it against the submission form before exporting the final pack.

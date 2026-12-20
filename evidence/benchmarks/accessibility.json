@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-20T08:30:03.222Z",
+  "tool": "axe-core",
+  "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
+  "results": [
+    {
+      "page": "Explorer desktop",
+      "passedRules": 21,
+      "violations": []
+    },
+    {
+      "page": "Profile dialog",
+      "passedRules": 25,
+      "violations": []
+    },
+    {
+      "page": "Resume studio",
+      "passedRules": 21,
+      "violations": []
+    },
+    {
+      "page": "Applications",
+      "passedRules": 17,
+      "violations": []
+    },
+    {
+      "page": "Skill simulator",
+      "passedRules": 19,
+      "violations": []
+    },
+    {
+      "page": "Mobile navigation",
+      "passedRules": 22,
+      "violations": []
+    },
+    {
+      "page": "Mobile job details",
+      "passedRules": 18,
+      "violations": []
+    }
+  ]
+}

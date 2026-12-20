@@ -1,50 +1,59 @@
+"""Render a private draft from reviewed evidence records. Requires reportlab."""
 from pathlib import Path
-from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor, white
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Paragraph
-from reportlab.lib.pagesizes import A4
 from xml.sax.saxutils import escape
+import json
+import unicodedata
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
 
 root = Path(__file__).resolve().parents[1]
-out = root / ".evidence-private" / "Codex-Evidence-Pack-draft.pdf"
-out.parent.mkdir(exist_ok=True)
-c = canvas.Canvas(str(out), pagesize=A4)
-c.setTitle("Job Match Lab | Codex Evidence Pack")
-W,H = A4
-ink = HexColor("#16233d")
-muted = HexColor("#52617a")
-accent = HexColor("#5844c7")
-style = ParagraphStyle("body", fontName="Helvetica", fontSize=10, leading=15, textColor=ink)
-def page(n, title, subtitle):
-    c.setFillColor(ink); c.rect(0,H-115,W,115,fill=1,stroke=0)
-    c.setFillColor(HexColor("#bfb6ff")); c.setFont("Helvetica-Bold",10)
-    c.drawString(42,H-30,"BUILD WITH CODEX  /  EVIDENCE PACK")
-    c.setFillColor(white); c.setFont("Helvetica-Bold",23); c.drawString(42,H-63,title)
-    c.setFont("Helvetica",10); c.drawString(42,H-85,subtitle)
-    c.setStrokeColor(HexColor("#dedbea")); c.line(42,42,W-42,42)
-    c.setFillColor(muted); c.setFont("Helvetica",9)
-    c.drawString(42,27,"Job Match Lab  |  Solo project")
-    c.drawRightString(W-42,27,str(n))
-def block(y, title, body):
-    c.setFillColor(accent); c.setFont("Helvetica-Bold",12); c.drawString(42,y,title)
-    p=Paragraph(escape(body),style)
-    _,h=p.wrap(W-84,700); p.drawOn(c,42,y-9-h)
-    return y-9-h-20
-page(1,"Job Match Lab","Project overview and lifecycle evidence")
-y=H-145
-y=block(y,"Problem and result","A local-first workspace for finding remote roles, reviewing skill overlap, tailoring resume versions and tracking applications. A learning-hour simulator compares hypothetical skill plans.")
-y=block(y,"Understand / Plan","Defined the job seeker workflow and constraints, including free data access and private resume handling. Documented product scope in docs/PRODUCT.md and project guidance in AGENTS.md.")
-y=block(y,"Build","Implemented the React workspace, public job feed adapters, local resume import and versioning, application tracker and skill simulator. Changes are recorded in Git commits.")
-y=block(y,"Test / Refine","Ran 27 unit tests, 21 synthetic benchmark checks, a production build and browser smoke flows. Refined the learning-hour optimizer and resume review flow. Synthetic checks do not measure real-world accuracy.")
-y=block(y,"Document / Ship / Automate","Documented setup, data source limitations and evidence collection. A runnable local build and CI / scheduled sync workflows are available. Public hosting and scheduled runs require repository configuration.")
-c.showPage()
-page(2,"Codex use and verification","Recorded capabilities, decisions and limits")
-y=H-145
-y=block(y,"Capability fit","Workspace inspection and file editing supported implementation. Shell commands ran tests and Git operations. Browser smoke testing verified search, resume import, saving versions, tracking and simulator flows. Documentation research informed source integration.")
-y=block(y,"Model and effort discipline","The desktop session did not expose a reliable model name, reasoning effort or token count in the recorded summaries. These fields are unavailable. No values are estimated. The optional CLI capture workflow records available usage and requested settings for future runs.")
-y=block(y,"Engineering checks","Run npm test, npm run build and npm run benchmark. The benchmark uses synthetic checks. Job feeds can change or fail; previous data is retained on source failure. Location and skill overlap are indicative, with uncertainty shown.")
-y=block(y,"Evidence and privacy","This pack summarizes work from the same conversation. Raw chats, personal resumes and private logs are excluded. Reviewed records are in evidence/sessions/ and the generated index is evidence/EVIDENCE_PACK.md. Git history contains the implementation milestones.")
-y=block(y,"Submission checks","Add the public GitHub repository and live URL or runnable release in the submission form. Verify source terms and the final release before submitting. Official stage naming and any additional telemetry requirements should be checked against workshop guidance.")
-c.showPage(); c.save()
-print(out)
+manifest = json.loads((root / "evidence/manifest.json").read_text(encoding="utf-8"))
+sessions = manifest.get("sessions", [])
+if not sessions or any(not s.get("reviewedForPublic") or s.get("prompt") or s.get("rawTranscript") for s in sessions):
+    raise SystemExit("Generate and review the public evidence manifest first.")
+output = root / ".evidence-private/Codex-Evidence-Pack-draft.pdf"
+output.parent.mkdir(exist_ok=True)
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle("EvidenceBody", parent=styles["BodyText"], fontSize=10, leading=15, spaceAfter=7))
+styles.add(ParagraphStyle("EvidenceHeading", parent=styles["Heading2"], textColor=colors.HexColor("#5146a8"), spaceBefore=12, spaceAfter=6))
+
+def safe(value):
+    text = str(value).replace("—", "-").replace("·", "|")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "replace").decode("ascii")
+    return escape(text)
+
+def body(label, value):
+    return Paragraph("<b>" + safe(label) + "</b> " + safe(value), styles["EvidenceBody"])
+
+story = [
+    Paragraph("Job Match Lab", styles["Title"]),
+    Paragraph("Codex Evidence Pack - private draft", styles["Heading2"]),
+    body("Generated", manifest.get("generatedAt", "Unavailable")),
+    body("Scope", "Reviewed milestone summaries. Missing telemetry is marked unavailable."),
+]
+for record in sessions:
+    heading = Paragraph(safe(record["id"] + " | " + record["stage"]), styles["EvidenceHeading"])
+    story.append(KeepTogether([heading, body("Task", record["task"])]))
+    for label, key in [("Start", "startedAt"), ("End", "endedAt"), ("Model", "model"),
+                       ("Reasoning effort", "reasoningEffort"), ("Token usage", "tokens")]:
+        value = record.get(key)
+        if isinstance(value, (dict, list)):
+            value = json.dumps(value, ensure_ascii=True)
+        story.append(body(label, value if value is not None else "Unavailable"))
+    story.append(body("Capabilities", ", ".join(record.get("capabilities", []))))
+    story.append(body("Outcome", record.get("responseSummary") or "Unavailable"))
+    story.append(body("Artifacts", ", ".join(record.get("artifacts", []))))
+    story.append(body("Evidence type", record.get("evidenceType") or "Unspecified"))
+
+def footer(canvas, doc):
+    canvas.setFont("Helvetica", 9)
+    canvas.setFillColor(colors.HexColor("#526079"))
+    canvas.drawString(42, 25, "Job Match Lab | Codex Evidence Pack")
+    canvas.drawRightString(A4[0] - 42, 25, str(doc.page))
+
+doc = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=42, rightMargin=42, topMargin=40, bottomMargin=45)
+doc.build(story, onFirstPage=footer, onLaterPages=footer)
+print(output)

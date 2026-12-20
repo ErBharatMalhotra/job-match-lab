@@ -1,0 +1,47 @@
+import { chromium } from '@playwright/test';
+import axe from 'axe-core';
+import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const url = process.env.APP_URL || 'http://127.0.0.1:5173/';
+const results = [];
+async function scan(page, name) {
+  await page.evaluate(axe.source);
+  const result = await page.evaluate(async () => await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+  }));
+  const violations = result.violations.map(v => ({
+    id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target)
+  }));
+  results.push({ page: name, passedRules: result.passes.length, violations });
+}
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.locator('.job-row').first().waitFor();
+  await scan(page, 'Explorer desktop');
+  await page.locator('.profile-button').click();
+  await scan(page, 'Profile dialog');
+  await page.keyboard.press('Escape');
+  for (const name of ['Resume studio', 'Applications', 'Skill simulator']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await scan(page, name);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await scan(page, 'Mobile navigation');
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.locator('.job-row').first().click();
+  await scan(page, 'Mobile job details');
+  const report = { generatedAt: new Date().toISOString(), tool: 'axe-core',
+    limitations: 'Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.',
+    results };
+  await writeFile('evidence/benchmarks/accessibility.json', JSON.stringify(report, null, 2) + '\n');
+  for (const row of results) console.log(row.page, JSON.stringify(row.violations));
+  if (results.some(row => row.violations.length)) process.exitCode = 1;
+} finally { await browser.close(); }
