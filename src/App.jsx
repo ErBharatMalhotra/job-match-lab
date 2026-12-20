@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import ApplicationKit from './ApplicationKit.jsx';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { postingFreshness, RECENT_WINDOW_MS } from './lib/freshness.js';
@@ -8,6 +9,7 @@ import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { groupListings } from './lib/listings.js';
 import { buildDecision, decisionSettings } from './lib/decision.js';
+import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import './styles.css';
 
 const initialProfile = {
@@ -17,9 +19,11 @@ const initialProfile = {
 };
 const pages = [
   ['discover', 'Job explorer', Compass],
+  ['searches', 'Saved searches', Bell],
   ['decision', 'Apply or learn', Target],
   ['simulator', 'Skill simulator', FlaskConical],
   ['applications', 'Applications', BriefcaseBusiness],
+  ['kit', 'Application kit', ClipboardList],
   ['resume', 'Resume studio', FileText]
 ];
 function pageFromHash() {
@@ -162,7 +166,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now }) {
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef, now }) {
+function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
@@ -173,6 +177,8 @@ function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef, now 
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill><Pill>{jobField(job)}</Pill></div>
     <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
+    <button className="button secondary kit-open" onClick={onKit}><ClipboardList size={15}/> Open application kit</button>
+    <p className="fine">Opening a kit saves the role to Applications in this browser.</p>
     {SOURCE_URLS[job.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(job.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[job.source]} target="_blank" rel="noreferrer">{job.source}</a></p>}
     {!!job.alternates?.length && <div className="detail-section"><h3>Other sources for this role</h3>
       <p className="fine">Matching title, company and location. Verify each original listing.</p>
@@ -207,11 +213,13 @@ function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef, now 
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
-function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, loading, now }) {
-  const [query, setQuery] = useState('');
-  const [locationFilter, setLocationFilter] = useState('all');
-  const [source, setSource] = useState('all');
-  const [field, setField] = useState('all');
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch }) {
+  const [query, setQuery] = useState(preset?.query || '');
+  const [locationFilter, setLocationFilter] = useState(preset?.country || 'all');
+  const [source, setSource] = useState(preset?.source || 'all');
+  const [field, setField] = useState(preset?.field || 'all');
+  const [searchNotice, setSearchNotice] = useState('');
+  useEffect(() => { setSearchNotice(''); }, [query, locationFilter, source, field]);
   const [includeUnverified, setIncludeUnverified] = useState(false);
   const [limit, setLimit] = useState(15);
   const [mobileDetail, setMobileDetail] = useState(false);
@@ -226,10 +234,8 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     setMobileDetail(false);
     requestAnimationFrame(() => resultsRef.current?.querySelector('.job-row.selected')?.focus());
   };
-  const filtered = useMemo(() => jobs.filter(j => {
-    const text = (j.title + ' ' + j.company + ' ' + jobField(j) + ' ' + j.skills.join(' ')).toLowerCase();
-    return (includeUnverified || postingFreshness(j, now) === 'recent') && text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source || j.alternates?.some(a => a.source === source)) && (field === 'all' || jobField(j) === field);
-  }).sort((a, b) => {
+  const criteria = { query, country: locationFilter === 'all' ? '' : locationFilter, source, field };
+  const filtered = useMemo(() => jobs.filter(j => matchesSearch(j, criteria, now, includeUnverified)).sort((a, b) => {
     const aLocation = Number(locationStatus(a.location, profile.country) === 'supported');
     const bLocation = Number(locationStatus(b.location, profile.country) === 'supported');
     return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
@@ -237,7 +243,8 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
   const active = filtered.find(j => j.id === selected) || filtered[0];
-  const sources = [...new Set(jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]))].sort();
+  const sources = [...new Set([...jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]),
+    ...(preset?.source && preset.source !== 'all' ? [preset.source] : [])])].sort();
   return <>
     <Hero onExplore={() => setPage('decision')}/>
     <div className="stats">
@@ -249,17 +256,21 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     <div className={'explore-grid ' + (mobileDetail ? 'mobile-detail-open' : '')}><div className="results" ref={resultsRef}>
       <div className="filters panel">
         <div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
-        <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option><option value="mine">{profile.country} supported</option></select>
+        <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option>{countries.map(country => <option key={country} value={country}>{country} supported</option>)}</select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
         <select aria-label="Field filter" value={field} onChange={e => { setField(e.target.value); setLimit(15); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select>
         <span className="result-count">{filtered.length} results</span></div>
         <label className="freshness-filter"><input type="checkbox" checked={includeUnverified} onChange={e => { setIncludeUnverified(e.target.checked); setLimit(15); }}/> Include older or unverified listings</label>
+        <div className="search-save"><button className="text-button" disabled={loading} onClick={() => {
+          const added = onSaveSearch(criteria, jobs.filter(j => matchesSearch(j, criteria, now)));
+          setSearchNotice(added ? 'Search saved. New matches appear in Saved searches when the index updates.' : 'This search is already saved.');
+        }}><Bell size={14}/> Save search</button><span role="status" className="fine">{searchNotice}</span></div>
       </div>
       <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} onSelect={() => selectJob(job.id)}/>)}
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
     </div>
   </>;
 }
@@ -432,17 +443,56 @@ function Simulator({ profile, jobs, now }) {
     </section>
   </div>;
 }
-function Applications({ saved, jobs, update, remove, onOpen }) {
+function Applications({ saved, jobs, update, remove, onOpen, onKit }) {
   const entries = Object.entries(saved);
+  const [statusFilter, setStatusFilter] = useState('All');
+  const [query, setQuery] = useState('');
+  const statuses = ['Saved', 'Preparing', 'Applied', 'Interview', 'Offer', 'Closed'];
+  const visible = entries.filter(([id, entry]) => {
+    const job = jobs.find(j => j.id === id) || entry.job;
+    return job && (statusFilter === 'All' || entry.status === statusFilter) &&
+      (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
+  });
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
-    <section className="panel content-panel">{!entries.length && <div className="empty">Save a job from the explorer to start tracking it here.</div>}
-    {entries.map(([id, entry]) => {
+    <div className="pipeline-stats">{statuses.map(status => <button className="pipeline-stat" key={status}
+      aria-pressed={statusFilter === status} onClick={() => setStatusFilter(old => old === status ? 'All' : status)}>
+      <strong>{entries.filter(([, entry]) => entry.status === status).length}</strong><span>{status}</span></button>)}</div>
+    <section className="panel content-panel">
+      <div className="pipeline-filters"><label className="field-label">Search applications<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Role or company"/></label>
+        <label className="field-label">Application status<select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+          <option>All</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label></div>
+      {!entries.length && <div className="empty">Save a job from the explorer to start tracking it here.</div>}
+      {!!entries.length && !visible.length && <p className="muted">No applications match these filters.</p>}
+    {visible.map(([id, entry]) => {
       const job = jobs.find(j => j.id === id) || entry.job;
       if (!job) return null;
       return <div className="mini-job" key={id}><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span></div>
-      <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{['Saved', 'Preparing', 'Applied', 'Interview', 'Offer', 'Closed'].map(s => <option key={s}>{s}</option>)}</select>
-      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>;
+      <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{statuses.map(s => <option key={s}>{s}</option>)}</select>
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>;
     })}</section></div>;
+}
+function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove, onBrowse }) {
+  return <div className="subpage kit-page"><div className="page-intro"><div className="eyebrow">JOB ALERTS</div>
+    <h1>Saved searches</h1><p>Review new matches from the latest index when you visit this workspace.</p></div>
+    <p className="notice">These alerts appear here after the index refreshes. Email and background notifications are not enabled.</p>
+    {!searches.length && <section className="panel content-panel"><p>Save a search from the job explorer to monitor its filters.</p>
+      <button className="button primary" onClick={onBrowse}>Browse jobs</button></section>}
+    {searches.map(search => {
+      const matches = newSearchMatches(search, jobs, now);
+      return <section className="panel content-panel search-card" key={search.id}>
+        <div className="section-heading"><h2>{search.criteria.query || 'All jobs'}</h2><Pill tone="purple">{matches.length} new</Pill></div>
+        <p className="fine">{search.criteria.field === 'all' ? 'All fields' : search.criteria.field} · {search.criteria.country || 'All locations'} · {search.criteria.source === 'all' ? 'All sources' : search.criteria.source}</p>
+        {matches.slice(0, 10).map(job => <div className="mini-job" key={job.id}><CompanyMark name={job.company}/>
+          <div className="grow"><b>{job.title}</b><span>{job.company} · {job.location}</span></div>
+          <a href={safeUrl(job.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + job.title}><ArrowUpRight size={16}/></a></div>)}
+        {matches.length > 10 && <p className="fine">Showing 10 of {matches.length} new matches.</p>}
+        {!matches.length && <p className="muted">No new matches in the current index.</p>}
+        <div className="kit-actions"><button className="button secondary" onClick={() => onOpen(search.criteria)}>Open search</button>
+          <button className="button secondary" disabled={loading || !matches.length} onClick={() => onSeen(search.id)}>Mark all seen</button>
+          <button className="text-button" onClick={() => { if (window.confirm('Remove this saved search?')) onRemove(search.id); }}>Remove search</button></div>
+      </section>;
+    })}
+  </div>;
 }
 function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning }) {
   const versionKey = resumeJob || 'general';
@@ -567,6 +617,11 @@ export default function App() {
   const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
   const [versions, setVersions] = useState(() => readLocal('jml-versions', {}));
+  const [kits, setKits] = useState(() => readLocal('jml-kits', {}));
+  const [kitTarget, setKitTarget] = useState(() => readLocal('jml-kit-target', { job: null }));
+  const [searchStore, setSearchStore] = useState(() => readLocal('jml-searches', { items: [] }));
+  const [searchPreset, setSearchPreset] = useState(null);
+  const searches = Array.isArray(searchStore.items) ? searchStore.items : [];
   const [selected, setSelected] = useState(null);
   const [resumeJob, setResumeJob] = useState('');
   const [modal, setModal] = useState(false);
@@ -577,9 +632,10 @@ export default function App() {
   const [removed, setRemoved] = useState(null);
   useEffect(() => {
     const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
-      writeLocal('jml-decision', decisionPlan)];
+      writeLocal('jml-decision', decisionPlan), writeLocal('jml-kits', kits), writeLocal('jml-kit-target', kitTarget),
+      writeLocal('jml-searches', searchStore)];
     setStorageWarning(results.some(ok => !ok));
-  }, [profile, saved, versions, decisionPlan]);
+  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore]);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -611,6 +667,19 @@ export default function App() {
     window.scrollTo(0, 0);
   };
   const startResume = id => { setResumeJob(id); navigate('resume'); };
+  const startKit = job => {
+    const existingId = savedListingId(job, saved);
+    const target = existingId ? saved[existingId].job || job : job;
+    if (!existingId) changeSaved(old => ({ ...old, [job.id]: { status: 'Saved', job } }));
+    setKitTarget({ job: target });
+    navigate('kit');
+  };
+  const saveSearch = (criteria, matches) => {
+    const id = searchKey(criteria);
+    if (searches.some(s => s.id === id)) return false;
+    setSearchStore(old => ({ items: [...(old.items || []), markSearchSeen({ id, criteria, seen: [] }, matches)] }));
+    return true;
+  };
   const title = pages.find(p => p[0] === page)?.[1];
   const syncDate = new Date(index.generatedAt);
   const syncDateLabel = Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -638,12 +707,32 @@ export default function App() {
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
-      {page === 'discover' && <Discover profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} loading={loading} now={now}/>}
+      {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
+      {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
+        onBrowse={() => { setSearchPreset(null); navigate('discover'); }}
+        onOpen={criteria => { setSearchPreset(criteria); navigate('discover'); }}
+        onSeen={id => setSearchStore(old => ({ items: (old.items || []).map(s => s.id === id
+          ? markSearchSeen(s, displayJobs.filter(j => matchesSearch(j, s.criteria, now))) : s) }))}
+        onRemove={id => setSearchStore(old => ({ items: (old.items || []).filter(s => s.id !== id) }))}/>}
       {page === 'decision' && <Decision profile={profile} jobs={displayJobs} saved={saved} now={now}
         settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
-      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume}/>}
+      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
+      {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application
+        <select value={kitTarget.job?.id || ''} onChange={e => {
+          const job = saved[e.target.value]?.job;
+          if (job) setKitTarget({ job });
+          else if (!e.target.value) setKitTarget({ job: null });
+        }}>
+          <option value="">Choose a role</option>
+          {kitTarget.job && !saved[kitTarget.job.id] && <option value={kitTarget.job.id}>{kitTarget.job.title} · {kitTarget.job.company}</option>}
+          {Object.entries(saved).filter(([, entry]) => entry.job).map(([id, entry]) => <option key={id} value={id}>{entry.job.title} · {entry.job.company}</option>)}
+        </select></label>
+        <ApplicationKit key={kitTarget.job?.id || 'none'} job={kitTarget.job} profile={profile}
+          data={kits[kitTarget.job?.id]} storageWarning={storageWarning} onBrowse={() => navigate('discover')}
+          onResume={() => startResume(kitTarget.job.id)}
+          onChange={value => setKits(old => ({ ...old, [kitTarget.job.id]: value }))}/></>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
