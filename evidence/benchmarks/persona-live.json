@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-20T11:13:45.311Z",
+  "target": "https://job-match-lab.pages.dev/",
+  "method": "Automated browser walkthrough with synthetic personas",
+  "limitation": "No human participants. Timings measure automation, not human task completion or satisfaction.",
+  "results": [
+    {
+      "persona": "Frontend learner",
+      "country": "India",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 2096
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 111
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 168
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 920
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 247
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "persona": "Backend developer",
+      "country": "United States",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 2067
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 102
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 171
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 884
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 260
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "persona": "Data developer",
+      "country": "United Kingdom",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 1459
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 111
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 149
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 888
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 160
+        }
+      ],
+      "skipped": []
+    }
+  ]
+}

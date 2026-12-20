@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:09:23.244Z",
+  "generatedAt": "2026-12-20T11:14:23.614Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -629,20 +629,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Manual benchmark with active-turn telemetry snapshot",
       "startedAt": "2026-12-20T10:22:39.713Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T10:38:13.774Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 7467799,
-        "cached_input_tokens": 7368962,
+        "input_tokens": 7632536,
+        "cached_input_tokens": 7532384,
         "cache_write_input_tokens": 0,
-        "output_tokens": 32425,
-        "reasoning_output_tokens": 11345,
-        "total_tokens": 7500224
+        "output_tokens": 32860,
+        "reasoning_output_tokens": 11459,
+        "total_tokens": 7665396
       },
       "prompt": null,
       "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial snapshot during the active turn. Final usage and end time are pending.",
+      "telemetryScope": "Completed turn. Usage from the last recorded token usage event.",
       "effortDecision": "Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.",
       "capabilityFit": "Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.",
       "responseSummary": "On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed. PR #3 merged after CI passed. The feed refresh succeeded with 197 indexed postings and four healthy sources. Production UX and accessibility checks passed.",
@@ -669,7 +669,7 @@
     },
     {
       "id": "018-external-validation-and-walkthrough",
-      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate / Ship",
       "task": "Validate a separate source sample and exercise the user workflow with isolated browser personas.",
       "reviewedForPublic": true,
       "evidenceType": "Manual benchmark and synthetic browser walkthrough, active-turn telemetry snapshot",
@@ -678,19 +678,19 @@
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 5849471,
-        "cached_input_tokens": 5793226,
+        "input_tokens": 8736933,
+        "cached_input_tokens": 8670325,
         "cache_write_input_tokens": 0,
-        "output_tokens": 25908,
-        "reasoning_output_tokens": 12342,
-        "total_tokens": 5875379
+        "output_tokens": 30645,
+        "reasoning_output_tokens": 13657,
+        "total_tokens": 8767578
       },
       "prompt": null,
       "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
       "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
       "effortDecision": "Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.",
       "capabilityFit": "Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.",
-      "responseSummary": "A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented.",
+      "responseSummary": "A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented. PR #4 merged after CI passed. The feed refresh succeeded with 219 indexed postings. Production browser walkthroughs, UX checks and automated accessibility checks passed.",
       "capabilities": [
         "Web research",
         "Job feed audit skill",
@@ -704,7 +704,11 @@
         "docs/USER-STUDY.md",
         "evidence/benchmarks/external-results.json",
         "evidence/benchmarks/external-regression.json",
-        "evidence/benchmarks/persona-walkthrough.json"
+        "evidence/benchmarks/persona-walkthrough.json",
+        "evidence/benchmarks/persona-live.json",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/4",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50617560444",
+        "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/018-external-validation-and-walkthrough.json"
     }

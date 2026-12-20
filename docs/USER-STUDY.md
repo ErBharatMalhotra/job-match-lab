@@ -2,8 +2,9 @@
 
 ## Automated walkthrough
 
-The [walkthrough report](../evidence/benchmarks/persona-walkthrough.json) records
-three synthetic profiles and five browser tasks per profile. The tasks cover
+The [local report](../evidence/benchmarks/persona-walkthrough.json) and
+[live report](../evidence/benchmarks/persona-live.json) record three synthetic
+profiles and five browser tasks per profile. The tasks cover
 profile setup, finding and saving a posting, editing a resume, persisting an
 application status and comparing learning budgets. Timings measure browser
 automation. Human completion, comprehension and satisfaction remain unmeasured.
