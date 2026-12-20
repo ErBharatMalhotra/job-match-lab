@@ -6,6 +6,12 @@ import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it('preserves headings and list boundaries from encoded feed HTML', () => {
+    const text = normalizeText('&lt;h2&gt;Who You Are&lt;/h2&gt;&lt;li&gt;Kubernetes experience&lt;/li&gt;');
+    expect(text).toBe('Who You Are\nKubernetes experience');
+    expect(classifySkillEvidence(text).Kubernetes).toBe('required');
+    expect(classifySkillEvidence('Strongly Preferred Qualifications\nLinux experience').Linux).toBe('preferred');
+  });
   it('recognizes qualification headings and keeps preferred examples scoped', () => {
     expect(classifySkillEvidence('Must have\nPython experience\nStrong plus\nDocker experience'))
       .toEqual({ Python: 'required', Docker: 'preferred' });
@@ -19,6 +25,10 @@ describe('skill extraction', () => {
       .toEqual({ JavaScript: 'optional', Redis: 'optional' });
     expect(classifySkillEvidence('Requirements\nFamiliarity with Docker and Kubernetes is an advantage.'))
       .toEqual({ Docker: 'preferred', Kubernetes: 'preferred' });
+    expect(classifySkillEvidence('Who You Are\nProficiency in Kubernetes and public cloud (AWS, Azure, GCP).'))
+      .toMatchObject({ Kubernetes: 'required', AWS: 'mentioned', Azure: 'mentioned', GCP: 'mentioned' });
+    expect(classifySkillEvidence('Minimum Requirements\nStrong skills in Python, Go, or similar languages.').Python)
+      .toBe('mentioned');
   });
   it('separates explicit cues and leaves conflicts as mentions', () => {
     expect(classifySkillEvidence('Python is required.\nSQL is preferred.\nDocker is not required.'))
@@ -54,6 +64,10 @@ describe('skill extraction', () => {
   });
   it('avoids matching Go in ordinary prose', () => expect(extractSkills('go to the office')).not.toContain('Go'));
   it('recognizes Go language aliases', () => expect(extractSkills('Golang')).toContain('Go'));
+  it('recognizes Go in a programming context', () => {
+    expect(extractSkills('Proficiency in Go for backend services')).toContain('Go');
+    expect(extractSkills('We go to the office')).not.toContain('Go');
+  });
   it('reports missing mentions without dividing by zero', () => {
     expect(skillCoverage(job('a', []), []).ratio).toBe(0);
     expect(skillCoverage(job('b', ['React', 'SQL']), ['React']).missing).toEqual(['SQL']);
@@ -65,6 +79,9 @@ describe('location evidence', () => {
     expect(locationStatus('Poland, Estonia', 'India')).toBe('restricted');
     expect(locationStatus('Canada, United States', 'US')).toBe('supported');
     expect(locationStatus('Poland, Europe', 'India')).toBe('unknown');
+    expect(locationStatus('Remote - US', 'United States')).toBe('supported');
+    expect(locationStatus('Toronto, Canada-Remote', 'Canada')).toBe('supported');
+    expect(locationStatus('USA timezones, Remote', 'United States')).toBe('unknown');
   });
   it.each([
     ['Worldwide', 'India', 'supported'],
