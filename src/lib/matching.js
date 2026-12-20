@@ -40,16 +40,26 @@ export function skillCoverage(job, skills) {
   return { matched, missing, total: mentions.length, ratio: mentions.length ? matched.length / mentions.length : 0 };
 }
 
+const countryAliases = {
+  'united states': ['united states', 'usa', 'us', 'united states of america'],
+  'united kingdom': ['united kingdom', 'uk', 'gb', 'great britain'],
+  'india': ['india', 'in'],
+  'canada': ['canada'], 'germany': ['germany'], 'france': ['france'],
+  'australia': ['australia'], 'brazil': ['brazil'], 'japan': ['japan']
+};
+
 export function locationStatus(location, country) {
   const text = String(location || '').trim().toLowerCase();
   const target = String(country || '').trim().toLowerCase();
   if (!text || !target) return 'unknown';
   if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
-  const parts = text.split(/[,;|]/).map(part => part.trim());
-  if (parts.includes(target)) return 'supported';
-  const aliasesByCountry = { 'united states': ['usa', 'us', 'united states of america'], 'united kingdom': ['uk', 'gb'], 'india': ['in'] };
-  if ((aliasesByCountry[target] || []).some(alias => parts.includes(alias))) return 'supported';
-  if (/^(united states|us|usa|united kingdom|uk|canada|india|germany|france|australia|brazil|japan)(\s+only)?$/.test(text)) return 'restricted';
+  const canonical = value => Object.entries(countryAliases)
+    .find(([, aliases]) => aliases.includes(value))?.[0] || value;
+  const parts = text.split(/[,;|]/).map(part => part.trim().replace(/\s+only$/, ''));
+  if (parts.includes(canonical(target)) || parts.some(part =>
+    canonical(part) === canonical(target) && Object.values(countryAliases).some(aliases => aliases.includes(part))
+  )) return 'supported';
+  if (parts.length === 1 && Object.values(countryAliases).some(aliases => aliases.includes(parts[0]))) return 'restricted';
   return 'unknown';
 }
 

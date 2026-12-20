@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-20T07:59:46.326Z",
+  "scope": "Hand-reviewed location labels from the stored job feed snapshot. Labels describe location text only, not work authorization.",
+  "limitations": "Small, non-random sample. Repeated postings test different countries. No independent human review.",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "id": "himalayas:https://himalayas.app/companies/porch-group/jobs/head-of-engineering-insurance-division",
+      "location": "United States",
+      "country": "United States",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/proarch/jobs/aws-data-engineer",
+      "location": "India",
+      "country": "India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/miratech/jobs/full-stack-engineer-react-and-python",
+      "location": "India",
+      "country": "United States",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "id": "jobicy:163370",
+      "location": "Brazil",
+      "country": "India",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "id": "jobicy:163227",
+      "location": "USA",
+      "country": "United States",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "jobicy:155802",
+      "location": "USA",
+      "country": "India",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139263",
+      "location": "US Only",
+      "country": "United States",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139263",
+      "location": "US Only",
+      "country": "India",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139116",
+      "location": "Unspecified",
+      "country": "India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1138990",
+      "location": "UK Only",
+      "country": "United Kingdom",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "remotive:2091165",
+      "location": "Worldwide",
+      "country": "India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "id": "remotive:2069746",
+      "location": "USA, Canada, USA timezones",
+      "country": "India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    }
+  ]
+}

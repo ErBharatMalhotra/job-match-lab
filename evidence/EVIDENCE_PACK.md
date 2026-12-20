@@ -53,9 +53,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary from the same conversation
 **Artifacts** scripts/benchmark.mjs, evidence/benchmarks/synthetic.json, scripts/smoke.mjs
 
+## 004-location-review · Test / Refine
+
+**Task** Review location labels from a small stored posting sample and fix country-only variants.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** Workspace inspection, File editing, Shell commands, Unit testing, Regression evaluation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Twelve hand-labeled cases from stored posting location strings exposed two failures for US Only and UK Only. Updated country alias handling and added regression cases. All 12 cases, 33 unit tests and the production build passed. The sample is small and not independently reviewed.
+**Evidence type** Manual milestone summary with repeatable location cases
+**Artifacts** src/lib/matching.js, tests/matching.test.js, evidence/benchmarks/location-review-cases.json, evidence/benchmarks/location-review.json, scripts/review-locations.mjs
+
 ## Recent commits
 
 ~~~text
+c465dae docs: plan monthly milestones and protect public evidence
 551e32d docs: record Codex evidence and capture workflow
 890326a feat: optimize skill plans against a learning-hour budget
 b25b165 feat: save tailored resume versions and verify browser flows

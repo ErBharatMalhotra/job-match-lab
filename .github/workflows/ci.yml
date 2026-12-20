@@ -16,4 +16,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run benchmark
+      - run: npm run review:locations
       - run: npm run build

@@ -27,6 +27,12 @@ describe('location evidence', () => {
     ['India, Germany', 'India', 'supported'],
     ['United States', 'India', 'restricted'],
     ['US', 'United States', 'supported'],
+    ['US Only', 'United States', 'supported'],
+    ['US Only', 'India', 'restricted'],
+    ['UK Only', 'United Kingdom', 'supported'],
+    ['United States', 'US', 'supported'],
+    ['USA, Canada, USA timezones', 'India', 'unknown'],
+    ['Worldwide except India', 'India', 'unknown'],
     ['Remote', 'India', 'unknown'],
     ['Europe', 'India', 'unknown'],
     ['', 'India', 'unknown']

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "sync": "node scripts/sync.mjs",
     "evidence": "node scripts/evidence.mjs",
-    "benchmark": "node scripts/benchmark.mjs"
+    "benchmark": "node scripts/benchmark.mjs",
+    "review:locations": "node scripts/review-locations.mjs"
   },
   "keywords": [],
   "author": "",

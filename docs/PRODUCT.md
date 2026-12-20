@@ -27,3 +27,9 @@ Remote technology job seekers, with a country filter and explicit uncertainty.
 2. Search, filtering, location evidence and skill simulation.
 3. Resume editor, PDF printing, application tracking and job changes.
 4. Regression tests, benchmark, accessibility, deployment and submission.
+
+## Location review
+Run `npm run review:locations` for the small hand-labeled location review.
+Cases use location strings from the stored feed snapshot, with explicit expected
+labels. Repeated postings test different countries. This checks text handling,
+not work authorization or hiring outcomes. The sample is not representative.

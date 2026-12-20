@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T07:52:18.442Z",
+  "generatedAt": "2026-12-20T07:59:58.351Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -89,6 +89,34 @@
         "scripts/smoke.mjs"
       ],
       "file": "sessions/003-optimizer-validation.json"
+    },
+    {
+      "id": "004-location-review",
+      "stage": "Test / Refine",
+      "task": "Review location labels from a small stored posting sample and fix country-only variants.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual milestone summary with repeatable location cases",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "responseSummary": "Twelve hand-labeled cases from stored posting location strings exposed two failures for US Only and UK Only. Updated country alias handling and added regression cases. All 12 cases, 33 unit tests and the production build passed. The sample is small and not independently reviewed.",
+      "capabilities": [
+        "Workspace inspection",
+        "File editing",
+        "Shell commands",
+        "Unit testing",
+        "Regression evaluation"
+      ],
+      "artifacts": [
+        "src/lib/matching.js",
+        "tests/matching.test.js",
+        "evidence/benchmarks/location-review-cases.json",
+        "evidence/benchmarks/location-review.json",
+        "scripts/review-locations.mjs"
+      ],
+      "file": "sessions/004-location-review.json"
     }
   ]
 }
