@@ -109,3 +109,5 @@ The [Apply now or learn first dashboard](DECISION-PLANNER.md) compares current
 coverage with a budgeted skill plan and links to the underlying listings.
 
 The [external skill holdout](SKILL-HOLDOUT.md) reports selected-cue agreement and limitations on fresh Greenhouse postings.
+
+See [qualification detection review](QUALIFICATION-REVIEW.md) for comparison results and limitations.

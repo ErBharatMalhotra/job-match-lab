@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -538,9 +538,35 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Fresh external sample with assistant labels and frozen matcher
 **Artifacts** docs/SKILL-HOLDOUT.md, evidence/benchmarks/skill-holdout-cases.json, evidence/benchmarks/skill-holdout-results.json, scripts/collect-skill-holdout.mjs, scripts/evaluate-skill-holdout.mjs, tests/skill-holdout.test.js
 
+## 026-qualification-review · Understand / Plan / Build / Test / Review / Document / Ship / Automate
+
+**Task** Improve conservative qualification detection and inspect deployment and feed logs.
+
+**Recorded start** 2026-12-20T14:12:44.165Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Inherited medium effort. Reviewed false required cues, alternatives, multiple evaluation sets and deployment health.
+**Capability fit** Job feed audit guided source checks. Public Greenhouse requests supplied bounded samples. Shell, Git, tests, CI and browser automation supported validation and release checks.
+**Token usage** {"input_tokens":144264,"cached_input_tokens":141721,"cache_write_input_tokens":0,"output_tokens":335,"reasoning_output_tokens":216,"total_tokens":144599}
+**Telemetry source** Local Codex session JSONL, matching user turn and latest token_count at 14:22:17Z.
+**Telemetry scope** Partial active-turn snapshot. Final usage and end time unavailable.
+**Capabilities** Job feed audit skill, Public API collection, Frozen comparison, Shell and Git, GitHub Actions log review, Wrangler deployment inspection, Browser automation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build.
+**Evidence type** Frozen assistant-labeled samples, regression tests and deployment inspection
+**Artifacts** docs/QUALIFICATION-REVIEW.md, scripts/compare-skill-confirmation.mjs, scripts/live-smoke.mjs, evidence/benchmarks/skill-holdout-postguard.json, evidence/benchmarks/skill-final-postguard.json, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985
+
 ## Recent commits
 
 ~~~text
+93292b9 Keep enthusiasm for tools from becoming requirements
+3a7cee5 Limit qualification inference to direct skill phrases
+6d3c543 Improve qualification headings and scoped skill alternatives
+3ccf17e Merge pull request #17 from ErBharatMalhotra/codex/external-skill-holdout
+df3d95f Validate skill cues on a frozen external job holdout
 a6afda6 Merge pull request #16 from ErBharatMalhotra/codex/planner-release-evidence
 416ee7f Record planner release and live verification evidence
 1e11148 data: refresh remote job index
@@ -548,9 +574,4 @@ a6afda6 Merge pull request #16 from ErBharatMalhotra/codex/planner-release-evide
 351feb9 Audit skill cues and bound expanded budget optimization
 8bef560 Merge pull request #14 from ErBharatMalhotra/codex/scenario-release-navigation
 3b641c9 Add planner shortcuts and record live verification
-3350a7d Merge pull request #13 from ErBharatMalhotra/codex/opportunity-scenarios
-773bb7c Strengthen opportunity planning with scenarios and skill evidence
-2256245 Merge pull request #12 from ErBharatMalhotra/codex/workspace-release-evidence
-f48324a Record live workspace verification and deployment
-cb30cbb Merge pull request #11 from ErBharatMalhotra/codex/job-seeker-workspace-tools
 ~~~

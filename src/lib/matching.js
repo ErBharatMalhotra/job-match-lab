@@ -41,7 +41,8 @@ export function extractSkills(text = '') {
   return SKILLS.filter(skill => (aliases[skill] || [skill.toLowerCase()]).some(alias => {
     const pattern = new RegExp('(^|[^a-z0-9])' + escapeRegex(alias) + '(?=$|[^a-z0-9])', 'i');
     return pattern.test(input);
-  }) || (skill === 'Go' && /\b(?:[Ii]n|[Uu]sing|[Ww]ith)\s+Go(?=\s*(?:[,;./]|or\b|and\b|for\b|to\b|$))/.test(String(text))));
+  }) || (skill === 'Go' && (/\b(?:[Ii]n|[Uu]sing|[Ww]ith)\s+Go(?=\s*(?:[,;./]|or\b|and\b|for\b|to\b|$))/.test(String(text)) ||
+    /\b(?:Python|Java|Rust|JavaScript|TypeScript|C\+\+)\s*(?:,\s*(?:or\s+)?|\s+(?:or|and)\s+)Go\b/.test(String(text)))));
 }
 
 // Conservative, explainable cues. Scope inline cues to the named skill.
@@ -50,15 +51,15 @@ export function classifySkillEvidence(description = '', title = '') {
   let section = null;
   for (const line of String(description).split(/\n+/)) {
     const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
-    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos obrigatórios|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring|what you will bring(?: as .+)?)$/.test(heading)) {
+    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos obrigatórios|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what (?:we are|we're) looking for(?: in you)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
       section = 'required'; continue;
     }
-    if (/^(preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
+    if (/^(preferred|preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
     if ((line.trim().endsWith(':') && heading.split(/\s+/).length <= 8) ||
-        /^(responsibilities|what you will do|about us|benefits|what we offer|about the role)$/.test(heading)) {
+        /^(responsibilities|what you(?:'ll| will) do(?: at .+)?|what you(?:'ll| will) achieve|about us|benefits|what we offer|about the role)$/.test(heading)) {
       section = null; continue;
     }
     for (const clause of line.split(/;|(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\s+(?=[A-Z])/i)) {
@@ -70,7 +71,8 @@ export function classifySkillEvidence(description = '', title = '') {
         const withoutOptionLists = clause.replace(/\([^)]*\)/g, group =>
           extractSkills(group).length > 1 && /,|\bor\b|\bexempl?\w*\b/i.test(group) ? '' : group);
         if (!extractSkills(withoutOptionLists).includes(skill)) continue;
-        const names = (aliases[skill] || [skill.toLowerCase()]).map(escapeRegex).join('|');
+        const skillAliases = s => s === 'Go' ? [...aliases.Go, 'go'] : aliases[s] || [s.toLowerCase()];
+        const names = skillAliases(skill).map(escapeRegex).join('|');
         const name = '(?<![a-z0-9])(?:' + names + ')(?![a-z0-9])';
         const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
         const matches = cue => new RegExp(name + after + '(?:' + cue + ')\\b|\\b(?:' + cue + ')\\s+(?:(?:experience|knowledge|skills?|proficiency)\\s+(?:in|with|of)\\s+)?' + name, 'i').test(clause);
@@ -87,14 +89,27 @@ export function classifySkillEvidence(description = '', title = '') {
         const withoutExamples = clause.replace(/\((?:e\.g\.|for example|such as|exemplo:)[^)]*\)/gi, '');
         const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|any of the following|languages? like|geared toward|focused on)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
         if (!extractSkills(withoutExamples).includes(skill)) continue;
-        const skillNames = skills.flatMap(s => aliases[s] || [s.toLowerCase()]).map(escapeRegex).join('|');
-        const alternatives = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'i').test(clause);
+        const skillNames = skills.flatMap(skillAliases).map(escapeRegex).join('|');
+        const alternativePattern = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'gi');
+        const alternatives = [...clause.matchAll(alternativePattern)].some(match => new RegExp(name, 'i').test(match[0]));
         const listAlternative = /\b(?:[a-z0-9+#./-]+\s*,\s*)+[a-z0-9+#./-]+\s*,?\s+or\s+[a-z0-9+#./-]+/gi;
         const inAlternative = [...clause.matchAll(listAlternative)].some(match =>
           new RegExp(name, 'i').test(match[0]));
         if ((alternatives || (inAlternative && section !== 'preferred')) && !optional) continue;
         if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
-        if (!labels.length && section && !exampleOrProviderList) labels.push(section);
+        // An unheaded qualification must directly connect the candidate's
+        // experience or skills to this particular tool. Avoid promoting a
+        // skill merely mentioned later in a broad description of the role.
+        const qualificationPrefix = '^\\s*(?:[-*•]\\s*)?you (?:have|bring|possess)\\s+' +
+          '(?:(?:strong|deep|solid|hands.on|proven|professional|practical|demonstrated)\\s+)*' +
+          '(?:experience|knowledge|skills?|proficiency|expertise|familiarity)\\s+(?:in|with|of)\\s+' +
+          '(?:(?:core|modern|production|using)\\s+)*';
+        const candidateQualification = new RegExp(qualificationPrefix + name, 'i').test(clause);
+        const enthusiasmOnly = /^\s*(?:[-*•]\s*)?(?:a\s+)?(?:passion for|interest in|enthusiasm for)\b/i.test(clause);
+        if (!labels.length && !exampleOrProviderList && !enthusiasmOnly) {
+          if (section) labels.push(section);
+          else if (candidateQualification) labels.push('required');
+        }
         for (const label of labels) evidence.get(skill)?.add(label);
       }
     }

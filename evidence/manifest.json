@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:49:58.991Z",
+  "generatedAt": "2026-12-20T14:23:58.181Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1028,6 +1028,50 @@
         "tests/skill-holdout.test.js"
       ],
       "file": "sessions/025-external-skill-holdout.json"
+    },
+    {
+      "id": "026-qualification-review",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Improve conservative qualification detection and inspect deployment and feed logs.",
+      "reviewedForPublic": true,
+      "evidenceType": "Frozen assistant-labeled samples, regression tests and deployment inspection",
+      "startedAt": "2026-12-20T14:12:44.165Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 144264,
+        "cached_input_tokens": 141721,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 335,
+        "reasoning_output_tokens": 216,
+        "total_tokens": 144599
+      },
+      "prompt": null,
+      "telemetrySource": "Local Codex session JSONL, matching user turn and latest token_count at 14:22:17Z.",
+      "telemetryScope": "Partial active-turn snapshot. Final usage and end time unavailable.",
+      "effortDecision": "Inherited medium effort. Reviewed false required cues, alternatives, multiple evaluation sets and deployment health.",
+      "capabilityFit": "Job feed audit guided source checks. Public Greenhouse requests supplied bounded samples. Shell, Git, tests, CI and browser automation supported validation and release checks.",
+      "responseSummary": "Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build.",
+      "capabilities": [
+        "Job feed audit skill",
+        "Public API collection",
+        "Frozen comparison",
+        "Shell and Git",
+        "GitHub Actions log review",
+        "Wrangler deployment inspection",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "docs/QUALIFICATION-REVIEW.md",
+        "scripts/compare-skill-confirmation.mjs",
+        "scripts/live-smoke.mjs",
+        "evidence/benchmarks/skill-holdout-postguard.json",
+        "evidence/benchmarks/skill-final-postguard.json",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985"
+      ],
+      "file": "sessions/026-qualification-review.json"
     }
   ]
 }
