@@ -1,0 +1,36 @@
+{
+  "id": "016-production-qa-next-step",
+  "stage": "Test / Review / Document",
+  "task": "Run the post-merge user flow and accessibility checks against the live deployment.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual verification summary with active-turn telemetry snapshot",
+  "startedAt": "2026-12-20T10:14:21.852Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 429974,
+    "cached_input_tokens": 222361,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2380,
+    "reasoning_output_tokens": 1215,
+    "total_tokens": 432354
+  },
+  "prompt": null,
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial snapshot during the active turn. End time and final usage are pending.",
+  "effortDecision": "Medium effort observed in the inherited session. No explicit model setting change was recorded.",
+  "capabilityFit": "Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.",
+  "responseSummary": "Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.",
+  "capabilities": [
+    "Browser automation",
+    "Accessibility audit",
+    "Feed health skill",
+    "GitHub Actions inspection"
+  ],
+  "artifacts": [
+    "https://job-match-lab.pages.dev/",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979",
+    "evidence/benchmarks/accessibility.json"
+  ]
+}

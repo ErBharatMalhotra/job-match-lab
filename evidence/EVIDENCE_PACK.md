@@ -7,9 +7,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 - **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review
 - **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit
 - **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison
 - **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 
@@ -312,25 +312,47 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Review evidence privacy and compare verified winners from a separate OpenAI Build Week.
 
 **Recorded start** 2026-12-20T09:48:04.030Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T09:53:18.091Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
 **Capability fit** Web research verified award announcements. GitHub API inspection checked repository structure and documentation. Local inspection checked evidence fields and common secret patterns.
-**Token usage** {"input_tokens":3689489,"cached_input_tokens":3632989,"cache_write_input_tokens":0,"output_tokens":10767,"reasoning_output_tokens":4081,"total_tokens":3700256}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Token usage** {"input_tokens":4328708,"cached_input_tokens":4269545,"cache_write_input_tokens":0,"output_tokens":12391,"reasoning_output_tokens":4778,"total_tokens":4341099}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
+**Telemetry scope** Whole completed Codex turn including tool interactions.
 **Capabilities** Web research, GitHub API inspection, Shell commands, File editing, Evidence review
 **Chat text** Omitted from public evidence.
 **Response / outcome** Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.
 **Evidence type** Manual research summary with active-turn telemetry snapshot
 **Artifacts** docs/WINNER-ANALYSIS.md, docs/EVIDENCE.md, scripts/export-private-transcript.py, scripts/render-evidence.py, https://developers.openai.com/blog/build-week-winners
 
+## 016-production-qa-next-step · Test / Review / Document
+
+**Task** Run the post-merge user flow and accessibility checks against the live deployment.
+
+**Recorded start** 2026-12-20T10:14:21.852Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
+**Capability fit** Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.
+**Token usage** {"input_tokens":429974,"cached_input_tokens":222361,"cache_write_input_tokens":0,"output_tokens":2380,"reasoning_output_tokens":1215,"total_tokens":432354}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Capabilities** Browser automation, Accessibility audit, Feed health skill, GitHub Actions inspection
+**Chat text** Omitted from public evidence.
+**Response / outcome** Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.
+**Evidence type** Manual verification summary with active-turn telemetry snapshot
+**Artifacts** https://job-match-lab.pages.dev/, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979, evidence/benchmarks/accessibility.json
+
 ## Recent commits
 
 ~~~text
+f893d17 docs: review winning projects and add private evidence appendix export
 4416694 docs: record budget comparison deployment and review results
 9de8818 Merge pull request #2 from ErBharatMalhotra/codex/learning-budget-comparison
 7dc5503 feat: compare explainable learning budgets and validate plans
@@ -342,5 +364,4 @@ ebe5c7d docs: clarify source attribution in feed audit skill
 4622b4b docs: recover observed Codex turn telemetry for evidence
 1024586 docs: align evidence lifecycle with submission form
 5c0e3e1 feat: track feed freshness and recover safely from source outages
-9ea3fa8 feat: compare required cues and all mentions in skill scenarios
 ~~~
