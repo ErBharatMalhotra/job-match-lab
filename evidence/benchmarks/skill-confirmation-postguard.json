@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "study": "confirmation",
+  "baselineCommit": "3ccf17e11383f884a962a1bc322e1600569f5fd2",
+  "candidateCommit": "93292b968f0bee6ade8e28611151f1d410806497",
+  "baselineMatcherSha256": "3ffca5af60e970e0659f742d43eb930ffeefd4d022cdb3cd0d528be027307c25",
+  "candidateMatcherSha256": "6d7de044fbac8a86287ece46c9ae65b7741fcc4f24eba70fe624515467bc8ee0",
+  "snapshotSha256": "35b5a2e9044928e8853fdd5216425a51f8f033e96c2f245daf77d53b20b9af8f",
+  "labelsSha256": "cd3f35b344206a16856dc0833ce486f5dfe5f26a3d570ec96e823b333351073c",
+  "scope": "11 postings, 6 boards. Selected assistant-labeled cues.",
+  "limitations": "Small nonrepresentative assistant-labeled samples with no independent human adjudication. Earlier studies informed development. The final guard was added after reviewing these results, so its replays are regression checks.",
+  "baseline": {
+    "correct": 30,
+    "total": 34,
+    "perClass": {
+      "required": {
+        "support": 2,
+        "predicted": 5,
+        "truePositive": 2,
+        "precision": 0.4,
+        "recall": 1
+      },
+      "preferred": {
+        "support": 2,
+        "predicted": 2,
+        "truePositive": 2,
+        "precision": 1,
+        "recall": 1
+      },
+      "mentioned": {
+        "support": 16,
+        "predicted": 14,
+        "truePositive": 13,
+        "precision": 0.9285714285714286,
+        "recall": 0.8125
+      },
+      "missing": {
+        "support": 14,
+        "predicted": 13,
+        "truePositive": 13,
+        "precision": 1,
+        "recall": 0.9285714285714286
+      }
+    }
+  },
+  "candidate": {
+    "correct": 30,
+    "total": 34,
+    "perClass": {
+      "required": {
+        "support": 2,
+        "predicted": 5,
+        "truePositive": 2,
+        "precision": 0.4,
+        "recall": 1
+      },
+      "preferred": {
+        "support": 2,
+        "predicted": 2,
+        "truePositive": 2,
+        "precision": 1,
+        "recall": 1
+      },
+      "mentioned": {
+        "support": 16,
+        "predicted": 14,
+        "truePositive": 13,
+        "precision": 0.9285714285714286,
+        "recall": 0.8125
+      },
+      "missing": {
+        "support": 14,
+        "predicted": 13,
+        "truePositive": 13,
+        "precision": 1,
+        "recall": 0.9285714285714286
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "5552549004",
+      "board": "figma",
+      "skill": "Python",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "5552549004",
+      "board": "figma",
+      "skill": "CI/CD",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "5552549004",
+      "board": "figma",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8981359002",
+      "board": "airtable",
+      "skill": "Salesforce",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8981359002",
+      "board": "airtable",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8981359002",
+      "board": "airtable",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8905022002",
+      "board": "airtable",
+      "skill": "Negotiation",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8905022002",
+      "board": "airtable",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8905022002",
+      "board": "airtable",
+      "skill": "Salesforce",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8500842",
+      "board": "reddit",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8500842",
+      "board": "reddit",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8500842",
+      "board": "reddit",
+      "skill": "Research",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8486997",
+      "board": "reddit",
+      "skill": "Python",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486997",
+      "board": "reddit",
+      "skill": "PyTorch",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486997",
+      "board": "reddit",
+      "skill": "Kubernetes",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486997",
+      "board": "reddit",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8498908",
+      "board": "coinbase",
+      "skill": "Product management",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8498908",
+      "board": "coinbase",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8498908",
+      "board": "coinbase",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8497265",
+      "board": "coinbase",
+      "skill": "Product management",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8497265",
+      "board": "coinbase",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8497265",
+      "board": "coinbase",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8470379",
+      "board": "asana",
+      "skill": "Sales",
+      "expected": "missing",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8470379",
+      "board": "asana",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8470379",
+      "board": "asana",
+      "skill": "Research",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8447897",
+      "board": "asana",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8447897",
+      "board": "asana",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8447897",
+      "board": "asana",
+      "skill": "Google Analytics",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8394382",
+      "board": "airbnb",
+      "skill": "SEO",
+      "expected": "preferred",
+      "before": "preferred",
+      "after": "preferred"
+    },
+    {
+      "id": "8394382",
+      "board": "airbnb",
+      "skill": "Agile",
+      "expected": "preferred",
+      "before": "preferred",
+      "after": "preferred"
+    },
+    {
+      "id": "8394382",
+      "board": "airbnb",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8374941",
+      "board": "airbnb",
+      "skill": "CI/CD",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8374941",
+      "board": "airbnb",
+      "skill": "Agile",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8374941",
+      "board": "airbnb",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    }
+  ]
+}

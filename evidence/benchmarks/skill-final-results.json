@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "study": "final",
+  "baselineCommit": "3ccf17e11383f884a962a1bc322e1600569f5fd2",
+  "candidateCommit": "3a7cee5757b355e7e71b23177ea88b12ca8ff98d",
+  "baselineMatcherSha256": "3ffca5af60e970e0659f742d43eb930ffeefd4d022cdb3cd0d528be027307c25",
+  "candidateMatcherSha256": "0a9cdd30fd1538edcf21c8395c79cd50984fb36d77e368c49d11a9a004c069b3",
+  "snapshotSha256": "934ef396da5912a2a004caca865b1bae74005a8377f06244b4502cf51cbcf3e7",
+  "labelsSha256": "26d05253692078c996316ab2d872decef4a03d082479c62a7e63695e6692ac03",
+  "scope": "12 postings, 6 boards. Selected assistant-labeled cues.",
+  "limitations": "Small nonrepresentative sample. No independent human adjudication. Earlier studies informed development and are regression checks. Final labels were frozen before final candidate evaluation.",
+  "baseline": {
+    "correct": 29,
+    "total": 36,
+    "perClass": {
+      "required": {
+        "support": 8,
+        "predicted": 8,
+        "truePositive": 5,
+        "precision": 0.625,
+        "recall": 0.625
+      },
+      "preferred": {
+        "support": 0,
+        "predicted": 2,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": null
+      },
+      "mentioned": {
+        "support": 15,
+        "predicted": 14,
+        "truePositive": 12,
+        "precision": 0.8571428571428571,
+        "recall": 0.8
+      },
+      "missing": {
+        "support": 13,
+        "predicted": 12,
+        "truePositive": 12,
+        "precision": 1,
+        "recall": 0.9230769230769231
+      }
+    }
+  },
+  "candidate": {
+    "correct": 29,
+    "total": 36,
+    "perClass": {
+      "required": {
+        "support": 8,
+        "predicted": 8,
+        "truePositive": 5,
+        "precision": 0.625,
+        "recall": 0.625
+      },
+      "preferred": {
+        "support": 0,
+        "predicted": 2,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": null
+      },
+      "mentioned": {
+        "support": 15,
+        "predicted": 14,
+        "truePositive": 12,
+        "precision": 0.8571428571428571,
+        "recall": 0.8
+      },
+      "missing": {
+        "support": 13,
+        "predicted": 12,
+        "truePositive": 12,
+        "precision": 1,
+        "recall": 0.9230769230769231
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "8499408",
+      "board": "stripe",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8499408",
+      "board": "stripe",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8499408",
+      "board": "stripe",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8486956",
+      "board": "stripe",
+      "skill": "SQL",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8486956",
+      "board": "stripe",
+      "skill": "Excel",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8486956",
+      "board": "stripe",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8485455",
+      "board": "datadog",
+      "skill": "Kubernetes",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8485455",
+      "board": "datadog",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8485455",
+      "board": "datadog",
+      "skill": "Azure",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8472801",
+      "board": "datadog",
+      "skill": "Sales",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8472801",
+      "board": "datadog",
+      "skill": "AWS",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8472801",
+      "board": "datadog",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8495039",
+      "board": "cloudflare",
+      "skill": "Project management",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8495039",
+      "board": "cloudflare",
+      "skill": "Research",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8495039",
+      "board": "cloudflare",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8474105",
+      "board": "cloudflare",
+      "skill": "Project management",
+      "expected": "required",
+      "before": "preferred",
+      "after": "preferred"
+    },
+    {
+      "id": "8474105",
+      "board": "cloudflare",
+      "skill": "Salesforce",
+      "expected": "missing",
+      "before": "preferred",
+      "after": "preferred"
+    },
+    {
+      "id": "8474105",
+      "board": "cloudflare",
+      "skill": "SEO",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8486492",
+      "board": "intercom",
+      "skill": "Customer service",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486492",
+      "board": "intercom",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486492",
+      "board": "intercom",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8400631",
+      "board": "intercom",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8400631",
+      "board": "intercom",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8400631",
+      "board": "intercom",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8989061002",
+      "board": "databricks",
+      "skill": "Sales",
+      "expected": "required",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8989061002",
+      "board": "databricks",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8989061002",
+      "board": "databricks",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8958602002",
+      "board": "databricks",
+      "skill": "Sales",
+      "expected": "required",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8958602002",
+      "board": "databricks",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8958602002",
+      "board": "databricks",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8494787",
+      "board": "twilio",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8494787",
+      "board": "twilio",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8494787",
+      "board": "twilio",
+      "skill": "SQL",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    },
+    {
+      "id": "8486559",
+      "board": "twilio",
+      "skill": "Sales",
+      "expected": "required",
+      "before": "required",
+      "after": "required"
+    },
+    {
+      "id": "8486559",
+      "board": "twilio",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "before": "mentioned",
+      "after": "mentioned"
+    },
+    {
+      "id": "8486559",
+      "board": "twilio",
+      "skill": "Python",
+      "expected": "missing",
+      "before": "missing",
+      "after": "missing"
+    }
+  ]
+}
