@@ -66,3 +66,11 @@ switching, invalid imports, mobile details, network retry, cached results and
 blocked browser storage. Axe scans seven rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Screen-reader and broader manual testing remain useful.
+
+## Feed freshness
+The latest successful feed observation is tracked separately from a source
+check. The default explorer and simulator use observations no older than 48
+hours. The explorer can include retained records with an explicit status.
+Omitted records are retained up to 7 days from the last observation and
+failed-source records up to 14 days. A reobserved record returns to the
+recent set. Feed omission never establishes closure.

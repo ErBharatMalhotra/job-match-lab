@@ -61,8 +61,14 @@ the first page only.
 The public index stores listing metadata, detected skills and a description fingerprint. Full descriptions are linked at the source and are not published in the index.
 
 Each source can change its terms or limits. Review them before a public or
-commercial launch. A failed sync retains that source's previous indexed records.
-An absent record in a rolling feed is not proof that a job closed.
+commercial launch. The explorer and simulator default to postings observed
+within 48 hours in the latest successful feed. The explorer can show older or
+unverified records with their status. An omitted posting is retained for up to
+7 days after its last observation, and a failed source for up to 14 days.
+These are retention windows. A missing feed record does not prove closure.
+Source health shows the last check and last successful check. A complete
+outage records the failure and makes the scheduled workflow fail after the
+index update.
 
 ## Product behavior
 

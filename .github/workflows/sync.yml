@@ -19,7 +19,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run sync
+      - name: Refresh feeds
+        id: refresh
+        continue-on-error: true
+        run: npm run sync
       - name: Commit refreshed index
         run: |
           git config user.name "github-actions[bot]"
@@ -29,3 +32,6 @@ jobs:
             git commit -m "data: refresh remote job index"
             git push
           fi
+      - name: Report complete feed outage or sync error
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

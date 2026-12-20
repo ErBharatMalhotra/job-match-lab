@@ -1,3 +1,4 @@
+import { setReferenceTime } from './browser-test-clock.mjs';
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
@@ -10,6 +11,7 @@ const chrome = process.env.CHROME_PATH || [
 const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await setReferenceTime(page);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173', { waitUntil: 'networkidle' });

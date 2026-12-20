@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, extractSkills, locationStatus, recommendSkills, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
+import { postingFreshness, RECENT_WINDOW_MS } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
 import './styles.css';
 
@@ -18,6 +19,14 @@ const pages = [
 ];
 const countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
 const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
+const freshnessNames = {
+  recent: 'Recently observed', stale: 'Observation is older than 48 hours',
+  not_in_latest_feed: 'Not in the latest feed', source_unavailable: 'Source check failed', unknown: 'Observation time unknown'
+};
+function observedDate(job) {
+  const date = new Date(job.lastSeenAt || job.lastCheckedAt);
+  return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
+}
 const colors = ['#6558c7', '#176e78', '#a34e38', '#3f69ba', '#72518a', '#347663'];
 
 function readLocal(key, fallback) {
@@ -123,28 +132,33 @@ function ProfileModal({ profile, onClose, onSave }) {
     </section>
   </div>;
 }
-function JobRow({ job, profile, selected, onSelect, saved }) {
+function JobRow({ job, profile, selected, onSelect, saved, now }) {
   const coverage = skillCoverage(job, profile.skills);
+  const freshness = postingFreshness(job, now);
   return <button aria-pressed={selected} className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
     <CompanyMark name={job.company}/>
     <span className="job-row-content">
       <span className="job-title">{job.title}</span>
       <span className="company-name">{job.company}</span>
       <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span></span>
+      {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef }) {
+function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef, now }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
+  const freshness = postingFreshness(job, now);
   return <aside ref={detailRef} tabIndex={-1} aria-label="Job details" className="detail panel">
     <button className="text-button mobile-back" onClick={onBack}>← Back to results</button>
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill></div>
     <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
+    <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
+      <p className="fine">Last observed {observedDate(job)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
     <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3><span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span></div>
       <div className="progress"><span style={{ width: Math.round(coverage.ratio * 100) + '%' }}/></div>
       <div className="skill-picker compact">{coverage.matched.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}{coverage.missing.map(s => <Pill key={s} tone="amber">{s}</Pill>)}</div>
@@ -171,10 +185,11 @@ function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef }) {
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
-function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, loading }) {
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, loading, now }) {
   const [query, setQuery] = useState('');
   const [locationFilter, setLocationFilter] = useState('all');
   const [source, setSource] = useState('all');
+  const [includeUnverified, setIncludeUnverified] = useState(false);
   const [limit, setLimit] = useState(15);
   const [mobileDetail, setMobileDetail] = useState(false);
   const detailRef = useRef(null);
@@ -190,19 +205,21 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   };
   const filtered = useMemo(() => jobs.filter(j => {
     const text = (j.title + ' ' + j.company + ' ' + j.skills.join(' ')).toLowerCase();
-    return text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source);
+    return (includeUnverified || postingFreshness(j, now) === 'recent') && text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source);
   }).sort((a, b) => {
     const aLocation = Number(locationStatus(a.location, profile.country) === 'supported');
     const bLocation = Number(locationStatus(b.location, profile.country) === 'supported');
-    return bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
-  }), [jobs, query, locationFilter, source, profile.country, profile.skills]);
+    return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
+      bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
+  }), [jobs, query, locationFilter, source, includeUnverified, profile.country, profile.skills, now]);
+  const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
   const active = filtered.find(j => j.id === selected) || filtered[0];
   const sources = [...new Set(jobs.map(j => j.source))].sort();
   return <>
     <Hero onExplore={() => setPage('simulator')}/>
     <div className="stats">
-      <div className="stat"><span className="stat-icon violet"><BriefcaseBusiness size={19}/></span><div><strong>{jobs.length}</strong><span>Indexed jobs</span></div></div>
-      <div className="stat"><span className="stat-icon teal"><Globe2 size={19}/></span><div><strong>{jobs.filter(j => locationStatus(j.location, profile.country) === 'supported').length}</strong><span>Location supported</span></div></div>
+      <div className="stat"><span className="stat-icon violet"><BriefcaseBusiness size={19}/></span><div><strong>{recentCount}</strong><span>Recently observed</span></div></div>
+      <div className="stat"><span className="stat-icon teal"><Globe2 size={19}/></span><div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length}</strong><span>Location supported</span></div></div>
       <div className="stat"><span className="stat-icon orange"><Bookmark size={19}/></span><div><strong>{Object.keys(saved).length}</strong><span>Saved applications</span></div></div>
     </div>
     <div className="workspace-heading"><div><div className="eyebrow">DISCOVER</div><h2>Explore remote jobs</h2></div><Pill tone="purple"><Layers3 size={13}/> {sources.length} sources</Pill></div>
@@ -212,23 +229,25 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
         <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option><option value="mine">{profile.country} supported</option></select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
         <span className="result-count">{filtered.length} results</span></div>
+        <label className="freshness-filter"><input type="checkbox" checked={includeUnverified} onChange={e => { setIncludeUnverified(e.target.checked); setLimit(15); }}/> Include older or unverified listings</label>
       </div>
-      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!saved[job.id]} onSelect={() => selectJob(job.id)}/>)}
-      {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : 'No jobs match these filters. Try a different search.'}</div>}</div>
+      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!saved[job.id]} now={now} onSelect={() => selectJob(job.id)}/>)}
+      {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!saved[active?.id]} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(active)} onResume={() => active && startResume(active.id)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!saved[active?.id]} now={now} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(active)} onResume={() => active && startResume(active.id)}/>
     </div>
   </>;
 }
-function Simulator({ profile, jobs }) {
+function Simulator({ profile, jobs, now }) {
   const [added, setAdded] = useState([]);
   const [mode, setMode] = useState('required');
   const [budget, setBudget] = useState(40);
   const [costs, setCosts] = useState({});
   const [plan, setPlan] = useState(null);
-  const candidates = useMemo(() => candidateSkills(jobs, profile.skills, profile.country, 8, mode), [jobs, profile, mode]);
-  const result = useMemo(() => simulate(jobs, profile.skills, added, profile.country, mode), [jobs, profile, added, mode]);
+  const recentJobs = useMemo(() => jobs.filter(job => postingFreshness(job, now) === 'recent'), [jobs, now]);
+  const candidates = useMemo(() => candidateSkills(recentJobs, profile.skills, profile.country, 8, mode), [recentJobs, profile, mode]);
+  const result = useMemo(() => simulate(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);
   const toggle = skill => { setAdded(a => a.includes(skill) ? a.filter(x => x !== skill) : [...a, skill]); setPlan(null); };
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
@@ -248,7 +267,7 @@ function Simulator({ profile, jobs }) {
       <div className="impact" aria-live="polite"><strong>+{result.unlocked.length}</strong><span>additional postings with all {mode === 'required' ? 'detected required skills' : 'detected mentions'} covered</span></div>
       <div className="bar-label"><span>Current profile</span><b>{result.before.length}</b></div><div className="progress"><span style={{ width: result.before.length / max * 100 + '%' }}/></div>
       <div className="bar-label"><span>With scenario</span><b>{result.after.length}</b></div><div className="progress teal-bar"><span style={{ width: result.after.length / max * 100 + '%' }}/></div>
-      <p className="fine">Based on {result.eligibleCount} postings with {mode === 'required' ? 'required cues' : 'skill mentions'} and explicit location support for {profile.country}. {mode === 'required' && `${result.excludedNoSignals} location-supported postings with mentions but no required cues were excluded. `}Cues can be incomplete. This is not a hiring prediction.</p>
+      <p className="fine">Based on {result.eligibleCount} recently observed postings with {mode === 'required' ? 'required cues' : 'skill mentions'} and explicit location support for {profile.country}. {mode === 'required' && `${result.excludedNoSignals} location-supported postings with mentions but no required cues were excluded. `}Cues can be incomplete. This is not a hiring prediction.</p>
     </section></div>
     <section className="panel content-panel unlocked">
       <div className="eyebrow">LEARNING BUDGET</div><h2>Find a skill combination</h2>
@@ -256,7 +275,7 @@ function Simulator({ profile, jobs }) {
       <label className="field-label budget-input">Available hours<input type="number" min="0" max="1000" value={budget} onChange={e => { setBudget(Math.max(0, Number(e.target.value))); setPlan(null); }}/></label>
       <div className="cost-grid">{candidates.map(skill => <label key={skill}>{skill}<span><input type="number" min="1" max="1000" value={costs[skill] ?? 20} onChange={e => { setCosts(old => ({ ...old, [skill]: Math.max(1, Number(e.target.value)) })); setPlan(null); }}/></span></label>)}</div>
       <button className="button primary reset" disabled={!candidates.length} onClick={() => {
-        const recommendation = recommendSkills(jobs, profile.skills, profile.country, budget, costs, candidates, mode);
+        const recommendation = recommendSkills(recentJobs, profile.skills, profile.country, budget, costs, candidates, mode);
         setPlan(recommendation); setAdded(recommendation.skills);
       }}>Find best combination <ArrowRight size={15}/></button>
       {plan && <p className="fine" role="status">{plan.skills.length ? plan.skills.join(' + ') + ' · ' + plan.hours + ' estimated hours · ' + plan.unlocked + ' additional postings' : 'No combination improves coverage within this budget.'}</p>}
@@ -360,6 +379,11 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
     </section></div></div>;
 }
 export default function App() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(timer);
+  }, []);
   const [index, setIndex] = useState(() => {
     const cached = readLocal('jml-index-cache', { jobs: [], sourceStatus: [] });
     return Array.isArray(cached.jobs) && Array.isArray(cached.sourceStatus) ? cached : { jobs: [], sourceStatus: [] };
@@ -430,6 +454,10 @@ export default function App() {
   const startResume = id => { setResumeJob(id); navigate('resume'); };
   const title = pages.find(p => p[0] === page)?.[1];
   const syncDate = new Date(index.generatedAt);
+  const syncDateLabel = Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const sourceFailed = index.sourceStatus.some(s => s.state !== 'ok');
+  const indexStale = Number.isFinite(syncDate.getTime()) && now - syncDate.getTime() > RECENT_WINDOW_MS;
+  const syncLabel = 'Index checked ' + syncDateLabel + (sourceFailed ? ' · Feed issue' : indexStale ? ' · Refresh overdue' : '');
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <aside ref={sidebarRef} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar ' + (menu ? 'open' : '')}>
@@ -441,14 +469,16 @@ export default function App() {
     {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
     <main id="main-content" className="main" tabIndex={-1}>
       <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
-      <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health}><span className="sync-dot"/> Index updated {Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</button></header>
+      <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health} aria-label={syncLabel + ' · Source health'}><span className={'sync-dot ' + (sourceFailed || indexStale ? 'warning' : '')}/> <span className="sync-text">{syncLabel}</span><CircleHelp size={15}/></button></header>
       <div className="main-content">
-      {health && <section className="panel content-panel source-health"><h2>Source health</h2>{index.sourceStatus.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {new Date(s.checkedAt).toLocaleString()}</span></div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
+      {health && <section className="panel content-panel source-health"><h2>Source health</h2>
+        <p className="muted">Feed checks can fail or omit listings. A missing listing is not proof that a role has closed.</p>
+        {index.sourceStatus.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {new Date(s.checkedAt).toLocaleString()}</span><span>Last successful check {s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : s.state === 'ok' ? new Date(s.checkedAt).toLocaleString() : 'unknown'}</span></div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
-      {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} loading={loading}/>}
-      {page === 'simulator' && <Simulator profile={profile} jobs={index.jobs}/>}
+      {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} loading={loading} now={now}/>}
+      {page === 'simulator' && <Simulator profile={profile} jobs={index.jobs} now={now}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}

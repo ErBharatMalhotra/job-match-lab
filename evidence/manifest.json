@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:40:46.126Z",
+  "generatedAt": "2026-12-20T08:55:44.925Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -256,6 +256,36 @@
         "scripts/ux-check.mjs"
       ],
       "file": "sessions/009-requirement-aware-simulator.json"
+    },
+    {
+      "id": "010-feed-reliability",
+      "stage": "Build / Test / Refine / Automate",
+      "task": "Make feed outages and unverified listing age visible and recoverable.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual milestone summary with automated tests and a live feed refresh",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "responseSummary": "Tracked first and last observations and source health. Retained omitted and unavailable records within bounded windows, hid unverified records by default, and excluded them from simulation. Added outage reporting and recovery tests. A live refresh fetched 157 records; Windows file replacement required a write fallback. All 47 unit tests, build, browser UX and smoke checks, and seven automated accessibility scans passed.",
+      "capabilities": [
+        "File editing",
+        "Shell commands",
+        "Live API synchronization",
+        "Unit testing",
+        "Browser automation",
+        "Accessibility audit"
+      ],
+      "artifacts": [
+        "src/lib/freshness.js",
+        "tests/freshness.test.js",
+        "scripts/sync.mjs",
+        ".github/workflows/sync.yml",
+        "src/App.jsx",
+        "scripts/ux-check.mjs"
+      ],
+      "file": "sessions/010-feed-reliability.json"
     }
   ]
 }

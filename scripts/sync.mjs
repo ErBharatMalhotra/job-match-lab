@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fromHimalayas, fromJobicy, fromRemotive, fromRemoteOK, fromGreenhouse, fromLever, fromAshby, fromSmartRecruiters } from '../src/lib/adapters.js';
-import { deduplicate } from '../src/lib/matching.js';
-import { comparePosting } from '../src/lib/changes.js';
+import { mergeFeedSnapshots } from '../src/lib/freshness.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = root + '/src/data/jobs.json';
@@ -19,12 +18,17 @@ async function get(url) {
   return response.json();
 }
 
+function list(value, name) {
+  if (!Array.isArray(value)) throw new Error('Unexpected response shape for ' + name);
+  return value;
+}
+
 async function run(name, fetchJobs) {
   try {
     const jobs = (await fetchJobs()).filter(Boolean).filter(j => j.remote !== false && techTitle.test(j.title));
     const checkedAt = new Date().toISOString();
-    results.push(...jobs.map(job => ({ ...job, lastCheckedAt: checkedAt })));
-    status.push({ source: name, state: 'ok', records: jobs.length, checkedAt: new Date().toISOString() });
+    results.push(...jobs.map(job => ({ ...job, sourceKey: name.toLowerCase() })));
+    status.push({ source: name, state: 'ok', records: jobs.length, checkedAt });
     console.log(name, jobs.length, 'technology postings');
   } catch (error) {
     status.push({ source: name, state: 'failed', error: error.message, checkedAt: new Date().toISOString() });
@@ -40,7 +44,7 @@ await run('Himalayas', async () => {
     url.searchParams.set('limit', '20');
     if (cursor) url.searchParams.set('cursor', cursor);
     const data = await get(url);
-    jobs.push(...(data.jobs || []).map(fromHimalayas));
+    jobs.push(...list(data.jobs, 'Himalayas').map(fromHimalayas));
     cursor = data.nextCursor;
     if (!cursor) break;
   }
@@ -50,21 +54,21 @@ await run('Himalayas', async () => {
     url.searchParams.set('country', 'IN');
     url.searchParams.set('sort', 'recent');
     const data = await get(url);
-    jobs.push(...(data.jobs || []).map(fromHimalayas));
+    jobs.push(...list(data.jobs, 'Himalayas').map(fromHimalayas));
   }
   return jobs;
 });
 await run('Jobicy', async () => {
   const data = await get('https://jobicy.com/api/jobs?count=100');
-  return (data.jobs || []).map(fromJobicy);
+  return list(data.jobs, 'Jobicy').map(fromJobicy);
 });
 await run('Remotive', async () => {
   const data = await get('https://remotive.com/api/remote-jobs?category=software-dev');
-  return (data.jobs || []).map(fromRemotive);
+  return list(data.jobs, 'Remotive').map(fromRemotive);
 });
 await run('Remote OK', async () => {
   const data = await get('https://remoteok.com/api');
-  return Array.isArray(data) ? data.filter(j => j.id && j.position).map(fromRemoteOK) : [];
+  return list(data, 'Remote OK').filter(j => j.id && j.position).map(fromRemoteOK);
 });
 
 const config = JSON.parse(await readFile(root + '/config/company-boards.json', 'utf8'));
@@ -73,39 +77,55 @@ for (const board of config.boards.filter(b => b.enabled)) {
   await run(board.provider + ':' + board.slug, async () => {
     if (board.provider === 'greenhouse') {
       const d = await get('https://boards-api.greenhouse.io/v1/boards/' + slug + '/jobs?content=true');
-      return d.jobs.map(j => fromGreenhouse(j, board.company));
+      return list(d.jobs, 'Greenhouse').map(j => fromGreenhouse(j, board.company));
     }
     if (board.provider === 'lever') {
       const d = await get('https://api.lever.co/v0/postings/' + slug + '?mode=json');
-      return d.map(j => fromLever(j, board.company));
+      return list(d, 'Lever').map(j => fromLever(j, board.company));
     }
     if (board.provider === 'ashby') {
       const d = await get('https://api.ashbyhq.com/posting-api/job-board/' + slug);
-      return d.jobs.map(j => fromAshby(j, board.company));
+      return list(d.jobs, 'Ashby').map(j => fromAshby(j, board.company));
     }
     if (board.provider === 'smartrecruiters') {
       const d = await get('https://api.smartrecruiters.com/v1/companies/' + slug + '/postings?limit=100');
-      return (d.content || []).map(j => fromSmartRecruiters(j, board.company));
+      return list(d.content, 'SmartRecruiters').map(j => fromSmartRecruiters(j, board.company));
     }
     throw new Error('Unknown board provider');
   });
 }
 
-// Preserve previously indexed data for a failed provider, with its old timestamp.
+// Keep the last known observations when a feed fails or omits a posting.
 let previous = { jobs: [], sourceStatus: [] };
-try { previous = JSON.parse(await readFile(output, 'utf8')); } catch {}
-const failed = new Set(status.filter(s => s.state === 'failed').map(s => s.source.split(':')[0]));
-const retained = previous.jobs.filter(j => failed.has(j.source) || failed.has(j.source.toLowerCase()));
-if (!status.some(s => s.state === 'ok')) throw new Error('All sources failed; keeping existing index');
-const previousById = new Map(previous.jobs.map(job => [job.id, job]));
-const jobs = deduplicate([...results, ...retained]).map(job => {
-  if (job.description) job.descriptionHash = createHash('sha256').update(job.description).digest('hex');
-  const old = previousById.get(job.id);
-  const change = comparePosting(old, job, job.lastCheckedAt);
-  const history = old?.changes || [];
-  const { description, ...metadata } = job;
-  return { ...metadata, changes: change ? [change, ...history].slice(0, 5) : history };
-}).sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+try {
+  previous = JSON.parse(await readFile(output, 'utf8'));
+  if (!Array.isArray(previous.jobs) || !Array.isArray(previous.sourceStatus)) throw new Error('Invalid existing index');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+// Older indexes predate per-board source keys.
+previous.jobs = previous.jobs.map(job => {
+  if (job.sourceKey) return job;
+  const board = config.boards.find(b => b.provider.toLowerCase() === job.source.toLowerCase() && b.company === job.company);
+  return { ...job, sourceKey: board ? (board.provider + ':' + board.slug).toLowerCase() : job.source.toLowerCase() };
+});
+const incoming = results.map(job => ({
+  ...job, ...(job.description ? { descriptionHash: createHash('sha256').update(job.description).digest('hex') } : {})
+}));
+const index = mergeFeedSnapshots(previous, incoming, status);
 await mkdir(dirname(output), { recursive: true });
-await writeFile(output, JSON.stringify({ generatedAt: new Date().toISOString(), sourceStatus: status, jobs }, null, 2) + '\n');
-console.log('Wrote', jobs.length, 'jobs to', output);
+const serialized = JSON.stringify(index, null, 2) + '\n';
+await writeFile(output + '.tmp', serialized);
+try {
+  await rename(output + '.tmp', output);
+} catch (error) {
+  // Windows file watchers can deny replacement while allowing a write.
+  if (!['EPERM', 'EACCES', 'EEXIST'].includes(error.code)) throw error;
+  await writeFile(output, serialized);
+  await unlink(output + '.tmp');
+}
+console.log('Wrote', index.jobs.length, 'jobs to', output);
+if (!status.some(s => s.state === 'ok')) {
+  console.error('All sources failed. Retained eligible cached observations and recorded the outage.');
+  process.exitCode = 2;
+}

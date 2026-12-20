@@ -1,3 +1,4 @@
+import { setReferenceTime } from './browser-test-clock.mjs';
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -10,6 +11,7 @@ const browser = await chromium.launch({ ...(executablePath ? { executablePath } 
 const url = process.env.APP_URL || 'http://127.0.0.1:5173/';
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await setReferenceTime(page);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
 
@@ -63,6 +65,7 @@ try {
   await page.getByRole('button', { name: 'Open menu' }).waitFor();
 
   const offline = await browser.newPage();
+  await setReferenceTime(offline);
   const blockIndex = async route => {
     const request = route.request();
     if (request.resourceType() === 'fetch' && /jobs.*\.json/.test(request.url())) await route.abort();
@@ -79,13 +82,34 @@ try {
   await offline.getByRole('button', { name: 'Retry loading' }).waitFor();
   assert.ok(await offline.locator('.job-row').count() > 0, 'Cached results remain available');
 
+  const stalePage = await browser.newPage();
+  await setReferenceTime(stalePage);
+  await stalePage.route('**/*', async route => {
+    const request = route.request();
+    if (request.resourceType() !== 'fetch' || !/jobs.*\.json/.test(request.url())) return route.continue();
+    const response = await route.fetch();
+    const index = await response.json();
+    index.jobs.unshift({ ...index.jobs[0], id: 'test-unverified', title: 'Freshness test role',
+      company: 'Test company', feedState: 'not_in_latest_feed' });
+    return route.fulfill({ response, json: index });
+  });
+  await stalePage.goto(url, { waitUntil: 'networkidle' });
+  await stalePage.getByLabel('Search title, company or skill').fill('Freshness test role');
+  assert.equal(await stalePage.locator('.job-row').count(), 0);
+  await stalePage.getByLabel('Include older or unverified listings').check();
+  await stalePage.locator('.job-row').first().click();
+  await stalePage.locator('.detail').getByText('Not in the latest feed', { exact: true }).waitFor();
+  await stalePage.getByRole('button', { name: 'Source health' }).click();
+  await stalePage.getByRole('heading', { name: 'Source health' }).waitFor();
+
   const noStorage = await browser.newPage();
+  await setReferenceTime(noStorage);
   await noStorage.addInitScript(() => {
     Storage.prototype.setItem = () => { throw new DOMException('Storage unavailable', 'QuotaExceededError'); };
   });
   await noStorage.goto(url, { waitUntil: 'networkidle' });
   await noStorage.getByText(/Browser storage is unavailable or full/).waitFor();
-  console.log('UX checks passed: dialog keyboard focus, undo, resume switching, import errors, mobile details, retry, cache and storage failures.');
+  console.log('UX checks passed: dialog focus, undo, resume switching, import errors, mobile details, retry, cache, freshness and storage failures.');
 } finally {
   await browser.close();
 }

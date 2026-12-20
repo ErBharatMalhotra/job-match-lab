@@ -155,9 +155,27 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary with automated checks
 **Artifacts** src/lib/matching.js, src/App.jsx, tests/matching.test.js, scripts/benchmark.mjs, scripts/ux-check.mjs
 
+## 010-feed-reliability · Build / Test / Refine / Automate
+
+**Task** Make feed outages and unverified listing age visible and recoverable.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** File editing, Shell commands, Live API synchronization, Unit testing, Browser automation, Accessibility audit
+**Chat text** Omitted from public evidence.
+**Response / outcome** Tracked first and last observations and source health. Retained omitted and unavailable records within bounded windows, hid unverified records by default, and excluded them from simulation. Added outage reporting and recovery tests. A live refresh fetched 157 records; Windows file replacement required a write fallback. All 47 unit tests, build, browser UX and smoke checks, and seven automated accessibility scans passed.
+**Evidence type** Manual milestone summary with automated tests and a live feed refresh
+**Artifacts** src/lib/freshness.js, tests/freshness.test.js, scripts/sync.mjs, .github/workflows/sync.yml, src/App.jsx, scripts/ux-check.mjs
+
 ## Recent commits
 
 ~~~text
+9ea3fa8 feat: compare required cues and all mentions in skill scenarios
 07a58ae feat: streamline mobile resume flows and verify accessibility recovery
 ba0ff80 fix: scope skill requirement cues to individual skills
 022125a docs: record verified Cloudflare Git deployment
@@ -169,5 +187,4 @@ f577956 docs: refresh evidence index after public history review
 7d1affb fix: direct readers to original role descriptions
 b8f37ca fix: publish listing metadata without full third-party descriptions
 5b0c189 fix: recognize country-only location labels from reviewed postings
-f49dd29 docs: plan monthly milestones and protect public evidence
 ~~~

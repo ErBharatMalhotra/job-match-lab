@@ -1,3 +1,4 @@
+import { setReferenceTime } from './browser-test-clock.mjs';
 import { chromium } from '@playwright/test';
 import axe from 'axe-core';
 import { existsSync } from 'node:fs';
@@ -22,6 +23,7 @@ async function scan(page, name) {
 }
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await setReferenceTime(page);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await scan(page, 'Explorer desktop');
