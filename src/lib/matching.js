@@ -105,7 +105,8 @@ export function classifySkillEvidence(description = '', title = '') {
           '(?:experience|knowledge|skills?|proficiency|expertise|familiarity)\\s+(?:in|with|of)\\s+' +
           '(?:(?:core|modern|production|using)\\s+)*';
         const candidateQualification = new RegExp(qualificationPrefix + name, 'i').test(clause);
-        if (!labels.length && !exampleOrProviderList) {
+        const enthusiasmOnly = /^\s*(?:[-*•]\s*)?(?:a\s+)?(?:passion for|interest in|enthusiasm for)\b/i.test(clause);
+        if (!labels.length && !exampleOrProviderList && !enthusiasmOnly) {
           if (section) labels.push(section);
           else if (candidateQualification) labels.push('required');
         }

@@ -13,6 +13,8 @@ describe('skill extraction', () => {
     expect(classifySkillEvidence('You have a builder mentality and build Salesforce workflows.').Salesforce)
       .toBe('mentioned');
     expect(classifySkillEvidence('You have experience with SQL.').SQL).toBe('required');
+    expect(classifySkillEvidence('Qualifications\nA passion for building CI/CD pipelines')['CI/CD'])
+      .toBe('mentioned');
     expect(classifySkillEvidence('Additional skills we value\nLinux experience').Linux).toBe('preferred');
     expect(classifySkillEvidence('What we’re looking for in you\nLinux experience').Linux).toBe('required');
   });
