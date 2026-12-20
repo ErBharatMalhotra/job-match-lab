@@ -10,6 +10,9 @@ describe('skill extraction', () => {
     expect(classifySkillEvidence("You're gonna crush it if\nYou have five years of accounting experience.\nWhat you'll do\nUse Excel"))
       .toEqual({ Excel: 'mentioned', Accounting: 'required' });
     expect(classifySkillEvidence('You have strong skills in core Java.').Java).toBe('required');
+    expect(classifySkillEvidence('You have a builder mentality and build Salesforce workflows.').Salesforce)
+      .toBe('mentioned');
+    expect(classifySkillEvidence('You have experience with SQL.').SQL).toBe('required');
     expect(classifySkillEvidence('Additional skills we value\nLinux experience').Linux).toBe('preferred');
     expect(classifySkillEvidence('What we’re looking for in you\nLinux experience').Linux).toBe('required');
   });

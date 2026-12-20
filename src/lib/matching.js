@@ -97,8 +97,14 @@ export function classifySkillEvidence(description = '', title = '') {
           new RegExp(name, 'i').test(match[0]));
         if ((alternatives || (inAlternative && section !== 'preferred')) && !optional) continue;
         if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
-        const candidateQualification = /^\s*(?:[-*•]\s*)?you (?:have|bring|possess|are proficient (?:in|with)|are experienced (?:in|with))\b/i.test(clause) &&
-          /\b(?:experience|knowledge|skills?|proficiency|proficient|expertise|background|understanding|familiarity|hands.on)\b/i.test(clause);
+        // An unheaded qualification must directly connect the candidate's
+        // experience or skills to this particular tool. Avoid promoting a
+        // skill merely mentioned later in a broad description of the role.
+        const qualificationPrefix = '^\\s*(?:[-*•]\\s*)?you (?:have|bring|possess)\\s+' +
+          '(?:(?:strong|deep|solid|hands.on|proven|professional|practical|demonstrated)\\s+)*' +
+          '(?:experience|knowledge|skills?|proficiency|expertise|familiarity)\\s+(?:in|with|of)\\s+' +
+          '(?:(?:core|modern|production|using)\\s+)*';
+        const candidateQualification = new RegExp(qualificationPrefix + name, 'i').test(clause);
         if (!labels.length && !exampleOrProviderList) {
           if (section) labels.push(section);
           else if (candidateQualification) labels.push('required');

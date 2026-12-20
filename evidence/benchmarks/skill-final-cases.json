@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-12-20T14:18:36.568Z",
+  "baselineCommit": "3ccf17e11383f884a962a1bc322e1600569f5fd2",
+  "snapshotSha256": "934ef396da5912a2a004caca865b1bae74005a8377f06244b4502cf51cbcf3e7",
+  "source": "Greenhouse public Job Board API",
+  "selection": "Up to two remote-labelled postings per board in descending ID order, excluding previously indexed or reviewed titles and near duplicates (5-word shingle Jaccard >= 0.65).",
+  "boardFailures": [
+    {
+      "board": "snowflake",
+      "error": "HTTP 404"
+    }
+  ],
+  "labeler": "Assistant labels frozen before final candidate evaluation. No independent human adjudication.",
+  "rubric": "Required and preferred apply to explicit individual qualifications. Alternatives and duties are mentioned. Missing means no explicit evidence.",
+  "cases": [
+    {
+      "id": "8499408",
+      "board": "stripe",
+      "title": "AI Transformation Lead, Marketing",
+      "url": "https://stripe.com/jobs/search?gh_jid=8499408",
+      "expected": {
+        "Salesforce": "mentioned",
+        "SQL": "missing",
+        "Python": "missing"
+      },
+      "rationale": "Salesforce is an example of marketing technology. SQL and Python are absent."
+    },
+    {
+      "id": "8486956",
+      "board": "stripe",
+      "title": "GTM Business Operations, Manager",
+      "url": "https://stripe.com/jobs/search?gh_jid=8486956",
+      "expected": {
+        "SQL": "required",
+        "Excel": "mentioned",
+        "Sales": "mentioned"
+      },
+      "rationale": "SQL modeling is requested. Excel is an alternative to Google Sheets. Sales is work context."
+    },
+    {
+      "id": "8485455",
+      "board": "datadog",
+      "title": "Enterprise Sales Engineer - Italy",
+      "url": "https://careers.datadoghq.com/detail/8485455/?gh_jid=8485455",
+      "expected": {
+        "Kubernetes": "required",
+        "AWS": "mentioned",
+        "Azure": "mentioned"
+      },
+      "rationale": "Kubernetes is explicitly requested. Cloud providers are listed together as examples."
+    },
+    {
+      "id": "8472801",
+      "board": "datadog",
+      "title": "Senior Partner Manager - Alliances (DACH)",
+      "url": "https://careers.datadoghq.com/detail/8472801/?gh_jid=8472801",
+      "expected": {
+        "Sales": "required",
+        "AWS": "missing",
+        "Python": "missing"
+      },
+      "rationale": "Skill in driving sales is requested. AWS and Python are absent."
+    },
+    {
+      "id": "8495039",
+      "board": "cloudflare",
+      "title": "Analyst Relations Director",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8495039?gh_jid=8495039",
+      "expected": {
+        "Project management": "required",
+        "Research": "mentioned",
+        "SQL": "missing"
+      },
+      "rationale": "Strong project management is a must. Research is a duty. SQL is absent."
+    },
+    {
+      "id": "8474105",
+      "board": "cloudflare",
+      "title": "Senior Partner Marketing Manager",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8474105?gh_jid=8474105",
+      "expected": {
+        "Project management": "required",
+        "Salesforce": "missing",
+        "SEO": "missing"
+      },
+      "rationale": "Strong project management is requested. Salesforce and SEO are absent."
+    },
+    {
+      "id": "8486492",
+      "board": "intercom",
+      "title": "Principal Customer Success Manager",
+      "url": "https://job-boards.greenhouse.io/intercom/jobs/8486492",
+      "expected": {
+        "Customer service": "mentioned",
+        "Salesforce": "mentioned",
+        "SQL": "missing"
+      },
+      "rationale": "Customer service is a work activity. Salesforce appears in company context. SQL is absent."
+    },
+    {
+      "id": "8400631",
+      "board": "intercom",
+      "title": "Account Executive, Enterprise",
+      "url": "https://job-boards.greenhouse.io/intercom/jobs/8400631",
+      "expected": {
+        "Sales": "mentioned",
+        "Salesforce": "mentioned",
+        "Python": "missing"
+      },
+      "rationale": "Sales is role context. Salesforce is a company reference. Python is absent."
+    },
+    {
+      "id": "8989061002",
+      "board": "databricks",
+      "title": "Enterprise Account Executive, State and Local (PA/NJ)",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8989061002",
+      "expected": {
+        "Sales": "required",
+        "Salesforce": "mentioned",
+        "Python": "missing"
+      },
+      "rationale": "Sales experience is explicitly requested. Salesforce is a work tool. Python is absent."
+    },
+    {
+      "id": "8958602002",
+      "board": "databricks",
+      "title": "Strategic Enterprise Account Executive, TSA",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8958602002",
+      "expected": {
+        "Sales": "required",
+        "Salesforce": "mentioned",
+        "Python": "missing"
+      },
+      "rationale": "Enterprise sales experience is requested. Salesforce is a work tool. Python is absent."
+    },
+    {
+      "id": "8494787",
+      "board": "twilio",
+      "title": "Senior Program Manager - Disaster Recovery",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8494787",
+      "expected": {
+        "Compliance": "mentioned",
+        "AWS": "mentioned",
+        "SQL": "missing"
+      },
+      "rationale": "Compliance is a reporting activity. AWS is an example platform. SQL is absent."
+    },
+    {
+      "id": "8486559",
+      "board": "twilio",
+      "title": "Strategic Account Executive 3 - ISV",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8486559",
+      "expected": {
+        "Sales": "required",
+        "Salesforce": "mentioned",
+        "Python": "missing"
+      },
+      "rationale": "Three years of sales experience is requested. Salesforce is a work tool. Python is absent."
+    }
+  ]
+}
