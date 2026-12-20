@@ -16,7 +16,10 @@
     "review:locations": "node scripts/review-locations.mjs",
     "test:ux": "node scripts/ux-check.mjs",
     "test:personas": "node scripts/persona-walkthrough.mjs",
-    "test:a11y": "node scripts/accessibility-check.mjs"
+    "test:a11y": "node scripts/accessibility-check.mjs",
+    "review:fields": "node scripts/review-fields.mjs",
+    "audit:links": "node scripts/check-job-links.mjs",
+    "report:quality": "node scripts/report-quality.mjs"
   },
   "keywords": [],
   "author": "",

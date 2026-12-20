@@ -1,0 +1,372 @@
+{
+  "method": "Developer-reviewed stratified title sample. Multiple plausible fields accepted. Null means insufficient title evidence.",
+  "cases": [
+    {
+      "title": "Machine Learning Engineer: Ranking & Personalization",
+      "category": "",
+      "expected": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Senior Backend Application Engineer",
+      "category": "",
+      "expected": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Astronomy/Astrophysics Expert",
+      "category": "",
+      "expected": [
+        "Science & Research"
+      ]
+    },
+    {
+      "title": "Senior Design Engineer, AEC (Data Centers)",
+      "category": "",
+      "expected": [
+        "Engineering & Manufacturing"
+      ]
+    },
+    {
+      "title": "Associate Director, Art Direction - US Remote",
+      "category": "",
+      "expected": [
+        "Design & Creative"
+      ]
+    },
+    {
+      "title": "Senior Mechanical Design Engineer, Robotics Machined Components",
+      "category": "",
+      "expected": [
+        "Engineering & Manufacturing"
+      ]
+    },
+    {
+      "title": "Founding Advisor (m/w/d) Einkaufsdienstleistung – Freie Mitarbeit, remote",
+      "category": "",
+      "expected": [
+        "Other"
+      ]
+    },
+    {
+      "title": "Senior Content Manager (United States)",
+      "category": "",
+      "expected": [
+        "Marketing & Content"
+      ]
+    },
+    {
+      "title": "Director, Product Communications and Special Projects",
+      "category": "",
+      "expected": [
+        "Marketing & Content",
+        "Product & Project"
+      ]
+    },
+    {
+      "title": "Sales Engineer (EMEA)",
+      "category": "",
+      "expected": [
+        "Sales & Business Development"
+      ]
+    },
+    {
+      "title": "Senior Account Executive, Japan",
+      "category": "",
+      "expected": [
+        "Sales & Business Development"
+      ]
+    },
+    {
+      "title": "Account Executive, Ad Sales",
+      "category": "",
+      "expected": [
+        "Sales & Business Development"
+      ]
+    },
+    {
+      "title": "Head of Customer Success - Loyalty and Partner Platforms (B2B)",
+      "category": "",
+      "expected": [
+        "Customer Support"
+      ]
+    },
+    {
+      "title": "(American English) Tier 1 Phone Support Specialist (remote, LATAM)",
+      "category": "",
+      "expected": [
+        "Customer Support"
+      ]
+    },
+    {
+      "title": "Advanced Support Lead",
+      "category": "",
+      "expected": [
+        "Customer Support"
+      ]
+    },
+    {
+      "title": "Practicante Universitario Finanzas Virtual",
+      "category": "",
+      "expected": [
+        "Finance & Accounting"
+      ]
+    },
+    {
+      "title": "Manager, Commercial Finance & Portfolio Strategy",
+      "category": "",
+      "expected": [
+        "Finance & Accounting"
+      ]
+    },
+    {
+      "title": "Accounting Student / Junior Tax Associate, Tax Problem Writing",
+      "category": "",
+      "expected": [
+        "Finance & Accounting"
+      ]
+    },
+    {
+      "title": "HR Internship",
+      "category": "",
+      "expected": [
+        "People & HR"
+      ]
+    },
+    {
+      "title": "Recruitment Specialist | US Healthcare | USA Hours",
+      "category": "",
+      "expected": [
+        "People & HR"
+      ]
+    },
+    {
+      "title": "(Junior) Tech Recruiter (all genders) | (für ein Jahr befristet)",
+      "category": "",
+      "expected": [
+        "People & HR"
+      ]
+    },
+    {
+      "title": "ERP System Administrator (Acumatica)",
+      "category": "",
+      "expected": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Accounts & Administration Officer (WFH)",
+      "category": "",
+      "expected": [
+        "Operations & Administration"
+      ]
+    },
+    {
+      "title": "Data Ctr Operations Support",
+      "category": "",
+      "expected": [
+        "Operations & Administration",
+        "Technology"
+      ]
+    },
+    {
+      "title": "Product Manager",
+      "category": "",
+      "expected": [
+        "Product & Project"
+      ]
+    },
+    {
+      "title": "Product Manager",
+      "category": "",
+      "expected": [
+        "Product & Project"
+      ]
+    },
+    {
+      "title": "Team Coach (Project Management)",
+      "category": "",
+      "expected": [
+        "Product & Project"
+      ]
+    },
+    {
+      "title": "Clinical Account Representative , CMEMS",
+      "category": "",
+      "expected": [
+        "Healthcare",
+        "Sales & Business Development"
+      ]
+    },
+    {
+      "title": "Scheduling Coordinator",
+      "category": "",
+      "expected": null
+    },
+    {
+      "title": "Remote Graduate Instructor, Simulation and Training for Healthcare",
+      "category": "",
+      "expected": [
+        "Education",
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "Google Workspace for Education Specialist: Clean-up and Workspace Migration",
+      "category": "",
+      "expected": [
+        "Technology",
+        "Education"
+      ]
+    },
+    {
+      "title": "English & Literature Education Specialist",
+      "category": "",
+      "expected": [
+        "Education"
+      ]
+    },
+    {
+      "title": "Foreign Language Education Specialist",
+      "category": "",
+      "expected": [
+        "Education",
+        "Languages & Translation"
+      ]
+    },
+    {
+      "title": "Counsel, Senior Compliance Specialist",
+      "category": "",
+      "expected": [
+        "Legal & Compliance"
+      ]
+    },
+    {
+      "title": "Vice President, Legal – Privacy & Product",
+      "category": "",
+      "expected": [
+        "Legal & Compliance"
+      ]
+    },
+    {
+      "title": "Legal Ethics Law Experts",
+      "category": "",
+      "expected": [
+        "Legal & Compliance"
+      ]
+    },
+    {
+      "title": "MLOps Engineer (English and French)",
+      "category": "",
+      "expected": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "(1575) Senior Fullstack Engineer (C# and Angular)",
+      "category": "",
+      "expected": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Support Engineer II",
+      "category": "",
+      "expected": [
+        "Technology",
+        "Customer Support"
+      ]
+    },
+    {
+      "title": "Engineering Manager, SSCS: Supply Chain",
+      "category": "",
+      "expected": [
+        "Logistics & Supply Chain",
+        "Engineering & Manufacturing"
+      ]
+    },
+    {
+      "title": "Sr Manager Supply Chain Planning",
+      "category": "",
+      "expected": [
+        "Logistics & Supply Chain"
+      ]
+    },
+    {
+      "title": "Customer Logistics Specialist",
+      "category": "",
+      "expected": [
+        "Logistics & Supply Chain"
+      ]
+    },
+    {
+      "title": "Data Scientist (AI/ML) (English and French)",
+      "category": "",
+      "expected": [
+        "Science & Research",
+        "Technology"
+      ]
+    },
+    {
+      "title": "Chemical Data Scientist",
+      "category": "",
+      "expected": [
+        "Science & Research",
+        "Technology"
+      ]
+    },
+    {
+      "title": "Computational Biologist: Proteomics, Single Cell or Pharmacology",
+      "category": "",
+      "expected": [
+        "Science & Research"
+      ]
+    },
+    {
+      "title": "Spanish Interpreter - Tampa, FL",
+      "category": "",
+      "expected": [
+        "Languages & Translation"
+      ]
+    },
+    {
+      "title": "International Audio/Video Remote Spanish Interpreter",
+      "category": "",
+      "expected": [
+        "Languages & Translation"
+      ]
+    },
+    {
+      "title": "Canadian French Translation Reviser",
+      "category": "",
+      "expected": [
+        "Languages & Translation"
+      ]
+    },
+    {
+      "title": "Geschäftsführung",
+      "category": "",
+      "expected": [
+        "Operations & Administration",
+        "Other"
+      ]
+    },
+    {
+      "title": "Head of Verticals, Client Partners",
+      "category": "",
+      "expected": [
+        "Sales & Business Development",
+        "Other"
+      ]
+    },
+    {
+      "title": "Nutrition & Dietary Habits Annotator",
+      "category": "",
+      "expected": [
+        "Other"
+      ]
+    }
+  ]
+}

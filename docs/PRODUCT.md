@@ -94,3 +94,8 @@ stored posting snapshot and write `evidence/benchmarks/learning-plans.json`.
 The evaluator compares each plan with a separate recursive exhaustive oracle
 over the same candidate pool. CI uses `--check` to avoid rewriting the report.
 The report uses assumed learning costs and does not establish real user outcomes.
+
+## Quality review
+
+See [the quality audit](QUALITY-AUDIT.md) for field and skill benchmarks,
+conservative cross-source grouping, location exclusions and sampled link checks.

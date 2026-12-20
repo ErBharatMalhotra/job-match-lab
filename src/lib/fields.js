@@ -9,6 +9,12 @@ export const JOB_FIELDS = [
 // Classify the role title first. Source categories provide a fallback for
 // uncommon titles, and unrecognized roles remain searchable under Other.
 const rules = [
+  [/\b(?:mlops|full[ -]?stack|front[ -]?end|back[ -]?end|software|platform|support|systems?) engineer\b|\b(?:erp|systems?) (?:system )?administrator\b/i, 'Technology'],
+  [/\b(?:mechanical|industrial|civil|electrical|hardware|production|aec) (?:design )?engineer\b|\bdesign engineer\b/i, 'Engineering & Manufacturing'],
+  [/\b(?:astronomy|astrophysics|computational biologist)\b/i, 'Science & Research'],
+  [/\b(?:art direction|art director)\b/i, 'Design & Creative'],
+  [/\b(?:finanzas|contabilidad)\b/i, 'Finance & Accounting'],
+  [/\b(?:advanced support lead|support lead)\b/i, 'Customer Support'],
   [/\b(customer (?:support|success|service|care|experience|advocacy)|technical support|help\s?desk|support (?:specialist|agent|representative)|call cent(?:er|re))\b/i, 'Customer Support'],
   [/\b(translation|translator|translat(?:ion|or|ing)|localization|localisation|linguist|language reviewer|reviser|interpreter)\b/i, 'Languages & Translation'],
   [/\b(marketing|marketer|copywriter|copywriting|writer|editor|content (?:writer|editor|manager|creator|strategist|reviewer)|seo|social media|communications|public relations|growth marketer)\b/i, 'Marketing & Content'],

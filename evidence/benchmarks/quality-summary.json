@@ -1,0 +1,67 @@
+{
+  "snapshotAt": "2026-12-20T11:23:59.524Z",
+  "fields": {
+    "baseline": 40,
+    "regression": 50,
+    "total": 50,
+    "excluded": 1
+  },
+  "skillCues": {
+    "correct": 22,
+    "total": 23,
+    "confusion": {
+      "mentioned": {
+        "mentioned": 14
+      },
+      "preferred": {
+        "preferred": 2,
+        "mentioned": 1
+      },
+      "required": {
+        "required": 6
+      }
+    }
+  },
+  "locationReview": {
+    "correct": 24,
+    "total": 24,
+    "errata": "external-errata.json"
+  },
+  "locationTextCounts": {
+    "India": {
+      "supported": 157,
+      "restricted": 646,
+      "unknown": 256
+    },
+    "United States": {
+      "supported": 636,
+      "restricted": 184,
+      "unknown": 239
+    },
+    "United Kingdom": {
+      "supported": 198,
+      "restricted": 608,
+      "unknown": 253
+    }
+  },
+  "listings": {
+    "indexed": 1185,
+    "recent": 1059,
+    "displayedGroups": 1185,
+    "crossSourceGroups": 0
+  },
+  "linkSample": {
+    "checkedAt": "2026-12-20T11:50:18.043Z",
+    "counts": {
+      "reachable": 20,
+      "missing": 0,
+      "inconclusive": 4
+    }
+  },
+  "limitations": [
+    "Field and skill samples were reviewed by the developer and reused for tuning.",
+    "Location counts reflect text only and do not establish work authorization.",
+    "Cross-source grouping is conservative and may miss duplicates. Older indexes already removed some duplicates.",
+    "Reachable links do not prove an open vacancy. Link checks are a small sample."
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "evaluatedAt": "2026-12-20T11:54:21.478Z",
+  "matcherCommit": "b2bf2e7c10a8e8dd58d4cef321ea252b937cca92",
+  "workingTreeModified": true,
+  "mode": "Post-tuning regression replay of normalized snapshot",
+  "matcherSha256": "de0df09f7e54dbe55f9ef4dc0212b81daf2cef9e421fef5dd85d2dfc97d69df2",
+  "snapshotSha256": "8b10a71b0ed9422b5f3609abd25900eb45dcce641834ff198ff79b32dace06b9",
+  "scope": "Selected skill cues only. Location labels describe visible location text, not work authorization. Unknown includes ambiguous city or distributed labels. No negative eligibility labels in this sample.",
+  "labeler": "Codex assistant, manually labeled before matcher evaluation. No independent human adjudication.",
+  "location": {
+    "correct": 19,
+    "total": 24
+  },
+  "selectedSkillCues": {
+    "correct": 22,
+    "total": 23,
+    "confusion": {
+      "mentioned": {
+        "mentioned": 14
+      },
+      "preferred": {
+        "preferred": 2,
+        "mentioned": 1
+      },
+      "required": {
+        "required": 6
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8467496",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8445145",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8399913",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8293644",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Go",
+          "expected": "preferred",
+          "actual": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8283782",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8279202",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8233889",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8231439",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Java",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8487835/?gh_jid=8487835",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8458692/?gh_jid=8458692",
+      "expectedLocation": "supported",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8448180/?gh_jid=8448180",
+      "expectedLocation": "supported",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        },
+        {
+          "skill": "Azure",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8443249/?gh_jid=8443249",
+      "expectedLocation": "supported",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8433689/?gh_jid=8433689",
+      "expectedLocation": "supported",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8417709/?gh_jid=8417709",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8238455/?gh_jid=8238455",
+      "expectedLocation": "supported",
+      "actualLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "actual": "required"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8161455/?gh_jid=8161455",
+      "expectedLocation": "supported",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8497989?gh_jid=8497989",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        },
+        {
+          "skill": "GraphQL",
+          "expected": "preferred",
+          "actual": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8473256?gh_jid=8473256",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Terraform",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8473213?gh_jid=8473213",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Linux",
+          "expected": "preferred",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8465758?gh_jid=8465758",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8441875?gh_jid=8441875",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8415925?gh_jid=8415925",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8415399?gh_jid=8415399",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8413992?gh_jid=8413992",
+      "expectedLocation": "unknown",
+      "actualLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "actual": "mentioned"
+        }
+      ]
+    }
+  ],
+  "adjudicatedLocation": {
+    "correct": 24,
+    "total": 24,
+    "errata": "external-errata.json"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:35:10.393Z",
+  "generatedAt": "2026-12-20T11:56:51.529Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -755,6 +755,49 @@
         "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/019-all-field-feed-expansion.json"
+    },
+    {
+      "id": "020-job-quality-audit",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Audit field labels, duplicates, location evidence, resume skill cues and public listing links.",
+      "reviewedForPublic": true,
+      "evidenceType": "Developer-reviewed regression, bounded live link sample and automated browser checks",
+      "startedAt": "2026-12-20T11:46:19.174Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 6262323,
+        "cached_input_tokens": 6188512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23872,
+        "reasoning_output_tokens": 9049,
+        "total_tokens": 6286195
+      },
+      "prompt": null,
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "effortDecision": "Medium effort was inherited. Focused regressions and explicit uncertainty handling supported review of matching changes.",
+      "capabilityFit": "The job-feed-audit skill guided snapshot review. Shell, Git replay, browser tests and bounded HTTP checks verified the implementation.",
+      "responseSummary": "Field sample improved from 40/50 to 50/50 after tuning on the same sample, with one exclusion. Selected skill cues improved from 21/23 to 22/23 on a reused external sample. Location exclusions take precedence. The snapshot has 157 India-supported text labels, 646 restricted and 256 unknown among recent records. Cross-source grouping preserves original links and IDs. The existing snapshot had zero groups after earlier deduplication. A 24-link sample returned 20 reachable and four inconclusive. Browser grouping, UX, accessibility, synthetic personas, build and dependency audit passed. Weekly link sampling is configured.",
+      "capabilities": [
+        "Job feed audit skill",
+        "Shell and Git replay",
+        "Web documentation research",
+        "Live HTTP checks",
+        "Browser automation",
+        "CI workflow"
+      ],
+      "artifacts": [
+        "docs/QUALITY-AUDIT.md",
+        "evidence/benchmarks/quality-summary.json",
+        "evidence/benchmarks/field-baseline.json",
+        "evidence/benchmarks/field-regression.json",
+        "evidence/benchmarks/quality-skill-regression.json",
+        "evidence/benchmarks/link-health.json",
+        ".github/workflows/link-health.yml"
+      ],
+      "file": "sessions/020-job-quality-audit.json"
     }
   ]
 }
