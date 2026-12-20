@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:13:45.311Z",
+  "generatedAt": "2026-12-20T11:34:48.921Z",
   "target": "https://job-match-lab.pages.dev/",
   "method": "Automated browser walkthrough with synthetic personas",
   "limitation": "No human participants. Timings measure automation, not human task completion or satisfaction.",
@@ -11,27 +11,27 @@
         {
           "name": "Set confirmed profile",
           "status": "passed",
-          "durationMs": 2096
+          "durationMs": 2413
         },
         {
           "name": "Find a posting and save it",
           "status": "passed",
-          "durationMs": 111
+          "durationMs": 133
         },
         {
           "name": "Edit and save a tailored resume",
           "status": "passed",
-          "durationMs": 168
+          "durationMs": 210
         },
         {
           "name": "Update and reload application status",
           "status": "passed",
-          "durationMs": 920
+          "durationMs": 1037
         },
         {
           "name": "Compare learning budgets",
           "status": "passed",
-          "durationMs": 247
+          "durationMs": 1482
         }
       ],
       "skipped": []
@@ -43,27 +43,27 @@
         {
           "name": "Set confirmed profile",
           "status": "passed",
-          "durationMs": 2067
+          "durationMs": 2081
         },
         {
           "name": "Find a posting and save it",
           "status": "passed",
-          "durationMs": 102
+          "durationMs": 129
         },
         {
           "name": "Edit and save a tailored resume",
           "status": "passed",
-          "durationMs": 171
+          "durationMs": 212
         },
         {
           "name": "Update and reload application status",
           "status": "passed",
-          "durationMs": 884
+          "durationMs": 967
         },
         {
           "name": "Compare learning budgets",
           "status": "passed",
-          "durationMs": 260
+          "durationMs": 1381
         }
       ],
       "skipped": []
@@ -75,27 +75,27 @@
         {
           "name": "Set confirmed profile",
           "status": "passed",
-          "durationMs": 1459
+          "durationMs": 1632
         },
         {
           "name": "Find a posting and save it",
           "status": "passed",
-          "durationMs": 111
+          "durationMs": 127
         },
         {
           "name": "Edit and save a tailored resume",
           "status": "passed",
-          "durationMs": 149
+          "durationMs": 214
         },
         {
           "name": "Update and reload application status",
           "status": "passed",
-          "durationMs": 888
+          "durationMs": 986
         },
         {
           "name": "Compare learning budgets",
           "status": "passed",
-          "durationMs": 160
+          "durationMs": 1187
         }
       ],
       "skipped": []

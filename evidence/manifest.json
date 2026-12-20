@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:31:14.302Z",
+  "generatedAt": "2026-12-20T11:35:10.393Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -735,7 +735,7 @@
       "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
       "effortDecision": "Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.",
       "capabilityFit": "The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.",
-      "responseSummary": "Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented.",
+      "responseSummary": "Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented. PR #5 passed both CI checks and was merged. The deployed site served the new index. Production UX, nine accessibility states and 15 synthetic persona tasks passed.",
       "capabilities": [
         "Web research",
         "Job feed audit skill",
@@ -748,7 +748,11 @@
         "docs/FEED-SOURCES.md",
         "evidence/benchmarks/feed-coverage.json",
         "tests/fields-and-feeds.test.js",
-        ".github/workflows/sync.yml"
+        ".github/workflows/sync.yml",
+        "evidence/benchmarks/persona-live.json",
+        "evidence/benchmarks/accessibility-live.json",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/5",
+        "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/019-all-field-feed-expansion.json"
     }
