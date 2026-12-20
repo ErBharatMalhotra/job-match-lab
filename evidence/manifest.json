@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:41:46.547Z",
+  "generatedAt": "2026-12-20T13:49:58.991Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -986,6 +986,48 @@
         "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/024-planner-reliability.json"
+    },
+    {
+      "id": "025-external-skill-holdout",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Validate frozen skill cues on fresh external job postings.",
+      "reviewedForPublic": true,
+      "evidenceType": "Fresh external sample with assistant labels and frozen matcher",
+      "startedAt": "2026-12-20T13:45:06.771Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 86566,
+        "cached_input_tokens": 86220,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 260,
+        "reasoning_output_tokens": 62,
+        "total_tokens": 86826
+      },
+      "prompt": null,
+      "telemetrySource": "Local Codex session JSONL, matching user turn, turn_context and latest token_count at 13:49:29Z.",
+      "telemetryScope": "Partial active-turn snapshot. Final usage and end time unavailable.",
+      "effortDecision": "Inherited medium effort. Preserved a frozen matcher and labels to avoid tuning on the holdout.",
+      "capabilityFit": "Job feed audit skill guided source handling. Official Greenhouse documentation supported bounded public GET collection. Shell and Git captured reproducible artifacts, hashes and tests.",
+      "responseSummary": "Collected 13 remote-labelled postings from five Greenhouse boards after six requests, with one board returning 404. Froze 41 selected labels before classification. Agreement was 32/41. Required precision was 7/8 and recall 7/14 on selected cues. No independent human adjudication. Did not change the matcher after seeing results. 124 unit tests and production build passed.",
+      "capabilities": [
+        "Job feed audit skill",
+        "Official documentation research",
+        "Public API collection",
+        "Shell and Git",
+        "Frozen holdout evaluation",
+        "Unit tests and production build"
+      ],
+      "artifacts": [
+        "docs/SKILL-HOLDOUT.md",
+        "evidence/benchmarks/skill-holdout-cases.json",
+        "evidence/benchmarks/skill-holdout-results.json",
+        "scripts/collect-skill-holdout.mjs",
+        "scripts/evaluate-skill-holdout.mjs",
+        "tests/skill-holdout.test.js"
+      ],
+      "file": "sessions/025-external-skill-holdout.json"
     }
   ]
 }

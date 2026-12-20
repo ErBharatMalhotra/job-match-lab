@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-12-20T13:46:09.618Z",
+  "baselineCommit": "a6afda6ddea871662f1acfef26d4d3ce09588d92",
+  "matcherSha256": "e227e969ce1de56b0c8b90661008e9ac3bdbc0934474748bec39c3fb28a27d19",
+  "snapshotSha256": "b678abef51ea57818ad9c5d510718ae875f43cd558b2a29ee020b9751da47124",
+  "source": "Greenhouse public Job Board API",
+  "selection": "Up to three remote-labelled postings per board in descending ID order, excluding previously indexed or reviewed titles and near duplicates (5-word shingle Jaccard >= 0.65).",
+  "boardFailures": [
+    {
+      "board": "automattic",
+      "error": "HTTP 404"
+    }
+  ],
+  "labeler": "Assistant reviewed source text before running classifier. Selected cues, no independent human adjudication.",
+  "rubric": "Required means explicit qualification or clearly requested capability. Preferred means an individual skill explicitly marked bonus or preferred. Alternatives and duties are mentioned. Missing means no explicit evidence of the skill. Labels can be subjective.",
+  "cases": [
+    {
+      "id": "8989582002",
+      "board": "gitlab",
+      "title": "Ecosystem Sales Manager, Named",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8989582002",
+      "expected": {
+        "Sales": "required",
+        "Salesforce": "mentioned",
+        "Project management": "required"
+      },
+      "rationale": "B2B sales and project management are in the role criteria. Salesforce is one of interchangeable tools."
+    },
+    {
+      "id": "8989579002",
+      "board": "gitlab",
+      "title": "Ecosystem Sales Manager, Scale",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8989579002",
+      "expected": {
+        "Sales": "required",
+        "Salesforce": "required",
+        "AWS": "mentioned"
+      },
+      "rationale": "Sales experience and Salesforce use are stated. AWS is an example of a partner."
+    },
+    {
+      "id": "8988862002",
+      "board": "gitlab",
+      "title": "Solutions Architect - PubSec",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988862002",
+      "expected": {
+        "Git": "required",
+        "CI/CD": "required",
+        "Customer service": "mentioned"
+      },
+      "rationale": "Hands-on Git and CI/CD are stated in what to bring. Customer service is a duty."
+    },
+    {
+      "id": "8456286",
+      "board": "canonical",
+      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
+      "expected": {
+        "Python": "mentioned",
+        "Linux": "required",
+        "JavaScript": "mentioned"
+      },
+      "rationale": "Languages are alternatives. Linux experience is explicitly requested."
+    },
+    {
+      "id": "8249298",
+      "board": "canonical",
+      "title": "General Counsel (remote)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8249298",
+      "expected": {
+        "Compliance": "mentioned",
+        "Legal research": "missing",
+        "Project management": "missing"
+      },
+      "rationale": "Compliance is a function to lead. The selected other skills are not specified."
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "title": "Engineering Manager - Distributed Systems, Python / Go",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8179506",
+      "expected": {
+        "Python": "mentioned",
+        "Go": "mentioned",
+        "Linux": "required",
+        "Agile": "required",
+        "Terraform": "mentioned"
+      },
+      "rationale": "Python or Go are alternatives. Linux and agile experience are requested. Terraform is one of several optional cloud tools."
+    },
+    {
+      "id": "8498417",
+      "board": "mozilla",
+      "title": "Staff Quantitative User Researcher",
+      "url": "https://job-boards.greenhouse.io/mozilla/jobs/8498417",
+      "expected": {
+        "Research": "required",
+        "SQL": "required",
+        "Python": "mentioned"
+      },
+      "rationale": "Research and SQL experience are requested. Python is one option alongside R."
+    },
+    {
+      "id": "8487421",
+      "board": "mozilla",
+      "title": "VP, Engineering",
+      "url": "https://job-boards.greenhouse.io/mozilla/jobs/8487421",
+      "expected": {
+        "Compliance": "mentioned",
+        "Python": "missing",
+        "SQL": "missing"
+      },
+      "rationale": "Compliance occurs in a responsibility. Python and SQL are not specified."
+    },
+    {
+      "id": "8471779",
+      "board": "mozilla",
+      "title": "Senior Machine Learning Engineer",
+      "url": "https://job-boards.greenhouse.io/mozilla/jobs/8471779",
+      "expected": {
+        "Python": "required",
+        "JavaScript": "preferred",
+        "SQL": "missing"
+      },
+      "rationale": "Python is requested in the main criteria. JavaScript is in Bonus Skills. SQL is not specified."
+    },
+    {
+      "id": "8473395",
+      "board": "wikimedia",
+      "title": "Trust & Safety Lead, Product and Community Practice",
+      "url": "https://job-boards.greenhouse.io/wikimedia/jobs/8473395",
+      "expected": {
+        "Compliance": "mentioned",
+        "Python": "missing",
+        "Product management": "missing"
+      },
+      "rationale": "Regulatory compliance appears as work context. Python and product management are not specified."
+    },
+    {
+      "id": "8472765",
+      "board": "wikimedia",
+      "title": "Product Marketing Designer (Contract)",
+      "url": "https://job-boards.greenhouse.io/wikimedia/jobs/8472765",
+      "expected": {
+        "Project management": "required",
+        "Figma": "missing",
+        "Video editing": "missing"
+      },
+      "rationale": "Managing project timelines from start to finish is requested. Figma and video editing are not specified."
+    },
+    {
+      "id": "8465178",
+      "board": "wikimedia",
+      "title": "Lead HR Business Partner (Contract)",
+      "url": "https://job-boards.greenhouse.io/wikimedia/jobs/8465178",
+      "expected": {
+        "Compliance": "mentioned",
+        "Python": "missing",
+        "Salesforce": "missing"
+      },
+      "rationale": "Compliance is a responsibility. Python and Salesforce are not specified."
+    },
+    {
+      "id": "8378143",
+      "board": "elastic",
+      "title": "Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8378143&gh_jid=8378143",
+      "expected": {
+        "Java": "required",
+        "SQL": "missing",
+        "Python": "missing"
+      },
+      "rationale": "Core Java proficiency is explicitly requested. SQL and Python are not specified."
+    }
+  ]
+}
