@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T12:50:23.795Z",
+  "generatedAt": "2026-12-20T13:11:21.350Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
@@ -25,12 +25,17 @@
     },
     {
       "page": "Apply or learn",
-      "passedRules": 27,
+      "passedRules": 28,
+      "violations": []
+    },
+    {
+      "page": "Opportunity scenarios",
+      "passedRules": 29,
       "violations": []
     },
     {
       "page": "Mobile apply or learn",
-      "passedRules": 26,
+      "passedRules": 28,
       "violations": []
     },
     {

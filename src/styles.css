@@ -274,3 +274,19 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 @media (max-width: 500px) {
   .pipeline-filters { grid-template-columns: 1fr; }
 }
+
+.scenario-inputs, .scenario-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.scenario-input, .scenario-result { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.scenario-input legend { font-weight: 700; padding: 0 4px; color: var(--ink); }
+.scenario-input .field-label { margin-bottom: 8px; }
+.scenario-input input, .scenario-input select { min-width: 0; width: 100%; }
+.scenario-result { background: #f4f5ff; overflow-wrap: anywhere; }
+.scenario-result h3 { margin: 0 0 8px; }
+.scenario-result details { margin-top: 10px; }
+.scenario-result summary { cursor: pointer; font-weight: 650; font-size: 13px; color: var(--accent); }
+.proof-entry { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.proof-entry p { margin: 4px 0; }
+.skill-proof-panel textarea { width: 100%; }
+@media (max-width: 850px) {
+  .scenario-inputs, .scenario-results { grid-template-columns: 1fr; }
+}
