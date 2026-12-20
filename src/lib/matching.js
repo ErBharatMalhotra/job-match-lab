@@ -148,6 +148,22 @@ export function recommendSkills(jobs, baseSkills, country, budget, costs, candid
   return best;
 }
 
+// Compare a bounded set of budgets using the same candidate pool and coverage basis.
+// Leave-one-out counts describe the contribution of each skill in this plan.
+export function compareLearningBudgets(jobs, baseSkills, country, budget, costs, candidates, mode = 'mentions') {
+  const available = Number.isFinite(Number(budget)) ? Math.max(0, Math.min(1000, Number(budget))) : 0;
+  const budgets = [...new Set([Math.floor(available / 2), available, Math.min(1000, available * 2)])];
+  return budgets.map(hoursAvailable => {
+    const plan = recommendSkills(jobs, baseSkills, country, hoursAvailable, costs, candidates, mode);
+    const contributions = plan.skills.map(skill => {
+      const without = plan.skills.filter(selected => selected !== skill);
+      const remaining = simulate(jobs, baseSkills, without, country, mode).unlocked.length;
+      return { skill, postingsLost: plan.unlocked - remaining };
+    });
+    return { ...plan, hoursAvailable, contributions };
+  });
+}
+
 export function normalizeText(html = '') {
   const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
   return String(html)

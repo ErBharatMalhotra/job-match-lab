@@ -34,7 +34,11 @@ try {
     await page.getByRole('button', { name, exact: true }).click();
     await scan(page, name);
   }
+  await page.getByRole('button', { name: 'Find best combination' }).click();
+  await page.getByRole('heading', { name: 'Compare learning budgets' }).waitFor();
+  await scan(page, 'Learning budget comparison');
   await page.setViewportSize({ width: 390, height: 844 });
+  await scan(page, 'Mobile learning budget comparison');
   await page.getByRole('button', { name: 'Open menu' }).click();
   await scan(page, 'Mobile navigation');
   await page.getByRole('button', { name: 'Job explorer', exact: true }).click();

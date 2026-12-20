@@ -204,3 +204,12 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.budget-comparison { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.budget-comparison h3 { font-size: 16px; margin: 0 0 6px; }
+.budget-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+.budget-option { display: flex; flex-direction: column; gap: 7px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; }
+.budget-option .button { margin-top: auto; }
+.budget-option .button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.plan-explanation { margin-top: 15px; }
+.plan-explanation ul { padding-left: 20px; font-size: 13px; color: var(--ink); }

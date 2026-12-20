@@ -74,3 +74,21 @@ hours. The explorer can include retained records with an explicit status.
 Omitted records are retained up to 7 days from the last observation and
 failed-source records up to 14 days. A reobserved record returns to the
 recent set. Feed omission never establishes closure.
+
+## Learning budget comparisons
+
+The planner compares half, current and double the available hours, capped at
+1,000 hours. All plans use the same eight candidate skills and coverage basis.
+Each plan explains how many newly covered postings would be lost without each
+selected skill. Counts can overlap. The result describes the indexed sample and
+user-entered hour estimates. It does not predict hiring outcomes.
+
+The deterministic optimizer tests compare its objective with an independently
+implemented exhaustive oracle on generated small cases. These checks validate
+the implementation over the fixture domain and do not measure user outcomes.
+
+Run `npm run evaluate:plans` to evaluate illustrative profiles against the
+stored posting snapshot and write `evidence/benchmarks/learning-plans.json`.
+The evaluator compares each plan with a separate recursive exhaustive oracle
+over the same candidate pool. CI uses `--check` to avoid rewriting the report.
+The report uses assumed learning costs and does not establish real user outcomes.

@@ -6,12 +6,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 - **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit
 - **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -270,25 +270,47 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Audit the project against the five judging criteria and compare related products.
 
 **Recorded start** 2026-12-20T09:33:10.075Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T09:35:27.168Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the session. No explicit setting change was recorded.
 **Capability fit** Repository inspection and tests verified engineering claims. Web research checked competing products and informed the originality assessment.
-**Token usage** {"input_tokens":598462,"cached_input_tokens":582786,"cache_write_input_tokens":0,"output_tokens":4559,"reasoning_output_tokens":1534,"total_tokens":603021}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Token usage** {"input_tokens":814574,"cached_input_tokens":797071,"cache_write_input_tokens":0,"output_tokens":5413,"reasoning_output_tokens":1755,"total_tokens":819987}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
+**Telemetry scope** Whole completed Codex turn including tool interactions.
 **Capabilities** Workspace inspection, Web research, Shell commands, Automated testing, Live URL verification
 **Chat text** Omitted from public evidence.
 **Response / outcome** Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.
 **Evidence type** Manual audit summary
 **Artifacts** docs/JUDGING.md, evidence/EVIDENCE_PACK.md, https://www.tealhq.com/tools/resume-builder, https://huntr.co/product/resume-tailor, https://epomio.com/tools/career-roadmap/
 
+## 014-budget-comparison · Build / Test / Review / Document / Automate
+
+**Task** Add explainable budget alternatives and validate the planner against an exhaustive oracle.
+
+**Recorded start** 2026-12-20T09:36:30.187Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort observed in the inherited session. No model setting change was recorded. The work included an independent implementation review and bounded exhaustive checks.
+**Capability fit** The job-feed-audit skill checked the stored snapshot. Shell tests and a recursive oracle checked optimization. Browser automation and axe checked the new UI. CI now runs the snapshot evaluation.
+**Token usage** {"input_tokens":2101756,"cached_input_tokens":2064105,"cache_write_input_tokens":0,"output_tokens":10008,"reasoning_output_tokens":3057,"total_tokens":2111764}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Capabilities** Project skill, File editing, Shell commands, Unit testing, Independent oracle evaluation, Browser automation, Accessibility checks, GitHub Actions configuration
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative.
+**Evidence type** Manual milestone summary with active-turn telemetry snapshot
+**Artifacts** src/lib/matching.js, src/App.jsx, tests/learning-plans.test.js, scripts/evaluate-learning-plans.mjs, evidence/benchmarks/learning-plans.json, scripts/ux-check.mjs, scripts/accessibility-check.mjs, .github/workflows/ci.yml, docs/PRODUCT.md
+
 ## Recent commits
 
 ~~~text
+e8096c3 docs: audit judging criteria and record capability fit
 fdfcb59 docs: record feed audit and PR review evidence
 0801bac Merge pull request #1 from ErBharatMalhotra/codex/feed-health-audit
 ebe5c7d docs: clarify source attribution in feed audit skill
@@ -300,5 +322,4 @@ ebe5c7d docs: clarify source attribution in feed audit skill
 07a58ae feat: streamline mobile resume flows and verify accessibility recovery
 ba0ff80 fix: scope skill requirement cues to individual skills
 022125a docs: record verified Cloudflare Git deployment
-09879fc docs: link Git-connected Cloudflare Pages deployment
 ~~~
