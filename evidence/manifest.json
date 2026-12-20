@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:23:58.181Z",
+  "generatedAt": "2026-12-20T14:29:08.331Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1052,7 +1052,7 @@
       "telemetryScope": "Partial active-turn snapshot. Final usage and end time unavailable.",
       "effortDecision": "Inherited medium effort. Reviewed false required cues, alternatives, multiple evaluation sets and deployment health.",
       "capabilityFit": "Job feed audit guided source checks. Public Greenhouse requests supplied bounded samples. Shell, Git, tests, CI and browser automation supported validation and release checks.",
-      "responseSummary": "Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build.",
+      "responseSummary": "Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build. PR #18 passed both CI checks and merged. Refresh run 50637325016 succeeded, producing index 0a72ffe. The latest audit reported 9 available sources and 3 failed. Arbeitnow UK and RemoShift returned HTTP 403, while RemoteCategory returned HTML instead of JSON. There were 862 recent postings and 201 retained from unavailable sources. Wrangler deployed https://ecb218b5.job-match-lab.pages.dev. The production alias served the same bundle. Both live browser smoke checks passed with HTTP 200 and no observed errors.",
       "capabilities": [
         "Job feed audit skill",
         "Public API collection",
@@ -1069,7 +1069,10 @@
         "evidence/benchmarks/skill-holdout-postguard.json",
         "evidence/benchmarks/skill-final-postguard.json",
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009",
-        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985"
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/18",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50637325016",
+        "https://ecb218b5.job-match-lab.pages.dev"
       ],
       "file": "sessions/026-qualification-review.json"
     }

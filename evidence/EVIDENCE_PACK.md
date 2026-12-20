@@ -555,13 +555,16 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. Final usage and end time unavailable.
 **Capabilities** Job feed audit skill, Public API collection, Frozen comparison, Shell and Git, GitHub Actions log review, Wrangler deployment inspection, Browser automation
 **Chat text** Omitted from public evidence.
-**Response / outcome** Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build.
+**Response / outcome** Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build. PR #18 passed both CI checks and merged. Refresh run 50637325016 succeeded, producing index 0a72ffe. The latest audit reported 9 available sources and 3 failed. Arbeitnow UK and RemoShift returned HTTP 403, while RemoteCategory returned HTML instead of JSON. There were 862 recent postings and 201 retained from unavailable sources. Wrangler deployed https://ecb218b5.job-match-lab.pages.dev. The production alias served the same bundle. Both live browser smoke checks passed with HTTP 200 and no observed errors.
 **Evidence type** Frozen assistant-labeled samples, regression tests and deployment inspection
-**Artifacts** docs/QUALIFICATION-REVIEW.md, scripts/compare-skill-confirmation.mjs, scripts/live-smoke.mjs, evidence/benchmarks/skill-holdout-postguard.json, evidence/benchmarks/skill-final-postguard.json, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985
+**Artifacts** docs/QUALIFICATION-REVIEW.md, scripts/compare-skill-confirmation.mjs, scripts/live-smoke.mjs, evidence/benchmarks/skill-holdout-postguard.json, evidence/benchmarks/skill-final-postguard.json, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50633698985, https://github.com/ErBharatMalhotra/job-match-lab/pull/18, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50637325016, https://ecb218b5.job-match-lab.pages.dev
 
 ## Recent commits
 
 ~~~text
+0a72ffe data: refresh remote job index
+3d873ca Merge pull request #18 from ErBharatMalhotra/codex/required-skill-precision
+588d33f Record qualification comparisons and deployment log checks
 93292b9 Keep enthusiasm for tools from becoming requirements
 3a7cee5 Limit qualification inference to direct skill phrases
 6d3c543 Improve qualification headings and scoped skill alternatives
@@ -571,7 +574,4 @@ a6afda6 Merge pull request #16 from ErBharatMalhotra/codex/planner-release-evide
 416ee7f Record planner release and live verification evidence
 1e11148 data: refresh remote job index
 0047a1e Merge pull request #15 from ErBharatMalhotra/codex/planner-reliability
-351feb9 Audit skill cues and bound expanded budget optimization
-8bef560 Merge pull request #14 from ErBharatMalhotra/codex/scenario-release-navigation
-3b641c9 Add planner shortcuts and record live verification
 ~~~
