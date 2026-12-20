@@ -1,0 +1,42 @@
+{
+  "id": "024-planner-reliability",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Audit fresh skill cues, expand optimizer coverage and explain learning-budget trade-offs.",
+  "reviewedForPublic": true,
+  "evidenceType": "Developer-labeled fresh sample, regression tests, independent enumeration and browser checks",
+  "startedAt": "2026-12-20T13:25:26.145Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 13798887,
+    "cached_input_tokens": 13736453,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 24666,
+    "reasoning_output_tokens": 10479,
+    "total_tokens": 13823553
+  },
+  "prompt": null,
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "effortDecision": "Inherited medium effort. Reviewed the coverage-bound argument, alternative skill cues and non-nested budget plans.",
+  "capabilityFit": "The job-feed-audit skill guided stored feed checks. A paced public API sample supported fresh cue review. Shell, independent enumeration, headed browser inspection and CI verified the changes.",
+  "responseSummary": "Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed.",
+  "capabilities": [
+    "Job feed audit skill",
+    "Public API collection",
+    "Shell and Git",
+    "Independent enumeration",
+    "Headed browser inspection",
+    "Browser automation",
+    "CI workflow"
+  ],
+  "artifacts": [
+    "docs/PLANNER-AUDIT.md",
+    "src/lib/decision.js",
+    "src/BudgetFrontier.jsx",
+    "evidence/benchmarks/planner-audit-cases.json",
+    "evidence/benchmarks/planner-audit-results.json",
+    "tests/decision.test.js"
+  ]
+}

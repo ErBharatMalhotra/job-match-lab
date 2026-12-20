@@ -18,12 +18,12 @@ export function decisionSettings(value = {}) {
     budget: bounded(input.budget ?? 40, 40, 0, 1000), costs };
 }
 
-// Optimize detected required-skill coverage over a bounded, visible candidate
-// pool. Missing evidence and location uncertainty remain separate counts.
-export function buildDecision(jobs, profile, options = {}) {
-  const { field = 'all', query = '', budget = 40, costs = {}, now = Date.now() } = options;
+export const CANDIDATE_LIMIT = 16;
+
+// Prepare the same candidate pool for every budget in a comparison.
+function prepareDecision(jobs, profile, options) {
+  const { field = 'all', query = '', costs = {}, now = Date.now() } = options;
   const basis = options.basis === 'mentions' ? 'mentions' : 'required';
-  const hours = bounded(budget, 40, 0, 1000);
   const known = new Set(profile.skills || []);
   const terms = String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
   const counts = { recent: 0, restricted: 0, unknown: 0, noCues: 0, comparable: 0 };
@@ -45,17 +45,38 @@ export function buildDecision(jobs, profile, options = {}) {
       for (const skill of missing) frequency.set(skill, (frequency.get(skill) || 0) + 1);
     }
   }
+  const skillHours = skill => bounded(costs[skill] ?? 20, 20, 1, 1000);
   const candidates = [...frequency].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 8).map(([skill, count]) => ({ skill, count, hours: bounded(costs[skill] ?? 20, 20, 1, 1000) }));
+    .slice(0, CANDIDATE_LIMIT).map(([skill, count]) => ({ skill, count, hours: skillHours(skill) }));
   const positions = new Map(candidates.map((candidate, i) => [candidate.skill, i]));
   const eligible = gaps.filter(gap => gap.missing.every(skill => positions.has(skill)))
     .map(gap => ({ job: gap.job, mask: gap.missing.reduce((mask, skill) => mask | (1 << positions.get(skill)), 0) }));
+  const size = 2 ** candidates.length;
+  const coverage = new Uint32Array(size);
+  const usedHours = new Float64Array(size);
+  for (const gap of eligible) coverage[gap.mask]++;
+  // Subset sums give the number of postings covered by each skill combination.
+  for (let bit = 1; bit < size; bit *= 2) {
+    for (let mask = 0; mask < size; mask++) if (mask & bit) coverage[mask] += coverage[mask ^ bit];
+  }
+  for (let mask = 1; mask < size; mask++) {
+    const bit = mask & -mask;
+    usedHours[mask] = usedHours[mask ^ bit] + candidates[31 - Math.clz32(bit)].hours;
+  }
+  const gapHours = gaps.map(gap => ({ inPool: gap.missing.every(s => positions.has(s)),
+    hours: gap.missing.reduce((sum, skill) => sum + skillHours(skill), 0) }));
+  return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills: frequency.size };
+}
+
+function solveDecision(prepared, budget) {
+  const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
+  const hours = bounded(budget, 40, 0, 1000);
   let best = { mask: 0, hours: 0, count: 0 };
-  for (let mask = 1; mask < 2 ** candidates.length; mask++) {
-    const used = candidates.reduce((sum, candidate, i) => sum + ((mask & (1 << i)) ? candidate.hours : 0), 0);
-    if (used > hours) continue;
-    const count = eligible.filter(gap => (gap.mask & mask) === gap.mask).length;
-    if (count > best.count || (count === best.count && used < best.hours)) best = { mask, hours: used, count };
+  for (let mask = 1; mask < coverage.length; mask++) {
+    const used = usedHours[mask];
+    if (used > hours + 1e-9) continue;
+    const count = coverage[mask];
+    if (count > best.count || (count === best.count && used < best.hours - 1e-9)) best = { mask, hours: used, count };
   }
   const selected = candidates.filter((_, i) => best.mask & (1 << i));
   const newly = eligible.filter(gap => (gap.mask & best.mask) === gap.mask).map(gap => gap.job);
@@ -63,6 +84,34 @@ export function buildDecision(jobs, profile, options = {}) {
     const without = best.mask & ~(1 << positions.get(candidate.skill));
     return { skill: candidate.skill, postingsLost: best.count - eligible.filter(gap => (gap.mask & without) === gap.mask).length };
   });
+  const affordable = gapHours.filter(gap => gap.hours <= hours + 1e-9);
+  const omittedAffordable = affordable.filter(gap => !gap.inPool).length;
+  // Any plan covers at most the best in-pool count plus all affordable
+  // postings that require an omitted skill. This is a coverage bound.
+  const upperBound = Math.min(affordable.length, best.count + omittedAffordable);
+  const optimality = { candidateLimit: CANDIDATE_LIMIT, totalMissingSkills, omittedAffordable,
+    upperBound, lowerBound: best.count, coverageProven: upperBound === best.count };
   return { basis, counts, apply, newly, candidates, selected: selected.map(c => c.skill),
-    hours: best.hours, budget: hours, contributions };
+    hours: best.hours, budget: hours, contributions, optimality };
+}
+
+export function buildDecision(jobs, profile, options = {}) {
+  return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40);
+}
+
+export function buildBudgetFrontier(jobs, profile, options = {}, budgets = []) {
+  const prepared = prepareDecision(jobs, profile, options);
+  const limits = [...new Set(budgets.map(b => bounded(b, 0, 0, 1000)))].sort((a, b) => a - b);
+  let previous = new Map(), previousBudget = 0;
+  return limits.map(budget => {
+    const decision = solveDecision(prepared, budget);
+    const current = new Map(decision.newly.map(job => [job.id, job]));
+    const gainedJobs = [...current].filter(([id]) => !previous.has(id)).map(([, job]) => job);
+    const lostJobs = [...previous].filter(([id]) => !current.has(id)).map(([, job]) => job);
+    const row = { budget, decision, gained: gainedJobs.length, lost: lostJobs.length, gainedJobs, lostJobs,
+      extraBudget: budget - previousBudget };
+    previous = current;
+    previousBudget = budget;
+    return row;
+  });
 }

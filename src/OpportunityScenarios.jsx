@@ -60,7 +60,7 @@ export function OpportunityScenarios({ jobs, profile, now, settings, store, setS
         <ScenarioListings key={JSON.stringify(scenario)} decision={d} profile={profile}/>
       </article>)}
     </div>}
-    <p className="fine">Each plan considers combinations of up to eight frequent missing skills. Counts can change with the index and your profile. Different scopes may have different sample sizes. Coverage uses detected cues and location text, not hiring probability or work authorization.</p>
+    <p className="fine">Each plan considers combinations of up to 16 frequent missing skills. Coverage bounds appear on the main learning plan. Counts can change with the index and your profile. Different scopes may have different sample sizes. Coverage uses detected cues and location text, not hiring probability or work authorization.</p>
   </section>;
 }
 

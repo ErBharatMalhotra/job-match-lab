@@ -1,0 +1,122 @@
+{
+  "snapshotSha256": "a8a5049a74ca3217908a8f87520038c9a040ee87fa1e5914839102cc7facc790",
+  "collectedAt": "2026-12-20T13:26:19.624Z",
+  "labeler": "Assistant review of source text before running classifier. Selected cues only, no independent human review.",
+  "scope": "12 unseen Himalayas postings, six fixed queries, two unique records per query. English and Portuguese text.",
+  "notes": "Individual alternatives and contextual mentions are labeled mentioned. Required labels include qualification sections. Missing means the selected skill is absent from the text.",
+  "cases": [
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/usa-senior-analyst-strategic-account-management-account-manager",
+      "url": "https://himalayas.app/companies/walmart-com/jobs/usa-senior-analyst-strategic-account-management-account-manager?utm_source=api",
+      "query": "data analyst",
+      "expected": {
+        "Salesforce": "required",
+        "Excel": "required"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/senior-agent-builder",
+      "url": "https://himalayas.app/companies/walmart-com/jobs/senior-agent-builder?utm_source=api",
+      "query": "data analyst",
+      "expected": {
+        "Supply chain": "mentioned",
+        "Python": "missing"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/steno/jobs/technical-accounting-manager",
+      "url": "https://himalayas.app/companies/steno/jobs/technical-accounting-manager?utm_source=api",
+      "query": "accountant",
+      "expected": {
+        "Accounting": "required",
+        "Payroll": "missing"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/symbiotic-services/jobs/senior-accountant-remote-contract",
+      "url": "https://himalayas.app/companies/symbiotic-services/jobs/senior-accountant-remote-contract?utm_source=api",
+      "query": "accountant",
+      "expected": {
+        "Accounting": "required",
+        "Financial reporting": "required",
+        "Excel": "required"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-digital-customer-experience-senior-analyst",
+      "url": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-digital-customer-experience-senior-analyst?utm_source=api",
+      "query": "customer support",
+      "expected": {
+        "Excel": "required",
+        "SQL": "mentioned"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/bath-planet/jobs/remote-customer-support-specialist",
+      "url": "https://himalayas.app/companies/bath-planet/jobs/remote-customer-support-specialist?utm_source=api",
+      "query": "customer support",
+      "expected": {
+        "Customer service": "required",
+        "Zendesk": "missing"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/analyst-product-marketing-programming-fast-avod-originals",
+      "url": "https://himalayas.app/companies/walmart-com/jobs/analyst-product-marketing-programming-fast-avod-originals?utm_source=api",
+      "query": "marketing specialist",
+      "expected": {
+        "Excel": "required",
+        "SQL": "mentioned",
+        "Python": "mentioned"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/v4-company/jobs/social-media-pleno-v4-souza-santos-co",
+      "url": "https://himalayas.app/companies/v4-company/jobs/social-media-pleno-v4-souza-santos-co?utm_source=api",
+      "query": "marketing specialist",
+      "expected": {
+        "Copywriting": "required",
+        "SEO": "required"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/associacao-nova-escola/jobs/pessoa-product-designer-experiencias-com-ia-vaga-afirmativa-para-pessoas-neg",
+      "url": "https://himalayas.app/companies/associacao-nova-escola/jobs/pessoa-product-designer-experiencias-com-ia-vaga-afirmativa-para-pessoas-neg?utm_source=api",
+      "query": "product designer",
+      "expected": {
+        "Figma": "missing",
+        "SQL": "missing"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/porch-group/jobs/ux-designer-pmg",
+      "url": "https://himalayas.app/companies/porch-group/jobs/ux-designer-pmg?utm_source=api",
+      "query": "product designer",
+      "expected": {
+        "CRM": "mentioned",
+        "Agile": "required"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer",
+      "url": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer?utm_source=api",
+      "query": "software engineer",
+      "expected": {
+        "C#": "required",
+        "Java": "required",
+        "SQL": "required",
+        "Git": "required"
+      }
+    },
+    {
+      "id": "https://himalayas.app/companies/domvs-it/jobs/dev-fullstack-pl",
+      "url": "https://himalayas.app/companies/domvs-it/jobs/dev-fullstack-pl?utm_source=api",
+      "query": "software engineer",
+      "expected": {
+        "React": "required",
+        "SQL": "required",
+        "Node.js": "required"
+      }
+    }
+  ]
+}

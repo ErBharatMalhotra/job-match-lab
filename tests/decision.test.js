@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDecision, decisionSettings } from '../src/lib/decision.js';
+import { buildDecision, buildBudgetFrontier, decisionSettings } from '../src/lib/decision.js';
+import { SKILLS } from '../src/lib/matching.js';
 
 const now = Date.parse('2026-12-20T12:00:00Z');
 const profile = { country: 'India', skills: ['React'] };
@@ -17,6 +18,42 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('reports a valid global coverage bound when the candidate pool omits affordable skills', () => {
+    const skills = SKILLS.slice(0, 17);
+    const rows = skills.flatMap((skill, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) => job(i + ':' + n, [skill])));
+    const costs = Object.fromEntries(skills.map((skill, i) => [skill, i < 16 ? 1000 : 1]));
+    const result = buildDecision(rows, { country: 'India', skills: [] }, { now, budget: 1, costs });
+    expect(result.candidates).toHaveLength(16);
+    expect(result.newly).toHaveLength(0);
+    expect(result.optimality).toMatchObject({ lowerBound: 0, upperBound: 1, coverageProven: false });
+  });
+  it('shows gained and lost listings when a larger budget changes the best plan', () => {
+    const rows = [job('a', ['SQL']), job('b', ['SQL']), job('c', ['Python']),
+      job('d', ['Python']), job('e', ['Python'])];
+    const frontier = buildBudgetFrontier(rows, { country: 'India', skills: [] },
+      { now, costs: { SQL: 2, Python: 3 } }, [3, 0, 2, 2]);
+    expect(frontier.map(r => r.budget)).toEqual([0, 2, 3]);
+    expect(frontier[2]).toMatchObject({ gained: 3, lost: 2, extraBudget: 1 });
+    expect(frontier[2].lostJobs.map(j => j.id)).toEqual(['a', 'b']);
+    expect(frontier[2].decision.optimality.coverageProven).toBe(true);
+  });
+  it('bounds the global optimum against an independent 17-skill enumeration', () => {
+    const skills = SKILLS.slice(0, 17);
+    const rows = skills.map((skill, i) => job(String(i), [skill, skills[(i + 3) % 17]]));
+    const costs = Object.fromEntries(skills.map((skill, i) => [skill, 1 + i % 4]));
+    const result = buildDecision(rows, { country: 'India', skills: [] }, { now, budget: 8, costs });
+    let optimum = 0;
+    for (let mask = 0; mask < 2 ** skills.length; mask++) {
+      let hours = 0;
+      for (let i = 0; i < skills.length; i++) if (mask & (1 << i)) hours += costs[skills[i]];
+      if (hours > 8) continue;
+      const count = rows.filter(row => row.skills.every(s => mask & (1 << skills.indexOf(s)))).length;
+      optimum = Math.max(optimum, count);
+    }
+    expect(result.newly.length).toBeLessThanOrEqual(optimum);
+    expect(result.optimality.upperBound).toBeGreaterThanOrEqual(optimum);
+    if (result.optimality.coverageProven) expect(result.newly.length).toBe(optimum);
+  });
   it('normalizes persisted settings and discards unknown skills and fields', () => {
     expect(decisionSettings({ field: 'invalid', query: 'x'.repeat(150), budget: 9000,
       costs: { SQL: 0, Python: 9000, invalid: 1 } })).toEqual({

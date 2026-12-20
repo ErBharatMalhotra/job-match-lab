@@ -47,7 +47,7 @@ const results = scenarios.flatMap(profile => ['required', 'mentions'].map(basis 
     selected: result.selected, passed };
 }));
 const report = { snapshotAt: snapshot.generatedAt, method: 'Synthetic profiles and estimated costs on the stored snapshot. No human participants.',
-  limitations: 'Detected skill cues and location text only. Counts do not establish eligibility or hiring outcomes. Optimization is limited to eight candidates.',
+  limitations: 'Detected skill cues and location text only. Counts do not establish eligibility or hiring outcomes. Optimization is limited to 16 candidates.',
   results };
 if (process.argv.includes('--write')) await writeFile('evidence/benchmarks/decision-plans.json', JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ scenarios: results.length, passed: results.filter(r => r.passed).length }, null, 2));

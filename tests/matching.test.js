@@ -6,6 +6,18 @@ import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it('recognizes qualification headings and Portuguese requirements', () => {
+    expect(classifySkillEvidence('Requisitos\nExperiência com React\nConhecimento de SQL'))
+      .toEqual({ React: 'required', SQL: 'required' });
+    expect(classifySkillEvidence('About You\nProficiency with Excel')).toEqual({ Excel: 'required' });
+    expect(classifySkillEvidence('Qualifications\nAccounting experience')).toEqual({ Accounting: 'required' });
+  });
+  it('keeps alternatives and examples separate from the preceding requirement', () => {
+    expect(classifySkillEvidence('Requirements\nExperience with SQL, Python, or Looker'))
+      .toMatchObject({ SQL: 'mentioned', Python: 'mentioned' });
+    expect(classifySkillEvidence('Qualifications\nGit experience\nCloud providers such as AWS'))
+      .toMatchObject({ Git: 'required', AWS: 'mentioned' });
+  });
   it('preserves headings and list boundaries from encoded feed HTML', () => {
     const text = normalizeText('&lt;h2&gt;Who You Are&lt;/h2&gt;&lt;li&gt;Kubernetes experience&lt;/li&gt;');
     expect(text).toBe('Who You Are\nKubernetes experience');

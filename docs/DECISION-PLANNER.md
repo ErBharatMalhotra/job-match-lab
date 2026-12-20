@@ -45,11 +45,22 @@ selected hypothetical skills. Each card links to its source and supports
 saving an application or opening the resume studio. In mentions mode the
 current list is called Review now.
 
-The planner considers the eight most frequent missing skills in scope. It
-enumerates their combinations within the user-supplied hour budget, maximizing
-additional covered postings and then minimizing estimated hours. A skill's
+The planner considers the 16 most frequent missing skills in scope. Subset sums
+evaluate every combination within the user-supplied hour budget, maximizing
+additional covered postings and then minimizing estimated hours within the pool.
+The lower bound is the selected plan's count. An upper bound adds the number of
+individually affordable postings requiring omitted skills, capped by the total
+individually affordable postings. Equal bounds prove maximum coverage across
+all detected skills. The minimum-hour tie break is guaranteed within the pool.
+A skill's
 contribution is the number of newly covered postings lost when it is removed
 from the selected combination. Contributions can overlap.
+
+Analyze budget trade-offs to compare fixed budgets and the current budget.
+Each step reports gained and lost posting IDs, net coverage and net gain per
+ten additional budget hours. A larger budget can replace a skill combination,
+so individual postings can drop out. The same candidate pool is used at every
+step. Discrete gains can be uneven.
 
 Skill cues, estimates and location text are incomplete. The output cannot
 establish work authorization, qualifications, vacancy status or hiring
@@ -75,7 +86,7 @@ flows. These checks do not measure human outcomes.
 The [scenario benchmark](../evidence/benchmarks/opportunity-scenarios.json)
 checks budget bounds, location support, cue coverage and monotonicity across
 fixed-scope budgets on synthetic profiles. The optimizer remains limited to
-eight frequent missing skills.
+16 frequent missing skills, with a coverage bound for omitted skills.
 
 The browser checks exercise desktop and mobile, saved settings, navigation,
 source links, application saving and resume handoff. Accessibility checks

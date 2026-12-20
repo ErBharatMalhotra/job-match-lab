@@ -63,7 +63,7 @@ or a supported local Chrome/Edge executable. Install Chromium with
 
 The UX checks cover keyboard dialog handling, application undo, resume target
 switching, invalid imports, mobile details, network retry, cached results and
-blocked browser storage. Axe scans fourteen rendered states. Its report is
+blocked browser storage. Axe scans fifteen rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Screen-reader and broader manual testing remain useful.
 
@@ -80,7 +80,8 @@ recent set. Feed omission never establishes closure.
 ## Learning budget comparisons
 
 The planner compares half, current and double the available hours, capped at
-1,000 hours. All plans use the same eight candidate skills and coverage basis.
+1,000 hours. The skill simulator uses eight candidate skills and the same
+coverage basis for each plan. The decision dashboard evaluates up to 16.
 Each plan explains how many newly covered postings would be lost without each
 selected skill. Counts can overlap. The result describes the indexed sample and
 user-entered hour estimates. It does not predict hiring outcomes.
@@ -99,6 +100,8 @@ The report uses assumed learning costs and does not establish real user outcomes
 
 See [the quality audit](QUALITY-AUDIT.md) for field and skill benchmarks,
 conservative cross-source grouping, location exclusions and sampled link checks.
+The [fresh planner audit](PLANNER-AUDIT.md) records selected cue labels and
+their limitations.
 
 ## Decision dashboard
 

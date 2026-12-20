@@ -43,6 +43,8 @@ try {
   await page.getByRole('button', { name: 'Compare scenarios' }).click();
   await page.getByRole('heading', { name: 'Scenario 1 results' }).waitFor();
   await scan(page, 'Opportunity scenarios');
+  await page.getByRole('button', { name: 'Analyze budget trade-offs' }).click();
+  await scan(page, 'Budget trade-offs');
   await page.setViewportSize({ width: 390, height: 844 });
   await scan(page, 'Mobile apply or learn');
   await page.setViewportSize({ width: 1440, height: 900 });

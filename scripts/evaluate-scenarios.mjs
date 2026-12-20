@@ -30,7 +30,7 @@ const results = profiles.flatMap(profile => ['required', 'mentions'].map(basis =
   return { country: profile.country, field: profile.field, basis, rows, passed };
 }));
 const report = { snapshotAt: snapshot.generatedAt, method: 'Synthetic profiles, estimated hours and fixed-scope budgets. Checks coverage, location, budget and monotonicity.',
-  limitations: 'No human outcomes. Candidate search is limited to eight frequent missing skills.', results };
+  limitations: 'No human outcomes. Candidate search is limited to 16 frequent missing skills.', results };
 if (process.argv.includes('--write')) await writeFile('evidence/benchmarks/opportunity-scenarios.json', JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ comparisons: results.length, passed: results.filter(r => r.passed).length }));
 if (results.some(r => !r.passed)) process.exitCode = 1;

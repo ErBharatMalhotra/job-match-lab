@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
+import BudgetFrontier from './BudgetFrontier.jsx';
 import { OpportunityScenarios, SkillEvidence } from './OpportunityScenarios.jsx';
 import { COUNTRIES as countries } from './lib/scenarios.js';
 import indexUrl from './data/jobs.json?url';
@@ -355,7 +356,11 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
     </div>
     <section className="panel content-panel">
       <h2>Learning plan</h2>
-      <p className="muted">The planner checks combinations of up to eight frequent missing skills. Adjust the estimated hours to match your situation.</p>
+      <p className="muted">The planner checks every combination of up to 16 frequent missing skills. Adjust the estimated hours to match your situation.</p>
+      <p className="fine">Skills without an edited estimate use 20 hours, including skills outside the candidate pool.</p>
+      <p className="fine">{result.optimality.coverageProven
+        ? 'Maximum detected coverage is proven across affordable skill combinations.'
+        : `Coverage is between ${result.newly.length} and ${result.optimality.upperBound} additional listings. Some affordable listings require skills outside the candidate pool.`}</p>
       {!!result.candidates.length && <div className="cost-grid">{result.candidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"
           value={costs[candidate.skill] ?? 20} onChange={e => setCosts(old => ({ ...old, [candidate.skill]: e.target.value === '' ? '' : Math.max(1, Math.min(1000, Number(e.target.value))) }))}
@@ -365,6 +370,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
         : <p className="fine">{result.candidates.length ? 'No combination adds coverage within this budget.' : 'No missing required cues found in this scope.'}</p>}
     </section>
+    <BudgetFrontier jobs={jobs} profile={profile} settings={settings} now={now}/>
     <div className="notice"><p>Of {result.counts.recent} recent listings in scope, {result.counts.restricted} have restricted location text, {result.counts.unknown} have unclear location text and {result.counts.noCues} location-supported listings lack {basis === 'required' ? 'detected required cues' : 'detected skill mentions'}. {result.counts.comparable} can be compared.</p>
       {basis === 'required' && result.counts.noCues > 0 && <button className="text-button" onClick={() => update('basis', 'mentions')}>Compare all detected mentions</button>}
       <p>Verify experience, credentials, work authorization and the original listing before applying.</p></div>
@@ -423,7 +429,7 @@ function Simulator({ profile, jobs, now }) {
     </section></div>
     <section className="panel content-panel unlocked">
       <div className="eyebrow">LEARNING BUDGET</div><h2>Find a skill combination</h2>
-      <p className="muted">Set your available hours and adjust the estimated learning time for each candidate skill. The planner checks combinations of the eight most frequent missing skills for the selected coverage basis.</p>
+      <p className="muted">Set your available hours and adjust the estimated learning time for each candidate skill. This simulator checks combinations of up to eight frequent missing skills. The Apply or learn dashboard supports up to 16.</p>
       <label className="field-label budget-input">Available hours<input type="number" min="0" max="1000" value={budget} onChange={e => { setBudget(Math.max(0, Math.min(1000, Number(e.target.value)))); clearPlan(); }}/></label>
       <div className="cost-grid">{candidates.map(skill => <label key={skill}>{skill}<span><input type="number" min="1" max="1000" value={costs[skill] ?? 20} onChange={e => { setCosts(old => ({ ...old, [skill]: Math.max(1, Math.min(1000, Number(e.target.value))) })); clearPlan(); }}/></span></label>)}</div>
       <button className="button primary reset" disabled={!candidates.length} onClick={() => {
