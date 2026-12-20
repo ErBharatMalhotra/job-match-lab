@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:40:48.619Z",
+  "generatedAt": "2026-12-20T09:44:58.890Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -497,7 +497,7 @@
     },
     {
       "id": "014-budget-comparison",
-      "stage": "Build / Test / Review / Document / Automate",
+      "stage": "Build / Test / Review / Document / Ship / Automate",
       "task": "Add explainable budget alternatives and validate the planner against an exhaustive oracle.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with active-turn telemetry snapshot",
@@ -518,7 +518,7 @@
       "telemetryScope": "Partial snapshot during the active turn. End time and final usage are pending.",
       "effortDecision": "Medium effort observed in the inherited session. No model setting change was recorded. The work included an independent implementation review and bounded exhaustive checks.",
       "capabilityFit": "The job-feed-audit skill checked the stored snapshot. Shell tests and a recursive oracle checked optimization. Browser automation and axe checked the new UI. CI now runs the snapshot evaluation.",
-      "responseSummary": "Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative.",
+      "responseSummary": "Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative. PR #2 passed CI and was merged. The deployed JavaScript contains the new budget comparison UI. A GitHub Codex review was requested and no bot review was received before merge.",
       "capabilities": [
         "Project skill",
         "File editing",
@@ -538,7 +538,10 @@
         "scripts/ux-check.mjs",
         "scripts/accessibility-check.mjs",
         ".github/workflows/ci.yml",
-        "docs/PRODUCT.md"
+        "docs/PRODUCT.md",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/2",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609023649",
+        "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/014-budget-comparison.json"
     }

@@ -10,7 +10,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 - **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
 - **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
 - **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison
 - **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
@@ -286,7 +286,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual audit summary
 **Artifacts** docs/JUDGING.md, evidence/EVIDENCE_PACK.md, https://www.tealhq.com/tools/resume-builder, https://huntr.co/product/resume-tailor, https://epomio.com/tools/career-roadmap/
 
-## 014-budget-comparison · Build / Test / Review / Document / Automate
+## 014-budget-comparison · Build / Test / Review / Document / Ship / Automate
 
 **Task** Add explainable budget alternatives and validate the planner against an exhaustive oracle.
 
@@ -303,13 +303,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
 **Capabilities** Project skill, File editing, Shell commands, Unit testing, Independent oracle evaluation, Browser automation, Accessibility checks, GitHub Actions configuration
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative.
+**Response / outcome** Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative. PR #2 passed CI and was merged. The deployed JavaScript contains the new budget comparison UI. A GitHub Codex review was requested and no bot review was received before merge.
 **Evidence type** Manual milestone summary with active-turn telemetry snapshot
-**Artifacts** src/lib/matching.js, src/App.jsx, tests/learning-plans.test.js, scripts/evaluate-learning-plans.mjs, evidence/benchmarks/learning-plans.json, scripts/ux-check.mjs, scripts/accessibility-check.mjs, .github/workflows/ci.yml, docs/PRODUCT.md
+**Artifacts** src/lib/matching.js, src/App.jsx, tests/learning-plans.test.js, scripts/evaluate-learning-plans.mjs, evidence/benchmarks/learning-plans.json, scripts/ux-check.mjs, scripts/accessibility-check.mjs, .github/workflows/ci.yml, docs/PRODUCT.md, https://github.com/ErBharatMalhotra/job-match-lab/pull/2, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609023649, https://job-match-lab.pages.dev/
 
 ## Recent commits
 
 ~~~text
+9de8818 Merge pull request #2 from ErBharatMalhotra/codex/learning-budget-comparison
+7dc5503 feat: compare explainable learning budgets and validate plans
 e8096c3 docs: audit judging criteria and record capability fit
 fdfcb59 docs: record feed audit and PR review evidence
 0801bac Merge pull request #1 from ErBharatMalhotra/codex/feed-health-audit
@@ -320,6 +322,4 @@ ebe5c7d docs: clarify source attribution in feed audit skill
 5c0e3e1 feat: track feed freshness and recover safely from source outages
 9ea3fa8 feat: compare required cues and all mentions in skill scenarios
 07a58ae feat: streamline mobile resume flows and verify accessibility recovery
-ba0ff80 fix: scope skill requirement cues to individual skills
-022125a docs: record verified Cloudflare Git deployment
 ~~~
