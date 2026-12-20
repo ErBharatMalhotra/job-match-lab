@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:36:54.461Z",
+  "generatedAt": "2026-12-20T13:41:46.547Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -960,7 +960,7 @@
       "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
       "effortDecision": "Inherited medium effort. Reviewed the coverage-bound argument, alternative skill cues and non-nested budget plans.",
       "capabilityFit": "The job-feed-audit skill guided stored feed checks. A paced public API sample supported fresh cue review. Shell, independent enumeration, headed browser inspection and CI verified the changes.",
-      "responseSummary": "Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed.",
+      "responseSummary": "Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed. PR #15 passed both CI runs and merged at 0047a1e. Fresh sync run 50632377009 succeeded and committed index 1e11148. The feed audit found 10 available and 2 failed sources, 965 recent postings and 101 source-unavailable postings. Wrangler deployed https://5196fc06.job-match-lab.pages.dev. A live Chrome smoke test on the production alias opened the budget analysis and inspected changes with no page errors. The initial deploy attempt used a mistyped account ID and failed before upload, then succeeded with the verified account ID.",
       "capabilities": [
         "Job feed audit skill",
         "Public API collection",
@@ -968,7 +968,10 @@
         "Independent enumeration",
         "Headed browser inspection",
         "Browser automation",
-        "CI workflow"
+        "CI workflow",
+        "GitHub Actions sync",
+        "Cloudflare Pages deployment",
+        "Live Chrome smoke test"
       ],
       "artifacts": [
         "docs/PLANNER-AUDIT.md",
@@ -976,7 +979,11 @@
         "src/BudgetFrontier.jsx",
         "evidence/benchmarks/planner-audit-cases.json",
         "evidence/benchmarks/planner-audit-results.json",
-        "tests/decision.test.js"
+        "tests/decision.test.js",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/15",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009",
+        "https://5196fc06.job-match-lab.pages.dev",
+        "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/024-planner-reliability.json"
     }
