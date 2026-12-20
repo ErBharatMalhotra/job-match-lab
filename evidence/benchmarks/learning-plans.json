@@ -1,0 +1,779 @@
+{
+  "snapshotGeneratedAt": "2026-12-20T08:51:50.606Z",
+  "scope": "Stored recent postings at snapshot time, illustrative profiles and assumed learning costs.",
+  "limitations": "Coverage reflects detected cues and location support only. The oracle checks optimization over the selected candidates, not extraction accuracy, hiring probability or user outcomes.",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "required",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "C#",
+        "AWS",
+        "Docker"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "C#": 15,
+        "AWS": 20,
+        "Docker": 25
+      },
+      "skills": [
+        "Python"
+      ],
+      "hours": 15,
+      "unlocked": 1,
+      "hoursAvailable": 20,
+      "contributions": [
+        {
+          "skill": "Python",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 15
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "required",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "C#",
+        "AWS",
+        "Docker"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "C#": 15,
+        "AWS": 20,
+        "Docker": 25
+      },
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "hours": 40,
+      "unlocked": 2,
+      "hoursAvailable": 40,
+      "contributions": [
+        {
+          "skill": "Python",
+          "postingsLost": 2
+        },
+        {
+          "skill": "SQL",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 2,
+        "hours": 40
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "required",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "C#",
+        "AWS",
+        "Docker"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "C#": 15,
+        "AWS": 20,
+        "Docker": 25
+      },
+      "skills": [
+        "Python",
+        "REST",
+        "SQL",
+        "AWS"
+      ],
+      "hours": 80,
+      "unlocked": 3,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "Python",
+          "postingsLost": 2
+        },
+        {
+          "skill": "REST",
+          "postingsLost": 1
+        },
+        {
+          "skill": "SQL",
+          "postingsLost": 2
+        },
+        {
+          "skill": "AWS",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 3,
+        "hours": 80
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "mentions",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "AWS",
+        "CSS",
+        "Next.js"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "AWS": 15,
+        "CSS": 20,
+        "Next.js": 25
+      },
+      "skills": [
+        "CI/CD",
+        "Azure"
+      ],
+      "hours": 20,
+      "unlocked": 3,
+      "hoursAvailable": 20,
+      "contributions": [
+        {
+          "skill": "CI/CD",
+          "postingsLost": 2
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 3,
+        "hours": 20
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "mentions",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "AWS",
+        "CSS",
+        "Next.js"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "AWS": 15,
+        "CSS": 20,
+        "Next.js": 25
+      },
+      "skills": [
+        "CI/CD",
+        "Python",
+        "Azure"
+      ],
+      "hours": 35,
+      "unlocked": 5,
+      "hoursAvailable": 40,
+      "contributions": [
+        {
+          "skill": "CI/CD",
+          "postingsLost": 3
+        },
+        {
+          "skill": "Python",
+          "postingsLost": 2
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 2
+        }
+      ],
+      "oracle": {
+        "unlocked": 5,
+        "hours": 35
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative frontend",
+      "country": "India",
+      "mode": "mentions",
+      "candidates": [
+        "CI/CD",
+        "Python",
+        "REST",
+        "SQL",
+        "Azure",
+        "AWS",
+        "CSS",
+        "Next.js"
+      ],
+      "costs": {
+        "CI/CD": 10,
+        "Python": 15,
+        "REST": 20,
+        "SQL": 25,
+        "Azure": 10,
+        "AWS": 15,
+        "CSS": 20,
+        "Next.js": 25
+      },
+      "skills": [
+        "CI/CD",
+        "Python",
+        "SQL",
+        "Azure"
+      ],
+      "hours": 60,
+      "unlocked": 9,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "CI/CD",
+          "postingsLost": 6
+        },
+        {
+          "skill": "Python",
+          "postingsLost": 6
+        },
+        {
+          "skill": "SQL",
+          "postingsLost": 4
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 4
+        }
+      ],
+      "oracle": {
+        "unlocked": 9,
+        "hours": 60
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "required",
+      "candidates": [
+        "AWS"
+      ],
+      "costs": {
+        "AWS": 10
+      },
+      "skills": [
+        "AWS"
+      ],
+      "hours": 10,
+      "unlocked": 1,
+      "hoursAvailable": 20,
+      "contributions": [
+        {
+          "skill": "AWS",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 10
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "required",
+      "candidates": [
+        "AWS"
+      ],
+      "costs": {
+        "AWS": 10
+      },
+      "skills": [
+        "AWS"
+      ],
+      "hours": 10,
+      "unlocked": 1,
+      "hoursAvailable": 40,
+      "contributions": [
+        {
+          "skill": "AWS",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 10
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "required",
+      "candidates": [
+        "AWS"
+      ],
+      "costs": {
+        "AWS": 10
+      },
+      "skills": [
+        "AWS"
+      ],
+      "hours": 10,
+      "unlocked": 1,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "AWS",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 10
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "REST",
+        "Azure",
+        "CI/CD",
+        "Kubernetes",
+        "TypeScript",
+        "GCP",
+        "Java"
+      ],
+      "costs": {
+        "AWS": 10,
+        "REST": 15,
+        "Azure": 20,
+        "CI/CD": 25,
+        "Kubernetes": 10,
+        "TypeScript": 15,
+        "GCP": 20,
+        "Java": 25
+      },
+      "skills": [
+        "REST"
+      ],
+      "hours": 15,
+      "unlocked": 3,
+      "hoursAvailable": 20,
+      "contributions": [
+        {
+          "skill": "REST",
+          "postingsLost": 3
+        }
+      ],
+      "oracle": {
+        "unlocked": 3,
+        "hours": 15
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "REST",
+        "Azure",
+        "CI/CD",
+        "Kubernetes",
+        "TypeScript",
+        "GCP",
+        "Java"
+      ],
+      "costs": {
+        "AWS": 10,
+        "REST": 15,
+        "Azure": 20,
+        "CI/CD": 25,
+        "Kubernetes": 10,
+        "TypeScript": 15,
+        "GCP": 20,
+        "Java": 25
+      },
+      "skills": [
+        "REST",
+        "Azure"
+      ],
+      "hours": 35,
+      "unlocked": 5,
+      "hoursAvailable": 40,
+      "contributions": [
+        {
+          "skill": "REST",
+          "postingsLost": 3
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 2
+        }
+      ],
+      "oracle": {
+        "unlocked": 5,
+        "hours": 35
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative backend",
+      "country": "United States",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "REST",
+        "Azure",
+        "CI/CD",
+        "Kubernetes",
+        "TypeScript",
+        "GCP",
+        "Java"
+      ],
+      "costs": {
+        "AWS": 10,
+        "REST": 15,
+        "Azure": 20,
+        "CI/CD": 25,
+        "Kubernetes": 10,
+        "TypeScript": 15,
+        "GCP": 20,
+        "Java": 25
+      },
+      "skills": [
+        "AWS",
+        "REST",
+        "Azure",
+        "CI/CD"
+      ],
+      "hours": 70,
+      "unlocked": 8,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "AWS",
+          "postingsLost": 2
+        },
+        {
+          "skill": "REST",
+          "postingsLost": 4
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 3
+        },
+        {
+          "skill": "CI/CD",
+          "postingsLost": 3
+        }
+      ],
+      "oracle": {
+        "unlocked": 8,
+        "hours": 70
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "required",
+      "candidates": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript"
+      ],
+      "costs": {
+        "JavaScript": 10,
+        "Node.js": 15,
+        "TypeScript": 20
+      },
+      "skills": [],
+      "hours": 0,
+      "unlocked": 0,
+      "hoursAvailable": 20,
+      "contributions": [],
+      "oracle": {
+        "unlocked": 0,
+        "hours": 0
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "required",
+      "candidates": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript"
+      ],
+      "costs": {
+        "JavaScript": 10,
+        "Node.js": 15,
+        "TypeScript": 20
+      },
+      "skills": [],
+      "hours": 0,
+      "unlocked": 0,
+      "hoursAvailable": 40,
+      "contributions": [],
+      "oracle": {
+        "unlocked": 0,
+        "hours": 0
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "required",
+      "candidates": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript"
+      ],
+      "costs": {
+        "JavaScript": 10,
+        "Node.js": 15,
+        "TypeScript": 20
+      },
+      "skills": [
+        "JavaScript",
+        "Node.js",
+        "TypeScript"
+      ],
+      "hours": 45,
+      "unlocked": 1,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "JavaScript",
+          "postingsLost": 1
+        },
+        {
+          "skill": "Node.js",
+          "postingsLost": 1
+        },
+        {
+          "skill": "TypeScript",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 45
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "Azure",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "CI/CD",
+        "GCP",
+        "Git"
+      ],
+      "costs": {
+        "AWS": 10,
+        "Azure": 15,
+        "JavaScript": 20,
+        "React": 25,
+        "TypeScript": 10,
+        "CI/CD": 15,
+        "GCP": 20,
+        "Git": 25
+      },
+      "skills": [
+        "Azure"
+      ],
+      "hours": 15,
+      "unlocked": 1,
+      "hoursAvailable": 20,
+      "contributions": [
+        {
+          "skill": "Azure",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 1,
+        "hours": 15
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "Azure",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "CI/CD",
+        "GCP",
+        "Git"
+      ],
+      "costs": {
+        "AWS": 10,
+        "Azure": 15,
+        "JavaScript": 20,
+        "React": 25,
+        "TypeScript": 10,
+        "CI/CD": 15,
+        "GCP": 20,
+        "Git": 25
+      },
+      "skills": [
+        "Azure",
+        "CI/CD"
+      ],
+      "hours": 30,
+      "unlocked": 2,
+      "hoursAvailable": 40,
+      "contributions": [
+        {
+          "skill": "Azure",
+          "postingsLost": 1
+        },
+        {
+          "skill": "CI/CD",
+          "postingsLost": 1
+        }
+      ],
+      "oracle": {
+        "unlocked": 2,
+        "hours": 30
+      },
+      "passed": true
+    },
+    {
+      "profile": "Illustrative data",
+      "country": "United Kingdom",
+      "mode": "mentions",
+      "candidates": [
+        "AWS",
+        "Azure",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "CI/CD",
+        "GCP",
+        "Git"
+      ],
+      "costs": {
+        "AWS": 10,
+        "Azure": 15,
+        "JavaScript": 20,
+        "React": 25,
+        "TypeScript": 10,
+        "CI/CD": 15,
+        "GCP": 20,
+        "Git": 25
+      },
+      "skills": [
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "GCP"
+      ],
+      "hours": 60,
+      "unlocked": 4,
+      "hoursAvailable": 80,
+      "contributions": [
+        {
+          "skill": "AWS",
+          "postingsLost": 2
+        },
+        {
+          "skill": "Azure",
+          "postingsLost": 3
+        },
+        {
+          "skill": "CI/CD",
+          "postingsLost": 1
+        },
+        {
+          "skill": "GCP",
+          "postingsLost": 2
+        }
+      ],
+      "oracle": {
+        "unlocked": 4,
+        "hours": 60
+      },
+      "passed": true
+    }
+  ]
+}

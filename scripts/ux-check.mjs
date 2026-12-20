@@ -48,6 +48,9 @@ try {
   await basis.selectOption('mentions');
   await page.getByRole('button', { name: 'Find best combination' }).click();
   await page.getByRole('status').waitFor();
+  await page.getByRole('heading', { name: 'Compare learning budgets' }).waitFor();
+  await page.getByRole('button', { name: 'Preview 20-hour plan' }).click();
+  assert.equal(await page.getByRole('button', { name: 'Preview 20-hour plan' }).getAttribute('aria-pressed'), 'true');
   await basis.selectOption('required');
   assert.equal(await page.getByRole('status').count(), 0, 'Changing basis clears the previous plan result');
 

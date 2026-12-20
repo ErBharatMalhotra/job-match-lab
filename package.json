@@ -11,6 +11,7 @@
     "audit:feeds": "node scripts/audit-feeds.mjs",
     "evidence": "node scripts/evidence.mjs",
     "benchmark": "node scripts/benchmark.mjs",
+    "evaluate:plans": "node scripts/evaluate-learning-plans.mjs",
     "review:locations": "node scripts/review-locations.mjs",
     "test:ux": "node scripts/ux-check.mjs",
     "test:a11y": "node scripts/accessibility-check.mjs"
