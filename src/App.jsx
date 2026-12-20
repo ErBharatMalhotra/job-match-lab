@@ -315,6 +315,11 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
     [jobs, profile, field, query, budget, costs, basis, now]);
   const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
   const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };
+  const jumpTo = id => {
+    const heading = document.getElementById(id);
+    heading?.scrollIntoView({ block: 'start' });
+    heading?.focus({ preventScroll: true });
+  };
   if (!jobs.length && (loading || loadError)) return <div className="subpage">
     <h1>Apply now or learn first</h1><p role="status">{loading ? 'Loading job index…' : 'Job index unavailable. Retry using the message above.'}</p>
   </div>;
@@ -336,6 +341,10 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
           <option value="required">Explicit required cues</option><option value="mentions">All detected mentions</option></select></label>
       </div>
       <p className="fine">Country: {profile.country} · {profile.skills.length} confirmed skills · Only recently observed listings are compared.</p>
+      <div className="decision-actions">
+        <button className="button secondary" onClick={() => jumpTo('scenario-title')}>Jump to scenarios</button>
+        <button className="button secondary" onClick={() => jumpTo('skill-evidence-title')}>Jump to skill evidence</button>
+      </div>
       {field === 'all' && !query && <p className="fine">Choose a field or role title for a focused plan. All fields can mix unrelated careers.</p>}
       {basis === 'mentions' && <p className="notice">Mentions can be optional. Review each original listing before making a decision.</p>}
     </section>
