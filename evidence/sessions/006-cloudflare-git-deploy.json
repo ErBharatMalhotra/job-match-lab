@@ -1,0 +1,15 @@
+{
+  "id": "006-cloudflare-git-deploy",
+  "stage": "Ship / Test / Automate",
+  "task": "Configure Git-connected Cloudflare Pages and verify the production site.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual milestone summary with deployment and browser checks",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "responseSummary": "Created a Cloudflare Pages project connected to the GitHub repository with automatic production deployments on main. A subsequent push triggered a successful build. The public URL returned HTTP 200 and browser smoke tests passed against production. Build command is npm run build and output is dist.",
+  "capabilities": ["Shell commands", "Cloudflare API", "GitHub CLI", "Browser smoke testing"],
+  "artifacts": ["https://job-match-lab.pages.dev/", "README.md", ".nvmrc", "scripts/smoke.mjs"]
+}

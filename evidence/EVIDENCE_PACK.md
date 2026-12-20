@@ -87,9 +87,30 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual milestone summary
 **Artifacts** src/lib/matching.js, src/App.jsx, scripts/sync.mjs, tests/matching.test.js, src/data/jobs.json
 
+## 006-cloudflare-git-deploy · Ship / Test / Automate
+
+**Task** Configure Git-connected Cloudflare Pages and verify the production site.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** Unavailable
+**Capabilities** Shell commands, Cloudflare API, GitHub CLI, Browser smoke testing
+**Chat text** Omitted from public evidence.
+**Response / outcome** Created a Cloudflare Pages project connected to the GitHub repository with automatic production deployments on main. A subsequent push triggered a successful build. The public URL returned HTTP 200 and browser smoke tests passed against production. Build command is npm run build and output is dist.
+**Evidence type** Manual milestone summary with deployment and browser checks
+**Artifacts** https://job-match-lab.pages.dev/, README.md, .nvmrc, scripts/smoke.mjs
+
 ## Recent commits
 
 ~~~text
+09879fc docs: link Git-connected Cloudflare Pages deployment
+f737bb6 docs: pin Node and configure Cloudflare Pages Git deployment
+1289799 ci: update checkout and Node setup actions
+2d26f75 feat: show conservative skill requirement signals
 f577956 docs: refresh evidence index after public history review
 7d1affb fix: direct readers to original role descriptions
 b8f37ca fix: publish listing metadata without full third-party descriptions
@@ -98,5 +119,4 @@ f49dd29 docs: plan monthly milestones and protect public evidence
 e1a6130 docs: record Codex evidence and capture workflow
 57e60f7 feat: optimize skill plans against a learning-hour budget
 2a1fffb feat: save tailored resume versions and verify browser flows
-a13ae3c feat: build remote job workspace and skill simulator baseline
 ~~~
