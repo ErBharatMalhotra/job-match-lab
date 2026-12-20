@@ -1,0 +1,112 @@
+export const SKILLS = [
+  'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue', 'Angular', 'Node.js',
+  'Python', 'Java', 'Go', 'Rust', 'C++', 'C#', 'SQL', 'PostgreSQL', 'MongoDB',
+  'Redis', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'Terraform', 'Git',
+  'HTML', 'CSS', 'GraphQL', 'REST', 'Django', 'FastAPI', 'Spring', 'Linux',
+  'CI/CD', 'Figma', 'Selenium', 'Playwright', 'PyTorch', 'TensorFlow', 'Pandas'
+];
+
+const aliases = {
+  'Next.js': ['next.js', 'nextjs', 'next js'],
+  'Node.js': ['node.js', 'nodejs', 'node js'],
+  'PostgreSQL': ['postgresql', 'postgres'],
+  'JavaScript': ['javascript', 'ecmascript'],
+  'TypeScript': ['typescript'],
+  'Kubernetes': ['kubernetes', 'k8s'],
+  'REST': ['rest', 'restful'],
+  'GCP': ['gcp', 'google cloud'],
+  'CI/CD': ['ci/cd', 'continuous integration'],
+  'Spring': ['spring boot', 'spring framework'],
+  'Go': ['golang', 'go programming', 'go language']
+};
+
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function extractSkills(text = '') {
+  const input = String(text).toLowerCase();
+  return SKILLS.filter(skill => (aliases[skill] || [skill.toLowerCase()]).some(alias => {
+    const pattern = new RegExp('(^|[^a-z0-9])' + escapeRegex(alias) + '(?=$|[^a-z0-9])', 'i');
+    return pattern.test(input);
+  }));
+}
+
+export function skillCoverage(job, skills) {
+  const known = new Set(skills);
+  const mentions = job.skills || [];
+  const matched = mentions.filter(skill => known.has(skill));
+  const missing = mentions.filter(skill => !known.has(skill));
+  return { matched, missing, total: mentions.length, ratio: mentions.length ? matched.length / mentions.length : 0 };
+}
+
+export function locationStatus(location, country) {
+  const text = String(location || '').trim().toLowerCase();
+  const target = String(country || '').trim().toLowerCase();
+  if (!text || !target) return 'unknown';
+  if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
+  const parts = text.split(/[,;|]/).map(part => part.trim());
+  if (parts.includes(target)) return 'supported';
+  const aliasesByCountry = { 'united states': ['usa', 'us', 'united states of america'], 'united kingdom': ['uk', 'gb'], 'india': ['in'] };
+  if ((aliasesByCountry[target] || []).some(alias => parts.includes(alias))) return 'supported';
+  if (/^(united states|us|usa|united kingdom|uk|canada|india|germany|france|australia|brazil|japan)(\s+only)?$/.test(text)) return 'restricted';
+  return 'unknown';
+}
+
+export function simulate(jobs, baseSkills, addedSkills, country) {
+  const expanded = [...new Set([...baseSkills, ...addedSkills])];
+  const eligible = jobs.filter(job => locationStatus(job.location, country) === 'supported' && job.skills.length > 0);
+  const covered = (job, skills) => skillCoverage(job, skills).missing.length === 0;
+  const before = eligible.filter(job => covered(job, baseSkills));
+  const after = eligible.filter(job => covered(job, expanded));
+  const prior = new Set(before.map(job => job.id));
+  return { before, after, unlocked: after.filter(job => !prior.has(job.id)), eligibleCount: eligible.length };
+}
+
+export function normalizeText(html = '') {
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
+  return String(html)
+    .replace(/<\/(p|div|li|h[1-6]|br)>|<br\s*\/?\s*>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (all, entity) => {
+      if (entity[0] === '#') {
+        const value = entity[1]?.toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));
+        return value > 0 && value <= 0x10ffff ? String.fromCodePoint(value) : ' ';
+      }
+      return entities[entity.toLowerCase()] ?? ' ';
+    })
+    .replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n').trim();
+}
+
+export function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+  } catch { return ''; }
+}
+
+export function makeJob({ source, sourceId, title, company, location, description, url, publishedAt, type }) {
+  const cleanDescription = normalizeText(description).slice(0, 18000);
+  const cleanUrl = safeUrl(url);
+  if (!sourceId || !title || !company || !cleanUrl) return null;
+  return {
+    id: source.toLowerCase() + ':' + String(sourceId),
+    source, title: normalizeText(title), company: normalizeText(company),
+    location: normalizeText(location || 'Unspecified'), description: cleanDescription,
+    url: cleanUrl, publishedAt: publishedAt || null, type: type || 'Not specified',
+    skills: extractSkills(title + ' ' + cleanDescription)
+  };
+}
+
+export function deduplicate(jobs) {
+  const seenIds = new Set();
+  const seenKeys = new Set();
+  return jobs.filter(job => {
+    if (!job || seenIds.has(job.id)) return false;
+    const key = [job.company, job.title, job.location].map(x => x.toLowerCase().replace(/[^a-z0-9]/g, '')).join('|');
+    if (seenKeys.has(key)) return false;
+    seenIds.add(job.id);
+    seenKeys.add(key);
+    return true;
+  });
+}

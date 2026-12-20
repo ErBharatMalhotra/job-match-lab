@@ -1,0 +1,46 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const chrome = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173', { waitUntil: 'networkidle' });
+  await page.getByRole('heading', { name: 'Your next role, mapped.' }).waitFor();
+  await mkdir('.evidence-private', { recursive: true });
+  await page.screenshot({ path: '.evidence-private/home.png', fullPage: false });
+  await page.getByPlaceholder('Search title, company or skill').fill('React');
+  assert.ok(await page.locator('.job-row').count() > 0, 'React search should return jobs');
+  await page.getByRole('button', { name: 'Save application' }).click();
+  await page.getByRole('button', { name: 'Tailor resume' }).click();
+  await page.getByRole('heading', { name: 'Resume studio' }).waitFor();
+  const fixture = await browser.newPage();
+  await fixture.setContent('<h1>Example resume</h1><p>Built a React dashboard.</p>');
+  const pdf = await fixture.pdf();
+  await fixture.close();
+  await page.locator('input[type=file]').setInputFiles({ name: 'example.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await page.waitForFunction(() => document.querySelector('[role=status]')?.textContent !== 'Reading locally…');
+  assert.match(await page.getByRole('status').textContent(), /Imported locally/);
+  assert.match(await page.locator('textarea').inputValue(), /React dashboard/);
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  assert.ok(await page.locator('.mini-job').count() > 0, 'Saved job should appear in applications');
+  await page.getByRole('button', { name: 'Skill simulator', exact: true }).click();
+  await page.getByRole('heading', { name: 'Coverage impact' }).waitFor();
+  await page.getByRole('button', { name: '+ Docker', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset scenario' }).click();
+  assert.deepEqual(errors, []);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  assert.ok(await page.locator('.job-row').count() > 0);
+  console.log('Browser smoke test passed: search, save, resume, tracker, simulator and mobile navigation.');
+} finally {
+  await browser.close();
+}

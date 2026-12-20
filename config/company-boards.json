@@ -1,0 +1,8 @@
+{
+  "boards": [
+    { "provider": "greenhouse", "slug": "stripe", "company": "Stripe", "enabled": false, "permission": "Review redistribution terms before enabling" },
+    { "provider": "lever", "slug": "palantir", "company": "Palantir", "enabled": false, "permission": "Review redistribution terms before enabling" },
+    { "provider": "ashby", "slug": "linear", "company": "Linear", "enabled": false, "permission": "Review redistribution terms before enabling" },
+    { "provider": "smartrecruiters", "slug": "SmartRecruiters", "company": "SmartRecruiters", "enabled": false, "permission": "Review redistribution terms before enabling" }
+  ]
+}

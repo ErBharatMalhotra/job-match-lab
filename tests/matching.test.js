@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { deduplicate, extractSkills, locationStatus, makeJob, normalizeText, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
+import { comparePosting } from '../src/lib/changes.js';
+import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from '../src/lib/adapters.js';
+
+const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
+
+describe('skill extraction', () => {
+  it('recognizes aliases and punctuation without matching Java inside JavaScript', () => {
+    expect(extractSkills('JavaScript, Next.js, NodeJS, C++ and k8s')).toEqual(
+      expect.arrayContaining(['JavaScript', 'Next.js', 'Node.js', 'C++', 'Kubernetes'])
+    );
+    expect(extractSkills('JavaScript')).not.toContain('Java');
+  });
+  it('avoids matching Go in ordinary prose', () => expect(extractSkills('go to the office')).not.toContain('Go'));
+  it('recognizes Go language aliases', () => expect(extractSkills('Golang')).toContain('Go'));
+  it('reports missing mentions without dividing by zero', () => {
+    expect(skillCoverage(job('a', []), []).ratio).toBe(0);
+    expect(skillCoverage(job('b', ['React', 'SQL']), ['React']).missing).toEqual(['SQL']);
+  });
+});
+
+describe('location evidence', () => {
+  it.each([
+    ['Worldwide', 'India', 'supported'],
+    ['Anywhere', 'India', 'supported'],
+    ['India, Germany', 'India', 'supported'],
+    ['United States', 'India', 'restricted'],
+    ['US', 'United States', 'supported'],
+    ['Remote', 'India', 'unknown'],
+    ['Europe', 'India', 'unknown'],
+    ['', 'India', 'unknown']
+  ])('%s / %s → %s', (location, country, expected) => {
+    expect(locationStatus(location, country)).toBe(expected);
+  });
+});
+
+describe('simulation', () => {
+  it('counts only supported postings with detected skills', () => {
+    const jobs = [job('a', ['React']), job('b', ['React', 'SQL']), job('c', ['SQL'], 'United States'), job('d', []), job('e', ['SQL'], 'Remote')];
+    const result = simulate(jobs, ['React'], ['SQL'], 'India');
+    expect(result.before.map(j => j.id)).toEqual(['a']);
+    expect(result.unlocked.map(j => j.id)).toEqual(['b']);
+    expect(result.eligibleCount).toBe(2);
+  });
+  it('does not mutate confirmed skills', () => {
+    const skills = ['React'];
+    simulate([job('a', ['React', 'Docker'])], skills, ['Docker'], 'India');
+    expect(skills).toEqual(['React']);
+  });
+});
+
+describe('normalization and sources', () => {
+  it('strips markup and decodes common entities', () => expect(normalizeText('<p>R&amp;D</p>')).toBe('R&D'));
+  it('rejects non-web links', () => {
+    expect(safeUrl('javascript:alert(1)')).toBe('');
+    expect(safeUrl('https://example.com/job')).toBe('https://example.com/job');
+  });
+  it('rejects incomplete records', () => expect(makeJob({ source: 'Test', title: 'Role' })).toBeNull());
+  it('deduplicates by source id and normalized company, title and location', () => {
+    const a = job('a', ['React']);
+    expect(deduplicate([a, a, { ...a, id: 'b', title: 'Engineer!' }])).toHaveLength(1);
+  });
+  it('maps source fields and extracts skills', () => {
+    const record = fromHimalayas({ guid: 'https://example.com/1', title: 'React Engineer', companyName: 'Acme', locationRestrictions: ['India'], description: '<p>SQL</p>' });
+    expect(record.skills).toEqual(expect.arrayContaining(['React', 'SQL']));
+    expect(record.location).toBe('India');
+    expect(fromJobicy({ id: 1, jobTitle: 'Python Engineer', companyName: 'Acme', jobGeo: 'Anywhere', url: 'https://example.com/1' }).source).toBe('Jobicy');
+  });
+  it('maps company board formats', () => {
+    expect(fromGreenhouse({ id: 1, title: 'React Engineer', absolute_url: 'https://example.com/1', location: { name: 'Remote' } }, 'Acme').source).toBe('Greenhouse');
+    expect(fromLever({ id: 'a', text: 'Engineer', hostedUrl: 'https://example.com/2', categories: { location: 'India' } }, 'Acme').location).toBe('India');
+    expect(fromAshby({ id: 'b', title: 'Engineer', jobUrl: 'https://example.com/3', location: 'India' }, 'Acme').source).toBe('Ashby');
+  });
+});
+
+describe('posting history', () => {
+  it('records only observed changes', () => {
+    const before = job('a', ['React']);
+    expect(comparePosting(before, before, '2026-12-20')).toBeNull();
+    const change = comparePosting(before, { ...before, skills: ['React', 'Docker'], location: 'United States' }, '2026-12-21');
+    expect(change.addedSkills).toEqual(['Docker']);
+    expect(change.locationChanged).toBe(true);
+  });
+});

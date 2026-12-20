@@ -1,0 +1,112 @@
+# Job Match Lab
+
+A standalone, free-to-use remote job workspace with an explainable skill
+simulator, local resume editor and application tracker.
+
+## Run locally
+
+Requirements are Node.js 24 and npm.
+
+~~~powershell
+npm ci
+npm run dev
+~~~
+
+Open the URL printed by Vite. The repository includes a dated job index so the
+app works without API keys or a network connection after installation.
+
+~~~powershell
+npm test
+npm run build
+npm run preview
+~~~
+
+## Refresh jobs
+
+~~~powershell
+npm run sync
+~~~
+
+The sync currently reads Himalayas, Jobicy, Remotive and Remote OK. It filters
+technology titles, normalizes fields, deduplicates and preserves source links.
+Himalayas also searches India-focused technology roles. Results are a limited
+sample of the available feeds, not a complete global job inventory.
+
+The GitHub Actions workflow runs daily at 02:17 UTC and can be started manually.
+Standard hosted runners in public repositories are free subject to GitHub's
+policies. Larger runners and storage can incur charges. Enable Actions and
+repository write permission for the sync workflow when deploying. Scheduled
+runs can be delayed or disabled for inactive repositories.
+
+Company-board adapters for Greenhouse, Lever, Ashby and SmartRecruiters are
+configured in `config/company-boards.json`. They are disabled by default.
+Verify the employer's reuse terms before enabling a board. Board identifiers
+are specific to each employer. The SmartRecruiters adapter currently reads
+the first page only.
+
+## Source rules
+
+- [Himalayas](https://himalayas.app/docs/remote-jobs-api) requires visible attribution.
+- [Jobicy](https://jobicy.com/jobs-rss-feed) requires attribution, source links,
+  paced requests and compliance with its fair-use policy. Its public feed
+  covers a rolling seven-day window.
+- [Remotive](https://github.com/remotive-com/remote-jobs-api) requires attribution
+  and linking to Remotive. Do not gate listings behind signup or redistribute
+  them to third-party job aggregators. Keep requests to at most four per day.
+- [Remote OK](https://remoteok.com/faq) requires credit and a link to its listing.
+- Public ATS endpoints do not automatically grant redistribution rights.
+
+Each source can change its terms or limits. Review them before a public or
+commercial launch. A failed sync retains that source's previous indexed records.
+An absent record in a rolling feed is not proof that a job closed.
+
+## Product behavior
+
+The starting profile is an editable sample. Select your profile at the bottom
+of the sidebar to replace its country and skills. The simulator compares
+recognized skill mentions in indexed postings. It excludes postings whose
+location is unclear or restricted for the selected country. Mentions may be
+optional, and the result is not a hiring probability.
+
+Resume Studio imports selectable PDF, DOCX or TXT text locally. Review the
+import, enter one confirmed experience bullet per line, and update evidence.
+The preview ranks bullets by detected skill overlap and lets you select them.
+Print to PDF using the browser. Scanned PDFs require pasted text.
+
+Profiles and saved applications live in browser local storage. Clearing browser
+data removes them. No account or paid AI service is required. Do not enter
+secrets or sensitive information into public issues or evidence files.
+
+## Verify the browser flow
+
+With the dev server running and Chrome or Edge installed
+
+~~~powershell
+node scripts/smoke.mjs
+~~~
+
+Set `APP_URL` and `CHROME_PATH` if needed. Playwright can also use its own
+installed Chromium. Screenshots are saved under the ignored
+`.evidence-private/` directory.
+
+## Challenge evidence
+
+Read [AGENTS.md](AGENTS.md), [the product specification](docs/PRODUCT.md) and
+[the evidence guide](docs/EVIDENCE.md). Add reviewed records in
+`evidence/sessions/`, then run
+
+~~~powershell
+npm run evidence
+~~~
+
+The pack includes a Markdown report and JSON manifest. Raw transcripts stay
+outside Git. Unknown model, effort, timing and token fields remain unavailable.
+For CLI sessions, `codex exec --json` can capture emitted events and usage.
+Desktop conversations may require manual review and export.
+
+## Deployment
+
+Build with `npm run build` and deploy `dist/` to a static host such as Cloudflare
+Pages on its free plan. Set the build command to `npm run build` and the output
+directory to `dist`. Connect the repository for rebuilds after index updates.
+The app is also runnable locally from the public source repository.

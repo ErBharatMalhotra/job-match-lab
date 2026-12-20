@@ -1,0 +1,30 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+
+const folder = new URL('../evidence/sessions/', import.meta.url);
+const files = (await readdir(folder)).filter(name => name.endsWith('.json')).sort();
+const sessions = [];
+for (const file of files) {
+  const record = JSON.parse(await readFile(new URL(file, folder), 'utf8'));
+  if (!record.id || !record.stage || !record.task) throw new Error('Invalid evidence record: ' + file);
+  if (record.reviewedForPublic !== true) throw new Error('Review for public release first: ' + file);
+  sessions.push({ ...record, file: 'sessions/' + file });
+}
+const manifest = { project: 'Job Match Lab', schemaVersion: 1, generatedAt: new Date().toISOString(), sessions };
+const lines = ['# Job Match Lab — Codex Evidence Pack', '', 'Generated from reviewed session records. Missing telemetry is marked unavailable.', ''];
+for (const s of sessions) {
+  lines.push('## ' + s.id + ' · ' + s.stage, '', '**Task** ' + s.task, '',
+    '**Recorded start** ' + (s.startedAt || 'Unavailable'),
+    '**Recorded end** ' + (s.endedAt || 'Unavailable'),
+    '**Model** ' + (s.model || 'Unavailable'),
+    '**Reasoning effort** ' + (s.reasoningEffort || 'Unavailable'),
+    '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
+    '**Capabilities** ' + (s.capabilities || []).join(', '),
+    '**Prompt** ' + (s.prompt || 'Unavailable'),
+    '**Response / outcome** ' + (s.responseSummary || 'Unavailable'),
+    '**Evidence type** ' + (s.evidenceType || 'Unspecified'),
+    '**Artifacts** ' + (s.artifacts || []).join(', '), '');
+}
+if (!sessions.length) lines.push('No reviewed sessions recorded yet.');
+await writeFile(new URL('../evidence/manifest.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');
+await writeFile(new URL('../evidence/EVIDENCE_PACK.md', import.meta.url), lines.join('\n'));
+console.log('Generated evidence pack from', sessions.length, 'reviewed records.');

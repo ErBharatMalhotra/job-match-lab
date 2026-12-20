@@ -1,0 +1,28 @@
+# Product specification
+
+Job Match Lab is an independent remote-job discovery and application workspace.
+Its main interaction compares the skill mentions in real postings with a
+user's confirmed skills and hypothetical additions.
+
+## Initial audience
+Remote technology job seekers, with a country filter and explicit uncertainty.
+
+## Complete flow
+1. Browse fresh, attributed postings from scheduled public feeds.
+2. Set a country and confirmed skills locally.
+3. Inspect skill mentions and location evidence on each posting.
+4. Simulate additional skills and inspect the postings whose skill coverage changes.
+5. Create a tailored resume from user-confirmed facts, print to PDF, and track an application.
+
+## Boundaries
+- A skill mention is not necessarily a mandatory requirement.
+- Skill coverage is not a hiring probability or proof of eligibility.
+- Country evidence does not establish work authorization or time-zone fit.
+- No automatic applications or fabricated achievements.
+- Source coverage depends on provider permissions and availability.
+
+## Milestones
+1. Research, source permissions, data adapters and evidence setup.
+2. Search, filtering, location evidence and skill simulation.
+3. Resume editor, PDF printing, application tracking and job changes.
+4. Regression tests, benchmark, accessibility, deployment and submission.

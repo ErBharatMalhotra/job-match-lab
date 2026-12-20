@@ -1,0 +1,294 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import indexUrl from './data/jobs.json?url';
+import { SKILLS, locationStatus, safeUrl, simulate, skillCoverage } from './lib/matching.js';
+import './styles.css';
+
+const initialProfile = {
+  name: 'Sample profile', country: 'India', isSample: true,
+  skills: ['JavaScript', 'TypeScript', 'React', 'Git'],
+  bullets: ['Built a responsive React dashboard with reusable components.']
+};
+const pages = [
+  ['discover', 'Job explorer', Compass],
+  ['simulator', 'Skill simulator', FlaskConical],
+  ['applications', 'Applications', BriefcaseBusiness],
+  ['resume', 'Resume studio', FileText]
+];
+const countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
+const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
+const colors = ['#6558c7', '#177e89', '#bd654e', '#3f69ba', '#9270ac', '#347663'];
+
+function readLocal(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch { return fallback; }
+}
+function writeLocal(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be disabled. */ }
+}
+function initials(name) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+}
+function colorFor(name) {
+  return colors[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % colors.length];
+}
+function CompanyMark({ name, large = false }) {
+  return <span className={'company-mark' + (large ? ' large' : '')} style={{ '--mark': colorFor(name) }}>{initials(name)}</span>;
+}
+function Pill({ children, tone = 'neutral' }) {
+  return <span className={'pill ' + tone}>{children}</span>;
+}
+function OrbitGraphic() {
+  return <svg className="orbit-graphic" viewBox="0 0 390 210" aria-hidden="true">
+    <defs>
+      <linearGradient id="orbitLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9daaff" stopOpacity=".65"/><stop offset="1" stopColor="#85e4c7" stopOpacity=".85"/></linearGradient>
+      <radialGradient id="orbitGlow"><stop stopColor="#7388ff" stopOpacity=".42"/><stop offset="1" stopColor="#7388ff" stopOpacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="200" cy="106" rx="170" ry="102" fill="url(#orbitGlow)"/>
+    <g fill="none" stroke="url(#orbitLine)" strokeWidth="1.1">
+      <ellipse cx="198" cy="108" rx="145" ry="53" transform="rotate(-19 198 108)"/>
+      <ellipse cx="198" cy="108" rx="113" ry="41" transform="rotate(-19 198 108)"/>
+      <ellipse cx="198" cy="108" rx="79" ry="29" transform="rotate(-19 198 108)"/>
+      <path d="M83 137 L198 108 L286 57 M198 108 L301 142" strokeDasharray="3 5"/>
+    </g>
+    <circle cx="198" cy="108" r="15" fill="#a5f4d2"/><circle cx="198" cy="108" r="6" fill="#172b4d"/>
+    <g fill="#a5f4d2"><circle cx="84" cy="137" r="5"/><circle cx="286" cy="57" r="5"/><circle cx="301" cy="142" r="4"/></g>
+    <g fontFamily="system-ui" fontSize="10" fontWeight="650">
+      <g transform="translate(44 145)"><rect width="66" height="23" rx="11" fill="#354783" stroke="#7486d8"/><text x="33" y="15" textAnchor="middle" fill="#e3e7ff">React</text></g>
+      <g transform="translate(266 29)"><rect width="76" height="23" rx="11" fill="#354783" stroke="#7486d8"/><text x="38" y="15" textAnchor="middle" fill="#e3e7ff">Python</text></g>
+      <g transform="translate(290 150)"><rect width="68" height="23" rx="11" fill="#214e55" stroke="#70bcae"/><text x="34" y="15" textAnchor="middle" fill="#b9ffe2">SQL</text></g>
+    </g>
+  </svg>;
+}
+function Hero({ onExplore }) {
+  return <section className="hero">
+    <div className="hero-grid"/>
+    <div className="hero-copy">
+      <div className="eyebrow light"><span className="spark-dot"/> CAREER WORKSPACE</div>
+      <h1>Your next role, mapped.</h1>
+      <p>Discover remote jobs and explore how your skills change the opportunities you can pursue.</p>
+      <button className="hero-button" onClick={onExplore}>Explore skill simulator <ArrowRight size={16}/></button>
+    </div>
+    <OrbitGraphic/>
+  </section>;
+}
+function ProfileModal({ profile, onClose, onSave }) {
+  const [draft, setDraft] = useState(profile);
+  const toggle = skill => setDraft(d => ({ ...d, skills: d.skills.includes(skill) ? d.skills.filter(x => x !== skill) : [...d.skills, skill] }));
+  return <div className="overlay" onMouseDown={onClose}>
+    <section className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
+      <div className="modal-head"><div><div className="eyebrow">LOCAL PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
+      <p className="muted">Your profile stays in this browser. Confirm only skills you actually have.</p>
+      <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
+      <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
+      <label className="field-label">Confirmed skills</label>
+      <div className="skill-picker">{SKILLS.map(skill => <button key={skill} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
+      <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
+    </section>
+  </div>;
+}
+function JobRow({ job, profile, selected, onSelect, saved }) {
+  const coverage = skillCoverage(job, profile.skills);
+  return <button className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
+    <CompanyMark name={job.company}/>
+    <span className="job-row-content">
+      <span className="job-title">{job.title}</span>
+      <span className="company-name">{job.company}</span>
+      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span></span>
+    </span>
+    <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
+  </button>;
+}
+function Detail({ job, profile, saved, onSave, onResume }) {
+  const [expanded, setExpanded] = useState(false);
+  if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
+  const coverage = skillCoverage(job, profile.skills);
+  const location = locationStatus(job.location, profile.country);
+  return <aside className="detail panel">
+    <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
+    <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
+    <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill></div>
+    <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
+    <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3><span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span></div>
+      <div className="progress"><span style={{ width: Math.round(coverage.ratio * 100) + '%' }}/></div>
+      <div className="skill-picker compact">{coverage.matched.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}{coverage.missing.map(s => <Pill key={s} tone="amber">{s}</Pill>)}</div>
+      {!coverage.total && <p className="muted">No recognized skills in this posting.</p>}
+      <p className="fine">Based on detected mentions in the posting.</p>
+    </div>
+    <div className="detail-section"><h3>Location evidence</h3><Pill tone={location === 'supported' ? 'green' : 'amber'}>{statusNames[location]}</Pill><p className="fine">Source says “{job.location}”. Work authorization and time zone still need review.</p></div>
+    {!!job.changes?.length && <div className="detail-section"><h3>Posting changes</h3>{job.changes.map((change, i) => <p className="fine" key={i}>
+      {new Date(change.detectedAt).toLocaleDateString()} · {[
+        change.addedSkills.length ? 'Added ' + change.addedSkills.join(', ') : '',
+        change.removedSkills.length ? 'Removed ' + change.removedSkills.join(', ') : '',
+        change.locationChanged ? 'Location changed' : '', change.descriptionChanged ? 'Description changed' : '', change.titleChanged ? 'Title changed' : ''
+      ].filter(Boolean).join(' · ')}
+    </p>)}</div>}
+    <div className="detail-section"><h3>About the role</h3><p className="description">{expanded ? job.description : (job.description || 'No description provided.').slice(0, 240) + (job.description?.length > 240 ? '…' : '')}</p>
+    {job.description?.length > 240 && <button className="text-button" onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read more'} <ChevronDown size={14}/></button>}</div>
+    <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
+  </aside>;
+}
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume }) {
+  const [query, setQuery] = useState('');
+  const [locationFilter, setLocationFilter] = useState('all');
+  const [source, setSource] = useState('all');
+  const [limit, setLimit] = useState(15);
+  const filtered = useMemo(() => jobs.filter(j => {
+    const text = (j.title + ' ' + j.company + ' ' + j.skills.join(' ')).toLowerCase();
+    return text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source);
+  }).sort((a, b) => {
+    const aLocation = Number(locationStatus(a.location, profile.country) === 'supported');
+    const bLocation = Number(locationStatus(b.location, profile.country) === 'supported');
+    return bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
+  }), [jobs, query, locationFilter, source, profile.country, profile.skills]);
+  const active = filtered.find(j => j.id === selected) || filtered[0];
+  const sources = [...new Set(jobs.map(j => j.source))].sort();
+  return <>
+    <Hero onExplore={() => setPage('simulator')}/>
+    <div className="stats">
+      <div className="stat"><span className="stat-icon violet"><BriefcaseBusiness size={19}/></span><div><strong>{jobs.length}</strong><span>Indexed jobs</span></div></div>
+      <div className="stat"><span className="stat-icon teal"><Globe2 size={19}/></span><div><strong>{jobs.filter(j => locationStatus(j.location, profile.country) === 'supported').length}</strong><span>Location supported</span></div></div>
+      <div className="stat"><span className="stat-icon orange"><Bookmark size={19}/></span><div><strong>{Object.keys(saved).length}</strong><span>Saved applications</span></div></div>
+    </div>
+    <div className="workspace-heading"><div><div className="eyebrow">DISCOVER</div><h2>Explore remote jobs</h2></div><Pill tone="purple"><Layers3 size={13}/> {sources.length} sources</Pill></div>
+    <div className="explore-grid"><div className="results">
+      <div className="filters panel">
+        <div className="search-box"><Search size={18}/><input placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
+        <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option><option value="mine">{profile.country} supported</option></select>
+        <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
+        <span className="result-count">{filtered.length} results</span></div>
+      </div>
+      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!saved[job.id]} onSelect={() => setSelected(job.id)}/>)}
+      {!filtered.length && <div className="empty">No jobs match these filters. Try a different search.</div>}</div>
+      {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
+    </div>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!saved[active?.id]} onSave={() => active && toggleSave(active)} onResume={() => active && startResume(active.id)}/>
+    </div>
+  </>;
+}
+function Simulator({ profile, jobs }) {
+  const [added, setAdded] = useState([]);
+  const result = useMemo(() => simulate(jobs, profile.skills, added, profile.country), [jobs, profile, added]);
+  const toggle = skill => setAdded(a => a.includes(skill) ? a.filter(x => x !== skill) : [...a, skill]);
+  const max = Math.max(result.after.length, result.before.length, 1);
+  return <div className="subpage">
+    <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
+    <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
+      <p className="muted">Your confirmed skills stay unchanged. Select skills you might learn.</p>
+      <label className="field-label">Current profile</label><div className="skill-picker compact">{profile.skills.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}</div>
+      <label className="field-label">Hypothetical skills</label><div className="skill-picker">{SKILLS.filter(s => !profile.skills.includes(s)).map(s => <button key={s} className={'skill-chip ' + (added.includes(s) ? 'active' : '')} onClick={() => toggle(s)}>{added.includes(s) ? '✓ ' : '+ '}{s}</button>)}</div>
+      <button className="button secondary reset" onClick={() => setAdded([])}>Reset scenario</button>
+    </section>
+    <section className="panel content-panel"><div className="eyebrow">SCENARIO RESULTS</div><h2>Coverage impact</h2>
+      <div className="impact"><strong>+{result.unlocked.length}</strong><span>additional postings with all detected skills covered</span></div>
+      <div className="bar-label"><span>Current profile</span><b>{result.before.length}</b></div><div className="progress"><span style={{ width: result.before.length / max * 100 + '%' }}/></div>
+      <div className="bar-label"><span>With scenario</span><b>{result.after.length}</b></div><div className="progress teal-bar"><span style={{ width: result.after.length / max * 100 + '%' }}/></div>
+      <p className="fine">Based on {result.eligibleCount} postings with recognized skills and explicit location support for {profile.country}. Mentions may include optional skills. This is not a hiring prediction.</p>
+    </section></div>
+    <section className="panel content-panel unlocked"><h2>Newly covered postings</h2>
+      {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div><b>{j.title}</b><span>{j.company} · {j.location}</span></div><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">Select hypothetical skills to see newly covered postings.</p>}
+    </section>
+  </div>;
+}
+function Applications({ saved, jobs, update, remove, onOpen }) {
+  const entries = Object.entries(saved);
+  return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
+    <section className="panel content-panel">{!entries.length && <div className="empty">Save a job from the explorer to start tracking it here.</div>}
+    {entries.map(([id, entry]) => {
+      const job = jobs.find(j => j.id === id) || entry.job;
+      if (!job) return null;
+      return <div className="mini-job" key={id}><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span></div>
+      <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{['Saved', 'Preparing', 'Applied', 'Interview', 'Offer', 'Closed'].map(s => <option key={s}>{s}</option>)}</select>
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label="Open resume studio"><FileText size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label="Remove application"><X size={16}/></button></div>;
+    })}</section></div>;
+}
+function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob }) {
+  const [selected, setSelected] = useState(null);
+  const [draft, setDraft] = useState(profile.bullets.join('\n'));
+  const [importStatus, setImportStatus] = useState('');
+  const job = jobs.find(j => j.id === resumeJob);
+  const bullets = profile.bullets.filter(Boolean);
+  const included = selected || bullets.map((_, i) => i);
+  const ranked = bullets.map((text, i) => ({ text, i, score: job ? skillCoverage(job, SKILLS.filter(s => text.toLowerCase().includes(s.toLowerCase()))).matched.length : 0 })).sort((a, b) => b.score - a.score);
+  const toggle = i => setSelected(included.includes(i) ? included.filter(n => n !== i) : [...included, i]);
+  const importFile = async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setImportStatus('Reading locally…');
+    try {
+      const { readResume } = await import('./lib/resume-import.js');
+      const text = await readResume(file);
+      setDraft(text);
+      setImportStatus('Imported locally. Remove contact details and edit into one experience bullet per line before updating evidence.');
+    } catch (error) { setImportStatus(error.message || 'Could not read this file. Paste its text instead.'); }
+    event.target.value = '';
+  };
+  return <div className="subpage"><div className="page-intro"><div className="eyebrow">APPLICATION MATERIALS</div><h1>Resume studio</h1><p>Select and reorder your own confirmed experience for a target role.</p></div>
+    <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
+      {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
+      <label className="field-label">Name<input value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}/></label>
+      <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => { setResumeJob(e.target.value); setSelected(null); }}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
+      <label className="field-label">Import resume locally<input type="file" accept=".pdf,.docx,.txt" onChange={importFile}/></label>
+      {importStatus && <p className="fine" role="status">{importStatus}</p>}
+      <label className="field-label">Confirmed experience, one bullet per line<textarea rows="7" value={draft} onChange={e => setDraft(e.target.value)}/></label>
+      <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); setSelected(null); }}>Update evidence</button>
+      <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>
+    </section>
+    <section className="panel content-panel resume-preview"><div className="section-heading no-print"><h2>Resume preview</h2><button className="button secondary" onClick={() => window.print()}>Print / PDF</button></div>
+      <div className="paper"><h2>{profile.name}</h2><p>{job ? 'Target: ' + job.title + ' · ' + job.company : 'Professional profile'}</p><h3>Experience</h3>
+      {ranked.map(b => <div className={'resume-bullet ' + (included.includes(b.i) ? '' : 'excluded')} key={b.i}><label className="no-print"><input type="checkbox" checked={included.includes(b.i)} onChange={() => toggle(b.i)}/> Include</label><p>• {b.text}</p></div>)}
+      <h3>Skills</h3><p>{profile.skills.join(' · ')}</p></div>
+    </section></div></div>;
+}
+export default function App() {
+  const [index, setIndex] = useState({ jobs: [], sourceStatus: [] });
+  const [loadError, setLoadError] = useState('');
+  const [health, setHealth] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(indexUrl, { signal: controller.signal }).then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(setIndex).catch(error => {
+      if (error.name !== 'AbortError') setLoadError('Job index could not be loaded. Please refresh the page.');
+    });
+    return () => controller.abort();
+  }, []);
+  const [page, setPage] = useState('discover');
+  const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
+  const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
+  const [selected, setSelected] = useState(null);
+  const [resumeJob, setResumeJob] = useState('');
+  const [modal, setModal] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const setProfile = value => setProfileState(old => { const next = typeof value === 'function' ? value(old) : value; writeLocal('jml-profile', next); return next; });
+  const changeSaved = fn => setSaved(old => { const next = fn(old); writeLocal('jml-saved', next); return next; });
+  const toggleSave = job => changeSaved(old => { const next = { ...old }; if (next[job.id]) delete next[job.id]; else next[job.id] = { status: 'Saved', job }; return next; });
+  const navigate = p => { setPage(p); setMenu(false); window.scrollTo(0, 0); };
+  const startResume = id => { setResumeJob(id); navigate('resume'); };
+  const title = pages.find(p => p[0] === page)?.[1];
+  const syncDate = new Date(index.generatedAt);
+  return <div className="app-shell">
+    <aside className={'sidebar ' + (menu ? 'open' : '')}>
+      <div className="brand"><span className="brand-mark"><Layers3 size={23}/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
+      <div className="nav-label">WORKSPACE</div>
+      <nav>{pages.map(([id, label, Icon]) => <button key={id} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={19}/><span>{label}</span>{page === id && <i/>}</button>)}</nav>
+      <div className="sidebar-bottom"><div className="local-indicator"><span/> Local workspace</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
+    </aside>
+    {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
+    <main className="main">
+      <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
+      <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health}><span className="sync-dot"/> Index updated {Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</button></header>
+      <div className="main-content">
+      {health && <section className="panel content-panel source-health"><h2>Source health</h2>{index.sourceStatus.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {new Date(s.checkedAt).toLocaleString()}</span></div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
+      {loadError && <p className="notice" role="alert">{loadError}</p>}
+      {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume}/>}
+      {page === 'simulator' && <Simulator profile={profile} jobs={index.jobs}/>}
+      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={id => changeSaved(old => { const n = { ...old }; delete n[id]; return n; })} onOpen={startResume}/>}
+      {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={index.jobs} resumeJob={resumeJob} setResumeJob={setResumeJob}/>}
+      <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
+      </div>
+    </main>
+    {modal && <ProfileModal profile={profile} onClose={() => setModal(false)} onSave={p => { setProfile(p); setModal(false); }}/>}
+  </div>;
+}

@@ -1,0 +1,38 @@
+{
+  "project": "Job Match Lab",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T07:36:58.336Z",
+  "sessions": [
+    {
+      "id": "001-initial-build",
+      "stage": "Understand / Design / Build / Test / Automate",
+      "task": "Initialize the standalone Job Match Lab project and build the first working flow.",
+      "reviewedForPublic": true,
+      "evidenceType": "Manual session summary from the current conversation",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "prompt": null,
+      "responseSummary": "Inspected the empty workspace, initialized Git and React/Vite, implemented job feeds, browser-local profile and resume tools, skill simulation, tracking, tests and scheduled synchronization. Ran a browser smoke test and production build.",
+      "capabilities": [
+        "Workspace inspection",
+        "File editing",
+        "Shell commands",
+        "Web documentation research",
+        "Browser smoke testing"
+      ],
+      "artifacts": [
+        "AGENTS.md",
+        "docs/PRODUCT.md",
+        "src/lib/",
+        "src/App.jsx",
+        "scripts/sync.mjs",
+        "tests/matching.test.js",
+        ".github/workflows/"
+      ],
+      "file": "sessions/001-initial-build.json"
+    }
+  ]
+}
