@@ -68,9 +68,20 @@ recognized skill mentions in indexed postings. It excludes postings whose
 location is unclear or restricted for the selected country. Mentions may be
 optional, and the result is not a hiring probability.
 
+The learning-budget planner evaluates combinations of up to eight frequently
+mentioned missing skills using editable hour estimates. It maximizes newly
+covered postings in the indexed sample, with lower estimated cost breaking ties.
+The estimates are user inputs and do not predict learning outcomes.
+
+Run the reproducible synthetic benchmark with `npm run benchmark`. Its report
+is written to `evidence/benchmarks/synthetic.json`. The cases are regression
+checks and do not establish accuracy on the wider job market.
+
 Resume Studio imports selectable PDF, DOCX or TXT text locally. Review the
 import, enter one confirmed experience bullet per line, and update evidence.
-The preview ranks bullets by detected skill overlap and lets you select them.
+The preview ranks bullets by detected skill overlap and lets you select, edit
+and save a version for each job. Wording suggestions preserve the supplied
+facts and require review.
 Print to PDF using the browser. Scanned PDFs require pasted text.
 
 Profiles and saved applications live in browser local storage. Clearing browser

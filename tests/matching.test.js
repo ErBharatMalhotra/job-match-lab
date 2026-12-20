@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deduplicate, extractSkills, locationStatus, makeJob, normalizeText, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
+import { candidateSkills, deduplicate, extractSkills, locationStatus, makeJob, normalizeText, recommendSkills, safeUrl, simulate, skillCoverage } from '../src/lib/matching.js';
 import { comparePosting } from '../src/lib/changes.js';
 import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from '../src/lib/adapters.js';
 
@@ -47,6 +47,19 @@ describe('simulation', () => {
     const skills = ['React'];
     simulate([job('a', ['React', 'Docker'])], skills, ['Docker'], 'India');
     expect(skills).toEqual(['React']);
+  });
+  it('finds the best combination under the hour budget', () => {
+    const jobs = [job('a', ['React', 'SQL']), job('b', ['SQL', 'Docker']), job('c', ['SQL', 'Docker']), job('d', ['AWS'], 'United States')];
+    const result = recommendSkills(jobs, [], 'India', 20, { React: 10, SQL: 10, Docker: 10, AWS: 1 }, ['React', 'SQL', 'Docker', 'AWS']);
+    expect(result.skills.sort()).toEqual(['Docker', 'SQL']);
+    expect(result.hours).toBe(20);
+    expect(result.unlocked).toBe(2);
+  });
+  it('ranks missing skills only for supported locations', () => {
+    expect(candidateSkills([job('a', ['SQL']), job('b', ['Docker'], 'United States')], [], 'India')).toEqual(['SQL']);
+  });
+  it('returns no recommendation when the budget is insufficient', () => {
+    expect(recommendSkills([job('a', ['SQL'])], [], 'India', 5, { SQL: 10 }, ['SQL']).unlocked).toBe(0);
   });
 });
 

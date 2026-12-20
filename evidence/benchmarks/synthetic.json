@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-20T07:44:31.467Z",
+  "dataset": "manually authored synthetic regression cases",
+  "limitations": "Small synthetic suite; does not measure real-world eligibility or hiring accuracy.",
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "group": "location",
+      "input": "Worldwide / India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "Anywhere / India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "India / India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "India, Germany / India",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "United States / India",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "Canada / India",
+      "expected": "restricted",
+      "actual": "restricted",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "US / United States",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "UK / United Kingdom",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "Remote / India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "Europe / India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": "Worldwide except India / India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    },
+    {
+      "group": "location",
+      "input": " / India",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "React and TypeScript",
+      "expected": [
+        "TypeScript",
+        "React"
+      ],
+      "actual": [
+        "TypeScript",
+        "React"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "JavaScript only",
+      "expected": [
+        "JavaScript"
+      ],
+      "actual": [
+        "JavaScript"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "C++ and C#",
+      "expected": [
+        "C++",
+        "C#"
+      ],
+      "actual": [
+        "C++",
+        "C#"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "NodeJS and Next.js",
+      "expected": [
+        "Next.js",
+        "Node.js"
+      ],
+      "actual": [
+        "Next.js",
+        "Node.js"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "Docker, k8s and SQL",
+      "expected": [
+        "SQL",
+        "Docker",
+        "Kubernetes"
+      ],
+      "actual": [
+        "SQL",
+        "Docker",
+        "Kubernetes"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "Golang and Postgres",
+      "expected": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "actual": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "Go to the office",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "group": "skills",
+      "input": "Python, Django and RESTful APIs",
+      "expected": [
+        "Python",
+        "REST",
+        "Django"
+      ],
+      "actual": [
+        "Python",
+        "REST",
+        "Django"
+      ],
+      "passed": true
+    },
+    {
+      "group": "budget",
+      "input": "20-hour synthetic scenario",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    }
+  ]
+}

@@ -13,6 +13,7 @@ Remote technology job seekers, with a country filter and explicit uncertainty.
 3. Inspect skill mentions and location evidence on each posting.
 4. Simulate additional skills and inspect the postings whose skill coverage changes.
 5. Create a tailored resume from user-confirmed facts, print to PDF, and track an application.
+6. Compare skill combinations under an editable learning-hour budget.
 
 ## Boundaries
 - A skill mention is not necessarily a mandatory requirement.

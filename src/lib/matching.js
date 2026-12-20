@@ -63,6 +63,32 @@ export function simulate(jobs, baseSkills, addedSkills, country) {
   return { before, after, unlocked: after.filter(job => !prior.has(job.id)), eligibleCount: eligible.length };
 }
 
+export function candidateSkills(jobs, baseSkills, country, limit = 8) {
+  const counts = new Map();
+  for (const job of jobs) {
+    if (locationStatus(job.location, country) !== 'supported') continue;
+    for (const skill of new Set(skillCoverage(job, baseSkills).missing)) {
+      counts.set(skill, (counts.get(skill) || 0) + 1);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([skill]) => skill);
+}
+
+export function recommendSkills(jobs, baseSkills, country, budget, costs, candidates) {
+  const options = [...new Set(candidates)].filter(skill => !baseSkills.includes(skill)).slice(0, 10);
+  let best = { skills: [], hours: 0, unlocked: 0 };
+  for (let mask = 1; mask < 2 ** options.length; mask++) {
+    const skills = options.filter((_, i) => (mask & (1 << i)) !== 0);
+    const hours = skills.reduce((sum, skill) => sum + Math.max(1, Number(costs[skill]) || 20), 0);
+    if (hours > budget) continue;
+    const unlocked = simulate(jobs, baseSkills, skills, country).unlocked.length;
+    if (unlocked > best.unlocked || (unlocked === best.unlocked && hours < best.hours)) {
+      best = { skills, hours, unlocked };
+    }
+  }
+  return best;
+}
+
 export function normalizeText(html = '') {
   const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
   return String(html)

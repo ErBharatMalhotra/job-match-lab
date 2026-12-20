@@ -38,6 +38,8 @@ try {
   await page.getByRole('button', { name: 'Skill simulator', exact: true }).click();
   await page.getByRole('heading', { name: 'Coverage impact' }).waitFor();
   await page.getByRole('button', { name: '+ Docker', exact: true }).click();
+  await page.getByRole('button', { name: 'Find best combination' }).click();
+  await page.getByRole('status').waitFor();
   await page.getByRole('button', { name: 'Reset scenario' }).click();
   assert.deepEqual(errors, []);
   await page.setViewportSize({ width: 390, height: 844 });
