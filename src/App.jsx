@@ -101,7 +101,6 @@ function JobRow({ job, profile, selected, onSelect, saved }) {
   </button>;
 }
 function Detail({ job, profile, saved, onSave, onResume }) {
-  const [expanded, setExpanded] = useState(false);
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
@@ -124,8 +123,7 @@ function Detail({ job, profile, saved, onSave, onResume }) {
         change.locationChanged ? 'Location changed' : '', change.descriptionChanged ? 'Description changed' : '', change.titleChanged ? 'Title changed' : ''
       ].filter(Boolean).join(' · ')}
     </p>)}</div>}
-    <div className="detail-section"><h3>About the role</h3><p className="description">{expanded ? job.description : (job.description || 'No description provided.').slice(0, 240) + (job.description?.length > 240 ? '…' : '')}</p>
-    {job.description?.length > 240 && <button className="text-button" onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read more'} <ChevronDown size={14}/></button>}</div>
+    <div className="detail-section"><h3>About the role</h3><p className="fine">The index stores detected skills and location metadata. Open the original listing for the full description and requirements.</p></div>
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }

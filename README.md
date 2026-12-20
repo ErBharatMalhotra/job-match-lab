@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ~~~
 
-Open the URL printed by Vite. The repository includes a dated job index so the
+Open the URL printed by Vite. The repository includes a dated metadata index so the
 app works without API keys or a network connection after installation.
 
 ~~~powershell
@@ -55,6 +55,8 @@ the first page only.
   them to third-party job aggregators. Keep requests to at most four per day.
 - [Remote OK](https://remoteok.com/faq) requires credit and a link to its listing.
 - Public ATS endpoints do not automatically grant redistribution rights.
+
+The public index stores listing metadata, detected skills and a description fingerprint. Full descriptions are linked at the source and are not published in the index.
 
 Each source can change its terms or limits. Review them before a public or
 commercial launch. A failed sync retains that source's previous indexed records.
