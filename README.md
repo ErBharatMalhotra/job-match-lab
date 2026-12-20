@@ -119,7 +119,11 @@ Desktop conversations may require manual review and export.
 
 ## Deployment
 
-Build with `npm run build` and deploy `dist/` to a static host such as Cloudflare
-Pages on its free plan. Set the build command to `npm run build` and the output
-directory to `dist`. Connect the repository for rebuilds after index updates.
-The app is also runnable locally from the public source repository.
+Connect the public repository to Cloudflare Pages using the GitHub integration.
+Choose the `main` production branch, build command `npm run build`, output
+directory `dist`, and Node.js 24 (the repository includes `.nvmrc`).
+Cloudflare then rebuilds on pushes to the connected branch. Restrict the
+Cloudflare GitHub App to this repository when authorizing access.
+
+The app is also runnable locally from the public source repository. The job
+index is refreshed by the separate GitHub Actions sync workflow.
