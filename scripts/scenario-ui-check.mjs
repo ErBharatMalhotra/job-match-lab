@@ -23,6 +23,10 @@ try {
   });
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: { generatedAt: now, jobs, sourceStatus: [] } }));
   await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/') + '#decision', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Jump to scenarios' }).click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'scenario-title');
+  await page.getByRole('button', { name: 'Jump to skill evidence' }).click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'skill-evidence-title');
   await page.getByLabel('Scenario 2 hours').fill('20');
   await page.getByLabel('Scenario 3 country').selectOption('United States');
   await page.getByRole('button', { name: 'Compare scenarios' }).click();

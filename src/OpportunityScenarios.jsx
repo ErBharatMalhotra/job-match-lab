@@ -31,7 +31,7 @@ export function OpportunityScenarios({ jobs, profile, now, settings, store, setS
     ...old, drafts: drafts.map((row, i) => i === index ? { ...row, [key]: value } : row)
   }));
   return <section className="panel content-panel scenario-panel" aria-labelledby="scenario-title">
-    <div className="eyebrow">OPPORTUNITY SIMULATOR</div><h2 id="scenario-title">Compare career scenarios</h2>
+    <div className="eyebrow">OPPORTUNITY SIMULATOR</div><h2 id="scenario-title" tabIndex={-1}>Compare career scenarios</h2>
     <p className="muted">Compare three countries, roles and learning budgets against the same current profile. Results use the coverage basis and skill-hour estimates above.</p>
     <div className="scenario-inputs">{drafts.map((row, index) => <fieldset className="scenario-input" key={index}>
       <legend>Scenario {index + 1}</legend>
@@ -71,7 +71,7 @@ export function SkillEvidence({ profile, setProfile, onEdit }) {
   const [message, setMessage] = useState('');
   const proofs = profile.skillProofs || {};
   return <section className="panel content-panel skill-proof-panel">
-    <div className="eyebrow">PROFILE EVIDENCE</div><h2>Record skill evidence</h2>
+    <div className="eyebrow">PROFILE EVIDENCE</div><h2 id="skill-evidence-title" tabIndex={-1}>Record skill evidence</h2>
     <p className="muted">Record a real example of using a skill and confirm it before adding the skill to your profile. Evidence stays in this browser and is self-reported.</p>
     {profile.isSample && <p className="notice">Replace the sample profile first. <button className="text-button" onClick={onEdit}>Edit profile</button></p>}
     <label className="field-label">Evidence skill<select value={skill} onChange={e => {

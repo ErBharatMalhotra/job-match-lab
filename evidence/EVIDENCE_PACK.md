@@ -492,13 +492,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
 **Capabilities** Shell and Git, Headed browser inspection, Browser automation, Independent optimizer checks, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added three editable role, country and budget scenarios with source-level inspection, uncertainty counts and comparisons to the first scenario. Added self-reported skill evidence with explicit confirmation and local storage. Hypothetical skills never enter the profile automatically. 117 unit tests, 8 snapshot scenario comparisons, 10 decision oracle cases, browser flows and 14 automated accessibility states passed. A strict browser selector was fixed after the new inputs introduced ambiguity. Manual assistive technology and human outcomes remain unmeasured.
+**Response / outcome** Added three editable role, country and budget scenarios with source-level inspection, uncertainty counts and comparisons to the first scenario. Added self-reported skill evidence with explicit confirmation and local storage. Hypothetical skills never enter the profile automatically. 117 unit tests, 8 snapshot scenario comparisons, 10 decision oracle cases, browser flows and 14 automated accessibility states passed. A strict browser selector was fixed after the new inputs introduced ambiguity. Manual assistive technology and human outcomes remain unmeasured. PR #13 passed both CI runs and merged. Wrangler published the build and the live alias served it. Headed live browser checks verified source links and country comparisons on the real index. Added keyboard-focus shortcuts to the scenario and evidence sections and reran unit, browser and accessibility checks.
 **Evidence type** Developer-reviewed implementation, snapshot checks and browser verification
-**Artifacts** docs/DECISION-PLANNER.md, src/OpportunityScenarios.jsx, src/lib/scenarios.js, tests/scenarios.test.js, scripts/scenario-ui-check.mjs, evidence/benchmarks/opportunity-scenarios.json
+**Artifacts** docs/DECISION-PLANNER.md, src/OpportunityScenarios.jsx, src/lib/scenarios.js, tests/scenarios.test.js, scripts/scenario-ui-check.mjs, evidence/benchmarks/opportunity-scenarios.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/13, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50629662520, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50629669394, https://job-match-lab.pages.dev/#decision
 
 ## Recent commits
 
 ~~~text
+3350a7d Merge pull request #13 from ErBharatMalhotra/codex/opportunity-scenarios
+773bb7c Strengthen opportunity planning with scenarios and skill evidence
 2256245 Merge pull request #12 from ErBharatMalhotra/codex/workspace-release-evidence
 f48324a Record live workspace verification and deployment
 cb30cbb Merge pull request #11 from ErBharatMalhotra/codex/job-seeker-workspace-tools
@@ -509,6 +511,4 @@ f3ae52e Record verified decision dashboard release and live checks
 421c9ee Add explainable apply-or-learn decision dashboard
 77a2db9 Merge pull request #8 from ErBharatMalhotra/codex/quality-production-evidence
 e0dc523 Record live quality audit verification
-03378e7 Merge pull request #7 from ErBharatMalhotra/codex/job-quality-audit
-e60aa70 Align synthetic location benchmark with explicit exclusions
 ~~~
