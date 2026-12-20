@@ -19,7 +19,7 @@
     "Browser smoke testing"
   ],
   "artifacts": [
-    "Commit f812194",
+    "Initial baseline commit",
     "AGENTS.md",
     "docs/PRODUCT.md",
     "src/lib/",

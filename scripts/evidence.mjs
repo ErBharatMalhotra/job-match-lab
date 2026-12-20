@@ -8,6 +8,7 @@ for (const file of files) {
   const record = JSON.parse(await readFile(new URL(file, folder), 'utf8'));
   if (!record.id || !record.stage || !record.task) throw new Error('Invalid evidence record: ' + file);
   if (record.reviewedForPublic !== true) throw new Error('Review for public release first: ' + file);
+  if (record.prompt || record.rawTranscript) throw new Error('Remove raw chat content before publishing: ' + file);
   sessions.push({ ...record, file: 'sessions/' + file });
 }
 const manifest = { project: 'Job Match Lab', schemaVersion: 1, generatedAt: new Date().toISOString(), sessions };
@@ -22,7 +23,7 @@ for (const s of sessions) {
     '**Configured effort** ' + (s.configuredEffort || 'Unspecified'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
     '**Capabilities** ' + (s.capabilities || []).join(', '),
-    '**Prompt** ' + (s.prompt || 'Unavailable'),
+    '**Chat text** Omitted from public evidence.',
     '**Response / outcome** ' + (s.responseSummary || 'Unavailable'),
     '**Evidence type** ' + (s.evidenceType || 'Unspecified'),
     '**Artifacts** ' + (s.artifacts || []).join(', '), '');

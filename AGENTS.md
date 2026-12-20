@@ -15,3 +15,11 @@ The signature feature is a transparent what-if skill simulator over indexed jobs
 - Run npm test and npm run build after relevant changes.
 - Record actual decisions, tests, Codex capabilities and available model metadata.
 - Never invent token counts, effort settings, results or user studies.
+
+## Evidence and release
+- Record meaningful work as it happens in reviewed evidence/sessions/ records.
+- Record observed timestamps, model, effort and token usage when available. Leave missing values null.
+- Keep raw chats, personal data, credentials and private logs in .evidence-private/.
+- Commit coherent changes with descriptive messages. Preserve working history.
+- Run npm run evidence after reviewing records. Prepare the final submission pack near the deadline.
+- Follow the workshop's official lifecycle guidance when available.

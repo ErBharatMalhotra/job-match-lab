@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T07:45:21.890Z",
+  "generatedAt": "2026-12-20T07:52:18.442Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -24,7 +24,7 @@
         "Browser smoke testing"
       ],
       "artifacts": [
-        "Commit f812194",
+        "Initial baseline commit",
         "AGENTS.md",
         "docs/PRODUCT.md",
         "src/lib/",
