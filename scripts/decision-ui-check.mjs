@@ -45,9 +45,9 @@ try {
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
   await page.getByLabel('Learning hours', { exact: true }).fill('0');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 0);
-  await page.getByLabel('Role title').fill('nurse');
+  await page.getByLabel('Role title', { exact: true }).fill('nurse');
   await page.getByText('No listings with all detected required cues covered in this scope.').waitFor();
-  await page.getByLabel('Role title').fill('');
+  await page.getByLabel('Role title', { exact: true }).fill('');
   await page.locator('.decision-list').first().getByRole('button', { name: 'Save', exact: true }).click();
   await page.getByRole('status').filter({ hasText: 'saved to Applications' }).waitFor();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();

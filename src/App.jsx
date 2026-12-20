@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
+import { OpportunityScenarios, SkillEvidence } from './OpportunityScenarios.jsx';
+import { COUNTRIES as countries } from './lib/scenarios.js';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { postingFreshness, RECENT_WINDOW_MS } from './lib/freshness.js';
@@ -30,7 +32,6 @@ function pageFromHash() {
   const id = window.location.hash.slice(1);
   return pages.some(([key]) => key === id) ? id : 'discover';
 }
-const countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
 const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
 const freshnessNames = {
   recent: 'Recently observed', stale: 'Observation is older than 48 hours',
@@ -302,7 +303,7 @@ function DecisionJobs({ title, description, jobs, skills, basis, saved, onSave, 
   </section>;
 }
 
-function Decision({ profile, jobs, saved, now, settings, setSettings, loading, loadError, onSave, onResume, onEdit, onExplore }) {
+function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, scenarios, setScenarios, loading, loadError, onSave, onResume, onEdit, onExplore }) {
   const { field, query, budget, costs, basis } = settings;
   const update = (key, value) => setSettings(old => ({ ...old, [key]: typeof value === 'function' ? value(old[key]) : value }));
   const setField = value => update('field', value);
@@ -367,6 +368,8 @@ function Decision({ profile, jobs, saved, now, settings, setSettings, loading, l
     </div>
     <button className="button secondary more" onClick={onExplore}>Browse all listings <ArrowRight size={15}/></button>
     <p className="fine">Coverage uses detected cues, which may be incomplete. This comparison does not predict hiring outcomes.</p>
+    <OpportunityScenarios jobs={jobs} profile={profile} now={now} settings={settings} store={scenarios} setStore={setScenarios}/>
+    <SkillEvidence profile={profile} setProfile={setProfile} onEdit={onEdit}/>
   </div>;
 }
 
@@ -615,6 +618,7 @@ export default function App() {
   }, []);
   const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
   const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
+  const [scenarios, setScenarios] = useState(() => readLocal('jml-scenarios', {}));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
   const [versions, setVersions] = useState(() => readLocal('jml-versions', {}));
   const [kits, setKits] = useState(() => readLocal('jml-kits', {}));
@@ -633,9 +637,9 @@ export default function App() {
   useEffect(() => {
     const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
       writeLocal('jml-decision', decisionPlan), writeLocal('jml-kits', kits), writeLocal('jml-kit-target', kitTarget),
-      writeLocal('jml-searches', searchStore)];
+      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios)];
     setStorageWarning(results.some(ok => !ok));
-  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore]);
+  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios]);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -714,8 +718,9 @@ export default function App() {
         onSeen={id => setSearchStore(old => ({ items: (old.items || []).map(s => s.id === id
           ? markSearchSeen(s, displayJobs.filter(j => matchesSearch(j, s.criteria, now))) : s) }))}
         onRemove={id => setSearchStore(old => ({ items: (old.items || []).filter(s => s.id !== id) }))}/>}
-      {page === 'decision' && <Decision profile={profile} jobs={displayJobs} saved={saved} now={now}
+      {page === 'decision' && <Decision profile={profile} setProfile={setProfile} jobs={displayJobs} saved={saved} now={now}
         settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
+        scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume} onKit={startKit}/>}

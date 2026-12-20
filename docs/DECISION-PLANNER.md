@@ -5,6 +5,32 @@ or the explorer's main button. Edit the local profile, choose a field or role,
 and set a learning budget. Skill-hour estimates and scope stay in this browser.
 Reset plan restores the default settings.
 
+## Compare career scenarios
+
+Below the dashboard, compare three independently editable countries, role
+titles, fields and hour budgets. The initial budgets are 0, 10 and 40 hours.
+Run Compare scenarios to save the inputs and calculate results. Changed inputs
+remain a draft until compared again. Reset scenarios copies the current
+dashboard scope into the defaults. The current profile, coverage basis and
+skill-hour estimates apply to every scenario.
+
+Each result shows current and additional covered listings, estimated hours,
+selected skills, per-skill contributions and uncertainty counts. Expand the
+source listings to inspect detected cues and missing skills. The count outside
+scenario 1 compares listing IDs with its combined current and planned set.
+Different countries and roles can have different sample sizes.
+
+## Record skill evidence
+
+After replacing the sample profile, record a real example and explicitly
+confirm the skill. This adds the skill to the local profile and recalculates
+comparisons. Evidence is self-reported, with no independent verification.
+Removing an evidence note leaves the profile skill unchanged. Use Edit profile
+to remove the skill too. Avoid confidential information in notes.
+
+Scenario settings and evidence stay in browser storage. Clearing browser data
+removes them. The planner never adds hypothetical skills to the profile.
+
 ## How the comparison works
 
 The dashboard considers recently observed, grouped listings with location text
@@ -36,6 +62,7 @@ All-fields comparisons can mix unrelated roles.
 ~~~powershell
 npm test
 node scripts/evaluate-decisions.mjs --write
+node scripts/evaluate-scenarios.mjs --write
 npm run build
 ~~~
 
@@ -44,6 +71,11 @@ synthetic profiles on the dated stored index. An independently implemented
 subset enumeration checks the selected plan and its counts. The tests also
 cover exclusions, missing cues, budget limits, profile settings and browser
 flows. These checks do not measure human outcomes.
+
+The [scenario benchmark](../evidence/benchmarks/opportunity-scenarios.json)
+checks budget bounds, location support, cue coverage and monotonicity across
+fixed-scope budgets on synthetic profiles. The optimizer remains limited to
+eight frequent missing skills.
 
 The browser checks exercise desktop and mobile, saved settings, navigation,
 source links, application saving and resume handoff. Accessibility checks

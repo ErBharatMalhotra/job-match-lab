@@ -63,7 +63,7 @@ or a supported local Chrome/Edge executable. Install Chromium with
 
 The UX checks cover keyboard dialog handling, application undo, resume target
 switching, invalid imports, mobile details, network retry, cached results and
-blocked browser storage. Axe scans thirteen rendered states. Its report is
+blocked browser storage. Axe scans fourteen rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Screen-reader and broader manual testing remain useful.
 

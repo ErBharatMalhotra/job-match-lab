@@ -1,0 +1,239 @@
+{
+  "snapshotAt": "2026-12-20T11:23:59.524Z",
+  "method": "Synthetic profiles, estimated hours and fixed-scope budgets. Checks coverage, location, budget and monotonicity.",
+  "limitations": "No human outcomes. Candidate search is limited to eight frequent missing skills.",
+  "results": [
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 0,
+          "additional": 1,
+          "used": 15,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 0,
+          "additional": 1,
+          "used": 15,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 0,
+          "additional": 1,
+          "used": 5,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 0,
+          "additional": 1,
+          "used": 5,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 3,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 3,
+          "additional": 2,
+          "used": 5,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 3,
+          "additional": 3,
+          "used": 20,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 3,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 3,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 3,
+          "additional": 2,
+          "used": 30,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 2,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 2,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 2,
+          "additional": 7,
+          "used": 40,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 0,
+          "additional": 1,
+          "used": 20,
+          "valid": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "rows": [
+        {
+          "budget": 0,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 10,
+          "current": 0,
+          "additional": 0,
+          "used": 0,
+          "valid": true
+        },
+        {
+          "budget": 40,
+          "current": 0,
+          "additional": 2,
+          "used": 40,
+          "valid": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

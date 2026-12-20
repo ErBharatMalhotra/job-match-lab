@@ -40,6 +40,9 @@ try {
   await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
   await scan(page, 'Apply or learn');
+  await page.getByRole('button', { name: 'Compare scenarios' }).click();
+  await page.getByRole('heading', { name: 'Scenario 1 results' }).waitFor();
+  await scan(page, 'Opportunity scenarios');
   await page.setViewportSize({ width: 390, height: 844 });
   await scan(page, 'Mobile apply or learn');
   await page.setViewportSize({ width: 1440, height: 900 });
