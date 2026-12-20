@@ -27,11 +27,13 @@ jobs:
         id: audit
         continue-on-error: true
         run: npm run audit:feeds
+      - name: Report field and source coverage
+        run: npm run report:coverage
       - name: Commit refreshed index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/jobs.json
+          git add src/data/jobs.json evidence/benchmarks/feed-coverage.json
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh remote job index"
             git push

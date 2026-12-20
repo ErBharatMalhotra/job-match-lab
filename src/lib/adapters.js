@@ -11,7 +11,7 @@ export function fromHimalayas(j) {
     source: 'Himalayas', sourceId: j.guid, title: j.title, company: j.companyName,
     location: j.locationRestrictions?.join(', ') || 'Unspecified',
     description: j.description, url: j.applicationLink || j.guid,
-    publishedAt: date(j.pubDate), type: j.employmentType
+    publishedAt: date(j.pubDate), type: j.employmentType, category: (j.categories || []).join(' ')
   });
 }
 
@@ -19,7 +19,8 @@ export function fromJobicy(j) {
   return makeJob({
     source: 'Jobicy', sourceId: j.id, title: j.jobTitle, company: j.companyName,
     location: j.jobGeo, description: j.jobDescription || j.jobExcerpt,
-    url: j.url, publishedAt: date(j.pubDate), type: Array.isArray(j.jobType) ? j.jobType.join(', ') : j.jobType
+    url: j.url, publishedAt: date(j.pubDate), type: Array.isArray(j.jobType) ? j.jobType.join(', ') : j.jobType,
+    category: j.jobCategory
   });
 }
 
@@ -27,7 +28,7 @@ export function fromRemotive(j) {
   return makeJob({
     source: 'Remotive', sourceId: j.id, title: j.title, company: j.company_name,
     location: j.candidate_required_location, description: j.description,
-    url: j.url, publishedAt: date(j.publication_date), type: j.job_type
+    url: j.url, publishedAt: date(j.publication_date), type: j.job_type, category: j.category
   });
 }
 
@@ -35,7 +36,7 @@ export function fromRemoteOK(j) {
   return makeJob({
     source: 'Remote OK', sourceId: j.id, title: j.position, company: j.company,
     location: j.location || 'Unspecified', description: j.description,
-    url: j.url, publishedAt: date(j.date || j.epoch), type: 'Not specified'
+    url: j.url, publishedAt: date(j.date || j.epoch), type: 'Not specified', category: (j.tags || []).join(' ')
   });
 }
 

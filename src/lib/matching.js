@@ -1,9 +1,21 @@
+import { classifyField } from './fields.js';
+
 export const SKILLS = [
   'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue', 'Angular', 'Node.js',
   'Python', 'Java', 'Go', 'Rust', 'C++', 'C#', 'SQL', 'PostgreSQL', 'MongoDB',
   'Redis', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'Terraform', 'Git',
   'HTML', 'CSS', 'GraphQL', 'REST', 'Django', 'FastAPI', 'Spring', 'Linux',
-  'CI/CD', 'Figma', 'Selenium', 'Playwright', 'PyTorch', 'TensorFlow', 'Pandas'
+  'CI/CD', 'Figma', 'Selenium', 'Playwright', 'PyTorch', 'TensorFlow', 'Pandas',
+  'Excel', 'Salesforce', 'CRM', 'Accounting', 'Bookkeeping', 'Financial reporting',
+  'Financial analysis', 'Payroll', 'Sales', 'Lead generation', 'Negotiation',
+  'Digital marketing', 'SEO', 'Copywriting', 'Content writing', 'Social media',
+  'Google Analytics', 'Customer service', 'Customer support', 'Zendesk', 'Ticketing',
+  'Project management', 'Product management', 'Agile', 'Recruiting', 'HR management',
+  'Data entry', 'Administration', 'Procurement', 'Supply chain', 'Logistics',
+  'Graphic design', 'Illustration', 'Video editing', 'UX research', 'Teaching',
+  'Curriculum development', 'Instructional design', 'Patient care', 'Nursing',
+  'Clinical research', 'Medical coding', 'Legal research', 'Compliance',
+  'Translation', 'Localization', 'Research', 'Statistics', 'Quality assurance'
 ];
 
 const aliases = {
@@ -214,7 +226,7 @@ export function safeUrl(value) {
   } catch { return ''; }
 }
 
-export function makeJob({ source, sourceId, title, company, location, description, url, publishedAt, type, remote }) {
+export function makeJob({ source, sourceId, title, company, location, description, url, publishedAt, type, remote, category }) {
   const cleanDescription = normalizeText(description).slice(0, 18000);
   const cleanUrl = safeUrl(url);
   if (!sourceId || !title || !company || !cleanUrl) return null;
@@ -223,6 +235,7 @@ export function makeJob({ source, sourceId, title, company, location, descriptio
     source, title: normalizeText(title), company: normalizeText(company),
     location: normalizeText(location || 'Unspecified'), description: cleanDescription,
     url: cleanUrl, publishedAt: publishedAt || null, type: type || 'Not specified', remote: remote ?? null,
+    field: classifyField(title, category), category: normalizeText(category || ''),
     skills: extractSkills(title + ' ' + cleanDescription),
     skillEvidence: classifySkillEvidence(cleanDescription, title)
   };

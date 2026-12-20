@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "sync": "node scripts/sync.mjs",
     "audit:feeds": "node scripts/audit-feeds.mjs",
+    "report:coverage": "node scripts/report-coverage.mjs",
     "evidence": "node scripts/evidence.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "evaluate:plans": "node scripts/evaluate-learning-plans.mjs",
@@ -24,6 +25,7 @@
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",
     "@fontsource/manrope": "^5.3.2",
+    "fast-xml-parser": "^5.12.1",
     "lucide-react": "^1.94.0",
     "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438",

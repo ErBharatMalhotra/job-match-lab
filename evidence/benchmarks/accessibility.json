@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-20T11:14:04.958Z",
+  "generatedAt": "2026-12-20T11:27:57.759Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
     {
       "page": "Explorer desktop",
-      "passedRules": 22,
+      "passedRules": 23,
       "violations": []
     },
     {
       "page": "Profile dialog",
-      "passedRules": 26,
+      "passedRules": 28,
       "violations": []
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "page": "Mobile job details",
-      "passedRules": 18,
+      "passedRules": 19,
       "violations": []
     }
   ]

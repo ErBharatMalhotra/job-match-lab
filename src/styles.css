@@ -18,6 +18,8 @@ button, input, select, textarea { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: var(--accent); text-decoration: none; }
+.detail .fine a { text-decoration: underline; text-underline-offset: 2px; }
+.skill-search { width: 100%; margin: 8px 0; padding: 8px 10px; border: 1px solid #dce2ec; border-radius: 8px; color: var(--ink); }
 a:hover { text-decoration: underline; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8a81ee; outline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }

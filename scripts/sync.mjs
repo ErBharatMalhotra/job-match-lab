@@ -4,19 +4,21 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fromHimalayas, fromJobicy, fromRemotive, fromRemoteOK, fromGreenhouse, fromLever, fromAshby, fromSmartRecruiters } from '../src/lib/adapters.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
+import { additionalSources } from './additional-sources.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = root + '/src/data/jobs.json';
 const results = [];
 const status = [];
-const techTitle = /engineer|developer|software|frontend|front.end|backend|back.end|full.stack|data scien|data analy|devops|cloud|machine learning|product design|security|quality assurance|\bqa\b|technical|architect|\bsre\b|\bit\b/i;
 const headers = { 'User-Agent': 'JobMatchLab/1.0 (scheduled public feed reader)', Accept: 'application/json' };
 
-async function get(url) {
+async function request(url) {
   const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error('HTTP ' + response.status + (response.headers.get('retry-after') ? ' retry-after=' + response.headers.get('retry-after') : ''));
-  return response.json();
+  return response;
 }
+const get = async url => (await request(url)).json();
+const getText = async url => (await request(url)).text();
 
 function list(value, name) {
   if (!Array.isArray(value)) throw new Error('Unexpected response shape for ' + name);
@@ -25,11 +27,11 @@ function list(value, name) {
 
 async function run(name, fetchJobs) {
   try {
-    const jobs = (await fetchJobs()).filter(Boolean).filter(j => j.remote !== false && techTitle.test(j.title));
+    const jobs = (await fetchJobs()).filter(Boolean).filter(j => j.remote !== false);
     const checkedAt = new Date().toISOString();
     results.push(...jobs.map(job => ({ ...job, sourceKey: name.toLowerCase() })));
     status.push({ source: name, state: 'ok', records: jobs.length, checkedAt });
-    console.log(name, jobs.length, 'technology postings');
+    console.log(name, jobs.length, 'remote postings');
   } catch (error) {
     status.push({ source: name, state: 'failed', error: error.message, checkedAt: new Date().toISOString() });
     console.error(name, error.message);
@@ -48,10 +50,10 @@ await run('Himalayas', async () => {
     cursor = data.nextCursor;
     if (!cursor) break;
   }
-  for (const query of ['software', 'frontend', 'data engineer', 'devops']) {
+  for (const query of ['software', 'design', 'marketing', 'sales', 'customer support', 'finance',
+    'accounting', 'operations', 'education', 'healthcare', 'human resources', 'legal']) {
     const url = new URL('https://himalayas.app/jobs/api/search');
     url.searchParams.set('q', query);
-    url.searchParams.set('country', 'IN');
     url.searchParams.set('sort', 'recent');
     const data = await get(url);
     jobs.push(...list(data.jobs, 'Himalayas').map(fromHimalayas));
@@ -63,13 +65,15 @@ await run('Jobicy', async () => {
   return list(data.jobs, 'Jobicy').map(fromJobicy);
 });
 await run('Remotive', async () => {
-  const data = await get('https://remotive.com/api/remote-jobs?category=software-dev');
+  const data = await get('https://remotive.com/api/remote-jobs');
   return list(data.jobs, 'Remotive').map(fromRemotive);
 });
 await run('Remote OK', async () => {
   const data = await get('https://remoteok.com/api');
   return list(data, 'Remote OK').filter(j => j.id && j.position).map(fromRemoteOK);
 });
+
+for (const [name, fetchJobs] of additionalSources(get, getText)) await run(name, fetchJobs);
 
 const config = JSON.parse(await readFile(root + '/config/company-boards.json', 'utf8'));
 for (const board of config.boards.filter(b => b.enabled)) {

@@ -1,0 +1,39 @@
+{
+  "id": "019-all-field-feed-expansion",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate / Ship",
+  "task": "Expand remote job sources across disciplines and verify live fetches and user workflows.",
+  "reviewedForPublic": true,
+  "evidenceType": "Live feed sync, automated tests and active-turn telemetry snapshot",
+  "startedAt": "2026-12-20T11:16:27.385Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 11406188,
+    "cached_input_tokens": 11284261,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 32477,
+    "reasoning_output_tokens": 10621,
+    "total_tokens": 11438665
+  },
+  "prompt": null,
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "effortDecision": "Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.",
+  "capabilityFit": "The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.",
+  "responseSummary": "Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented.",
+  "capabilities": [
+    "Web research",
+    "Job feed audit skill",
+    "Shell and Git",
+    "Live API integration",
+    "Browser automation",
+    "CI workflow"
+  ],
+  "artifacts": [
+    "docs/FEED-SOURCES.md",
+    "evidence/benchmarks/feed-coverage.json",
+    "tests/fields-and-feeds.test.js",
+    ".github/workflows/sync.yml"
+  ]
+}

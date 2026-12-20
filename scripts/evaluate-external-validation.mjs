@@ -12,7 +12,8 @@ const current = process.argv.includes('--current');
 const matcherCommit = current ? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() : frozen.baselineCommit;
 const source = current ? await readFile('src/lib/matching.js') :
   execFileSync('git', ['show', matcherCommit + ':src/lib/matching.js']);
-const matcher = await import('data:text/javascript;base64,' + source.toString('base64'));
+const matcher = current ? await import('../src/lib/matching.js') :
+  await import('data:text/javascript;base64,' + source.toString('base64'));
 const jobs = new Map(JSON.parse(bytes.toString('utf8')).jobs.map(job => [job.id, job]));
 let locationCorrect = 0, skillCorrect = 0, skillTotal = 0;
 const confusion = {};
