@@ -21,7 +21,7 @@
   "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
   "effortDecision": "Inherited medium effort. Verified persistence, privacy boundaries, calendar encoding and search deduplication with focused tests.",
   "capabilityFit": "Web research compared advertised features. Headed Playwright opened the live site and local builds for visual inspection. Shell, automated browser tests and CI checked the implementation.",
-  "responseSummary": "Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured.",
+  "responseSummary": "Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured. PR #11 passed both CI runs and merged. The public alias initially served the previous bundle, so the verified build was published directly with Wrangler. The public alias then served the new bundle. Live browser suites passed, including a headed real-index smoke test of the kit, draft, pipeline and saved search without page errors.",
   "capabilities": [
     "Web research",
     "Headed browser inspection",
@@ -35,6 +35,11 @@
     "src/lib/application-kit.js",
     "src/lib/saved-searches.js",
     "scripts/workspace-tools-check.mjs",
-    "evidence/benchmarks/accessibility.json"
+    "evidence/benchmarks/accessibility.json",
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/11",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50627493643",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50627499976",
+    "https://job-match-lab.pages.dev/",
+    "https://37c00283.job-match-lab.pages.dev"
   ]
 }
