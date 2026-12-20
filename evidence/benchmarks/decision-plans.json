@@ -1,0 +1,212 @@
+{
+  "snapshotAt": "2026-12-20T11:23:59.524Z",
+  "method": "Synthetic profiles and estimated costs on the stored snapshot. No human participants.",
+  "limitations": "Detected skill cues and location text only. Counts do not establish eligibility or hiring outcomes. Optimization is limited to eight candidates.",
+  "results": [
+    {
+      "profile": "Frontend learner",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "counts": {
+        "recent": 167,
+        "restricted": 85,
+        "unknown": 57,
+        "noCues": 20,
+        "comparable": 5
+      },
+      "applyNow": 0,
+      "additional": 1,
+      "hours": 15,
+      "selected": [
+        "Research"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Frontend learner",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "counts": {
+        "recent": 167,
+        "restricted": 85,
+        "unknown": 57,
+        "noCues": 4,
+        "comparable": 21
+      },
+      "applyNow": 0,
+      "additional": 1,
+      "hours": 15,
+      "selected": [
+        "SQL"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Finance learner",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "counts": {
+        "recent": 59,
+        "restricted": 39,
+        "unknown": 8,
+        "noCues": 11,
+        "comparable": 1
+      },
+      "applyNow": 0,
+      "additional": 1,
+      "hours": 5,
+      "selected": [
+        "Sales"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Finance learner",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "counts": {
+        "recent": 59,
+        "restricted": 39,
+        "unknown": 8,
+        "noCues": 3,
+        "comparable": 9
+      },
+      "applyNow": 3,
+      "additional": 3,
+      "hours": 20,
+      "selected": [
+        "Sales",
+        "Research"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Design learner",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "counts": {
+        "recent": 45,
+        "restricted": 4,
+        "unknown": 6,
+        "noCues": 28,
+        "comparable": 7
+      },
+      "applyNow": 3,
+      "additional": 2,
+      "hours": 30,
+      "selected": [
+        "Project management",
+        "Agile",
+        "SEO"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Design learner",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "counts": {
+        "recent": 45,
+        "restricted": 4,
+        "unknown": 6,
+        "noCues": 8,
+        "comparable": 27
+      },
+      "applyNow": 2,
+      "additional": 7,
+      "hours": 40,
+      "selected": [
+        "Research",
+        "CRM",
+        "Sales"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Education learner",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "counts": {
+        "recent": 18,
+        "restricted": 8,
+        "unknown": 2,
+        "noCues": 8,
+        "comparable": 0
+      },
+      "applyNow": 0,
+      "additional": 0,
+      "hours": 0,
+      "selected": [],
+      "passed": true
+    },
+    {
+      "profile": "Education learner",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "counts": {
+        "recent": 18,
+        "restricted": 8,
+        "unknown": 2,
+        "noCues": 5,
+        "comparable": 3
+      },
+      "applyNow": 2,
+      "additional": 1,
+      "hours": 5,
+      "selected": [
+        "Administration"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Support learner",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "counts": {
+        "recent": 59,
+        "restricted": 23,
+        "unknown": 30,
+        "noCues": 5,
+        "comparable": 1
+      },
+      "applyNow": 0,
+      "additional": 1,
+      "hours": 20,
+      "selected": [
+        "CRM"
+      ],
+      "passed": true
+    },
+    {
+      "profile": "Support learner",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "counts": {
+        "recent": 59,
+        "restricted": 23,
+        "unknown": 30,
+        "noCues": 2,
+        "comparable": 4
+      },
+      "applyNow": 0,
+      "additional": 2,
+      "hours": 40,
+      "selected": [
+        "Customer service",
+        "CRM",
+        "Sales"
+      ],
+      "passed": true
+    }
+  ]
+}

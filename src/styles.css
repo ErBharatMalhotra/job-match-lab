@@ -215,3 +215,35 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .budget-option .button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .plan-explanation { margin-top: 15px; }
 .plan-explanation ul { padding-left: 20px; font-size: 13px; color: var(--ink); }
+
+.decision-page { max-width: 1160px; }
+.decision-filters, .decision-stats, .decision-columns { display: grid; gap: 12px; }
+.decision-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.decision-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.decision-filters .field-label { min-width: 0; margin-bottom: 0; }
+.decision-filters input, .decision-filters select { width: 100%; min-width: 0; }
+.decision-stats { margin: 16px 0; }
+.decision-stat { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f1f0ff; color: #332a82; }
+.decision-stat:nth-child(2) { background: #e7f7f2; color: #17634e; }
+.decision-stat:nth-child(3) { background: #f3f5fa; color: #374766; }
+.decision-stat strong { font-size: 28px; line-height: 1.1; }
+.decision-stat span { font-size: 12px; font-weight: 650; }
+.decision-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; align-items: start; }
+.decision-count { color: var(--accent); font-size: 15px; }
+.decision-job { padding: 13px 0; border-top: 1px solid var(--line); }
+.decision-job .mini-job { border: 0; padding: 0; }
+.decision-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.decision-actions .button { min-height: 32px; padding: 5px 9px; font-size: 12px; }
+.decision-page .notice { margin: 12px 0; }
+.decision-page .notice p { margin: 4px 0; }
+.decision-page .cost-grid { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+.decision-page .cost-grid label { min-width: 0; }
+.decision-page .cost-grid input { width: 62px; }
+.decision-page .content-panel { margin-bottom: 0; }
+.decision-page .button:disabled { cursor: default; opacity: .65; }
+@media (max-width: 700px) {
+  .decision-filters, .decision-columns { grid-template-columns: 1fr; }
+  .decision-stat { padding: 9px; }
+  .decision-stat strong { font-size: 21px; }
+  .decision-stat span { font-size: 10px; }
+}

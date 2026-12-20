@@ -19,6 +19,7 @@ jobs:
       - run: npm run evaluate:plans -- --check
       - run: npm run review:locations
       - run: npm run review:fields -- --check
+      - run: node scripts/evaluate-decisions.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Check production user flows and accessibility
@@ -35,5 +36,6 @@ jobs:
           done
           npm run test:ux
           node scripts/quality-ui-check.mjs
+          node scripts/decision-ui-check.mjs
           npm run test:a11y
           WALKTHROUGH_OUTPUT="$RUNNER_TEMP/persona-walkthrough.json" npm run test:personas

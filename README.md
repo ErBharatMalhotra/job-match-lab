@@ -1,9 +1,9 @@
 # Job Match Lab
 
-A standalone, free-to-use remote job workspace with an explainable skill
-simulator, local resume editor and application tracker.
+A free-to-use remote job workspace with an Apply now or learn first dashboard,
+explainable skill simulator, local resume editor and application tracker.
 
-[Open Job Match Lab](https://job-match-lab.pages.dev/) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
+[Open Job Match Lab](https://job-match-lab.pages.dev/) · [Decision dashboard](https://job-match-lab.pages.dev/#decision) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
 
 ## Run locally
 
@@ -29,10 +29,11 @@ npm run preview
 npm run sync
 ~~~
 
-The sync currently reads Himalayas, Jobicy, Remotive and Remote OK. It filters
-technology titles, normalizes fields, deduplicates and preserves source links.
-Himalayas also searches India-focused technology roles. Results are a limited
-sample of the available feeds, not a complete global job inventory.
+The daily sync reads 12 remote feeds across multiple disciplines. It normalizes
+fields and preserves source links. The explorer groups conservative
+cross-source matches. See [source conditions](docs/FEED-SOURCES.md) and
+[coverage](evidence/benchmarks/feed-coverage.json). The index is a bounded
+sample of available postings.
 
 The GitHub Actions workflow runs daily at 02:17 UTC and can be started manually.
 Standard hosted runners in public repositories are free subject to GitHub's
@@ -72,6 +73,13 @@ index update.
 
 ## Product behavior
 
+Open **Apply or learn** to compare current detected skill coverage with a
+learning plan within your available hours. Choose a field or role, adjust skill
+hour estimates and inspect the original postings. The dashboard defaults to
+required cues and offers an optional all-mentions view. Settings stay in the
+browser. [How the planner works](docs/DECISION-PLANNER.md).
+
+
 The starting profile is an editable sample. Select your profile at the bottom
 of the sidebar to replace its country and skills. The simulator compares
 detected required skill cues by default. Switch to all mentions to include
@@ -101,15 +109,26 @@ secrets or sensitive information into public issues or evidence files.
 
 ## Verify the browser flow
 
-With the dev server running and Chrome or Edge installed
+Build and start the preview in one terminal
 
 ~~~powershell
-node scripts/smoke.mjs
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
 ~~~
 
-Set `APP_URL` and `CHROME_PATH` if needed. Playwright can also use its own
-installed Chromium. Screenshots are saved under the ignored
-`.evidence-private/` directory.
+In another terminal, with Chromium installed
+
+~~~powershell
+$env:APP_URL = 'http://127.0.0.1:4173/'
+node scripts/decision-ui-check.mjs
+npm run test:ux
+npm run test:a11y
+npm run test:personas
+node scripts/evaluate-decisions.mjs
+~~~
+
+Set `CHROME_PATH` if needed. Automated browser checks use synthetic profiles.
+Run `npx playwright install chromium` to install Playwright's browser.
 
 ## Challenge evidence
 
