@@ -14,7 +14,7 @@ const locationCases = [
   ['UK', 'United Kingdom', 'supported'],
   ['Remote', 'India', 'unknown'],
   ['Europe', 'India', 'unknown'],
-  ['Worldwide except India', 'India', 'unknown'],
+  ['Worldwide except India', 'India', 'restricted'],
   ['', 'India', 'unknown']
 ];
 const skillCases = [
