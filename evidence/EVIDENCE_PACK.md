@@ -408,13 +408,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
 **Capabilities** Web research, Job feed audit skill, Shell and Git, Live API integration, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented.
+**Response / outcome** Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented. PR #5 passed both CI checks and was merged. The deployed site served the new index. Production UX, nine accessibility states and 15 synthetic persona tasks passed.
 **Evidence type** Live feed sync, automated tests and active-turn telemetry snapshot
-**Artifacts** docs/FEED-SOURCES.md, evidence/benchmarks/feed-coverage.json, tests/fields-and-feeds.test.js, .github/workflows/sync.yml
+**Artifacts** docs/FEED-SOURCES.md, evidence/benchmarks/feed-coverage.json, tests/fields-and-feeds.test.js, .github/workflows/sync.yml, evidence/benchmarks/persona-live.json, evidence/benchmarks/accessibility-live.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/5, https://job-match-lab.pages.dev/
 
 ## Recent commits
 
 ~~~text
+b61f3e4 Merge pull request #5 from ErBharatMalhotra/codex/all-field-feeds
+66651b4 Expand remote job feeds and discovery across fields
 5199640 docs: record production walkthrough and validation deployment
 1f649c2 data: refresh remote job index
 8e280b7 Merge pull request #4 from ErBharatMalhotra/codex/external-validation
@@ -425,6 +427,4 @@ d534b0c fix: handle encoded job headings and explicit remote country labels
 63f059f docs: record live validation and feed refresh
 dd5bd18 data: refresh remote job index
 4b040e0 Merge pull request #3 from ErBharatMalhotra/codex/heldout-validation
-18e9456 docs: record posting validation and Codex evidence
-a659995 fix: validate and refine location and skill evidence cues
 ~~~
