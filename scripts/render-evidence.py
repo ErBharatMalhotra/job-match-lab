@@ -49,6 +49,8 @@ for record in sessions:
         if isinstance(value, (dict, list)):
             value = json.dumps(value, ensure_ascii=True)
         story.append(body(label, value if value is not None else "Unavailable"))
+    story.append(body("Telemetry source", record.get("telemetrySource") or "Unavailable"))
+    story.append(body("Telemetry scope", record.get("telemetryScope") or "Unspecified"))
     story.append(body("Capabilities", ", ".join(record.get("capabilities", []))))
     story.append(body("Outcome", record.get("responseSummary") or "Unavailable"))
     story.append(body("Artifacts", ", ".join(record.get("artifacts", []))))

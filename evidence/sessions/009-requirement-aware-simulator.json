@@ -4,12 +4,33 @@
   "task": "Connect requirement cues to the skill simulator and learning-budget planner.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with automated checks",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T08:37:46.647Z",
+  "endedAt": "2026-12-20T08:41:58.758Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 3954172,
+    "cached_input_tokens": 3936260,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7418,
+    "reasoning_output_tokens": 2341,
+    "total_tokens": 3961590
+  },
   "responseSummary": "Added a coverage-basis selector. Required-cue mode excludes postings without detected requirements; all-mentions mode includes optional and unclear skills. The planner uses the same basis and reports exclusions. Passed 40 unit tests, 23 synthetic checks, production build, browser UX and accessibility scans.",
-  "capabilities": ["File editing", "Shell commands", "Unit testing", "Synthetic benchmarking", "Browser automation"],
-  "artifacts": ["src/lib/matching.js", "src/App.jsx", "tests/matching.test.js", "scripts/benchmark.mjs", "scripts/ux-check.mjs"]
+  "capabilities": [
+    "File editing",
+    "Shell commands",
+    "Unit testing",
+    "Synthetic benchmarking",
+    "Browser automation"
+  ],
+  "artifacts": [
+    "src/lib/matching.js",
+    "src/App.jsx",
+    "tests/matching.test.js",
+    "scripts/benchmark.mjs",
+    "scripts/ux-check.mjs"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

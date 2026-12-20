@@ -30,6 +30,8 @@ for (const s of sessions) {
     '**Requested model** ' + (s.requestedModel || 'Unspecified'),
     '**Configured effort** ' + (s.configuredEffort || 'Unspecified'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
+    '**Telemetry source** ' + (s.telemetrySource || 'Unavailable'),
+    '**Telemetry scope** ' + (s.telemetryScope || 'Unspecified'),
     '**Capabilities** ' + (s.capabilities || []).join(', '),
     '**Chat text** Omitted from public evidence.',
     '**Response / outcome** ' + (s.responseSummary || 'Unavailable'),

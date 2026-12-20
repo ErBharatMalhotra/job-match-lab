@@ -4,11 +4,18 @@
   "task": "Compare the supplied submission form with the repository and align lifecycle documentation.",
   "reviewedForPublic": true,
   "evidenceType": "Manual summary of the current review",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T09:06:13.558Z",
+  "endedAt": "2026-12-20T09:07:23.078Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 230591,
+    "cached_input_tokens": 220767,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2691,
+    "reasoning_output_tokens": 643,
+    "total_tokens": 233282
+  },
   "prompt": null,
   "responseSummary": "Compared the provided form with AGENTS.md, evidence records, product specification and release setup. Corrected lifecycle labels to match the form. Confirmed 47 unit tests and the production build passed in the preceding verification. Model and usage telemetry remain unavailable in the reviewed records.",
   "capabilities": [
@@ -23,5 +30,7 @@
     "AGENTS.md",
     "evidence/sessions/",
     "scripts/evidence.mjs"
-  ]
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

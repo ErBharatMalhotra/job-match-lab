@@ -4,12 +4,35 @@
   "task": "Make feed outages and unverified listing age visible and recoverable.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with automated tests and a live feed refresh",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T08:48:02.382Z",
+  "endedAt": "2026-12-20T08:56:54.110Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 6761775,
+    "cached_input_tokens": 6729018,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 20849,
+    "reasoning_output_tokens": 8766,
+    "total_tokens": 6782624
+  },
   "responseSummary": "Tracked first and last observations and source health. Retained omitted and unavailable records within bounded windows, hid unverified records by default, and excluded them from simulation. Added outage reporting and recovery tests. A live refresh fetched 157 records; Windows file replacement required a write fallback. All 47 unit tests, build, browser UX and smoke checks, and seven automated accessibility scans passed.",
-  "capabilities": ["File editing", "Shell commands", "Live API synchronization", "Unit testing", "Browser automation", "Accessibility audit"],
-  "artifacts": ["src/lib/freshness.js", "tests/freshness.test.js", "scripts/sync.mjs", ".github/workflows/sync.yml", "src/App.jsx", "scripts/ux-check.mjs"]
+  "capabilities": [
+    "File editing",
+    "Shell commands",
+    "Live API synchronization",
+    "Unit testing",
+    "Browser automation",
+    "Accessibility audit"
+  ],
+  "artifacts": [
+    "src/lib/freshness.js",
+    "tests/freshness.test.js",
+    "scripts/sync.mjs",
+    ".github/workflows/sync.yml",
+    "src/App.jsx",
+    "scripts/ux-check.mjs"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

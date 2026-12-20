@@ -4,12 +4,34 @@
   "task": "Simplify the resume workflow and improve mobile, keyboard and failure handling.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with browser and axe checks",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T08:23:30.906Z",
+  "endedAt": "2026-12-20T08:32:40.957Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 5668785,
+    "cached_input_tokens": 5622235,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19788,
+    "reasoning_output_tokens": 7637,
+    "total_tokens": 5688573
+  },
   "responseSummary": "Added mobile job details and back navigation, resume target draft preservation, application removal undo, storage warnings and index retry with cached results. Added dialog focus handling and improved contrast. Production-preview UX checks, seven axe states, browser smoke checks, 38 unit tests and the build passed. Automated scans do not establish full accessibility conformance.",
-  "capabilities": ["File editing", "Shell commands", "Browser automation", "Accessibility audit", "Unit testing"],
-  "artifacts": ["src/App.jsx", "src/styles.css", "scripts/ux-check.mjs", "scripts/accessibility-check.mjs", "evidence/benchmarks/accessibility.json", ".github/workflows/ci.yml"]
+  "capabilities": [
+    "File editing",
+    "Shell commands",
+    "Browser automation",
+    "Accessibility audit",
+    "Unit testing"
+  ],
+  "artifacts": [
+    "src/App.jsx",
+    "src/styles.css",
+    "scripts/ux-check.mjs",
+    "scripts/accessibility-check.mjs",
+    "evidence/benchmarks/accessibility.json",
+    ".github/workflows/ci.yml"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

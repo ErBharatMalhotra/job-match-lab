@@ -4,12 +4,31 @@
   "task": "Configure Git-connected Cloudflare Pages and verify the production site.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with deployment and browser checks",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T08:10:11.792Z",
+  "endedAt": "2026-12-20T08:15:22.047Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 3342627,
+    "cached_input_tokens": 3310269,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7185,
+    "reasoning_output_tokens": 3222,
+    "total_tokens": 3349812
+  },
   "responseSummary": "Created a Cloudflare Pages project connected to the GitHub repository with automatic production deployments on main. A subsequent push triggered a successful build. The public URL returned HTTP 200 and browser smoke tests passed against production. Build command is npm run build and output is dist.",
-  "capabilities": ["Shell commands", "Cloudflare API", "GitHub CLI", "Browser smoke testing"],
-  "artifacts": ["https://job-match-lab.pages.dev/", "README.md", ".nvmrc", "scripts/smoke.mjs"]
+  "capabilities": [
+    "Shell commands",
+    "Cloudflare API",
+    "GitHub CLI",
+    "Browser smoke testing"
+  ],
+  "artifacts": [
+    "https://job-match-lab.pages.dev/",
+    "README.md",
+    ".nvmrc",
+    "scripts/smoke.mjs"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

@@ -4,12 +4,34 @@
   "task": "Add conservative requirement cues to the job explorer and publish the reviewed project.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T08:00:59.136Z",
+  "endedAt": "2026-12-20T08:06:37.998Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 2205657,
+    "cached_input_tokens": 2171814,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8975,
+    "reasoning_output_tokens": 3328,
+    "total_tokens": 2214632
+  },
   "responseSummary": "Added heuristic required, preferred and optional skill cues with ambiguous contexts left as mentions. Synced 157 listings without storing full descriptions. Verified 35 unit tests, a production build and browser smoke flows. Created the public repository and verified the initial CI run succeeded. Cue accuracy has not been independently measured.",
-  "capabilities": ["File editing", "Shell commands", "Web documentation research", "Unit testing", "Browser smoke testing", "GitHub CLI"],
-  "artifacts": ["src/lib/matching.js", "src/App.jsx", "scripts/sync.mjs", "tests/matching.test.js", "src/data/jobs.json"]
+  "capabilities": [
+    "File editing",
+    "Shell commands",
+    "Web documentation research",
+    "Unit testing",
+    "Browser smoke testing",
+    "GitHub CLI"
+  ],
+  "artifacts": [
+    "src/lib/matching.js",
+    "src/App.jsx",
+    "scripts/sync.mjs",
+    "tests/matching.test.js",
+    "src/data/jobs.json"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:06:50.095Z",
+  "generatedAt": "2026-12-20T09:11:17.856Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -9,11 +9,18 @@
       "task": "Initialize the standalone Job Match Lab project and build the first working flow.",
       "reviewedForPublic": true,
       "evidenceType": "Manual session summary from the current conversation",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T07:23:35.444Z",
+      "endedAt": "2026-12-20T07:45:29.143Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 15798124,
+        "cached_input_tokens": 15710493,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54951,
+        "reasoning_output_tokens": 12529,
+        "total_tokens": 15853075
+      },
       "prompt": null,
       "responseSummary": "Inspected the empty workspace, initialized Git and React/Vite, implemented job feeds, browser-local profile and resume tools, skill simulation, tracking, tests and scheduled synchronization. Ran a browser smoke test and production build.",
       "capabilities": [
@@ -33,6 +40,8 @@
         "tests/matching.test.js",
         ".github/workflows/"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
       "file": "sessions/001-initial-build.json"
     },
     {
@@ -41,11 +50,18 @@
       "task": "Preserve Git history and evidence while improving resume tailoring.",
       "reviewedForPublic": true,
       "evidenceType": "Manual session summary from the current conversation",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T07:23:35.444Z",
+      "endedAt": "2026-12-20T07:45:29.143Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 15798124,
+        "cached_input_tokens": 15710493,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54951,
+        "reasoning_output_tokens": 12529,
+        "total_tokens": 15853075
+      },
       "prompt": null,
       "responseSummary": "Added local per-job resume versions and reviewable wording suggestions, company-board remote filtering, a private CLI evidence capture script, and tests. Verified 24 unit tests, production build, PowerShell syntax and the browser smoke flow including PDF import and version saving.",
       "capabilities": [
@@ -61,6 +77,8 @@
         "tests/resume.test.js",
         "scripts/smoke.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
       "file": "sessions/002-resume-and-capture.json"
     },
     {
@@ -69,11 +87,18 @@
       "task": "Improve the skill-gap simulator with a learning-hour budget and validate the result.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary from the same conversation",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T07:23:35.444Z",
+      "endedAt": "2026-12-20T07:45:29.143Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 15798124,
+        "cached_input_tokens": 15710493,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54951,
+        "reasoning_output_tokens": 12529,
+        "total_tokens": 15853075
+      },
       "prompt": null,
       "responseSummary": "Added a bounded skill-plan optimizer with editable learning costs. Production build passed, 27 unit tests passed, 21 synthetic benchmark checks passed, and browser smoke flows passed. Synthetic checks do not establish real-world accuracy.",
       "capabilities": [
@@ -88,6 +113,8 @@
         "evidence/benchmarks/synthetic.json",
         "scripts/smoke.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
       "file": "sessions/003-optimizer-validation.json"
     },
     {
@@ -96,11 +123,18 @@
       "task": "Review location labels from a small stored posting sample and fix country-only variants.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with repeatable location cases",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T07:58:34.486Z",
+      "endedAt": "2026-12-20T08:00:04.443Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 402152,
+        "cached_input_tokens": 389764,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3660,
+        "reasoning_output_tokens": 1137,
+        "total_tokens": 405812
+      },
       "responseSummary": "Twelve hand-labeled cases from stored posting location strings exposed two failures for US Only and UK Only. Updated country alias handling and added regression cases. All 12 cases, 33 unit tests and the production build passed. The sample is small and not independently reviewed.",
       "capabilities": [
         "Workspace inspection",
@@ -116,6 +150,8 @@
         "evidence/benchmarks/location-review.json",
         "scripts/review-locations.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/004-location-review.json"
     },
     {
@@ -124,11 +160,18 @@
       "task": "Add conservative requirement cues to the job explorer and publish the reviewed project.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:00:59.136Z",
+      "endedAt": "2026-12-20T08:06:37.998Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 2205657,
+        "cached_input_tokens": 2171814,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8975,
+        "reasoning_output_tokens": 3328,
+        "total_tokens": 2214632
+      },
       "responseSummary": "Added heuristic required, preferred and optional skill cues with ambiguous contexts left as mentions. Synced 157 listings without storing full descriptions. Verified 35 unit tests, a production build and browser smoke flows. Created the public repository and verified the initial CI run succeeded. Cue accuracy has not been independently measured.",
       "capabilities": [
         "File editing",
@@ -145,6 +188,8 @@
         "tests/matching.test.js",
         "src/data/jobs.json"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/005-skill-requirement-signals.json"
     },
     {
@@ -153,11 +198,18 @@
       "task": "Configure Git-connected Cloudflare Pages and verify the production site.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with deployment and browser checks",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:10:11.792Z",
+      "endedAt": "2026-12-20T08:15:22.047Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 3342627,
+        "cached_input_tokens": 3310269,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7185,
+        "reasoning_output_tokens": 3222,
+        "total_tokens": 3349812
+      },
       "responseSummary": "Created a Cloudflare Pages project connected to the GitHub repository with automatic production deployments on main. A subsequent push triggered a successful build. The public URL returned HTTP 200 and browser smoke tests passed against production. Build command is npm run build and output is dist.",
       "capabilities": [
         "Shell commands",
@@ -171,6 +223,8 @@
         ".nvmrc",
         "scripts/smoke.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/006-cloudflare-git-deploy.json"
     },
     {
@@ -179,11 +233,18 @@
       "task": "Review individual skill cues against a small set of real postings.",
       "reviewedForPublic": true,
       "evidenceType": "Manual labels with repeatable private-snapshot evaluation",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:17:58.354Z",
+      "endedAt": "2026-12-20T08:21:43.035Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 2379936,
+        "cached_input_tokens": 2365929,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7860,
+        "reasoning_output_tokens": 3157,
+        "total_tokens": 2387796
+      },
       "responseSummary": "Reviewed 11 labels across four selected postings. The previous classifier matched 7 and the revised classifier matched 11 on this development sample. Scoped inline cues to individual skills and avoided inferring requirements from examples or certification providers. The sample is small and assistant-labeled. All 38 unit tests, production build and browser smoke checks passed.",
       "capabilities": [
         "Workspace inspection",
@@ -198,6 +259,8 @@
         "evidence/benchmarks/skill-review.json",
         "src/lib/matching.js"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/007-skill-cue-review.json"
     },
     {
@@ -206,11 +269,18 @@
       "task": "Simplify the resume workflow and improve mobile, keyboard and failure handling.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with browser and axe checks",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:23:30.906Z",
+      "endedAt": "2026-12-20T08:32:40.957Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 5668785,
+        "cached_input_tokens": 5622235,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19788,
+        "reasoning_output_tokens": 7637,
+        "total_tokens": 5688573
+      },
       "responseSummary": "Added mobile job details and back navigation, resume target draft preservation, application removal undo, storage warnings and index retry with cached results. Added dialog focus handling and improved contrast. Production-preview UX checks, seven axe states, browser smoke checks, 38 unit tests and the build passed. Automated scans do not establish full accessibility conformance.",
       "capabilities": [
         "File editing",
@@ -227,6 +297,8 @@
         "evidence/benchmarks/accessibility.json",
         ".github/workflows/ci.yml"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/008-ux-accessibility-recovery.json"
     },
     {
@@ -235,11 +307,18 @@
       "task": "Connect requirement cues to the skill simulator and learning-budget planner.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with automated checks",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:37:46.647Z",
+      "endedAt": "2026-12-20T08:41:58.758Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 3954172,
+        "cached_input_tokens": 3936260,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7418,
+        "reasoning_output_tokens": 2341,
+        "total_tokens": 3961590
+      },
       "responseSummary": "Added a coverage-basis selector. Required-cue mode excludes postings without detected requirements; all-mentions mode includes optional and unclear skills. The planner uses the same basis and reports exclusions. Passed 40 unit tests, 23 synthetic checks, production build, browser UX and accessibility scans.",
       "capabilities": [
         "File editing",
@@ -255,6 +334,8 @@
         "scripts/benchmark.mjs",
         "scripts/ux-check.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/009-requirement-aware-simulator.json"
     },
     {
@@ -263,11 +344,18 @@
       "task": "Make feed outages and unverified listing age visible and recoverable.",
       "reviewedForPublic": true,
       "evidenceType": "Manual milestone summary with automated tests and a live feed refresh",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T08:48:02.382Z",
+      "endedAt": "2026-12-20T08:56:54.110Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 6761775,
+        "cached_input_tokens": 6729018,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 20849,
+        "reasoning_output_tokens": 8766,
+        "total_tokens": 6782624
+      },
       "responseSummary": "Tracked first and last observations and source health. Retained omitted and unavailable records within bounded windows, hid unverified records by default, and excluded them from simulation. Added outage reporting and recovery tests. A live refresh fetched 157 records; Windows file replacement required a write fallback. All 47 unit tests, build, browser UX and smoke checks, and seven automated accessibility scans passed.",
       "capabilities": [
         "File editing",
@@ -285,6 +373,8 @@
         "src/App.jsx",
         "scripts/ux-check.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/010-feed-reliability.json"
     },
     {
@@ -293,11 +383,18 @@
       "task": "Compare the supplied submission form with the repository and align lifecycle documentation.",
       "reviewedForPublic": true,
       "evidenceType": "Manual summary of the current review",
-      "startedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
+      "startedAt": "2026-12-20T09:06:13.558Z",
+      "endedAt": "2026-12-20T09:07:23.078Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 230591,
+        "cached_input_tokens": 220767,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2691,
+        "reasoning_output_tokens": 643,
+        "total_tokens": 233282
+      },
       "prompt": null,
       "responseSummary": "Compared the provided form with AGENTS.md, evidence records, product specification and release setup. Corrected lifecycle labels to match the form. Confirmed 47 unit tests and the production build passed in the preceding verification. Model and usage telemetry remain unavailable in the reviewed records.",
       "capabilities": [
@@ -313,6 +410,8 @@
         "evidence/sessions/",
         "scripts/evidence.mjs"
       ],
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
       "file": "sessions/011-form-alignment-review.json"
     }
   ]

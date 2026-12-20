@@ -39,3 +39,11 @@ After reviewing the manifest and running `npm run evidence`, install ReportLab
 in a local Python environment and run `python scripts/render-evidence.py`.
 The PDF draft is written to the ignored `.evidence-private/` directory.
 Review it against the submission form before exporting the final pack.
+
+## Desktop session telemetry
+
+Local Codex session JSONL can contain turn settings, completion timestamps and
+usage records. Reviewed milestone records may include these observed values.
+Usage is per whole turn and can cover several milestones. Count a shared turn
+once when calculating totals. Keep raw session files private and review any
+excerpts for personal data before publishing.

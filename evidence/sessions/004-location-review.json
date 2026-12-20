@@ -4,12 +4,33 @@
   "task": "Review location labels from a small stored posting sample and fix country-only variants.",
   "reviewedForPublic": true,
   "evidenceType": "Manual milestone summary with repeatable location cases",
-  "startedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
+  "startedAt": "2026-12-20T07:58:34.486Z",
+  "endedAt": "2026-12-20T08:00:04.443Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 402152,
+    "cached_input_tokens": 389764,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3660,
+    "reasoning_output_tokens": 1137,
+    "total_tokens": 405812
+  },
   "responseSummary": "Twelve hand-labeled cases from stored posting location strings exposed two failures for US Only and UK Only. Updated country alias handling and added regression cases. All 12 cases, 33 unit tests and the production build passed. The sample is small and not independently reviewed.",
-  "capabilities": ["Workspace inspection", "File editing", "Shell commands", "Unit testing", "Regression evaluation"],
-  "artifacts": ["src/lib/matching.js", "tests/matching.test.js", "evidence/benchmarks/location-review-cases.json", "evidence/benchmarks/location-review.json", "scripts/review-locations.mjs"]
+  "capabilities": [
+    "Workspace inspection",
+    "File editing",
+    "Shell commands",
+    "Unit testing",
+    "Regression evaluation"
+  ],
+  "artifacts": [
+    "src/lib/matching.js",
+    "tests/matching.test.js",
+    "evidence/benchmarks/location-review-cases.json",
+    "evidence/benchmarks/location-review.json",
+    "scripts/review-locations.mjs"
+  ],
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
 }
