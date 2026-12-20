@@ -6,10 +6,10 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 - **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review
 - **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison
 - **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison
 
@@ -333,25 +333,49 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Run the post-merge user flow and accessibility checks against the live deployment.
 
 **Recorded start** 2026-12-20T10:14:21.852Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T10:15:53.192Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
 **Capability fit** Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.
-**Token usage** {"input_tokens":429974,"cached_input_tokens":222361,"cache_write_input_tokens":0,"output_tokens":2380,"reasoning_output_tokens":1215,"total_tokens":432354}
+**Token usage** {"input_tokens":647534,"cached_input_tokens":436104,"cache_write_input_tokens":0,"output_tokens":2854,"reasoning_output_tokens":1483,"total_tokens":650388}
 **Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial snapshot during the active turn. End time and final usage are pending.
+**Telemetry scope** Completed turn. Usage from the last recorded token usage event.
 **Capabilities** Browser automation, Accessibility audit, Feed health skill, GitHub Actions inspection
 **Chat text** Omitted from public evidence.
 **Response / outcome** Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.
 **Evidence type** Manual verification summary with active-turn telemetry snapshot
 **Artifacts** https://job-match-lab.pages.dev/, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979, evidence/benchmarks/accessibility.json
 
+## 017-heldout-posting-validation · Build / Test / Review / Document
+
+**Task** Validate location and skill cues on a new posting sample and refine the matcher.
+
+**Recorded start** 2026-12-20T10:22:39.713Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.
+**Capability fit** Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.
+**Token usage** {"input_tokens":6302625,"cached_input_tokens":6211667,"cache_write_input_tokens":0,"output_tokens":29864,"reasoning_output_tokens":10581,"total_tokens":6332489}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial snapshot during the active turn. Final usage and end time are pending.
+**Capabilities** Shell execution, Git history replay, Targeted regression tests, Browser automation, Accessibility audit
+**Chat text** Omitted from public evidence.
+**Response / outcome** On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample was used for tuning and needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed.
+**Evidence type** Manual benchmark with active-turn telemetry snapshot
+**Artifacts** docs/HELDOUT-VALIDATION.md, evidence/benchmarks/heldout-baseline.json, evidence/benchmarks/heldout-results.json, evidence/benchmarks/heldout-errata.json, scripts/evaluate-heldout.mjs
+
 ## Recent commits
 
 ~~~text
+a659995 fix: validate and refine location and skill evidence cues
+20dc2c4 test: freeze manually labeled held-out posting sample
+f37b28a docs: record production flow and accessibility verification
 f893d17 docs: review winning projects and add private evidence appendix export
 4416694 docs: record budget comparison deployment and review results
 9de8818 Merge pull request #2 from ErBharatMalhotra/codex/learning-budget-comparison
@@ -361,7 +385,4 @@ fdfcb59 docs: record feed audit and PR review evidence
 0801bac Merge pull request #1 from ErBharatMalhotra/codex/feed-health-audit
 ebe5c7d docs: clarify source attribution in feed audit skill
 075b666 feat: audit feed health in scheduled sync and add Codex skill
-4622b4b docs: recover observed Codex turn telemetry for evidence
-1024586 docs: align evidence lifecycle with submission form
-5c0e3e1 feat: track feed freshness and recover safely from source outages
 ~~~

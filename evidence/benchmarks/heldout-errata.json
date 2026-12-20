@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "note": "Post-baseline review. Original frozen labels and baseline results remain unchanged. Apply this correction when interpreting adjusted metrics.",
+  "corrections": [
+    {
+      "caseIndex": 16,
+      "skill": "C#",
+      "original": "required",
+      "corrected": "preferred",
+      "reason": "C# appears under a strong-plus heading, outside the must-have section."
+    },
+    {
+      "caseIndex": 13,
+      "skill": "CI/CD",
+      "original": "required",
+      "corrected": "preferred",
+      "reason": "The cue appears under the desired heading."
+    },
+    {
+      "caseIndex": 18,
+      "skill": "PostgreSQL",
+      "original": "required",
+      "corrected": "preferred",
+      "reason": "The database experience appears under preferred qualifications."
+    },
+    {
+      "caseIndex": 19,
+      "skill": "Terraform",
+      "original": "preferred",
+      "corrected": "mentioned",
+      "reason": "Terraform is one example of infrastructure-as-code tooling."
+    },
+    {
+      "caseIndex": 21,
+      "skill": "C#",
+      "original": "required",
+      "corrected": "preferred",
+      "reason": "The experience appears under strong plus."
+    }
+  ]
+}

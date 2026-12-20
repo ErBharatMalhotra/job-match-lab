@@ -37,18 +37,19 @@ export function classifySkillEvidence(description = '', title = '') {
   const evidence = new Map(extractSkills(title + ' ' + description).map(skill => [skill, new Set()]));
   let section = null;
   for (const line of String(description).split(/\n+/)) {
-    const heading = line.trim().replace(/[:\s]+$/, '').toLowerCase();
-    if (/^(requirements|required skills|minimum qualifications|what you need)$/.test(heading)) {
+    const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
+    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring|what you’ll bring)$/.test(heading)) {
       section = 'required'; continue;
     }
-    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills|bonus points if you)$/.test(heading)) {
+    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; continue;
     }
+    if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
     if ((line.trim().endsWith(':') && heading.split(/\s+/).length <= 8) ||
         /^(responsibilities|what you will do|about us|benefits|what we offer|about the role)$/.test(heading)) {
       section = null; continue;
     }
-    for (const clause of line.split(/;|(?<=[.!?])\s+(?=[A-Z])/)) {
+    for (const clause of line.split(/;|(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\s+(?=[A-Z])/i)) {
       const skills = extractSkills(clause);
       if (!skills.length) continue;
       for (const skill of skills) {
@@ -57,11 +58,22 @@ export function classifySkillEvidence(description = '', title = '') {
         const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
         const matches = cue => new RegExp(name + after + '(?:' + cue + ')\\b|\\b(?:' + cue + ')\\s+(?:(?:experience|knowledge|skills?|proficiency)\\s+(?:in|with|of)\\s+)?' + name, 'i').test(clause);
         const noRequirement = new RegExp('\\bno\\s+' + name + after + '(?:required|needed)\\b', 'i').test(clause);
-        const optional = matches('not (?:strictly )?required') || noRequirement;
-        const preferred = matches('preferred|nice to have|a plus|desirable');
+        const optionalLine = /^\s*(?:helpful|useful|nice to have)\s*,?\s*but not required\s*:/i.test(line);
+        const optionalList = /\b(?:but|although)\s+(?:expertise|experience|knowledge|proficiency)\s+(?:in|with)\s+(?:these|them)\s+(?:is|are)\s+not required\b/i.test(clause);
+        const optional = matches('not (?:strictly )?required') || noRequirement || optionalLine || optionalList;
+        const preferredList = /\b(?:is|are) (?:an? )?(?:advantage|plus)\b/i.test(clause) &&
+          /\b(?:familiarity|experience|knowledge) (?:with|of|in)\b/i.test(clause);
+        const preferred = !optional && (matches('preferred|nice to have|a plus|desirable') ||
+          preferredList || /^\s*[;>\s]*desejável experiência em\b/i.test(line));
         const required = matches('required|mandatory|must have|must know') && !optional;
         const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
-        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent)\b|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(clause);
+        const withoutExamples = clause.replace(/\((?:e\.g\.|for example|such as|exemplo:)[^)]*\)/gi, '');
+        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
+        if (!extractSkills(withoutExamples).includes(skill)) continue;
+        const skillNames = skills.flatMap(s => aliases[s] || [s.toLowerCase()]).map(escapeRegex).join('|');
+        const alternatives = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'i').test(clause);
+        if (alternatives && !optional && section !== 'preferred') continue;
+        if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
         if (!labels.length && section && !exampleOrProviderList) labels.push(section);
         for (const label of labels) evidence.get(skill)?.add(label);
       }
@@ -85,7 +97,12 @@ const countryAliases = {
   'united kingdom': ['united kingdom', 'uk', 'gb', 'great britain'],
   'india': ['india', 'in'],
   'canada': ['canada'], 'germany': ['germany'], 'france': ['france'],
-  'australia': ['australia'], 'brazil': ['brazil'], 'japan': ['japan']
+  'australia': ['australia'], 'brazil': ['brazil'], 'japan': ['japan'],
+  'colombia': ['colombia'], 'poland': ['poland'], 'panama': ['panama'],
+  'slovakia': ['slovakia'], 'belarus': ['belarus'], 'estonia': ['estonia'],
+  'ireland': ['ireland'], 'pakistan': ['pakistan'], 'netherlands': ['netherlands'],
+  'spain': ['spain'], 'portugal': ['portugal'], 'italy': ['italy'],
+  'singapore': ['singapore'], 'mexico': ['mexico'], 'new zealand': ['new zealand']
 };
 
 export function locationStatus(location, country) {
@@ -99,7 +116,7 @@ export function locationStatus(location, country) {
   if (parts.includes(canonical(target)) || parts.some(part =>
     canonical(part) === canonical(target) && Object.values(countryAliases).some(aliases => aliases.includes(part))
   )) return 'supported';
-  if (parts.length === 1 && Object.values(countryAliases).some(aliases => aliases.includes(parts[0]))) return 'restricted';
+  if (parts.every(part => Object.values(countryAliases).some(aliases => aliases.includes(part)))) return 'restricted';
   return 'unknown';
 }
 
