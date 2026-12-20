@@ -471,13 +471,15 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
 **Capabilities** Web research, Headed browser inspection, Browser automation, Shell and Git, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured.
+**Response / outcome** Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured. PR #11 passed both CI runs and merged. The public alias initially served the previous bundle, so the verified build was published directly with Wrangler. The public alias then served the new bundle. Live browser suites passed, including a headed real-index smoke test of the kit, draft, pipeline and saved search without page errors.
 **Evidence type** Developer-reviewed market comparison, implementation and browser checks
-**Artifacts** docs/WORKSPACE-TOOLS.md, src/ApplicationKit.jsx, src/lib/application-kit.js, src/lib/saved-searches.js, scripts/workspace-tools-check.mjs, evidence/benchmarks/accessibility.json
+**Artifacts** docs/WORKSPACE-TOOLS.md, src/ApplicationKit.jsx, src/lib/application-kit.js, src/lib/saved-searches.js, scripts/workspace-tools-check.mjs, evidence/benchmarks/accessibility.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/11, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50627493643, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50627499976, https://job-match-lab.pages.dev/, https://37c00283.job-match-lab.pages.dev
 
 ## Recent commits
 
 ~~~text
+cb30cbb Merge pull request #11 from ErBharatMalhotra/codex/job-seeker-workspace-tools
+6fe98b5 Connect application kits, saved searches and pipeline filters
 6f2e15e Merge pull request #10 from ErBharatMalhotra/codex/decision-release-evidence
 f3ae52e Record verified decision dashboard release and live checks
 3b302ba Merge pull request #9 from ErBharatMalhotra/codex/decision-dashboard
@@ -488,6 +490,4 @@ e0dc523 Record live quality audit verification
 e60aa70 Align synthetic location benchmark with explicit exclusions
 9e94e4f Audit job quality and preserve cross-source listing evidence
 b2bf2e7 Merge pull request #6 from ErBharatMalhotra/codex/feed-production-verification
-5495ef2 Record production verification for expanded feeds
-b61f3e4 Merge pull request #5 from ErBharatMalhotra/codex/all-field-feeds
 ~~~
