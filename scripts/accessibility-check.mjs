@@ -27,6 +27,13 @@ try {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await scan(page, 'Explorer desktop');
+  await page.getByRole('button', { name: 'Open application kit' }).click();
+  await page.getByRole('heading', { name: 'Application kit' }).waitFor();
+  await scan(page, 'Application kit');
+  await page.getByRole('button', { name: 'Saved searches', exact: true }).click();
+  await page.getByRole('heading', { name: 'Saved searches' }).waitFor();
+  await scan(page, 'Saved searches');
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
   await page.locator('.profile-button').click();
   await scan(page, 'Profile dialog');
   await page.keyboard.press('Escape');

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:35:08.386Z",
+  "generatedAt": "2026-12-20T12:51:06.720Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -845,6 +845,47 @@
         "https://job-match-lab.pages.dev/#decision"
       ],
       "file": "sessions/021-decision-dashboard.json"
+    },
+    {
+      "id": "022-workspace-tools",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Research job-seeker tools and build local saved searches, application kits and pipeline filters.",
+      "reviewedForPublic": true,
+      "evidenceType": "Developer-reviewed market comparison, implementation and browser checks",
+      "startedAt": "2026-12-20T12:39:50.915Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 5069187,
+        "cached_input_tokens": 5003356,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22829,
+        "reasoning_output_tokens": 4920,
+        "total_tokens": 5092016
+      },
+      "prompt": null,
+      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "effortDecision": "Inherited medium effort. Verified persistence, privacy boundaries, calendar encoding and search deduplication with focused tests.",
+      "capabilityFit": "Web research compared advertised features. Headed Playwright opened the live site and local builds for visual inspection. Shell, automated browser tests and CI checked the implementation.",
+      "responseSummary": "Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured.",
+      "capabilities": [
+        "Web research",
+        "Headed browser inspection",
+        "Browser automation",
+        "Shell and Git",
+        "CI workflow"
+      ],
+      "artifacts": [
+        "docs/WORKSPACE-TOOLS.md",
+        "src/ApplicationKit.jsx",
+        "src/lib/application-kit.js",
+        "src/lib/saved-searches.js",
+        "scripts/workspace-tools-check.mjs",
+        "evidence/benchmarks/accessibility.json"
+      ],
+      "file": "sessions/022-workspace-tools.json"
     }
   ]
 }

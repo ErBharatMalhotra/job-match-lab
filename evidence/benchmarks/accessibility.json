@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-20T12:29:24.367Z",
+  "generatedAt": "2026-12-20T12:50:23.795Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
     {
       "page": "Explorer desktop",
-      "passedRules": 23,
+      "passedRules": 26,
+      "violations": []
+    },
+    {
+      "page": "Application kit",
+      "passedRules": 24,
+      "violations": []
+    },
+    {
+      "page": "Saved searches",
+      "passedRules": 18,
       "violations": []
     },
     {
@@ -30,7 +40,7 @@
     },
     {
       "page": "Applications",
-      "passedRules": 18,
+      "passedRules": 22,
       "violations": []
     },
     {
