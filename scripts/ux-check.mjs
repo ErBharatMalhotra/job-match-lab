@@ -15,9 +15,20 @@ try {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
 
+  await page.getByLabel('Field filter').selectOption('Finance & Accounting');
+  await page.locator('.job-row').first().waitFor();
+  assert.match(await page.locator('.job-row').first().innerText(), /Finance & Accounting/);
+  await page.getByLabel('Field filter').selectOption('Healthcare');
+  await page.locator('.job-row').first().waitFor();
+  assert.match(await page.locator('.job-row').first().innerText(), /Healthcare/);
+  await page.getByLabel('Field filter').selectOption('all');
+
   await page.locator('.profile-button').click();
   const dialog = page.getByRole('dialog', { name: 'Edit your profile' });
   await dialog.waitFor();
+  await dialog.getByLabel('Filter confirmed skills').fill('Accounting');
+  await dialog.getByRole('button', { name: 'Accounting', exact: true }).waitFor();
+  await dialog.getByLabel('Filter confirmed skills').fill('');
   assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'INPUT');
   await dialog.getByRole('button', { name: 'Save profile' }).focus();
   await page.keyboard.press('Tab');
@@ -43,6 +54,8 @@ try {
   await page.locator('input[type=file]').setInputFiles({ name: 'unsupported.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('test') });
   await page.getByText('Choose a PDF, DOCX or TXT file.').waitFor();
   await page.getByRole('button', { name: 'Skill simulator', exact: true }).click();
+  await page.getByLabel('Job field').selectOption('Finance & Accounting');
+  await page.getByLabel('Job field').selectOption('all');
   const basis = page.getByLabel('Coverage basis');
   assert.equal(await basis.inputValue(), 'required');
   await basis.selectOption('mentions');

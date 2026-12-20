@@ -4,6 +4,8 @@ import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { postingFreshness, RECENT_WINDOW_MS } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
+import { JOB_FIELDS, jobField } from './lib/fields.js';
+import { SOURCE_URLS } from './lib/sources.js';
 import './styles.css';
 
 const initialProfile = {
@@ -117,6 +119,7 @@ function Hero({ onExplore }) {
 }
 function ProfileModal({ profile, onClose, onSave }) {
   const [draft, setDraft] = useState(profile);
+  const [skillQuery, setSkillQuery] = useState('');
   const dialogRef = useRef(null);
   useDialogFocus(dialogRef, onClose);
   const toggle = skill => setDraft(d => ({ ...d, skills: d.skills.includes(skill) ? d.skills.filter(x => x !== skill) : [...d.skills, skill] }));
@@ -127,7 +130,8 @@ function ProfileModal({ profile, onClose, onSave }) {
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
-      <div className="skill-picker">{SKILLS.map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
+      <input className="skill-search" aria-label="Filter confirmed skills" placeholder="Filter skills" value={skillQuery} onChange={e => setSkillQuery(e.target.value)}/>
+      <div className="skill-picker">{SKILLS.filter(skill => skill.toLowerCase().includes(skillQuery.toLowerCase())).map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
       <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
     </section>
   </div>;
@@ -140,7 +144,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now }) {
     <span className="job-row-content">
       <span className="job-title">{job.title}</span>
       <span className="company-name">{job.company}</span>
-      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span></span>
+      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span><span>{jobField(job)}</span></span>
       {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
@@ -155,8 +159,10 @@ function Detail({ job, profile, saved, onSave, onResume, onBack, detailRef, now 
     <button className="text-button mobile-back" onClick={onBack}>← Back to results</button>
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
-    <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill></div>
+    <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill><Pill>{jobField(job)}</Pill></div>
     <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
+    {SOURCE_URLS[job.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(job.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[job.source]} target="_blank" rel="noreferrer">{job.source}</a></p>}
+    {job.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
       <p className="fine">Last observed {observedDate(job)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
     <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3><span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span></div>
@@ -189,6 +195,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const [query, setQuery] = useState('');
   const [locationFilter, setLocationFilter] = useState('all');
   const [source, setSource] = useState('all');
+  const [field, setField] = useState('all');
   const [includeUnverified, setIncludeUnverified] = useState(false);
   const [limit, setLimit] = useState(15);
   const [mobileDetail, setMobileDetail] = useState(false);
@@ -204,14 +211,14 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     requestAnimationFrame(() => resultsRef.current?.querySelector('.job-row.selected')?.focus());
   };
   const filtered = useMemo(() => jobs.filter(j => {
-    const text = (j.title + ' ' + j.company + ' ' + j.skills.join(' ')).toLowerCase();
-    return (includeUnverified || postingFreshness(j, now) === 'recent') && text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source);
+    const text = (j.title + ' ' + j.company + ' ' + jobField(j) + ' ' + j.skills.join(' ')).toLowerCase();
+    return (includeUnverified || postingFreshness(j, now) === 'recent') && text.includes(query.toLowerCase()) && (locationFilter === 'all' || locationStatus(j.location, profile.country) === 'supported') && (source === 'all' || j.source === source) && (field === 'all' || jobField(j) === field);
   }).sort((a, b) => {
     const aLocation = Number(locationStatus(a.location, profile.country) === 'supported');
     const bLocation = Number(locationStatus(b.location, profile.country) === 'supported');
     return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
       bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
-  }), [jobs, query, locationFilter, source, includeUnverified, profile.country, profile.skills, now]);
+  }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
   const active = filtered.find(j => j.id === selected) || filtered[0];
   const sources = [...new Set(jobs.map(j => j.source))].sort();
@@ -228,6 +235,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
         <div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
         <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option><option value="mine">{profile.country} supported</option></select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
+        <select aria-label="Field filter" value={field} onChange={e => { setField(e.target.value); setLimit(15); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select>
         <span className="result-count">{filtered.length} results</span></div>
         <label className="freshness-filter"><input type="checkbox" checked={includeUnverified} onChange={e => { setIncludeUnverified(e.target.checked); setLimit(15); }}/> Include older or unverified listings</label>
       </div>
@@ -242,12 +250,14 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
 function Simulator({ profile, jobs, now }) {
   const [added, setAdded] = useState([]);
   const [mode, setMode] = useState('required');
+  const [field, setField] = useState('all');
   const [budget, setBudget] = useState(40);
   const [costs, setCosts] = useState({});
   const [plan, setPlan] = useState(null);
   const [comparisons, setComparisons] = useState(null);
   const clearPlan = () => { setPlan(null); setComparisons(null); };
-  const recentJobs = useMemo(() => jobs.filter(job => postingFreshness(job, now) === 'recent'), [jobs, now]);
+  const recentJobs = useMemo(() => jobs.filter(job => postingFreshness(job, now) === 'recent' &&
+    (field === 'all' || jobField(job) === field)), [jobs, now, field]);
   const sampleKey = useMemo(() => recentJobs.map(job => job.id).join('|'), [recentJobs]);
   useEffect(() => {
     setPlan(null); setComparisons(null); setAdded([]);
@@ -260,6 +270,7 @@ function Simulator({ profile, jobs, now }) {
     <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
       <p className="muted">Your confirmed skills stay unchanged. Select skills you might learn.</p>
+      <label className="field-label">Job field<select value={field} onChange={e => { setField(e.target.value); setAdded([]); clearPlan(); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select></label>
       <label className="field-label">Coverage basis<select value={mode} onChange={e => { setMode(e.target.value); clearPlan(); }}>
         <option value="required">Explicit requirement cues</option>
         <option value="mentions">All detected skill mentions</option>

@@ -5,7 +5,7 @@ Its main interaction compares the skill mentions in real postings with a
 user's confirmed skills and hypothetical additions.
 
 ## Initial audience
-Remote technology job seekers, with a country filter and explicit uncertainty.
+Remote job seekers across disciplines, with field and country filters and explicit uncertainty.
 
 ## Complete flow
 1. Browse fresh, attributed postings from scheduled public feeds.
@@ -63,11 +63,13 @@ or a supported local Chrome/Edge executable. Install Chromium with
 
 The UX checks cover keyboard dialog handling, application undo, resume target
 switching, invalid imports, mobile details, network retry, cached results and
-blocked browser storage. Axe scans seven rendered states. Its report is
+blocked browser storage. Axe scans nine rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Screen-reader and broader manual testing remain useful.
 
 ## Feed freshness
+See [feed sources and conditions](FEED-SOURCES.md) and the [coverage report](../evidence/benchmarks/feed-coverage.json) for the current source mix and field counts.
+
 The latest successful feed observation is tracked separately from a source
 check. The default explorer and simulator use observations no older than 48
 hours. The explorer can include retained records with an explicit status.

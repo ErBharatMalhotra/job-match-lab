@@ -1,0 +1,34 @@
+# Feed sources and coverage
+
+The daily sync collects remote postings across disciplines. A provider may have
+limited coverage in a particular field or country. A remote label does not
+establish eligibility. The explorer exposes the original listing and source
+attribution. Field labels are inferred from titles and available categories.
+
+| Feed | Documentation | Collection and conditions |
+| --- | --- | --- |
+| Himalayas | [API](https://himalayas.app/docs/remote-jobs-api) | Search across fields, bounded results. Link to original listing. |
+| Jobicy | [RSS and API](https://jobicy.com/jobs-rss-feed) | Public feed, attribution and original links. Respect the provider's hourly refresh guidance. |
+| Remotive | [API](https://github.com/remotive-com/remote-jobs-api) | Public API with delayed listings. Attribute Remotive and link to originals. Maximum four requests per day. |
+| Remote OK | [FAQ](https://www.remoteok.com/faq) | Public API with attribution and original listing links. |
+| Arbeitnow | [API](https://www.arbeitnow.com/blog/job-board-api), [terms](https://www.arbeitnow.com/terms) | Two pages per regional feed at most. Only explicitly remote records. Free noncommercial API use requires a link back. Commercial use requires contact. |
+| Arbeitnow UK | [Regional API](https://www.arbeitnow.co.uk/api/job-board-api) | UK regional feed, same remote filter and attribution. Regional coverage can overlap. |
+| We Work Remotely | [RSS](https://weworkremotely.com/remote-job-rss-feed) | Public RSS with attribution and original links. Expired items are excluded. |
+| RemoteJobs.org | [API](https://remotejobs.org/developers/api) | Up to three 50-item pages. Display Powered by RemoteJobs.org and link to listings. Feed has a publication delay. |
+| RemoShift | [API](https://remoshift.com/developers) | Up to four 25-item pages. Link to the detail URL and credit the source. |
+| Remote First Jobs | [API](https://remotefirstjobs.com/jobs-api) | One page per daily run. Link and credit the source. Third-party redistribution is restricted. |
+| Dev Global Jobs | [API](https://devglobaljobs.com/developers) | Up to 100 results, filtered for remote location signals. Display Powered by Dev Global Jobs and link to originals. Free use is limited to internal, research or noncommercial purposes. |
+| RemoteCategory | [API](https://remotecategory.com/jobs-api/) | Up to two 50-item pages. Curated metadata under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source and license are displayed, with normalization and categorization noted. |
+
+This project is a public, noncommercial demonstration. Recheck provider terms
+and obtain any required permission before commercial use or redistribution.
+The app links to providers and original postings. Some providers supply only
+titles and metadata, so skill evidence may be incomplete.
+
+The [coverage report](../evidence/benchmarks/feed-coverage.json) records fetched,
+indexed and recently observed counts separately. Duplicates and older retained
+records can make these numbers differ. Run `npm run audit:feeds` to check the
+stored snapshot and `npm run report:coverage` to regenerate the report. Run
+`npm run sync` to fetch live feeds when provider limits permit. The scheduled
+workflow refreshes daily. A failed feed retains eligible previous observations
+and is reported as failed. An absent posting is not proof of closure.

@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -375,25 +375,47 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Validate a separate source sample and exercise the user workflow with isolated browser personas.
 
 **Recorded start** 2026-12-20T10:57:30.700Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T11:14:44.311Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.
 **Capability fit** Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.
-**Token usage** {"input_tokens":8736933,"cached_input_tokens":8670325,"cache_write_input_tokens":0,"output_tokens":30645,"reasoning_output_tokens":13657,"total_tokens":8767578}
+**Token usage** {"input_tokens":9186607,"cached_input_tokens":9118201,"cache_write_input_tokens":0,"output_tokens":31249,"reasoning_output_tokens":13753,"total_tokens":9217856}
 **Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Telemetry scope** Completed turn. Timing and usage taken from the final recorded session event.
 **Capabilities** Web research, Job feed audit skill, Shell and Git replay, Targeted tests, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented. PR #4 merged after CI passed. The feed refresh succeeded with 219 indexed postings. Production browser walkthroughs, UX checks and automated accessibility checks passed.
 **Evidence type** Manual benchmark and synthetic browser walkthrough, active-turn telemetry snapshot
 **Artifacts** docs/EXTERNAL-VALIDATION.md, docs/USER-STUDY.md, evidence/benchmarks/external-results.json, evidence/benchmarks/external-regression.json, evidence/benchmarks/persona-walkthrough.json, evidence/benchmarks/persona-live.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/4, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50617560444, https://job-match-lab.pages.dev/
 
+## 019-all-field-feed-expansion · Understand / Plan / Build / Test / Review / Document / Automate / Ship
+
+**Task** Expand remote job sources across disciplines and verify live fetches and user workflows.
+
+**Recorded start** 2026-12-20T11:16:27.385Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.
+**Capability fit** The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.
+**Token usage** {"input_tokens":11406188,"cached_input_tokens":11284261,"cache_write_input_tokens":0,"output_tokens":32477,"reasoning_output_tokens":10621,"total_tokens":11438665}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Capabilities** Web research, Job feed audit skill, Shell and Git, Live API integration, Browser automation, CI workflow
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented.
+**Evidence type** Live feed sync, automated tests and active-turn telemetry snapshot
+**Artifacts** docs/FEED-SOURCES.md, evidence/benchmarks/feed-coverage.json, tests/fields-and-feeds.test.js, .github/workflows/sync.yml
+
 ## Recent commits
 
 ~~~text
+5199640 docs: record production walkthrough and validation deployment
 1f649c2 data: refresh remote job index
 8e280b7 Merge pull request #4 from ErBharatMalhotra/codex/external-validation
 b656141 test: automate persona walkthroughs and record validation evidence
@@ -405,5 +427,4 @@ dd5bd18 data: refresh remote job index
 4b040e0 Merge pull request #3 from ErBharatMalhotra/codex/heldout-validation
 18e9456 docs: record posting validation and Codex evidence
 a659995 fix: validate and refine location and skill evidence cues
-20dc2c4 test: freeze manually labeled held-out posting sample
 ~~~
