@@ -29,7 +29,7 @@ export function extractSkills(text = '') {
   return SKILLS.filter(skill => (aliases[skill] || [skill.toLowerCase()]).some(alias => {
     const pattern = new RegExp('(^|[^a-z0-9])' + escapeRegex(alias) + '(?=$|[^a-z0-9])', 'i');
     return pattern.test(input);
-  }));
+  }) || (skill === 'Go' && /\b(?:[Ii]n|[Uu]sing|[Ww]ith)\s+Go(?=\s*(?:[,;./]|or\b|and\b|for\b|to\b|$))/.test(String(text))));
 }
 
 // Conservative, explainable cues. Scope inline cues to the named skill.
@@ -38,10 +38,10 @@ export function classifySkillEvidence(description = '', title = '') {
   let section = null;
   for (const line of String(description).split(/\n+/)) {
     const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
-    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring|what you’ll bring)$/.test(heading)) {
+    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring)$/.test(heading)) {
       section = 'required'; continue;
     }
-    if (/^(preferred qualifications|preferred skills|nice to have|bonus skills|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
+    if (/^(preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|nice to have|bonus skills|bonus points|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
@@ -53,6 +53,11 @@ export function classifySkillEvidence(description = '', title = '') {
       const skills = extractSkills(clause);
       if (!skills.length) continue;
       for (const skill of skills) {
+        // Parenthesized lists commonly describe alternatives or examples.
+        // Avoid promoting a listed option to an individual requirement.
+        const withoutOptionLists = clause.replace(/\([^)]*\)/g, group =>
+          extractSkills(group).length > 1 && /,|\bor\b|\bexempl?\w*\b/i.test(group) ? '' : group);
+        if (!extractSkills(withoutOptionLists).includes(skill)) continue;
         const names = (aliases[skill] || [skill.toLowerCase()]).map(escapeRegex).join('|');
         const name = '(?<![a-z0-9])(?:' + names + ')(?![a-z0-9])';
         const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
@@ -68,7 +73,7 @@ export function classifySkillEvidence(description = '', title = '') {
         const required = matches('required|mandatory|must have|must know') && !optional;
         const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
         const withoutExamples = clause.replace(/\((?:e\.g\.|for example|such as|exemplo:)[^)]*\)/gi, '');
-        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
+        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|any of the following|languages? like)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
         if (!extractSkills(withoutExamples).includes(skill)) continue;
         const skillNames = skills.flatMap(s => aliases[s] || [s.toLowerCase()]).map(escapeRegex).join('|');
         const alternatives = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'i').test(clause);
@@ -112,7 +117,8 @@ export function locationStatus(location, country) {
   if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
   const canonical = value => Object.entries(countryAliases)
     .find(([, aliases]) => aliases.includes(value))?.[0] || value;
-  const parts = text.split(/[,;|]/).map(part => part.trim().replace(/\s+only$/, ''));
+  const parts = text.split(/[,;|]/).map(part => part.trim().replace(/\s+only$/, '')
+    .replace(/^remote\s*[-–—]\s*/, '').replace(/\s*[-–—]\s*remote$/, '').replace(/^the netherlands$/, 'netherlands'));
   if (parts.includes(canonical(target)) || parts.some(part =>
     canonical(part) === canonical(target) && Object.values(countryAliases).some(aliases => aliases.includes(part))
   )) return 'supported';
@@ -183,7 +189,7 @@ export function compareLearningBudgets(jobs, baseSkills, country, budget, costs,
 
 export function normalizeText(html = '') {
   const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
-  return String(html)
+  const decoded = String(html)
     .replace(/<\/(p|div|li|h[1-6]|br)>|<br\s*\/?\s*>/gi, '\n')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (all, entity) => {
@@ -193,7 +199,12 @@ export function normalizeText(html = '') {
       }
       return entities[entity.toLowerCase()] ?? ' ';
     })
-    .replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n').trim();
+  // Some public feeds encode HTML tags as entities. Preserve block boundaries
+  // when those tags appear after decoding.
+  return decoded
+    .replace(/<\/(?:p|div|li|h[1-6])\s*>|<br\s*\/?\s*>/gi, '\n')
+    .replace(/<\/?(?:p|div|li|h[1-6]|ul|ol|strong|em|span|a)\b[^>]*>/gi, ' ')
+    .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n\s*\n/g, '\n').trim();
 }
 
 export function safeUrl(value) {

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "note": "Post-evaluation label review found five location targets absent from the displayed location. The source field does not establish eligibility elsewhere. Original labels and results are preserved.",
+  "locationCorrections": [
+    { "caseIndex": 9, "original": "supported", "corrected": "unknown" },
+    { "caseIndex": 10, "original": "supported", "corrected": "unknown" },
+    { "caseIndex": 11, "original": "supported", "corrected": "unknown" },
+    { "caseIndex": 12, "original": "supported", "corrected": "unknown" },
+    { "caseIndex": 15, "original": "supported", "corrected": "unknown" }
+  ]
+}
