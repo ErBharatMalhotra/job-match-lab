@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "a6afda6ddea871662f1acfef26d4d3ce09588d92",
+  "matcherGitSha256": "3ffca5af60e970e0659f742d43eb930ffeefd4d022cdb3cd0d528be027307c25",
+  "snapshotSha256": "b678abef51ea57818ad9c5d510718ae875f43cd558b2a29ee020b9751da47124",
+  "labelsSha256": "64079f89a7fb33b2e1d70d2feaeeea1c76e55db9af5d657b47d17762b0a39654",
+  "collectedAt": "2026-12-20T13:46:09.618Z",
+  "scope": "13 postings across 5 Greenhouse boards. See cases for selection and failed boards.",
+  "limitations": "Assistant-labeled selected cues, no independent human adjudication. Nonrepresentative remote-labelled postings. Same source platform and overlapping employer templates. Metrics do not measure all-skill recall or eligibility.",
+  "correct": 32,
+  "total": 41,
+  "confusion": {
+    "required": {
+      "required": 7,
+      "missing": 2,
+      "mentioned": 5
+    },
+    "mentioned": {
+      "mentioned": 11,
+      "missing": 1,
+      "required": 1
+    },
+    "missing": {
+      "missing": 13
+    },
+    "preferred": {
+      "preferred": 1
+    }
+  },
+  "perClass": {
+    "required": {
+      "support": 14,
+      "predicted": 8,
+      "truePositive": 7,
+      "precision": 0.875,
+      "recall": 0.5
+    },
+    "preferred": {
+      "support": 1,
+      "predicted": 1,
+      "truePositive": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "mentioned": {
+      "support": 13,
+      "predicted": 16,
+      "truePositive": 11,
+      "precision": 0.6875,
+      "recall": 0.8461538461538461
+    },
+    "missing": {
+      "support": 13,
+      "predicted": 16,
+      "truePositive": 13,
+      "precision": 0.8125,
+      "recall": 1
+    }
+  },
+  "byBoard": {
+    "gitlab": {
+      "correct": 8,
+      "total": 9
+    },
+    "canonical": {
+      "correct": 7,
+      "total": 11
+    },
+    "mozilla": {
+      "correct": 7,
+      "total": 9
+    },
+    "wikimedia": {
+      "correct": 8,
+      "total": 9
+    },
+    "elastic": {
+      "correct": 2,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "id": "8989582002",
+      "board": "gitlab",
+      "skill": "Sales",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8989582002",
+      "board": "gitlab",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8989582002",
+      "board": "gitlab",
+      "skill": "Project management",
+      "expected": "required",
+      "actual": "missing",
+      "passed": false
+    },
+    {
+      "id": "8989579002",
+      "board": "gitlab",
+      "skill": "Sales",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8989579002",
+      "board": "gitlab",
+      "skill": "Salesforce",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8989579002",
+      "board": "gitlab",
+      "skill": "AWS",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8988862002",
+      "board": "gitlab",
+      "skill": "Git",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8988862002",
+      "board": "gitlab",
+      "skill": "CI/CD",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8988862002",
+      "board": "gitlab",
+      "skill": "Customer service",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8456286",
+      "board": "canonical",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8456286",
+      "board": "canonical",
+      "skill": "Linux",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "8456286",
+      "board": "canonical",
+      "skill": "JavaScript",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8249298",
+      "board": "canonical",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8249298",
+      "board": "canonical",
+      "skill": "Legal research",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8249298",
+      "board": "canonical",
+      "skill": "Project management",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "skill": "Go",
+      "expected": "mentioned",
+      "actual": "missing",
+      "passed": false
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "skill": "Linux",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "skill": "Agile",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "8179506",
+      "board": "canonical",
+      "skill": "Terraform",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8498417",
+      "board": "mozilla",
+      "skill": "Research",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8498417",
+      "board": "mozilla",
+      "skill": "SQL",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "8498417",
+      "board": "mozilla",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "required",
+      "passed": false
+    },
+    {
+      "id": "8487421",
+      "board": "mozilla",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8487421",
+      "board": "mozilla",
+      "skill": "Python",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8487421",
+      "board": "mozilla",
+      "skill": "SQL",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8471779",
+      "board": "mozilla",
+      "skill": "Python",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "8471779",
+      "board": "mozilla",
+      "skill": "JavaScript",
+      "expected": "preferred",
+      "actual": "preferred",
+      "passed": true
+    },
+    {
+      "id": "8471779",
+      "board": "mozilla",
+      "skill": "SQL",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8473395",
+      "board": "wikimedia",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8473395",
+      "board": "wikimedia",
+      "skill": "Python",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8473395",
+      "board": "wikimedia",
+      "skill": "Product management",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8472765",
+      "board": "wikimedia",
+      "skill": "Project management",
+      "expected": "required",
+      "actual": "missing",
+      "passed": false
+    },
+    {
+      "id": "8472765",
+      "board": "wikimedia",
+      "skill": "Figma",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8472765",
+      "board": "wikimedia",
+      "skill": "Video editing",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8465178",
+      "board": "wikimedia",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "8465178",
+      "board": "wikimedia",
+      "skill": "Python",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8465178",
+      "board": "wikimedia",
+      "skill": "Salesforce",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8378143",
+      "board": "elastic",
+      "skill": "Java",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "8378143",
+      "board": "elastic",
+      "skill": "SQL",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "8378143",
+      "board": "elastic",
+      "skill": "Python",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    }
+  ]
+}
