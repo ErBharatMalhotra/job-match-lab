@@ -11,4 +11,4 @@ Read AGENTS.md and the feed freshness section of docs/PRODUCT.md. Run
 - Distinguish a failed source, a posting absent from a rolling feed, and an old observation. None proves a job has closed.
 - Check source last-success timestamps and the count of recent postings before diagnosing an outage.
 - For a regression, add a focused case in tests/freshness.test.js or tests/feed-audit.test.js and run npm test.
-- Keep source attribution and private descriptions out of public reports. Do not refresh external feeds unless the task calls for it.
+- Preserve source attribution in listings and omit full descriptions from public audit reports. Do not refresh external feeds unless the task calls for it.
