@@ -511,15 +511,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Token usage** {"input_tokens":13798887,"cached_input_tokens":13736453,"cache_write_input_tokens":0,"output_tokens":24666,"reasoning_output_tokens":10479,"total_tokens":13823553}
 **Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
 **Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
-**Capabilities** Job feed audit skill, Public API collection, Shell and Git, Independent enumeration, Headed browser inspection, Browser automation, CI workflow
+**Capabilities** Job feed audit skill, Public API collection, Shell and Git, Independent enumeration, Headed browser inspection, Browser automation, CI workflow, GitHub Actions sync, Cloudflare Pages deployment, Live Chrome smoke test
 **Chat text** Omitted from public evidence.
-**Response / outcome** Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed.
+**Response / outcome** Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed. PR #15 passed both CI runs and merged at 0047a1e. Fresh sync run 50632377009 succeeded and committed index 1e11148. The feed audit found 10 available and 2 failed sources, 965 recent postings and 101 source-unavailable postings. Wrangler deployed https://5196fc06.job-match-lab.pages.dev. A live Chrome smoke test on the production alias opened the budget analysis and inspected changes with no page errors. The initial deploy attempt used a mistyped account ID and failed before upload, then succeeded with the verified account ID.
 **Evidence type** Developer-labeled fresh sample, regression tests, independent enumeration and browser checks
-**Artifacts** docs/PLANNER-AUDIT.md, src/lib/decision.js, src/BudgetFrontier.jsx, evidence/benchmarks/planner-audit-cases.json, evidence/benchmarks/planner-audit-results.json, tests/decision.test.js
+**Artifacts** docs/PLANNER-AUDIT.md, src/lib/decision.js, src/BudgetFrontier.jsx, evidence/benchmarks/planner-audit-cases.json, evidence/benchmarks/planner-audit-results.json, tests/decision.test.js, https://github.com/ErBharatMalhotra/job-match-lab/pull/15, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009, https://5196fc06.job-match-lab.pages.dev, https://job-match-lab.pages.dev/
 
 ## Recent commits
 
 ~~~text
+1e11148 data: refresh remote job index
+0047a1e Merge pull request #15 from ErBharatMalhotra/codex/planner-reliability
+351feb9 Audit skill cues and bound expanded budget optimization
 8bef560 Merge pull request #14 from ErBharatMalhotra/codex/scenario-release-navigation
 3b641c9 Add planner shortcuts and record live verification
 3350a7d Merge pull request #13 from ErBharatMalhotra/codex/opportunity-scenarios
@@ -529,7 +532,4 @@ f48324a Record live workspace verification and deployment
 cb30cbb Merge pull request #11 from ErBharatMalhotra/codex/job-seeker-workspace-tools
 6fe98b5 Connect application kits, saved searches and pipeline filters
 6f2e15e Merge pull request #10 from ErBharatMalhotra/codex/decision-release-evidence
-f3ae52e Record verified decision dashboard release and live checks
-3b302ba Merge pull request #9 from ErBharatMalhotra/codex/decision-dashboard
-421c9ee Add explainable apply-or-learn decision dashboard
 ~~~
