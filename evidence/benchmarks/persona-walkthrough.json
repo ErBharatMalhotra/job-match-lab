@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-20T11:08:32.764Z",
+  "target": "http://127.0.0.1:4173/",
+  "method": "Automated browser walkthrough with synthetic personas",
+  "limitation": "No human participants. Timings measure automation, not human task completion or satisfaction.",
+  "results": [
+    {
+      "persona": "Frontend learner",
+      "country": "India",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 2109
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 105
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 201
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 755
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 258
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "persona": "Backend developer",
+      "country": "United States",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 1122
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 107
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 169
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 755
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 271
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "persona": "Data developer",
+      "country": "United Kingdom",
+      "steps": [
+        {
+          "name": "Set confirmed profile",
+          "status": "passed",
+          "durationMs": 1146
+        },
+        {
+          "name": "Find a posting and save it",
+          "status": "passed",
+          "durationMs": 105
+        },
+        {
+          "name": "Edit and save a tailored resume",
+          "status": "passed",
+          "durationMs": 169
+        },
+        {
+          "name": "Update and reload application status",
+          "status": "passed",
+          "durationMs": 737
+        },
+        {
+          "name": "Compare learning budgets",
+          "status": "passed",
+          "durationMs": 151
+        }
+      ],
+      "skipped": []
+    }
+  ]
+}

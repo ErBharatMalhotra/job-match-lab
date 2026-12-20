@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -370,9 +370,34 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual benchmark with active-turn telemetry snapshot
 **Artifacts** docs/HELDOUT-VALIDATION.md, evidence/benchmarks/heldout-baseline.json, evidence/benchmarks/heldout-results.json, evidence/benchmarks/heldout-errata.json, scripts/evaluate-heldout.mjs, https://github.com/ErBharatMalhotra/job-match-lab/pull/3, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50614216471, https://job-match-lab.pages.dev/
 
+## 018-external-validation-and-walkthrough · Understand / Plan / Build / Test / Review / Document / Automate
+
+**Task** Validate a separate source sample and exercise the user workflow with isolated browser personas.
+
+**Recorded start** 2026-12-20T10:57:30.700Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.
+**Capability fit** Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.
+**Token usage** {"input_tokens":5849471,"cached_input_tokens":5793226,"cache_write_input_tokens":0,"output_tokens":25908,"reasoning_output_tokens":12342,"total_tokens":5875379}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Capabilities** Web research, Job feed audit skill, Shell and Git replay, Targeted tests, Browser automation, CI workflow
+**Chat text** Omitted from public evidence.
+**Response / outcome** A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented.
+**Evidence type** Manual benchmark and synthetic browser walkthrough, active-turn telemetry snapshot
+**Artifacts** docs/EXTERNAL-VALIDATION.md, docs/USER-STUDY.md, evidence/benchmarks/external-results.json, evidence/benchmarks/external-regression.json, evidence/benchmarks/persona-walkthrough.json
+
 ## Recent commits
 
 ~~~text
+d534b0c fix: handle encoded job headings and explicit remote country labels
+3f56e17 test: record frozen external-source baseline and label corrections
+1b366fd test: freeze separate Greenhouse validation sample and labels
+63f059f docs: record live validation and feed refresh
 dd5bd18 data: refresh remote job index
 4b040e0 Merge pull request #3 from ErBharatMalhotra/codex/heldout-validation
 18e9456 docs: record posting validation and Codex evidence
@@ -381,8 +406,4 @@ a659995 fix: validate and refine location and skill evidence cues
 f37b28a docs: record production flow and accessibility verification
 f893d17 docs: review winning projects and add private evidence appendix export
 4416694 docs: record budget comparison deployment and review results
-9de8818 Merge pull request #2 from ErBharatMalhotra/codex/learning-budget-comparison
-7dc5503 feat: compare explainable learning budgets and validate plans
-e8096c3 docs: audit judging criteria and record capability fit
-fdfcb59 docs: record feed audit and PR review evidence
 ~~~

@@ -34,3 +34,4 @@ jobs:
           done
           npm run test:ux
           npm run test:a11y
+          WALKTHROUGH_OUTPUT="$RUNNER_TEMP/persona-walkthrough.json" npm run test:personas

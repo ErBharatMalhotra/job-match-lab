@@ -1,0 +1,40 @@
+{
+  "id": "018-external-validation-and-walkthrough",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Validate a separate source sample and exercise the user workflow with isolated browser personas.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual benchmark and synthetic browser walkthrough, active-turn telemetry snapshot",
+  "startedAt": "2026-12-20T10:57:30.700Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 5849471,
+    "cached_input_tokens": 5793226,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 25908,
+    "reasoning_output_tokens": 12342,
+    "total_tokens": 5875379
+  },
+  "prompt": null,
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "effortDecision": "Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.",
+  "capabilityFit": "Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.",
+  "responseSummary": "A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented.",
+  "capabilities": [
+    "Web research",
+    "Job feed audit skill",
+    "Shell and Git replay",
+    "Targeted tests",
+    "Browser automation",
+    "CI workflow"
+  ],
+  "artifacts": [
+    "docs/EXTERNAL-VALIDATION.md",
+    "docs/USER-STUDY.md",
+    "evidence/benchmarks/external-results.json",
+    "evidence/benchmarks/external-regression.json",
+    "evidence/benchmarks/persona-walkthrough.json"
+  ]
+}

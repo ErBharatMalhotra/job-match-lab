@@ -21,7 +21,8 @@ original location labels, 19/24 after corrections, and 14/23 selected skill cues
 The matcher was then changed to preserve encoded HTML headings, recognize
 remote-country labels and avoid promoting options to individual requirements.
 The [regression replay](../evidence/benchmarks/external-regression.json) uses
-the same sample after tuning and cannot establish out-of-sample performance.
+the same sample after tuning. It scored 24/24 on corrected location labels and
+21/23 selected skill cues. It cannot establish out-of-sample performance.
 The location sample contains no labelled restricted cases.
 
 ## Reproduction
