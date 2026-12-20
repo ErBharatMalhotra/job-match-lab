@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-12-20T10:59:54.246Z",
+  "baselineCommit": "63f059f5af3436faf692b4e5cf23eb228125fa2e",
+  "snapshotSha256": "8b10a71b0ed9422b5f3609abd25900eb45dcce641834ff198ff79b32dace06b9",
+  "source": "Greenhouse public Job Board API",
+  "selection": "Up to eight remote-labelled engineering postings per board, descending ID, excluding indexed or reviewed titles and 5-word shingle Jaccard similarity of 0.65 or higher.",
+  "labeler": "Codex assistant, manually labeled before matcher evaluation. No independent human adjudication.",
+  "scope": "Selected skill cues only. Location labels describe visible location text, not work authorization. Unknown includes ambiguous city or distributed labels. No negative eligibility labels in this sample.",
+  "cases": [
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8467496",
+      "board": "stripe",
+      "location": "NYC, SF, Chi, Remote",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8445145",
+      "board": "stripe",
+      "location": "SF, NYC, Seattle, Remote",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8399913",
+      "board": "stripe",
+      "location": "Remote - US",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several acceptable languages"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "reason": "One of several cloud providers"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8293644",
+      "board": "stripe",
+      "location": "San Francisco, Seattle, US-Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Go",
+          "expected": "preferred",
+          "reason": "Listed under preferred qualifications"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8283782",
+      "board": "stripe",
+      "location": "New York, US, Canada, Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8279202",
+      "board": "stripe",
+      "location": "US-Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": []
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8233889",
+      "board": "stripe",
+      "location": "US - Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several acceptable languages"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "reason": "One of several cloud providers"
+        }
+      ]
+    },
+    {
+      "id": "https://stripe.com/jobs/search?gh_jid=8231439",
+      "board": "stripe",
+      "location": "Toronto, Vancouver, Canada-Remote",
+      "country": "Canada",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Java",
+          "expected": "mentioned",
+          "reason": "Example of a programming language"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8487835/?gh_jid=8487835",
+      "board": "datadog",
+      "location": "Germany, Remote",
+      "country": "Germany",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Proficiency requested in candidate qualifications"
+        },
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "reason": "One of several cloud providers"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8458692/?gh_jid=8458692",
+      "board": "datadog",
+      "location": "Thailand, Remote",
+      "country": "Italy",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several acceptable languages"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8448180/?gh_jid=8448180",
+      "board": "datadog",
+      "location": "Ontario, Canada, Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Proficiency requested in candidate qualifications"
+        },
+        {
+          "skill": "Azure",
+          "expected": "mentioned",
+          "reason": "One of several cloud providers"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8443249/?gh_jid=8443249",
+      "board": "datadog",
+      "location": "Illinois, USA, Remote; Iowa, USA, Remote; Minnesota, USA, Remote; Missouri, USA, Remote; Tennessee, USA, Remote; Texas, USA, Remote; Wisconsin, USA, Remote",
+      "country": "Canada",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Background requested in candidate qualifications"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8433689/?gh_jid=8433689",
+      "board": "datadog",
+      "location": "Mexico, Remote",
+      "country": "Netherlands",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Advanced background requested"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8417709/?gh_jid=8417709",
+      "board": "datadog",
+      "location": "California, USA, Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Advanced background requested"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8238455/?gh_jid=8238455",
+      "board": "datadog",
+      "location": "California, USA, Remote",
+      "country": "United States",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "expected": "required",
+          "reason": "Background requested in candidate qualifications"
+        }
+      ]
+    },
+    {
+      "id": "https://careers.datadoghq.com/detail/8161455/?gh_jid=8161455",
+      "board": "datadog",
+      "location": "France, Remote; Spain, Remote; The Netherlands, Remote",
+      "country": "Mexico",
+      "expectedLocation": "supported",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several acceptable languages"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8497989?gh_jid=8497989",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several scripting languages"
+        },
+        {
+          "skill": "GraphQL",
+          "expected": "preferred",
+          "reason": "Developer platform fluency appears under bonus points"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8473256?gh_jid=8473256",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Terraform",
+          "expected": "mentioned",
+          "reason": "Named in parentheses for infrastructure as code"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8473213?gh_jid=8473213",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Linux",
+          "expected": "preferred",
+          "reason": "Listed under preferred but not mandatory"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8465758?gh_jid=8465758",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8441875?gh_jid=8441875",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several scripting languages"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8415925?gh_jid=8415925",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": []
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8415399?gh_jid=8415399",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "AWS",
+          "expected": "mentioned",
+          "reason": "One of several example cloud providers"
+        }
+      ]
+    },
+    {
+      "id": "https://boards.greenhouse.io/cloudflare/jobs/8413992?gh_jid=8413992",
+      "board": "cloudflare",
+      "location": "Distributed",
+      "country": "India",
+      "expectedLocation": "unknown",
+      "skills": [
+        {
+          "skill": "Python",
+          "expected": "mentioned",
+          "reason": "One of several preferred scripting languages"
+        }
+      ]
+    }
+  ]
+}
