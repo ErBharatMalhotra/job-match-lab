@@ -6,12 +6,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 - **Understand** 001-initial-build, 011-form-alignment-review
 - **Plan** 001-initial-build, 011-form-alignment-review
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review
-- **Document** 011-form-alignment-review
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -222,9 +222,32 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Manual summary of the current review
 **Artifacts** docs/EVIDENCE.md, docs/PRODUCT.md, AGENTS.md, evidence/sessions/, scripts/evidence.mjs
 
+## 012-feed-audit-and-pr · Build / Test / Review / Document / Ship / Automate
+
+**Task** Add a reusable feed audit skill, scheduled health check and PR review workflow.
+
+**Recorded start** 2026-12-20T09:12:23.107Z
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Token usage** {"input_tokens":2013938,"cached_input_tokens":1987439,"cache_write_input_tokens":0,"output_tokens":7445,"reasoning_output_tokens":2347,"total_tokens":2021383}
+**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
+**Telemetry scope** Partial snapshot taken during the active turn. End time and final usage are pending.
+**Capabilities** Skill creation, File editing, Shell commands, GitHub CLI, Pull request workflow, GitHub Actions, Scheduled automation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.
+**Evidence type** Manual milestone summary with local Codex telemetry snapshot
+**Artifacts** .agents/skills/job-feed-audit/SKILL.md, src/lib/feed-audit.js, scripts/audit-feeds.mjs, tests/feed-audit.test.js, .github/workflows/sync.yml, https://github.com/ErBharatMalhotra/job-match-lab/pull/1
+
 ## Recent commits
 
 ~~~text
+0801bac Merge pull request #1 from ErBharatMalhotra/codex/feed-health-audit
+ebe5c7d docs: clarify source attribution in feed audit skill
+075b666 feat: audit feed health in scheduled sync and add Codex skill
+4622b4b docs: recover observed Codex turn telemetry for evidence
 1024586 docs: align evidence lifecycle with submission form
 5c0e3e1 feat: track feed freshness and recover safely from source outages
 9ea3fa8 feat: compare required cues and all mentions in skill scenarios
@@ -233,8 +256,4 @@ ba0ff80 fix: scope skill requirement cues to individual skills
 022125a docs: record verified Cloudflare Git deployment
 09879fc docs: link Git-connected Cloudflare Pages deployment
 f737bb6 docs: pin Node and configure Cloudflare Pages Git deployment
-1289799 ci: update checkout and Node setup actions
-2d26f75 feat: show conservative skill requirement signals
-f577956 docs: refresh evidence index after public history review
-7d1affb fix: direct readers to original role descriptions
 ~~~

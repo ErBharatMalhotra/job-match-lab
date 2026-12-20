@@ -1,0 +1,40 @@
+{
+  "id": "012-feed-audit-and-pr",
+  "stage": "Build / Test / Review / Document / Ship / Automate",
+  "task": "Add a reusable feed audit skill, scheduled health check and PR review workflow.",
+  "reviewedForPublic": true,
+  "evidenceType": "Manual milestone summary with local Codex telemetry snapshot",
+  "startedAt": "2026-12-20T09:12:23.107Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 2013938,
+    "cached_input_tokens": 1987439,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7445,
+    "reasoning_output_tokens": 2347,
+    "total_tokens": 2021383
+  },
+  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
+  "telemetryScope": "Partial snapshot taken during the active turn. End time and final usage are pending.",
+  "prompt": null,
+  "responseSummary": "Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.",
+  "capabilities": [
+    "Skill creation",
+    "File editing",
+    "Shell commands",
+    "GitHub CLI",
+    "Pull request workflow",
+    "GitHub Actions",
+    "Scheduled automation"
+  ],
+  "artifacts": [
+    ".agents/skills/job-feed-audit/SKILL.md",
+    "src/lib/feed-audit.js",
+    "scripts/audit-feeds.mjs",
+    "tests/feed-audit.test.js",
+    ".github/workflows/sync.yml",
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/1"
+  ]
+}
