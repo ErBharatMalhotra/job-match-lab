@@ -85,7 +85,7 @@ export function safeUrl(value) {
   } catch { return ''; }
 }
 
-export function makeJob({ source, sourceId, title, company, location, description, url, publishedAt, type }) {
+export function makeJob({ source, sourceId, title, company, location, description, url, publishedAt, type, remote }) {
   const cleanDescription = normalizeText(description).slice(0, 18000);
   const cleanUrl = safeUrl(url);
   if (!sourceId || !title || !company || !cleanUrl) return null;
@@ -93,7 +93,7 @@ export function makeJob({ source, sourceId, title, company, location, descriptio
     id: source.toLowerCase() + ':' + String(sourceId),
     source, title: normalizeText(title), company: normalizeText(company),
     location: normalizeText(location || 'Unspecified'), description: cleanDescription,
-    url: cleanUrl, publishedAt: publishedAt || null, type: type || 'Not specified',
+    url: cleanUrl, publishedAt: publishedAt || null, type: type || 'Not specified', remote: remote ?? null,
     skills: extractSkills(title + ' ' + cleanDescription)
   };
 }

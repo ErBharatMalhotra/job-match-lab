@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, locationStatus, safeUrl, simulate, skillCoverage } from './lib/matching.js';
+import { suggestWording } from './lib/resume.js';
 import './styles.css';
 
 const initialProfile = {
@@ -202,8 +203,13 @@ function Applications({ saved, jobs, update, remove, onOpen }) {
       <button className="icon-button" onClick={() => onOpen(id)} aria-label="Open resume studio"><FileText size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label="Remove application"><X size={16}/></button></div>;
     })}</section></div>;
 }
-function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob }) {
-  const [selected, setSelected] = useState(null);
+function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion }) {
+  const versionKey = resumeJob || 'general';
+  const previous = versions[versionKey];
+  const compatible = previous && JSON.stringify(previous.sourceBullets) === JSON.stringify(profile.bullets);
+  const [selected, setSelected] = useState(compatible ? previous.selected : null);
+  const [overrides, setOverrides] = useState(compatible ? previous.overrides : {});
+  const [savedNotice, setSavedNotice] = useState('');
   const [draft, setDraft] = useState(profile.bullets.join('\n'));
   const [importStatus, setImportStatus] = useState('');
   const job = jobs.find(j => j.id === resumeJob);
@@ -211,6 +217,14 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob }) {
   const included = selected || bullets.map((_, i) => i);
   const ranked = bullets.map((text, i) => ({ text, i, score: job ? skillCoverage(job, SKILLS.filter(s => text.toLowerCase().includes(s.toLowerCase()))).matched.length : 0 })).sort((a, b) => b.score - a.score);
   const toggle = i => setSelected(included.includes(i) ? included.filter(n => n !== i) : [...included, i]);
+  const editBullet = (i, text) => {
+    setOverrides(old => ({ ...old, [i]: text }));
+    setSavedNotice('');
+  };
+  const save = () => {
+    saveVersion(versionKey, { sourceBullets: [...profile.bullets], selected: included, overrides, savedAt: new Date().toISOString() });
+    setSavedNotice('Version saved in this browser.');
+  };
   const importFile = async event => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -227,17 +241,36 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob }) {
     <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
       {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
       <label className="field-label">Name<input value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}/></label>
+      <label className="field-label">Professional headline<input placeholder="e.g. Frontend Developer" value={profile.headline || ''} onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}/></label>
+      <label className="field-label">Contact or portfolio link<input placeholder="Email · portfolio URL" value={profile.contact || ''} onChange={e => setProfile(p => ({ ...p, contact: e.target.value }))}/></label>
+      <label className="field-label">Education<input placeholder="Degree · institution · year" value={profile.education || ''} onChange={e => setProfile(p => ({ ...p, education: e.target.value }))}/></label>
       <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => { setResumeJob(e.target.value); setSelected(null); }}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
       <label className="field-label">Import resume locally<input type="file" accept=".pdf,.docx,.txt" onChange={importFile}/></label>
       {importStatus && <p className="fine" role="status">{importStatus}</p>}
       <label className="field-label">Confirmed experience, one bullet per line<textarea rows="7" value={draft} onChange={e => setDraft(e.target.value)}/></label>
-      <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); setSelected(null); }}>Update evidence</button>
+      <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); setSelected(null); setOverrides({}); setSavedNotice(''); }}>Update evidence</button>
       <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>
     </section>
     <section className="panel content-panel resume-preview"><div className="section-heading no-print"><h2>Resume preview</h2><button className="button secondary" onClick={() => window.print()}>Print / PDF</button></div>
-      <div className="paper"><h2>{profile.name}</h2><p>{job ? 'Target: ' + job.title + ' · ' + job.company : 'Professional profile'}</p><h3>Experience</h3>
-      {ranked.map(b => <div className={'resume-bullet ' + (included.includes(b.i) ? '' : 'excluded')} key={b.i}><label className="no-print"><input type="checkbox" checked={included.includes(b.i)} onChange={() => toggle(b.i)}/> Include</label><p>• {b.text}</p></div>)}
-      <h3>Skills</h3><p>{profile.skills.join(' · ')}</p></div>
+      {previous && !compatible && <p className="notice no-print">The master experience changed since this version was saved. Review the current bullets before saving a new version.</p>}
+      <div className="paper"><h2>{profile.name}</h2>{profile.headline && <p>{profile.headline}</p>}{profile.contact && <p>{profile.contact}</p>}<h3>Experience</h3>
+      {ranked.map(b => {
+        const current = overrides[b.i] ?? b.text;
+        const suggestion = suggestWording(current);
+        return <div className={'resume-bullet ' + (included.includes(b.i) ? '' : 'excluded')} key={b.i}>
+          <label className="no-print"><input type="checkbox" checked={included.includes(b.i)} onChange={() => { toggle(b.i); setSavedNotice(''); }}/> Include</label>
+          <p>• {current}</p>
+          <details className="no-print"><summary>Review wording</summary>
+            <p className="fine">Original evidence · {b.text}</p>
+            <textarea aria-label="Edit resume bullet" value={current} onChange={e => editBullet(b.i, e.target.value)}/>
+            {suggestion !== current && <button className="text-button" onClick={() => editBullet(b.i, suggestion)}>Use suggestion: {suggestion}</button>}
+          </details>
+        </div>;
+      })}
+      <h3>Skills</h3><p>{[...profile.skills].sort((a, b) => Number(job?.skills.includes(b) || false) - Number(job?.skills.includes(a) || false)).join(' · ')}</p>
+      {profile.education && <><h3>Education</h3><p>{profile.education}</p></>}</div>
+      <div className="modal-actions no-print"><button className="button primary" onClick={save}>Save tailored version</button></div>
+      {savedNotice && <p className="fine no-print" role="status">{savedNotice}</p>}
     </section></div></div>;
 }
 export default function App() {
@@ -257,6 +290,7 @@ export default function App() {
   const [page, setPage] = useState('discover');
   const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
+  const [versions, setVersions] = useState(() => readLocal('jml-versions', {}));
   const [selected, setSelected] = useState(null);
   const [resumeJob, setResumeJob] = useState('');
   const [modal, setModal] = useState(false);
@@ -285,7 +319,8 @@ export default function App() {
       {page === 'discover' && <Discover profile={profile} jobs={index.jobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={index.jobs}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={id => changeSaved(old => { const n = { ...old }; delete n[id]; return n; })} onOpen={startResume}/>}
-      {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={index.jobs} resumeJob={resumeJob} setResumeJob={setResumeJob}/>}
+      {page === 'resume' && <ResumeStudio key={resumeJob || 'general'} profile={profile} setProfile={setProfile} jobs={index.jobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
+        versions={versions} saveVersion={(key, version) => setVersions(old => { const next = { ...old, [key]: version }; writeLocal('jml-versions', next); return next; })}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
       </div>
     </main>

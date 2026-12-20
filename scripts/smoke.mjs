@@ -28,7 +28,11 @@ try {
   await page.locator('input[type=file]').setInputFiles({ name: 'example.pdf', mimeType: 'application/pdf', buffer: pdf });
   await page.waitForFunction(() => document.querySelector('[role=status]')?.textContent !== 'Reading locally…');
   assert.match(await page.getByRole('status').textContent(), /Imported locally/);
-  assert.match(await page.locator('textarea').inputValue(), /React dashboard/);
+  assert.match(await page.getByLabel('Confirmed experience, one bullet per line').inputValue(), /React dashboard/);
+  await page.getByText('Review wording').first().click();
+  await page.getByRole('button', { name: /Use suggestion:/ }).first().click();
+  await page.getByRole('button', { name: 'Save tailored version' }).click();
+  await page.getByText('Version saved in this browser.').waitFor();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
   assert.ok(await page.locator('.mini-job').count() > 0, 'Saved job should appear in applications');
   await page.getByRole('button', { name: 'Skill simulator', exact: true }).click();

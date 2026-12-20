@@ -20,7 +20,7 @@ async function get(url) {
 
 async function run(name, fetchJobs) {
   try {
-    const jobs = (await fetchJobs()).filter(Boolean).filter(j => techTitle.test(j.title));
+    const jobs = (await fetchJobs()).filter(Boolean).filter(j => j.remote !== false && techTitle.test(j.title));
     const checkedAt = new Date().toISOString();
     results.push(...jobs.map(job => ({ ...job, lastCheckedAt: checkedAt })));
     status.push({ source: name, state: 'ok', records: jobs.length, checkedAt: new Date().toISOString() });
