@@ -91,9 +91,11 @@ preferred and unclear skills. Required-cue mode excludes postings without
 a detected required cue. Both modes exclude unclear or restricted locations.
 Cues can be incomplete, and the result is not a hiring probability.
 
-The learning-budget planner evaluates combinations of up to eight frequently
+The decision dashboard evaluates combinations of up to 16 frequently
 missing skills in the selected coverage basis using editable hour estimates. It maximizes newly
 covered postings in the indexed sample, with lower estimated cost breaking ties.
+It reports a coverage bound for skills outside the candidate pool and compares
+budget trade-offs, including listings gained and lost.
 The estimates are user inputs and do not predict learning outcomes.
 
 Run the reproducible synthetic benchmark with `npm run benchmark`. Its report

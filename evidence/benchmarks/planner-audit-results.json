@@ -1,0 +1,225 @@
+{
+  "snapshotSha256": "a8a5049a74ca3217908a8f87520038c9a040ee87fa1e5914839102cc7facc790",
+  "collectedAt": "2026-12-20T13:26:19.624Z",
+  "scope": "12 unseen Himalayas postings, six fixed queries, two unique records per query. English and Portuguese text.",
+  "limitations": "Selected assistant-labeled cues from one source. No independent human review. Not a recall or market-wide accuracy estimate.",
+  "correct": 26,
+  "total": 29,
+  "confusion": {
+    "required": {
+      "required": 16,
+      "mentioned": 3
+    },
+    "mentioned": {
+      "mentioned": 5
+    },
+    "missing": {
+      "missing": 5
+    }
+  },
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/usa-senior-analyst-strategic-account-management-account-manager",
+      "skill": "Salesforce",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/usa-senior-analyst-strategic-account-management-account-manager",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/senior-agent-builder",
+      "skill": "Supply chain",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/senior-agent-builder",
+      "skill": "Python",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/steno/jobs/technical-accounting-manager",
+      "skill": "Accounting",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "https://himalayas.app/companies/steno/jobs/technical-accounting-manager",
+      "skill": "Payroll",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/symbiotic-services/jobs/senior-accountant-remote-contract",
+      "skill": "Accounting",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/symbiotic-services/jobs/senior-accountant-remote-contract",
+      "skill": "Financial reporting",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/symbiotic-services/jobs/senior-accountant-remote-contract",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-digital-customer-experience-senior-analyst",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-digital-customer-experience-senior-analyst",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/bath-planet/jobs/remote-customer-support-specialist",
+      "skill": "Customer service",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/bath-planet/jobs/remote-customer-support-specialist",
+      "skill": "Zendesk",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/analyst-product-marketing-programming-fast-avod-originals",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/analyst-product-marketing-programming-fast-avod-originals",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/walmart-com/jobs/analyst-product-marketing-programming-fast-avod-originals",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/v4-company/jobs/social-media-pleno-v4-souza-santos-co",
+      "skill": "Copywriting",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/v4-company/jobs/social-media-pleno-v4-souza-santos-co",
+      "skill": "SEO",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/associacao-nova-escola/jobs/pessoa-product-designer-experiencias-com-ia-vaga-afirmativa-para-pessoas-neg",
+      "skill": "Figma",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/associacao-nova-escola/jobs/pessoa-product-designer-experiencias-com-ia-vaga-afirmativa-para-pessoas-neg",
+      "skill": "SQL",
+      "expected": "missing",
+      "actual": "missing",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/porch-group/jobs/ux-designer-pmg",
+      "skill": "CRM",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/porch-group/jobs/ux-designer-pmg",
+      "skill": "Agile",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer",
+      "skill": "C#",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer",
+      "skill": "Java",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer",
+      "skill": "SQL",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/i4dm/jobs/senior-software-engineer",
+      "skill": "Git",
+      "expected": "required",
+      "actual": "mentioned",
+      "passed": false
+    },
+    {
+      "id": "https://himalayas.app/companies/domvs-it/jobs/dev-fullstack-pl",
+      "skill": "React",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/domvs-it/jobs/dev-fullstack-pl",
+      "skill": "SQL",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    },
+    {
+      "id": "https://himalayas.app/companies/domvs-it/jobs/dev-fullstack-pl",
+      "skill": "Node.js",
+      "expected": "required",
+      "actual": "required",
+      "passed": true
+    }
+  ]
+}

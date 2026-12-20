@@ -290,3 +290,7 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 @media (max-width: 850px) {
   .scenario-inputs, .scenario-results { grid-template-columns: 1fr; }
 }
+.frontier-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
+.frontier-row { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #f4f5ff; overflow-wrap: anywhere; }
+.frontier-row h3 { margin: 0 0 6px; font-size: 16px; }
+.frontier-row summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 650; }

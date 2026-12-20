@@ -27,6 +27,11 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'scenario-title');
   await page.getByRole('button', { name: 'Jump to skill evidence' }).click();
   assert.equal(await page.evaluate(() => document.activeElement.id), 'skill-evidence-title');
+  await page.getByRole('button', { name: 'Analyze budget trade-offs' }).click();
+  await page.getByRole('heading', { name: '10h budget' }).waitFor();
+  assert.ok(await page.locator('.frontier-row').count() >= 5);
+  await page.locator('.frontier-row').nth(1).getByText('Inspect changes').click();
+  await page.getByRole('button', { name: 'Hide budget analysis' }).click();
   await page.getByLabel('Scenario 2 hours').fill('20');
   await page.getByLabel('Scenario 3 country').selectOption('United States');
   await page.getByRole('button', { name: 'Compare scenarios' }).click();

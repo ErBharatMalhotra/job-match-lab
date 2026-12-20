@@ -1,7 +1,7 @@
 {
   "snapshotAt": "2026-12-20T11:23:59.524Z",
   "method": "Synthetic profiles and estimated costs on the stored snapshot. No human participants.",
-  "limitations": "Detected skill cues and location text only. Counts do not establish eligibility or hiring outcomes. Optimization is limited to eight candidates.",
+  "limitations": "Detected skill cues and location text only. Counts do not establish eligibility or hiring outcomes. Optimization is limited to 16 candidates.",
   "results": [
     {
       "profile": "Frontend learner",
@@ -16,10 +16,13 @@
         "comparable": 5
       },
       "applyNow": 0,
-      "additional": 1,
-      "hours": 15,
+      "additional": 2,
+      "hours": 35,
       "selected": [
-        "Research"
+        "Administration",
+        "Python",
+        "Research",
+        "Sales"
       ],
       "passed": true
     },
@@ -36,10 +39,12 @@
         "comparable": 21
       },
       "applyNow": 0,
-      "additional": 1,
-      "hours": 15,
+      "additional": 3,
+      "hours": 35,
       "selected": [
-        "SQL"
+        "SQL",
+        "Research",
+        "SEO"
       ],
       "passed": true
     },
@@ -76,11 +81,13 @@
         "comparable": 9
       },
       "applyNow": 3,
-      "additional": 3,
-      "hours": 20,
+      "additional": 4,
+      "hours": 40,
       "selected": [
         "Sales",
-        "Research"
+        "Customer service",
+        "Research",
+        "Social media"
       ],
       "passed": true
     },

@@ -1,7 +1,7 @@
 {
   "snapshotAt": "2026-12-20T11:23:59.524Z",
   "method": "Synthetic profiles, estimated hours and fixed-scope budgets. Checks coverage, location, budget and monotonicity.",
-  "limitations": "No human outcomes. Candidate search is limited to eight frequent missing skills.",
+  "limitations": "No human outcomes. Candidate search is limited to 16 frequent missing skills.",
   "results": [
     {
       "country": "India",
@@ -25,8 +25,8 @@
         {
           "budget": 40,
           "current": 0,
-          "additional": 1,
-          "used": 15,
+          "additional": 2,
+          "used": 35,
           "valid": true
         }
       ],
@@ -47,15 +47,15 @@
         {
           "budget": 10,
           "current": 0,
-          "additional": 0,
-          "used": 0,
+          "additional": 1,
+          "used": 5,
           "valid": true
         },
         {
           "budget": 40,
           "current": 0,
-          "additional": 1,
-          "used": 15,
+          "additional": 3,
+          "used": 35,
           "valid": true
         }
       ],
@@ -112,8 +112,8 @@
         {
           "budget": 40,
           "current": 3,
-          "additional": 3,
-          "used": 20,
+          "additional": 4,
+          "used": 40,
           "valid": true
         }
       ],
@@ -163,8 +163,8 @@
         {
           "budget": 10,
           "current": 2,
-          "additional": 0,
-          "used": 0,
+          "additional": 1,
+          "used": 10,
           "valid": true
         },
         {

@@ -50,7 +50,7 @@ export function classifySkillEvidence(description = '', title = '') {
   let section = null;
   for (const line of String(description).split(/\n+/)) {
     const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
-    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring)$/.test(heading)) {
+    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos obrigatórios|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what we are looking for|you're a perfect match if you have|what you'll bring|what you will bring(?: as .+)?)$/.test(heading)) {
       section = 'required'; continue;
     }
     if (/^(preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points if you|strong plus|desired|bonus points \(preferred qualifications\))$/.test(heading)) {
@@ -85,11 +85,14 @@ export function classifySkillEvidence(description = '', title = '') {
         const required = matches('required|mandatory|must have|must know') && !optional;
         const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
         const withoutExamples = clause.replace(/\((?:e\.g\.|for example|such as|exemplo:)[^)]*\)/gi, '');
-        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|any of the following|languages? like)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
+        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|any of the following|languages? like|geared toward|focused on)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
         if (!extractSkills(withoutExamples).includes(skill)) continue;
         const skillNames = skills.flatMap(s => aliases[s] || [s.toLowerCase()]).map(escapeRegex).join('|');
         const alternatives = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'i').test(clause);
-        if (alternatives && !optional) continue;
+        const listAlternative = /\b(?:[a-z0-9+#./-]+\s*,\s*)+[a-z0-9+#./-]+\s*,?\s+or\s+[a-z0-9+#./-]+/gi;
+        const inAlternative = [...clause.matchAll(listAlternative)].some(match =>
+          new RegExp(name, 'i').test(match[0]));
+        if ((alternatives || (inAlternative && section !== 'preferred')) && !optional) continue;
         if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
         if (!labels.length && section && !exampleOrProviderList) labels.push(section);
         for (const label of labels) evidence.get(skill)?.add(label);
