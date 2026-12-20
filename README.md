@@ -136,3 +136,13 @@ Cloudflare GitHub App to this repository when authorizing access.
 
 The app is also runnable locally from the public source repository. The job
 index is refreshed by the separate GitHub Actions sync workflow.
+
+## Feed health and Codex workflow
+
+Run `npm run audit:feeds` to inspect the stored index. It reports recent,
+stale, missing and unavailable observations and exits with an error when no
+source succeeded or no recent postings remain. The scheduled sync runs this
+audit before committing the refreshed index and reports failures in Actions.
+
+The project skill at `.agents/skills/job-feed-audit/SKILL.md` guides Codex
+through feed health reviews. The audit is read-only and never fetches data.
