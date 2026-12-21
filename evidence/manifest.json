@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T07:09:33.944Z",
+  "generatedAt": "2026-12-21T08:34:35.233Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1255,6 +1255,44 @@
         "docs/FEED-SOURCES.md"
       ],
       "file": "sessions/031-refresh-integrity-verification.json"
+    },
+    {
+      "id": "032-application-activity",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
+      "task": "Add local application activity, follow-up dates and contact details.",
+      "reviewedForPublic": true,
+      "evidenceType": "Implemented workspace feature and browser verification",
+      "startedAt": "2026-12-21T08:30:08.610Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 183396,
+        "cached_input_tokens": 183157,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 313,
+        "reasoning_output_tokens": 19,
+        "total_tokens": 183709
+      },
+      "prompt": null,
+      "telemetrySource": "Local Codex session JSONL, matching turn context and token_count at 2026-12-21T08:34:16.465Z.",
+      "telemetryScope": "Last request usage only. Final turn usage and end time unavailable.",
+      "effortDecision": "Inherited medium effort. Reviewed local data retention and status transitions.",
+      "capabilityFit": "Shell and unit tests checked state transitions. Browser automation exercised the full activity flow and accessibility.",
+      "responseSummary": "Added per-application activity timelines, optional contact details, follow-up dates and a due filter. Existing entries receive history only after a new change. Notes can be removed. No background notifications or messages are sent. All 154 unit tests and the production build passed. Browser checks covered persistence, mobile layout, accessibility and absence of external requests using synthetic data.",
+      "capabilities": [
+        "Shell and Git",
+        "Unit testing",
+        "Browser automation",
+        "Automated accessibility checks"
+      ],
+      "artifacts": [
+        "src/ApplicationActivity.jsx",
+        "src/lib/application-activity.js",
+        "scripts/application-activity-check.mjs",
+        "docs/WORKSPACE-TOOLS.md"
+      ],
+      "file": "sessions/032-application-activity.json"
     }
   ]
 }
