@@ -51,6 +51,6 @@ const counts = Object.fromEntries(['reachable', 'missing', 'inconclusive'].map(k
 const report = { checkedAt: new Date().toISOString(), snapshotAt: snapshot.generatedAt,
   method: 'Deterministic per-source sample, bounded HEAD requests with limited redirects. HTTP reachability does not establish vacancy.',
   perSource, counts, results };
-await writeFile('evidence/benchmarks/link-health.json', JSON.stringify(report, null, 2) + '\n');
+await writeFile(process.env.LINK_AUDIT_OUTPUT || 'evidence/benchmarks/link-health.json', JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ sampled: results.length, counts }, null, 2));
 if (process.argv.includes('--fail-on-missing') && counts.missing > 0) process.exitCode = 1;

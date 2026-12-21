@@ -111,3 +111,10 @@ coverage with a budgeted skill plan and links to the underlying listings.
 The [external skill holdout](SKILL-HOLDOUT.md) reports selected-cue agreement and limitations on fresh Greenhouse postings.
 
 See [qualification detection review](QUALIFICATION-REVIEW.md) for comparison results and limitations.
+
+## Decision guide
+
+Each listing provides a source-linked decision guide covering freshness,
+profile confirmation, location and detected required and preferred cues.
+Sample profiles and uncertain evidence are labeled. The guide cannot verify
+qualifications, work authorization or vacancy status.

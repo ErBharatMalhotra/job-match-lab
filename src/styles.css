@@ -294,3 +294,9 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .frontier-row { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #f4f5ff; overflow-wrap: anywhere; }
 .frontier-row h3 { margin: 0 0 6px; font-size: 16px; }
 .frontier-row summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 650; }
+
+.opportunity-review { overflow-wrap: anywhere; }
+.opportunity-review .review-label { color: var(--accent); font-weight: 700; margin: 5px 0; }
+.opportunity-review p { margin: 5px 0; }
+.compact-review { margin: 8px 0; font-size: 13px; }
+.compact-review summary { cursor: pointer; color: var(--accent); font-weight: 650; }
