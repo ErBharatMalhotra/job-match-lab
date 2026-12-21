@@ -47,3 +47,19 @@ requires Actions write permission and the default branch. GitHub schedules
 can be delayed or dropped, so recovery remains best effort. A healthy index
 can still contain individual failed sources. Provider access restrictions
 remain in effect. No extra external fetch is made by the watchdog itself.
+
+## Refresh and deployment verification
+
+After a refresh, the sync workflow checks that the generation time advanced,
+source observations are consistent, retained postings keep their last-seen
+time, IDs are unique and full descriptions are absent. It records counts in the
+Actions job summary. A complete outage can still be published with retained
+observations and is reported as a failed refresh.
+
+After a successful push, the workflow polls the production site for the exact
+committed index hash. It checks the deployed app's bundled index, with a bounded
+retry window for Cloudflare builds. A mismatch fails the workflow so a stale
+deployment is visible. The check does not trigger a deployment or guarantee
+that a scheduled workflow will run. Run
+`node scripts/verify-live-index.mjs --once` for a read-only check against the
+local snapshot.

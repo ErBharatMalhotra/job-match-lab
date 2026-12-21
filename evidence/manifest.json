@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T06:01:52.175Z",
+  "generatedAt": "2026-12-21T07:09:33.944Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1224,6 +1224,37 @@
         "https://49ed1aa8.job-match-lab.pages.dev"
       ],
       "file": "sessions/030-refresh-release-verification.json"
+    },
+    {
+      "id": "031-refresh-integrity-verification",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Verify refreshed index integrity and production deployment automatically.",
+      "reviewedForPublic": true,
+      "evidenceType": "Integrity tests and live hash comparison",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "prompt": null,
+      "telemetrySource": null,
+      "telemetryScope": "Metadata unavailable for this milestone at recording time.",
+      "effortDecision": "Reviewed preservation of last-seen observations and production hash verification because incorrect refreshes affect all users.",
+      "capabilityFit": "Shell and unit tests checked integrity rules. A read-only production request compared the bundled index hash with the committed snapshot.",
+      "responseSummary": "Added pre-commit validation of source observations, retained records, unique IDs and description exclusion. After a push, the workflow polls production for the exact committed index hash and fails if it stays different. The current live index matched the stored snapshot of 1,625 postings. All 151 tests and the build passed. No external feed refresh was triggered. Scheduled recovery remains unverified.",
+      "capabilities": [
+        "Shell",
+        "GitHub Actions",
+        "Unit testing",
+        "Production HTTP verification"
+      ],
+      "artifacts": [
+        "scripts/verify-refreshed-index.mjs",
+        "scripts/verify-live-index.mjs",
+        ".github/workflows/sync.yml",
+        "docs/FEED-SOURCES.md"
+      ],
+      "file": "sessions/031-refresh-integrity-verification.json"
     }
   ]
 }
