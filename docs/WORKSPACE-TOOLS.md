@@ -50,3 +50,16 @@ Run `npm test`, `npm run build` and
 `node scripts/workspace-tools-check.mjs` against a preview server. Set
 `APP_URL` and, for a fixed snapshot, `TEST_REFERENCE_TIME`. CI also checks
 keyboard flows, mobile layouts and automated accessibility.
+
+## Application activity
+
+Open Activity and follow-up from Applications, or use the same panel in the
+application kit. Save a follow-up date, next action and optional contact
+details. Follow-ups due today or earlier can be filtered in Applications.
+Status changes and follow-up edits are recorded in the local timeline.
+Users can add and remove notes. Closed applications are excluded from the
+due count. Existing applications start with their next recorded change.
+
+Contacts, notes and dates stay in browser storage. No messages are sent and
+no background reminders run. Removing an application removes its activity
+with it. The existing undo control can restore a recently removed application.

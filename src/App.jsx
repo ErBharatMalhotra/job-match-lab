@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
+import ApplicationActivity from './ApplicationActivity.jsx';
+import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
 import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
@@ -465,14 +467,18 @@ function Simulator({ profile, jobs, now }) {
     </section>
   </div>;
 }
-function Applications({ saved, jobs, update, remove, onOpen, onKit }) {
+function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now }) {
   const entries = Object.entries(saved);
   const [statusFilter, setStatusFilter] = useState('All');
   const [query, setQuery] = useState('');
-  const statuses = ['Saved', 'Preparing', 'Applied', 'Interview', 'Offer', 'Closed'];
+  const [dueOnly, setDueOnly] = useState(false);
+  const statuses = APPLICATION_STATUSES;
+  const today = localDay(now);
+  const due = entry => ['today', 'overdue'].includes(followUpState(entry, today));
+  const dueCount = entries.filter(([, entry]) => due(entry)).length;
   const visible = entries.filter(([id, entry]) => {
     const job = jobs.find(j => j.id === id) || entry.job;
-    return job && (statusFilter === 'All' || entry.status === statusFilter) &&
+    return job && (!dueOnly || due(entry)) && (statusFilter === 'All' || entry.status === statusFilter) &&
       (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
   });
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
@@ -480,6 +486,8 @@ function Applications({ saved, jobs, update, remove, onOpen, onKit }) {
       aria-pressed={statusFilter === status} onClick={() => setStatusFilter(old => old === status ? 'All' : status)}>
       <strong>{entries.filter(([, entry]) => entry.status === status).length}</strong><span>{status}</span></button>)}</div>
     <section className="panel content-panel">
+      <button className="button secondary due-filter" aria-pressed={dueOnly} onClick={() => setDueOnly(old => !old)}>
+        Follow-ups due · {dueCount}</button>
       <div className="pipeline-filters"><label className="field-label">Search applications<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Role or company"/></label>
         <label className="field-label">Application status<select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
           <option>All</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label></div>
@@ -488,9 +496,13 @@ function Applications({ saved, jobs, update, remove, onOpen, onKit }) {
     {visible.map(([id, entry]) => {
       const job = jobs.find(j => j.id === id) || entry.job;
       if (!job) return null;
-      return <div className="mini-job" key={id}><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span></div>
+      return <div className="application-entry" key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
+      {due(entry) && <span>Follow-up {followUpState(entry, today) === 'today' ? 'due today' : 'overdue'}</span>}</div>
       <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{statuses.map(s => <option key={s}>{s}</option>)}</select>
-      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>;
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
+      <details className="activity-details"><summary>Activity and follow-up</summary>
+        <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
+      </details></div>;
     })}</section></div>;
 }
 function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove, onBrowse }) {
@@ -668,6 +680,7 @@ export default function App() {
   }, [menu]);
   const setProfile = value => setProfileState(value);
   const changeSaved = fn => setSaved(fn);
+  const updateEntry = (id, fn) => changeSaved(old => old[id] ? { ...old, [id]: fn(old[id]) } : old);
   const removeApplication = id => {
     if (!saved[id]) return;
     setRemoved({ id, entry: saved[id] });
@@ -683,7 +696,10 @@ export default function App() {
     for (const entry of Object.values(saved)) if (entry.job && !byId.has(entry.job.id)) byId.set(entry.job.id, entry.job);
     return [...byId.values()];
   }, [index.jobs, saved]);
-  const toggleSave = job => changeSaved(old => { const next = { ...old }; if (next[job.id]) delete next[job.id]; else next[job.id] = { status: 'Saved', job }; return next; });
+  const toggleSave = job => {
+    if (saved[job.id]) { removeApplication(job.id); return; }
+    changeSaved(old => old[job.id] ? old : { ...old, [job.id]: createApplication(job) });
+  };
   const navigate = p => {
     setPage(p); setMenu(false);
     if (window.location.hash !== '#' + p) window.location.hash = p;
@@ -693,7 +709,7 @@ export default function App() {
   const startKit = job => {
     const existingId = savedListingId(job, saved);
     const target = existingId ? saved[existingId].job || job : job;
-    if (!existingId) changeSaved(old => ({ ...old, [job.id]: { status: 'Saved', job } }));
+    if (!existingId) changeSaved(old => ({ ...old, [job.id]: createApplication(job) }));
     setKitTarget({ job: target });
     navigate('kit');
   };
@@ -746,7 +762,9 @@ export default function App() {
         scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
-      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} update={(id, status) => changeSaved(old => ({ ...old, [id]: { ...old[id], status } }))} remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
+      {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
+        update={(id, status) => updateEntry(id, old => changeApplicationStatus(old, status))}
+        remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
       {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application
         <select value={kitTarget.job?.id || ''} onChange={e => {
           const job = saved[e.target.value]?.job;
@@ -760,7 +778,11 @@ export default function App() {
         <ApplicationKit key={kitTarget.job?.id || 'none'} job={kitTarget.job} profile={profile}
           data={kits[kitTarget.job?.id]} storageWarning={storageWarning} onBrowse={() => navigate('discover')}
           onResume={() => startResume(kitTarget.job.id)}
-          onChange={value => setKits(old => ({ ...old, [kitTarget.job.id]: value }))}/></>}
+          onChange={value => setKits(old => ({ ...old, [kitTarget.job.id]: value }))}/>
+        {saved[kitTarget.job?.id] && <section className="panel content-panel kit-page">
+          <ApplicationActivity key={kitTarget.job.id} entry={saved[kitTarget.job.id]} today={localDay(now)}
+            onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
+        </section>}</>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
