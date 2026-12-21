@@ -48,19 +48,21 @@ export function extractSkills(text = '') {
 // Conservative, explainable cues. Scope inline cues to the named skill.
 export function classifySkillEvidence(description = '', title = '') {
   const evidence = new Map(extractSkills(title + ' ' + description).map(skill => [skill, new Set()]));
+  const minimumSkills = new Set(), preferredSectionSkills = new Set();
   let section = null;
+  let minimumSection = false;
   for (const line of String(description).split(/\n+/)) {
     const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
     if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos obrigatórios|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what (?:we are|we're) looking for(?: in you)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
-      section = 'required'; continue;
+      section = 'required'; minimumSection = /^minimum (?:requirements|qualifications)$/.test(heading); continue;
     }
     if (/^(preferred|preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|bonus points \(preferred qualifications\))$/.test(heading)) {
-      section = 'preferred'; continue;
+      section = 'preferred'; minimumSection = false; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
     if ((line.trim().endsWith(':') && heading.split(/\s+/).length <= 8) ||
         /^(responsibilities|what you(?:'ll| will) do(?: at .+)?|what you(?:'ll| will) achieve|about us|benefits|what we offer|about the role)$/.test(heading)) {
-      section = null; continue;
+      section = null; minimumSection = false; continue;
     }
     for (const clause of line.split(/;|(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\s+(?=[A-Z])/i)) {
       const skills = extractSkills(clause);
@@ -104,10 +106,21 @@ export function classifySkillEvidence(description = '', title = '') {
           '(?:(?:strong|deep|solid|hands.on|proven|professional|practical|demonstrated)\\s+)*' +
           '(?:experience|knowledge|skills?|proficiency|expertise|familiarity)\\s+(?:in|with|of)\\s+' +
           '(?:(?:core|modern|production|using)\\s+)*';
-        const candidateQualification = new RegExp(qualificationPrefix + name, 'i').test(clause);
+        const codingProficiency = clause.match(/^\s*(?:[-*•]\s*)?(?:(?:strong|deep|solid|expert|advanced)\s+)?(?:coding|programming) proficiency in\s+([^—.;]+?)(?:\s*—|[.;]|$)/i);
+        const proficiencyList = codingProficiency?.[1].trim().split(/\s*,\s*|\s+and\s+/i) || [];
+        const explicitProficiency = proficiencyList.length > 0 && proficiencyList.every(item =>
+          skills.some(s => skillAliases(s).some(alias => item.trim().toLowerCase() === alias.toLowerCase()))) &&
+          proficiencyList.some(item => new RegExp('^' + name + '$', 'i').test(item.trim()));
+        const candidateQualification = new RegExp(qualificationPrefix + name, 'i').test(clause) || explicitProficiency;
         const enthusiasmOnly = /^\s*(?:[-*•]\s*)?(?:a\s+)?(?:passion for|interest in|enthusiasm for)\b/i.test(clause);
         if (!labels.length && !exampleOrProviderList && !enthusiasmOnly) {
-          if (section) labels.push(section);
+          if (section) {
+            labels.push(section);
+            // A skill embedded in a role or department name is not a
+            // standalone minimum qualification.
+            if (minimumSection && new RegExp(name + '\\s+(?:and|experience|knowledge|proficiency|skills?)\\b', 'i').test(clause)) minimumSkills.add(skill);
+            if (section === 'preferred') preferredSectionSkills.add(skill);
+          }
           else if (candidateQualification) labels.push('required');
         }
         for (const label of labels) evidence.get(skill)?.add(label);
@@ -115,7 +128,9 @@ export function classifySkillEvidence(description = '', title = '') {
     }
   }
   return Object.fromEntries([...evidence].map(([skill, labels]) => [
-    skill, labels.size === 1 ? [...labels][0] : 'mentioned'
+    skill, labels.size === 1 ? [...labels][0] :
+      labels.size === 2 && labels.has('required') && labels.has('preferred') &&
+      minimumSkills.has(skill) && preferredSectionSkills.has(skill) ? 'required' : 'mentioned'
   ]));
 }
 

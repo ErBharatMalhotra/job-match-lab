@@ -1,0 +1,21 @@
+{
+  "scope": "Selected assistant labels frozen before candidate scoring, from two of eight newly collected Greenhouse postings. Not independent human review.",
+  "labels": [
+    {
+      "id": "8987667002",
+      "required": [
+        "Figma",
+        "HTML",
+        "CSS"
+      ],
+      "reason": "The candidate qualifications explicitly request Figma proficiency and working knowledge of HTML/CSS."
+    },
+    {
+      "id": "8480111",
+      "notRequired": [
+        "Product management"
+      ],
+      "reason": "Product management is one of several acceptable backgrounds for the role."
+    }
+  ]
+}

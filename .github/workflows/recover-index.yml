@@ -1,0 +1,35 @@
+name: Recover overdue index
+on:
+  schedule:
+    - cron: '43 0,6,12,18 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Inspect the recovery decision without dispatching a refresh
+        type: boolean
+        default: true
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: index-recovery-watchdog
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Evaluate recovery
+        id: policy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-refresh-policy.mjs recovery
+      - name: Dispatch overdue refresh
+        if: steps.policy.outputs.allow == 'true' && (github.event_name == 'schedule' || inputs.dry_run == false)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH"

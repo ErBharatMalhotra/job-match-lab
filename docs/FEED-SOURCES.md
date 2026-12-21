@@ -32,3 +32,18 @@ stored snapshot and `npm run report:coverage` to regenerate the report. Run
 `npm run sync` to fetch live feeds when provider limits permit. The scheduled
 workflow refreshes daily. A failed feed retains eligible previous observations
 and is reported as failed. An absent posting is not proof of closure.
+
+## Refresh recovery
+
+The daily sync checks the Actions history before fetching. Attempts, including
+failed fetches, have a 20-hour cooldown. A separate watchdog checks every six
+hours and can dispatch the sync when a healthy index is at least 22 hours old
+or the index has no successful sources. It avoids dispatching while a sync
+is active. Manual watchdog runs default to a dry run. Rerunning a sync job
+cannot bypass the cooldown.
+
+The guard fails closed when the Actions API is unavailable. The watchdog
+requires Actions write permission and the default branch. GitHub schedules
+can be delayed or dropped, so recovery remains best effort. A healthy index
+can still contain individual failed sources. Provider access restrictions
+remain in effect. No extra external fetch is made by the watchdog itself.

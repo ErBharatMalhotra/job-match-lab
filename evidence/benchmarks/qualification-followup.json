@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "1940136",
+  "baselineMatcherSha256": "6d7de044fbac8a86287ece46c9ae65b7741fcc4f24eba70fe624515467bc8ee0",
+  "candidateMatcherSha256": "73c8253fba9fa7d34cda616611299146ab5d3dc40aa090e7ef51cb3092bd86de",
+  "scope": "Selected assistant-labeled cues. Development examples informed the fix. Followup labels were frozen before candidate scoring. Small samples, no independent human review.",
+  "studies": [
+    {
+      "name": "development",
+      "collectedAt": "2026-12-21T05:40:57.174Z",
+      "labelsSha256": "a9ae1bfcd457d59901e9446d5f3c5daa7c6b278ad27ec10be3f1dc5347ba626e",
+      "baseline": {
+        "requiredCorrect": 6,
+        "requiredTotal": 9,
+        "falseRequired": 0,
+        "nonRequiredTotal": 1
+      },
+      "candidate": {
+        "requiredCorrect": 9,
+        "requiredTotal": 9,
+        "falseRequired": 0,
+        "nonRequiredTotal": 1
+      },
+      "rows": [
+        {
+          "id": "8475690",
+          "skill": "SQL",
+          "expectedRequired": true,
+          "before": "mentioned",
+          "after": "required"
+        },
+        {
+          "id": "8475690",
+          "skill": "Excel",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8447249",
+          "skill": "Product management",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8938652002",
+          "skill": "Python",
+          "expectedRequired": true,
+          "before": "mentioned",
+          "after": "required"
+        },
+        {
+          "id": "8938652002",
+          "skill": "SQL",
+          "expectedRequired": true,
+          "before": "mentioned",
+          "after": "required"
+        },
+        {
+          "id": "8486142",
+          "skill": "Excel",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8486142",
+          "skill": "SQL",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8486142",
+          "skill": "Zendesk",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8486142",
+          "skill": "REST",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8443478",
+          "skill": "Python",
+          "expectedRequired": false,
+          "before": "mentioned",
+          "after": "mentioned"
+        }
+      ]
+    },
+    {
+      "name": "followup",
+      "collectedAt": "2026-12-21T05:55:00.399Z",
+      "labelsSha256": "0db224d8692632f714689750956eba7f97af7a9cdace6d4b470bc33dac938800",
+      "baseline": {
+        "requiredCorrect": 3,
+        "requiredTotal": 3,
+        "falseRequired": 0,
+        "nonRequiredTotal": 1
+      },
+      "candidate": {
+        "requiredCorrect": 3,
+        "requiredTotal": 3,
+        "falseRequired": 0,
+        "nonRequiredTotal": 1
+      },
+      "rows": [
+        {
+          "id": "8987667002",
+          "skill": "Figma",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8987667002",
+          "skill": "HTML",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8987667002",
+          "skill": "CSS",
+          "expectedRequired": true,
+          "before": "required",
+          "after": "required"
+        },
+        {
+          "id": "8480111",
+          "skill": "Product management",
+          "expectedRequired": false,
+          "before": "mentioned",
+          "after": "mentioned"
+        }
+      ]
+    }
+  ]
+}

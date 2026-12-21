@@ -4,6 +4,7 @@ on:
     - cron: '17 2 * * *'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: write
 concurrency:
   group: job-index-sync
@@ -17,19 +18,30 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Check refresh cooldown
+        id: policy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-refresh-policy.mjs primary
       - run: npm ci
+        if: steps.policy.outputs.allow == 'true'
       - run: npm test
+        if: steps.policy.outputs.allow == 'true'
       - name: Refresh feeds
         id: refresh
+        if: steps.policy.outputs.allow == 'true'
         continue-on-error: true
         run: npm run sync
       - name: Audit stored feed health
         id: audit
+        if: steps.policy.outputs.allow == 'true'
         continue-on-error: true
         run: npm run audit:feeds
       - name: Report field and source coverage
+        if: steps.policy.outputs.allow == 'true'
         run: npm run report:coverage
       - name: Commit refreshed index
+        if: steps.policy.outputs.allow == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,8 +51,8 @@ jobs:
             git push
           fi
       - name: Report unhealthy snapshot
-        if: steps.audit.outcome == 'failure'
+        if: always() && steps.audit.outcome == 'failure'
         run: exit 1
       - name: Report complete feed outage or sync error
-        if: steps.refresh.outcome == 'failure'
+        if: always() && steps.refresh.outcome == 'failure'
         run: exit 1
