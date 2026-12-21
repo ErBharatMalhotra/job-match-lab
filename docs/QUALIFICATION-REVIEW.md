@@ -33,3 +33,23 @@ Use `--output <new-file>` to save a report. The public tests validate report
 integrity without private descriptions. Collection scripts record bounded
 public requests and exclude reviewed titles. See the frozen cases for sources
 and selection limitations.
+
+## Follow-up qualification review
+
+The matcher recognizes explicit coding proficiency lists joined by “and”.
+A standalone skill in a minimum section can take precedence over a preferred
+section for the same skill. Explicit conflicting statements and alternatives
+remain uncertain.
+
+The [follow-up comparison](../evidence/benchmarks/qualification-followup.json)
+improved selected required cues from 6/9 to 9/9 on the development examples.
+The fresh selected follow-up remained 3/3 required and 0/1 falsely required.
+Earlier regression sets remained 37/41, 30/34 and 29/36.
+These are small assistant-labeled samples, with no independent human review.
+The development examples informed the fix. The follow-up does not establish
+market-wide accuracy. Stored postings receive new cues at the next successful
+feed refresh.
+
+Reproduce the comparison with the private snapshots using
+`node scripts/compare-qualification-followup.mjs`. Public reports omit full
+posting descriptions.
