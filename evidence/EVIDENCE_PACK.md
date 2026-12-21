@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 030-refresh-release-verification
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -643,9 +643,32 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Observed GitHub Actions logs and Cloudflare production deployment
 **Artifacts** https://github.com/ErBharatMalhotra/job-match-lab/pull/22, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50739451637, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50739528884, https://49ed1aa8.job-match-lab.pages.dev
 
+## 031-refresh-integrity-verification · Understand / Plan / Build / Test / Review / Document / Automate
+
+**Task** Verify refreshed index integrity and production deployment automatically.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Reviewed preservation of last-seen observations and production hash verification because incorrect refreshes affect all users.
+**Capability fit** Shell and unit tests checked integrity rules. A read-only production request compared the bundled index hash with the committed snapshot.
+**Token usage** Unavailable
+**Telemetry source** Unavailable
+**Telemetry scope** Metadata unavailable for this milestone at recording time.
+**Capabilities** Shell, GitHub Actions, Unit testing, Production HTTP verification
+**Chat text** Omitted from public evidence.
+**Response / outcome** Added pre-commit validation of source observations, retained records, unique IDs and description exclusion. After a push, the workflow polls production for the exact committed index hash and fails if it stays different. The current live index matched the stored snapshot of 1,625 postings. All 151 tests and the build passed. No external feed refresh was triggered. Scheduled recovery remains unverified.
+**Evidence type** Integrity tests and live hash comparison
+**Artifacts** scripts/verify-refreshed-index.mjs, scripts/verify-live-index.mjs, .github/workflows/sync.yml, docs/FEED-SOURCES.md
+
 ## Recent commits
 
 ~~~text
+a5943d9 Merge pull request #23 from ErBharatMalhotra/codex/refresh-release-evidence
+52c0091 Record deployed refresh policy verification
 70fdb65 Merge pull request #22 from ErBharatMalhotra/codex/qualification-refresh-recovery
 bfe3b18 Document qualification comparisons and refresh recovery evidence
 b76bfc5 Improve qualification cues and guard feed refresh attempts
@@ -656,6 +679,4 @@ a98cd9a Record decision validation and launch evidence
 de80ea0 Add explainable listing decisions and launch health checks
 ed972dc Merge pull request #19 from ErBharatMalhotra/codex/qualification-release-evidence
 0674ca3 Record refreshed index and live deployment checks
-0a72ffe data: refresh remote job index
-3d873ca Merge pull request #18 from ErBharatMalhotra/codex/required-skill-precision
 ~~~
