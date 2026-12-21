@@ -1,0 +1,33 @@
+{
+  "id": "028-release-verification",
+  "stage": "Test / Review / Ship / Automate",
+  "task": "Verify the merged production release and index health workflow.",
+  "reviewedForPublic": true,
+  "evidenceType": "GitHub Actions, Cloudflare deployment and live browser observations",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "prompt": null,
+  "telemetrySource": "Same active Codex turn as record 027.",
+  "telemetryScope": "Model and last-request token usage are recorded once in 027. Final turn usage and end time were unavailable.",
+  "effortDecision": "Inherited medium effort for the parent turn. Verified production behavior and the health workflow.",
+  "capabilityFit": "GitHub CLI checked both CI runs and merged the reviewed change. Wrangler published the build. Browser automation checked the live site and synthetic resume privacy.",
+  "responseSummary": "PR 20 passed both quality checks and merged as a5f749e. Wrangler deployed production at https://45768486.job-match-lab.pages.dev. The production alias returned HTTP 200. Live decision guide, source health, mobile layout, budget comparison and synthetic resume privacy checks passed with no observed page errors or failed same-origin responses. Manually dispatched index health run 50737751109 succeeded. The existing sync workflow had no scheduled runs in the inspected history, so automatic refresh execution remains unverified.",
+  "capabilities": [
+    "GitHub Actions",
+    "Git and GitHub CLI",
+    "Wrangler",
+    "Browser automation",
+    "Index health workflow"
+  ],
+  "artifacts": [
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/20",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50737439174",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50737454298",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50737751109",
+    "https://45768486.job-match-lab.pages.dev",
+    "https://job-match-lab.pages.dev/"
+  ]
+}
