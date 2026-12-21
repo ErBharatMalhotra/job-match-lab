@@ -300,3 +300,21 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .opportunity-review p { margin: 5px 0; }
 .compact-review { margin: 8px 0; font-size: 13px; }
 .compact-review summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+
+.application-entry { border-top: 1px solid var(--line); padding-bottom: 10px; min-width: 0; }
+.application-entry .mini-job { border: 0; }
+.activity-details { margin: 0 0 4px; }
+.activity-details summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 13px; }
+.application-activity { min-width: 0; overflow-wrap: anywhere; }
+.application-activity h3 { margin: 15px 0 6px; }
+.activity-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.activity-form .field-label { min-width: 0; margin: 7px 0; }
+.activity-form .button { justify-self: start; margin: 6px 0; }
+.activity-list { list-style: none; padding: 0; margin: 12px 0; }
+.activity-list li { border-left: 2px solid var(--line); padding: 4px 0 9px 12px; }
+.activity-list li span { display: block; }
+.due-filter { margin-bottom: 12px; }
+.due-filter[aria-pressed="true"] { border-color: var(--accent); background: #f1f0ff; }
+@media (max-width: 600px) {
+  .activity-form { grid-template-columns: 1fr; }
+}
