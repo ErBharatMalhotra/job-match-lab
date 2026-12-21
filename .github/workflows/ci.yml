@@ -40,6 +40,7 @@ jobs:
           node scripts/quality-ui-check.mjs
           node scripts/decision-ui-check.mjs
           node scripts/scenario-ui-check.mjs
+          node scripts/career-visualizations-check.mjs
           node scripts/workspace-tools-check.mjs
           node scripts/application-activity-check.mjs
           node scripts/opportunity-review-ui-check.mjs

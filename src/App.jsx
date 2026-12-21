@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
@@ -18,6 +18,20 @@ import { groupListings } from './lib/listings.js';
 import { buildDecision, decisionSettings } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import './styles.css';
+
+const CareerVisualization = React.lazy(() => import('./CareerVisualization.jsx'));
+
+function VisualViews({ views, ...props }) {
+  const [active, setActive] = useState(null);
+  return <div className="career-viz-launcher">
+    <div className="viz-launch-buttons">{views.map(([type, label]) =>
+      <button key={type} className="button secondary" aria-expanded={active === type}
+        onClick={() => setActive(old => old === type ? null : type)}><Box size={15}/> {label}</button>)}</div>
+    {active && <React.Suspense fallback={<p role="status">Loading 3D view…</p>}>
+      <CareerVisualization key={active} type={active} {...props}/>
+    </React.Suspense>}
+  </div>;
+}
 
 const initialProfile = {
   name: 'Sample profile', country: 'India', isSample: true,
@@ -248,6 +262,8 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
       bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
   }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, now]);
+  const worldJobs = useMemo(() => jobs.filter(j => matchesSearch(j, { query, country: '', source, field }, now)),
+    [jobs, query, source, field, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
   const active = filtered.find(j => j.id === selected) || filtered[0];
   const sources = [...new Set([...jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]),
@@ -260,6 +276,10 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       <div className="stat"><span className="stat-icon orange"><Bookmark size={19}/></span><div><strong>{Object.keys(saved).length}</strong><span>Saved applications</span></div></div>
     </div>
     <div className="workspace-heading"><div><div className="eyebrow">DISCOVER</div><h2>Explore remote jobs</h2></div><Pill tone="purple"><Layers3 size={13}/> {sources.length} sources</Pill></div>
+    <VisualViews views={[['globe', 'Job globe · 3D']]} jobs={worldJobs} now={now}
+      onCountry={country => { setLocationFilter(country); setLimit(15); }}/>
+    <VisualViews views={[['terrain', 'Career terrain · 3D']]} jobs={filtered} now={now}
+      onField={value => { setField(value); setLimit(15); }}/>
     <div className={'explore-grid ' + (mobileDetail ? 'mobile-detail-open' : '')}><div className="results" ref={resultsRef}>
       <div className="filters panel">
         <div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
@@ -415,6 +435,8 @@ function Simulator({ profile, jobs, now }) {
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
     <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
+    <VisualViews views={[['galaxy', 'Skill galaxy · 3D']]} jobs={recentJobs} now={now}
+      profile={profile} added={added} mode={mode} onSkill={toggle}/>
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
       <p className="muted">Your confirmed skills stay unchanged. Select skills you might learn.</p>
       <label className="field-label">Job field<select value={field} onChange={e => { setField(e.target.value); setAdded([]); clearPlan(); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select></label>
@@ -482,6 +504,8 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
   });
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
+    <VisualViews views={[['board', 'Application board · 3D']]} saved={saved} today={today}
+      onStatus={status => { setStatusFilter(status); setDueOnly(false); }}/>
     <div className="pipeline-stats">{statuses.map(status => <button className="pipeline-stat" key={status}
       aria-pressed={statusFilter === status} onClick={() => setStatusFilter(old => old === status ? 'All' : status)}>
       <strong>{entries.filter(([, entry]) => entry.status === status).length}</strong><span>{status}</span></button>)}</div>

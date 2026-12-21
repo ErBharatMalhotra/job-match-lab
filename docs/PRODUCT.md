@@ -1,5 +1,8 @@
 # Product specification
 
+See [Interactive career views](CAREER-VISUALIZATIONS.md) for the optional 3D
+explorer, simulator and application views and their data limitations.
+
 Job Match Lab is an independent remote-job discovery and application workspace.
 Its main interaction compares the skill mentions in real postings with a
 user's confirmed skills and hypothetical additions.

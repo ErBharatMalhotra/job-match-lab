@@ -1,0 +1,28 @@
+.career-viz-launcher { margin: 12px 0 20px; }
+.viz-launch-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.viz-launch-buttons button { display: inline-flex; align-items: center; gap: 7px; }
+.career-viz { margin: 14px 0 20px; padding: 20px; border: 1px solid #284668; border-radius: 18px; background: #0c1930; color: #e4efff; box-shadow: 0 12px 32px #10243c18; }
+.viz-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.viz-heading h2 { color: #f1f6ff; margin: 5px 0 0; font-size: 1.45rem; }
+.viz-kicker { display: flex; align-items: center; gap: 6px; color: #63dfcc; font-size: .7rem; font-weight: 750; letter-spacing: .12em; }
+.viz-total { border: 1px solid #355271; border-radius: 20px; padding: 5px 11px; color: #9fe8d8; font-size: .8rem; white-space: nowrap; }
+.viz-description, .viz-hint { color: #b4c8df; font-size: .85rem; line-height: 1.5; }
+.viz-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(190px, .8fr); gap: 16px; align-items: stretch; }
+.viz-stage { position: relative; min-width: 0; overflow: hidden; border: 1px solid #284668; border-radius: 13px; background: #081425; }
+.viz-stage canvas { display: block; width: 100%; height: clamp(280px, 36vw, 420px); touch-action: none; cursor: grab; }
+.viz-stage canvas:active { cursor: grabbing; }
+.viz-controls { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
+.viz-controls button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #416080; border-radius: 7px; background: #142843; color: #e5f1ff; cursor: pointer; }
+.viz-inspector { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; border: 1px solid #284668; border-radius: 13px; background: #111f36; }
+.viz-inspector label { display: grid; gap: 6px; font-size: .8rem; color: #b4c8df; }
+.viz-inspector select { width: 100%; min-width: 0; padding: 9px 7px; border: 1px solid #416080; border-radius: 8px; background: #182d48; color: #f0f6ff; }
+.viz-selection { display: grid; gap: 4px; padding: 12px; border-radius: 10px; background: #192d46; }
+.viz-selection span { font-size: .85rem; color: #c5d7ed; }
+.viz-action { display: inline-flex; justify-content: center; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 10px; background: #65dfc8; color: #092434; font-weight: 700; cursor: pointer; }
+.viz-hint { margin: 0; }
+.career-viz button:focus-visible, .career-viz select:focus-visible { outline: 3px solid #f9c56a; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .career-viz { padding: 12px; }
+  .viz-layout { grid-template-columns: minmax(0, 1fr); }
+  .viz-stage canvas { height: 300px; }
+}
