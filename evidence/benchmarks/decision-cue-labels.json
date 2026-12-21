@@ -1,0 +1,45 @@
+{
+  "scope": "Assistant-labeled selected cues from 5 newly fetched Greenhouse postings. Labels frozen before running the classifier. This is a small targeted sample, not independent human review.",
+  "labels": [
+    {
+      "id": "8475690",
+      "required": [
+        "SQL",
+        "Excel"
+      ],
+      "reason": "Minimum requirements explicitly name intermediate SQL and Excel modeling."
+    },
+    {
+      "id": "8447249",
+      "required": [
+        "Product management"
+      ],
+      "reason": "Minimum requirements explicitly name product management experience."
+    },
+    {
+      "id": "8938652002",
+      "required": [
+        "Python",
+        "SQL"
+      ],
+      "reason": "Strong coding proficiency in both languages is explicitly requested."
+    },
+    {
+      "id": "8486142",
+      "required": [
+        "Excel",
+        "SQL",
+        "Zendesk",
+        "REST"
+      ],
+      "reason": "Required section names Excel, SQL and ZenDesk; RESTful API knowledge is also requested."
+    },
+    {
+      "id": "8443478",
+      "notRequired": [
+        "Python"
+      ],
+      "reason": "Programming languages are listed as alternatives, so Python alone is not mandatory."
+    }
+  ]
+}

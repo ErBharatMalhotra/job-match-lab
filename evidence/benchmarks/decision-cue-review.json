@@ -1,0 +1,86 @@
+{
+  "scope": "Assistant-labeled selected cues from 5 newly fetched Greenhouse postings. Labels frozen before running the classifier. This is a small targeted sample, not independent human review.",
+  "collectedAt": "2026-12-21T05:40:57.174Z",
+  "postings": 5,
+  "checkedRequired": 9,
+  "missedRequired": 3,
+  "checkedNotRequired": 1,
+  "falseRequired": 0,
+  "rows": [
+    {
+      "id": "8475690",
+      "expectedRequired": [
+        "SQL",
+        "Excel"
+      ],
+      "expectedNotRequired": [],
+      "detected": {
+        "SQL": "mentioned",
+        "Excel": "required"
+      },
+      "missedRequired": [
+        "SQL"
+      ],
+      "falseRequired": []
+    },
+    {
+      "id": "8447249",
+      "expectedRequired": [
+        "Product management"
+      ],
+      "expectedNotRequired": [],
+      "detected": {
+        "Product management": "required"
+      },
+      "missedRequired": [],
+      "falseRequired": []
+    },
+    {
+      "id": "8938652002",
+      "expectedRequired": [
+        "Python",
+        "SQL"
+      ],
+      "expectedNotRequired": [],
+      "detected": {
+        "Python": "mentioned",
+        "SQL": "mentioned"
+      },
+      "missedRequired": [
+        "Python",
+        "SQL"
+      ],
+      "falseRequired": []
+    },
+    {
+      "id": "8486142",
+      "expectedRequired": [
+        "Excel",
+        "SQL",
+        "Zendesk",
+        "REST"
+      ],
+      "expectedNotRequired": [],
+      "detected": {
+        "Excel": "required",
+        "SQL": "required",
+        "Zendesk": "required",
+        "REST": "required"
+      },
+      "missedRequired": [],
+      "falseRequired": []
+    },
+    {
+      "id": "8443478",
+      "expectedRequired": [],
+      "expectedNotRequired": [
+        "Python"
+      ],
+      "detected": {
+        "Python": "mentioned"
+      },
+      "missedRequired": [],
+      "falseRequired": []
+    }
+  ]
+}
