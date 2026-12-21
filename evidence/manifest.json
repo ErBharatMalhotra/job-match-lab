@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T09:25:14.306Z",
+  "generatedAt": "2026-12-21T09:29:26.257Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1364,6 +1364,35 @@
         "scripts/career-visualizations-check.mjs"
       ],
       "file": "sessions/034-career-visualizations.json"
+    },
+    {
+      "id": "035-visualizations-release-check",
+      "stage": "Test / Review / Ship",
+      "task": "Verify the four career views on the production deployment.",
+      "reviewedForPublic": true,
+      "evidenceType": "Cloudflare deployment status and live browser checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "prompt": null,
+      "telemetrySource": "Same task as record 034. No separate usage captured.",
+      "telemetryScope": "No additional token totals available.",
+      "effortDecision": "Inherited task settings. Checked production after CI and merge.",
+      "capabilityFit": "GitHub checks and Wrangler established the released commit. Browser automation checked the canonical site with fixtures and with its actual index.",
+      "responseSummary": "PR 27 passed both CI checks and merged as 573c3d5. Cloudflare reported production deployment 7d54ac1f active. An initial browser check on the deployment hostname timed out; the canonical hostname passed on retry. All four views rendered with the actual production data without page errors. The index showed a feed issue, so counts reflect the existing freshness rules and snapshot.",
+      "capabilities": [
+        "GitHub Actions",
+        "Wrangler",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/27",
+        "https://7d54ac1f.job-match-lab.pages.dev/",
+        "https://job-match-lab.pages.dev/"
+      ],
+      "file": "sessions/035-visualizations-release-check.json"
     }
   ]
 }
