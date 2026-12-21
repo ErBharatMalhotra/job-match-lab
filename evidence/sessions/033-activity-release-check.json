@@ -1,0 +1,29 @@
+{
+  "id": "033-activity-release-check",
+  "stage": "Test / Review / Ship",
+  "task": "Verify the application activity release on production.",
+  "reviewedForPublic": true,
+  "evidenceType": "Live browser and deployment checks",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "prompt": null,
+  "telemetrySource": "Same turn as record 032. No additional usage recorded.",
+  "telemetryScope": "Final turn usage unavailable.",
+  "effortDecision": "Inherited medium effort. Reviewed a transient live check timeout.",
+  "capabilityFit": "Wrangler confirmed the production commit. Browser automation tested synthetic application data on the live site.",
+  "responseSummary": "PR 25 passed both CI checks and merged as be04ef5. Cloudflare reported production deployment 6bea58ac. The first live activity check timed out. A cache-busted retry passed, including mobile, accessibility and network privacy checks. The test now adds a cache-busting query. The live index hash matched the stored snapshot. Scheduled feed recovery remains pending.",
+  "capabilities": [
+    "Wrangler",
+    "GitHub Actions",
+    "Browser automation",
+    "HTTP hash verification"
+  ],
+  "artifacts": [
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/25",
+    "https://6bea58ac.job-match-lab.pages.dev",
+    "scripts/application-activity-check.mjs"
+  ]
+}
