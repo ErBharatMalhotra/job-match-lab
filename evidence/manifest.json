@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:57:17.067Z",
+  "generatedAt": "2026-12-21T06:01:52.175Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1193,6 +1193,37 @@
         "scripts/check-refresh-policy.mjs"
       ],
       "file": "sessions/029-qualification-refresh-recovery.json"
+    },
+    {
+      "id": "030-refresh-release-verification",
+      "stage": "Test / Review / Ship / Automate",
+      "task": "Verify deployed refresh policy and recovery workflow in GitHub Actions.",
+      "reviewedForPublic": true,
+      "evidenceType": "Observed GitHub Actions logs and Cloudflare production deployment",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "prompt": null,
+      "telemetrySource": "Same active turn as record 029.",
+      "telemetryScope": "Model and last-request usage recorded once in 029. Final turn usage unavailable.",
+      "effortDecision": "Inherited medium effort. Verified workflow permissions and cooldown on GitHub.",
+      "capabilityFit": "GitHub Actions logs showed the real policy result. Wrangler confirmed the production source commit. Browser automation checked the live site.",
+      "responseSummary": "PR 22 passed both CI checks and merged as 70fdb65. Recovery dry run 50739451637 succeeded and reported an active cooldown. Sync run 50739528884 succeeded with the fetch step skipped. Cloudflare production deployment 49ed1aa8 referenced 70fdb65. Live smoke returned HTTP 200 with no observed errors. The scheduled recovery and next full feed refresh remain unverified until an eligible run occurs.",
+      "capabilities": [
+        "GitHub Actions",
+        "GitHub CLI",
+        "Wrangler",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/22",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50739451637",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50739528884",
+        "https://49ed1aa8.job-match-lab.pages.dev"
+      ],
+      "file": "sessions/030-refresh-release-verification.json"
     }
   ]
 }
