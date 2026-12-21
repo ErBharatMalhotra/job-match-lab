@@ -65,7 +65,7 @@ try {
   const report = { generatedAt: new Date().toISOString(), tool: 'axe-core',
     limitations: 'Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.',
     results };
-  await writeFile('evidence/benchmarks/accessibility.json', JSON.stringify(report, null, 2) + '\n');
+  await writeFile(process.env.A11Y_REPORT || 'evidence/benchmarks/accessibility.json', JSON.stringify(report, null, 2) + '\n');
   for (const row of results) console.log(row.page, JSON.stringify(row.violations));
   if (results.some(row => row.violations.length)) process.exitCode = 1;
 } finally { await browser.close(); }

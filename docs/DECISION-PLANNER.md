@@ -92,3 +92,21 @@ The browser checks exercise desktop and mobile, saved settings, navigation,
 source links, application saving and resume handoff. Accessibility checks
 cover selected rendered states. Manual assistive technology testing remains
 useful before a broader launch.
+
+## Per-listing decision guide
+
+Open a listing to see the decision guide. It first checks freshness, then the
+profile, location evidence and explicit required cues. A covered result asks
+you to review the source before applying. Preferred cues are shown separately.
+A missing cue means it is not confirmed in the local profile. The guide cannot
+establish eligibility or hiring probability.
+
+The [decision invariant report](../evidence/benchmarks/opportunity-review.json)
+checks five synthetic profiles against the stored index. The
+[selected cue review](../evidence/benchmarks/decision-cue-review.json) checks
+nine required cues and one alternative across five newly fetched postings.
+Six required cues were detected and three remained mentions. The labels were
+prepared by the assistant before classification and are not independent human
+review. The private source snapshot is excluded from Git. To repeat the
+comparison locally, provide that snapshot to
+`node scripts/evaluate-decision-cues.mjs <snapshot-path>`.

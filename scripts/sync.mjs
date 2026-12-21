@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fromHimalayas, fromJobicy, fromRemotive, fromRemoteOK, fromGreenhouse, fromLever, fromAshby, fromSmartRecruiters } from '../src/lib/adapters.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
+import { readFeedJson } from '../src/lib/feed-response.js';
 import { additionalSources } from './additional-sources.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -17,7 +18,7 @@ async function request(url) {
   if (!response.ok) throw new Error('HTTP ' + response.status + (response.headers.get('retry-after') ? ' retry-after=' + response.headers.get('retry-after') : ''));
   return response;
 }
-const get = async url => (await request(url)).json();
+const get = async url => readFeedJson(await request(url));
 const getText = async url => (await request(url)).text();
 
 function list(value, name) {

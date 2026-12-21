@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import BudgetFrontier from './BudgetFrontier.jsx';
+import OpportunityReview from './OpportunityReview.jsx';
+import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
 import { OpportunityScenarios, SkillEvidence } from './OpportunityScenarios.jsx';
 import { COUNTRIES as countries } from './lib/scenarios.js';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
-import { postingFreshness, RECENT_WINDOW_MS } from './lib/freshness.js';
+import { postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
@@ -168,7 +170,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now }) {
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now }) {
+function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, onEdit }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
@@ -178,6 +180,7 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill><Pill>{jobField(job)}</Pill></div>
+    <OpportunityReview job={job} profile={profile} now={now} onEdit={onEdit}/>
     <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
     <button className="button secondary kit-open" onClick={onKit}><ClipboardList size={15}/> Open application kit</button>
     <p className="fine">Opening a kit saves the role to Applications in this browser.</p>
@@ -215,7 +218,7 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
-function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch }) {
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch, onEdit }) {
   const [query, setQuery] = useState(preset?.query || '');
   const [locationFilter, setLocationFilter] = useState(preset?.country || 'all');
   const [source, setSource] = useState(preset?.source || 'all');
@@ -272,11 +275,11 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
     </div>
   </>;
 }
-function DecisionJobs({ title, description, jobs, skills, basis, saved, onSave, onResume, empty }) {
+function DecisionJobs({ title, description, jobs, skills, profile, now, onEdit, basis, saved, onSave, onResume, empty }) {
   const [limit, setLimit] = useState(5);
   return <section className="panel content-panel decision-list">
     <h2>{title} <span className="decision-count">{jobs.length}</span></h2>
@@ -293,6 +296,7 @@ function DecisionJobs({ title, description, jobs, skills, basis, saved, onSave, 
         <p className="fine">{basis === 'required' ? 'Detected required cues' : 'Detected mentions'} · {required.join(', ')}</p>
         {!!missing.length && <p className="fine">Missing from profile · {missing.join(', ')}</p>}
         <p className="fine">{job.source} · Observed {observedDate(job)}</p>
+        <OpportunityReview job={job} profile={profile} now={now} onEdit={onEdit} compact/>
         <div className="decision-actions">
           <a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">Source <ArrowUpRight size={14}/></a>
           <button className="button secondary" onClick={() => onResume(savedId || job.id)}>Tailor resume</button>
@@ -350,7 +354,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       {basis === 'mentions' && <p className="notice">Mentions can be optional. Review each original listing before making a decision.</p>}
     </section>
     <div className="decision-stats" aria-live="polite">
-      <div className="decision-stat"><strong>{result.apply.length}</strong><span>{basis === 'required' ? 'Apply now · cues covered' : 'Review now · mentions covered'}</span></div>
+      <div className="decision-stat"><strong>{result.apply.length}</strong><span>{profile.isSample ? 'Sample profile · cues covered' : basis === 'required' ? 'Apply now · cues covered' : 'Review now · mentions covered'}</span></div>
       <div className="decision-stat"><strong>+{result.newly.length}</strong><span>With selected skills</span></div>
       <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
     </div>
@@ -376,9 +380,9 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <p>Verify experience, credentials, work authorization and the original listing before applying.</p></div>
     <p role="status" className="fine">{notice}</p>
     <div className="decision-columns" key={scopeKey}>
-      <DecisionJobs title={basis === 'required' ? 'Apply now' : 'Review now'} description={basis === 'required' ? 'Your confirmed skills cover all detected required cues.' : 'Your profile covers the detected mentions. Some may be optional.'} jobs={result.apply} skills={profile.skills} basis={basis} saved={saved} onSave={save} onResume={onResume}
+      <DecisionJobs title={basis === 'required' ? 'Apply now' : 'Review now'} description={basis === 'required' ? 'Your confirmed skills cover all detected required cues.' : 'Your profile covers the detected mentions. Some may be optional.'} jobs={result.apply} skills={profile.skills} profile={profile} now={now} onEdit={onEdit} basis={basis} saved={saved} onSave={save} onResume={onResume}
         empty={basis === 'required' ? 'No listings with all detected required cues covered in this scope.' : 'No listings with all detected mentions covered in this scope.'}/>
-      <DecisionJobs title="Learn first" description="These postings gain coverage if you learn the selected skills." jobs={result.newly} skills={profile.skills} basis={basis} saved={saved} onSave={save} onResume={onResume}
+      <DecisionJobs title="Learn first" description="These postings gain coverage if you learn the selected skills." jobs={result.newly} skills={profile.skills} profile={profile} now={now} onEdit={onEdit} basis={basis} saved={saved} onSave={save} onResume={onResume}
         empty="No additional postings are covered by the current plan."/>
     </div>
     <button className="button secondary more" onClick={onExplore}>Browse all listings <ArrowRight size={15}/></button>
@@ -703,8 +707,10 @@ export default function App() {
   const syncDate = new Date(index.generatedAt);
   const syncDateLabel = Number.isNaN(syncDate.getTime()) ? 'unknown' : syncDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   const sourceFailed = index.sourceStatus.some(s => s.state !== 'ok');
-  const indexStale = Number.isFinite(syncDate.getTime()) && now - syncDate.getTime() > RECENT_WINDOW_MS;
-  const syncLabel = 'Index checked ' + syncDateLabel + (sourceFailed ? ' · Feed issue' : indexStale ? ' · Refresh overdue' : '');
+  const indexState = indexFreshness(index.generatedAt, now);
+  const healthRows = useMemo(() => sourceHealth(index, now), [index, now]);
+  const indexOverdue = indexState === 'due' || indexState === 'stale';
+  const syncLabel = 'Index checked ' + syncDateLabel + (indexOverdue ? ' · Refresh overdue' : '') + (sourceFailed ? ' · Feed issue' : '');
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={e => {
       e.preventDefault(); document.getElementById('main-content')?.focus();
@@ -718,15 +724,17 @@ export default function App() {
     {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
     <main id="main-content" className="main" tabIndex={-1}>
       <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
-      <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health} aria-label={syncLabel + ' · Source health'}><span className={'sync-dot ' + (sourceFailed || indexStale ? 'warning' : '')}/> <span className="sync-text">{syncLabel}</span><CircleHelp size={15}/></button></header>
+      <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health} aria-label={syncLabel + ' · Source health'}><span className={'sync-dot ' + (sourceFailed || indexState !== 'current' ? 'warning' : '')}/> <span className="sync-text">{syncLabel}</span><CircleHelp size={15}/></button></header>
       <div className="main-content">
       {health && <section className="panel content-panel source-health"><h2>Source health</h2>
         <p className="muted">Feed checks can fail or omit listings. A missing listing is not proof that a role has closed.</p>
-        {index.sourceStatus.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {new Date(s.checkedAt).toLocaleString()}</span><span>Last successful check {s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : s.state === 'ok' ? new Date(s.checkedAt).toLocaleString() : 'unknown'}</span></div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
+        <p className="fine">Index status · {indexState}. Recent listings were observed within 48 hours. Retained listings are excluded from default comparisons.</p>
+        {healthRows.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {s.checkedAt ? new Date(s.checkedAt).toLocaleString() : 'unknown'}</span><span>Last successful check {s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : 'unknown'}</span>
+          <span>{s.recent} recent · {s.retained} retained or unverified</span>{s.issue && <span>{s.issue}. Retained records stay marked until reobserved.</span>}</div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
-      {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
+      {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
         onBrowse={() => { setSearchPreset(null); navigate('discover'); }}
         onOpen={criteria => { setSearchPreset(criteria); navigate('discover'); }}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "snapshotGeneratedAt": "2026-12-20T14:27:34.983Z",
+  "snapshotSha256": "b3a31ba58ab0a51bcd8f6137a2167d9b68f42c279d638109c7d0c315f3a02fe2",
+  "evaluatedAsOf": "2026-12-21T05:40:25.493Z",
+  "postings": 1625,
+  "results": [
+    {
+      "profile": {
+        "country": "India",
+        "skills": [
+          "Python",
+          "SQL",
+          "Git"
+        ]
+      },
+      "counts": {
+        "check_location": 201,
+        "location_restricted": 584,
+        "verify_listing": 763,
+        "review_requirements": 54,
+        "verify_or_learn": 21,
+        "review_to_apply": 2
+      }
+    },
+    {
+      "profile": {
+        "country": "United States",
+        "skills": [
+          "Excel",
+          "Accounting",
+          "Financial reporting"
+        ]
+      },
+      "counts": {
+        "check_location": 189,
+        "review_requirements": 306,
+        "location_restricted": 188,
+        "verify_or_learn": 173,
+        "verify_listing": 763,
+        "review_to_apply": 6
+      }
+    },
+    {
+      "profile": {
+        "country": "United Kingdom",
+        "skills": [
+          "Customer support",
+          "Zendesk",
+          "Salesforce"
+        ]
+      },
+      "counts": {
+        "check_location": 188,
+        "location_restricted": 550,
+        "verify_listing": 763,
+        "review_requirements": 85,
+        "verify_or_learn": 39
+      }
+    },
+    {
+      "profile": {
+        "country": "Canada",
+        "skills": [
+          "Figma",
+          "UX research",
+          "Graphic design"
+        ]
+      },
+      "counts": {
+        "check_location": 192,
+        "location_restricted": 556,
+        "verify_listing": 763,
+        "verify_or_learn": 40,
+        "review_requirements": 73,
+        "review_to_apply": 1
+      }
+    },
+    {
+      "profile": {
+        "country": "India",
+        "skills": [
+          "React"
+        ],
+        "isSample": true
+      },
+      "counts": {
+        "set_profile": 862,
+        "verify_listing": 763
+      }
+    }
+  ],
+  "scope": "Synthetic profiles over stored posting metadata. Checks decision invariants, not hiring outcomes or label accuracy."
+}
