@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T08:38:53.200Z",
+  "generatedAt": "2026-12-21T09:25:14.306Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1323,6 +1323,47 @@
         "scripts/application-activity-check.mjs"
       ],
       "file": "sessions/033-activity-release-check.json"
+    },
+    {
+      "id": "034-career-visualizations",
+      "stage": "Build / Test / Review / Document / Automate",
+      "task": "Connect four interactive 3D career views to the existing workspace.",
+      "reviewedForPublic": true,
+      "evidenceType": "Observed implementation, local tests and browser checks",
+      "startedAt": "2026-12-21T09:16:30.788Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "requestedModel": null,
+      "configuredEffort": null,
+      "tokens": {
+        "input_tokens": 69331,
+        "cached_input_tokens": 68824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 29,
+        "total_tokens": 69412
+      },
+      "telemetrySource": "Local Codex turn context and token_count event at 2026-12-21T09:24:20.584Z.",
+      "telemetryScope": "Last observed request usage only. This is not a total for the task.",
+      "prompt": null,
+      "effortDecision": "Inherited medium effort. Reviewed visual rendering, data semantics and accessibility with automated checks.",
+      "capabilityFit": "Repository editing integrated local data. Shell and browser automation verified production output. Canvas screenshots exposed a clipped terrain view, which was adjusted before the final build.",
+      "responseSummary": "Added a globe, terrain, skill graph and application board with accessible selectors and camera controls. All 159 unit tests passed, the production build passed, and the browser check passed on desktop and mobile with accessibility and network privacy checks. Added the browser check to CI.",
+      "capabilities": [
+        "Repository editing",
+        "Shell",
+        "Browser automation",
+        "Screenshot inspection",
+        "GitHub Actions"
+      ],
+      "artifacts": [
+        "docs/CAREER-VISUALIZATIONS.md",
+        "src/CareerVisualization.jsx",
+        "src/lib/career-visual-renderer.js",
+        "scripts/career-visualizations-check.mjs"
+      ],
+      "file": "sessions/034-career-visualizations.json"
     }
   ]
 }
