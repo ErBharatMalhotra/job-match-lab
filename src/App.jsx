@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, GraduationCap, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
@@ -15,6 +15,7 @@ import { postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
 import ResumeProfileImport from './ResumeProfileImport.jsx';
 import PracticeLab from './PracticeLab.jsx';
+import AtsChecker from './AtsChecker.jsx';
 import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
@@ -51,6 +52,7 @@ const pages = [
   ['applications', 'Applications', BriefcaseBusiness],
   ['kit', 'Application kit', ClipboardList],
   ['resume', 'Resume studio', FileText],
+  ['ats', 'ATS checker', ScanText],
   ['practice', 'Assessment practice', GraduationCap]
 ];
 function pageFromHash() {
@@ -676,7 +678,7 @@ function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove,
     })}
   </div>;
 }
-function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning }) {
+function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning, onAts }) {
   const versionKey = resumeJob || 'general';
   const previous = versions[versionKey];
   const compatible = previous && JSON.stringify(previous.sourceBullets) === JSON.stringify(profile.bullets);
@@ -721,6 +723,11 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
       <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => switchTarget(e.target.value)}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
       {job && <p className="fine">Target skills · {job.skills.join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
+      <button className="button secondary" onClick={() => onAts([
+        profile.name, profile.headline, profile.contact, 'Experience',
+        ...ranked.filter(b => included.includes(b.i)).map(b => overrides[b.i] ?? b.text),
+        'Skills', ...profile.skills, profile.education && 'Education', profile.education
+      ].filter(Boolean).join('\n'))}>Open ATS checker</button>
       <label className="field-label">Name<input value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}/></label>
       <label className="field-label">Professional headline<input placeholder="e.g. Frontend Developer" value={profile.headline || ''} onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}/></label>
       <label className="field-label">Contact or portfolio link<input placeholder="Email · portfolio URL" value={profile.contact || ''} onChange={e => setProfile(p => ({ ...p, contact: e.target.value }))}/></label>
@@ -835,6 +842,8 @@ export default function App({ initialAccount = null }) {
   const searches = Array.isArray(searchStore.items) ? searchStore.items : [];
   const [selected, setSelected] = useState(null);
   const [resumeJob, setResumeJob] = useState('');
+  const [atsSeed, setAtsSeed] = useState('');
+  useEffect(() => { if (page !== 'ats' && atsSeed) setAtsSeed(''); }, [page, atsSeed]);
   const [modal, setModal] = useState(false);
   const [menu, setMenu] = useState(false);
   const sidebarRef = useRef(null);
@@ -961,8 +970,9 @@ export default function App({ initialAccount = null }) {
             onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
         </section>}</>}
       {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}/>}
+      {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsSeed ? resumeJob : ''} initialResume={atsSeed}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
-        versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
+        versions={versions} storageWarning={storageWarning} onAts={text => { setAtsSeed(text); navigate('ats'); }} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private workspace</span></footer>
       </div>
     </main>

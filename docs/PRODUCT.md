@@ -176,3 +176,5 @@ JavaScript runs in a sandboxed, time-limited worker. SQLite runs locally in
 a worker using sql.js. Tests are for practice and are visible to the browser.
 The [source register](COMPANY-PATHS.md) records published examples and gaps.
 Regenerate it with npm run report:companies after reviewing source changes.
+
+The [question bank and ATS checker](QUESTION-BANK-ATS.md) extend practice with 1,450 parameterized exercises and local resume coverage review.

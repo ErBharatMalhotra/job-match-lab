@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
 import CompanyPaths from './CompanyPaths.jsx';
 import ExecutableLab from './ExecutableLab.jsx';
+const QuestionBank = lazy(() => import('./QuestionBank.jsx'));
 
 function remaining(deadline, time) {
   const seconds = Math.max(0, Math.ceil((deadline - time) / 1000));
@@ -51,9 +52,17 @@ export default function PracticeLab({ store, setStore, storageWarning }) {
     {view === 'paths' && <CompanyPaths store={store} setStore={setStore} onBack={() => { setLabReturn(null); setView('catalog'); }}
       initialPath={labReturn?.pathId} initialStage={labReturn?.stageIndex}
       onLab={context => { setLabReturn(context); setView('lab'); }}/>}
+    {view === 'bank' && <Suspense fallback={<p>Loading question bank…</p>}><QuestionBank store={store} setStore={setStore}
+      onBack={() => setView('catalog')} onLab={taskId => { setLabReturn({ bank:true, taskId }); setView('lab'); }}/></Suspense>}
     {view === 'lab' && <ExecutableLab store={store} setStore={setStore} initialLanguage={labReturn?.language}
-      onBack={() => { if (labReturn) setView('paths'); else setView('catalog'); }}/>}
+      initialTaskId={labReturn?.taskId} backLabel={labReturn?.bank ? 'Back to question bank' : undefined}
+      onBack={() => { if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
     {view === 'catalog' && <>
+      <section className="panel content-panel">
+        <h2>Question bank · 1,450 exercises</h2>
+        <p>Browse aptitude, reasoning, English, work scenarios, preferences, company cases and runnable coding and SQL variants.</p>
+        <button className="button primary" onClick={() => { setLabReturn(null); setView('bank'); }}>Explore question bank</button>
+      </section>
       <section className="panel content-panel">
         <h2>Company practice paths</h2>
         <p>Explore 50 role-focused paths with writing, reasoning, work scenarios and role exercises.</p>
