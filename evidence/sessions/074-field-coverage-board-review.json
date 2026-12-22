@@ -13,6 +13,6 @@
   "effortDecision": "Inherited settings. The permission guard and freshness accounting received focused review because mistakes could affect published data.",
   "capabilityFit": "Shell inspection identified the existing source controls. File editing added the registry guard and coverage report. Automated tests and the production build checked the changes.",
   "capabilities": ["Repository inspection", "File editing", "Unit tests", "Production build", "CI workflow changes"],
-  "responseSummary": "Added a per-field, per-source snapshot report and scheduled regeneration. Enabled boards now require a documented reuse review. Two stored source failures were HTTP 403; no access bypass or extra feed fetch was attempted. 223 tests and the production build passed. No employer board was enabled without verified permission.",
+  "responseSummary": "Added a per-field, per-source snapshot report and scheduled regeneration. Enabled boards now require a documented reuse review. Two stored source failures were HTTP 403; no access bypass or extra feed fetch was attempted. A CI run exposed a refresh-policy reason precedence conflict when cooldown and active-run conditions overlapped. Prioritized the active-run reason while preserving the block. 223 local tests and the production build passed after the fix. No employer board was enabled without verified permission.",
   "artifacts": ["src/lib/field-coverage.js", "src/lib/board-registry.js", "scripts/report-field-coverage.mjs", "evidence/benchmarks/field-coverage.json", ".github/workflows/sync.yml"]
 }

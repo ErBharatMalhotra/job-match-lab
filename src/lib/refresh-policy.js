@@ -15,11 +15,11 @@ export function refreshPolicy({ mode, snapshot, lastAttemptAt = null, active = f
   if (lastAttemptAt && attempted === null) return { allow: false, reason: 'Invalid attempt timestamp' };
   const storedAttempt = validTime(snapshot?.lastFeedAttemptAt, now);
   if (snapshot?.lastFeedAttemptAt && storedAttempt === null) return { allow:false, reason:'Invalid stored attempt timestamp' };
+  if (active) return { allow: false, reason: 'A refresh workflow is active' };
   if (storedAttempt !== null && now - storedAttempt < MIN_REFRESH_INTERVAL)
     return { allow:false, reason:'Refresh cooldown is active' };
   if (attempted !== null && now - attempted < MIN_REFRESH_INTERVAL)
     return { allow: false, reason: 'Refresh cooldown is active' };
-  if (active) return { allow: false, reason: 'A refresh workflow is active' };
   if (mode === 'primary') return { allow: true, reason: 'Cooldown clear' };
   const generated = validTime(snapshot?.generatedAt, now);
   const healthy = Array.isArray(snapshot?.sourceStatus) && snapshot.sourceStatus.some(s => s.state === 'ok');

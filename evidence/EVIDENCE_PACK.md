@@ -1613,13 +1613,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Repository inspection, File editing, Unit tests, Production build, CI workflow changes
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added a per-field, per-source snapshot report and scheduled regeneration. Enabled boards now require a documented reuse review. Two stored source failures were HTTP 403; no access bypass or extra feed fetch was attempted. 223 tests and the production build passed. No employer board was enabled without verified permission.
+**Response / outcome** Added a per-field, per-source snapshot report and scheduled regeneration. Enabled boards now require a documented reuse review. Two stored source failures were HTTP 403; no access bypass or extra feed fetch was attempted. A CI run exposed a refresh-policy reason precedence conflict when cooldown and active-run conditions overlapped. Prioritized the active-run reason while preserving the block. 223 local tests and the production build passed after the fix. No employer board was enabled without verified permission.
 **Evidence type** Developer-reviewed repository inspection and local verification
 **Artifacts** src/lib/field-coverage.js, src/lib/board-registry.js, scripts/report-field-coverage.mjs, evidence/benchmarks/field-coverage.json, .github/workflows/sync.yml
 
 ## Recent commits
 
 ~~~text
+5cc916c Add field coverage reporting and board reuse review guard
 3395e16 Merge pull request #57 from ErBharatMalhotra/codex/feed-safeguards-coverage
 38c98e2 Protect feed requests and document platform access routes
 3f8cb75 Merge pull request #56 from ErBharatMalhotra/codex/practice-bank-ats
@@ -1631,5 +1632,4 @@ e7f5b28 Add 50 company practice paths and isolated code and SQL lab
 2fad993 Merge pull request #53 from ErBharatMalhotra/codex/assessment-practice-lab
 00a495d Add original assessment practice packs and local review history
 64534c3 Merge pull request #52 from ErBharatMalhotra/codex/structured-resume-import
-3be325f Populate local profiles from resume and LinkedIn PDF imports
 ~~~
