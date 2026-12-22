@@ -143,3 +143,18 @@ Text-based two-column PDFs are supported heuristically. Scans, unusual layouts,
 unsupported languages and unrecognized skills may need manual corrections.
 No resume is uploaded to the server. Only explicitly saved account profile
 settings are synced under the account feature.
+
+## Assessment practice
+
+The Assessment practice page offers nine original multiple-choice packs with
+45 questions covering Amazon, Google, Microsoft and Meta preparation themes,
+SHL-style numerical reasoning, Codility-style programming reasoning, analytics,
+business and operations. Linked public preparation resources provide context
+for the topics. These are independent exercises, with no affiliation or claim
+to reproduce actual assessments. Coding questions do not execute code.
+
+Study mode has no timer. Timed mode lasts six minutes and continues while the
+user is away. Attempts can be resumed locally, and completed attempts show
+answer explanations and a score for the questions attempted. The workspace
+keeps up to 30 results in browser storage, scoped to the signed-in workspace
+when applicable. Results are not shared with employers or used as hiring predictions.

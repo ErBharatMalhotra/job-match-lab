@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, GraduationCap, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
@@ -14,6 +14,7 @@ import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locatio
 import { postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
 import ResumeProfileImport from './ResumeProfileImport.jsx';
+import PracticeLab from './PracticeLab.jsx';
 import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
@@ -49,7 +50,8 @@ const pages = [
   ['simulator', 'Skill simulator', FlaskConical],
   ['applications', 'Applications', BriefcaseBusiness],
   ['kit', 'Application kit', ClipboardList],
-  ['resume', 'Resume studio', FileText]
+  ['resume', 'Resume studio', FileText],
+  ['practice', 'Assessment practice', GraduationCap]
 ];
 function pageFromHash() {
   const id = window.location.hash.slice(1);
@@ -828,6 +830,7 @@ export default function App({ initialAccount = null }) {
   const [kits, setKits] = useState(() => readLocal('jml-kits', {}));
   const [kitTarget, setKitTarget] = useState(() => readLocal('jml-kit-target', { job: null }));
   const [searchStore, setSearchStore] = useState(() => readLocal('jml-searches', { items: [] }));
+  const [practiceStore, setPracticeStore] = useState(() => readLocal('jml-assessments', { active: null, history: [] }));
   const [searchPreset, setSearchPreset] = useState(null);
   const searches = Array.isArray(searchStore.items) ? searchStore.items : [];
   const [selected, setSelected] = useState(null);
@@ -841,9 +844,9 @@ export default function App({ initialAccount = null }) {
   useEffect(() => {
     const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
       writeLocal('jml-decision', decisionPlan), writeLocal('jml-kits', kits), writeLocal('jml-kit-target', kitTarget),
-      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios)];
+      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios), writeLocal('jml-assessments', practiceStore)];
     setStorageWarning(results.some(ok => !ok));
-  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios]);
+  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore]);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -957,6 +960,7 @@ export default function App({ initialAccount = null }) {
           <ApplicationActivity key={kitTarget.job.id} entry={saved[kitTarget.job.id]} today={localDay(now)}
             onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
         </section>}</>}
+      {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private workspace</span></footer>
