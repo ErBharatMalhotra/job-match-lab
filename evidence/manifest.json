@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T04:46:31.151Z",
+  "generatedAt": "2026-12-22T06:03:49.439Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -40,8 +40,9 @@
         "tests/matching.test.js",
         ".github/workflows/"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T07:23:35.444Z",
       "file": "sessions/001-initial-build.json"
     },
     {
@@ -54,14 +55,7 @@
       "endedAt": "2026-12-20T07:45:29.143Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": {
-        "input_tokens": 15798124,
-        "cached_input_tokens": 15710493,
-        "cache_write_input_tokens": 0,
-        "output_tokens": 54951,
-        "reasoning_output_tokens": 12529,
-        "total_tokens": 15853075
-      },
+      "tokens": null,
       "prompt": null,
       "responseSummary": "Added local per-job resume versions and reviewable wording suggestions, company-board remote filtering, a private CLI evidence capture script, and tests. Verified 24 unit tests, production build, PowerShell syntax and the browser smoke flow including PDF import and version saving.",
       "capabilities": [
@@ -77,8 +71,9 @@
         "tests/resume.test.js",
         "scripts/smoke.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Shared turn. Usage counted under 001-initial-build.",
+      "turnStartedAt": "2026-12-20T07:23:35.444Z",
       "file": "sessions/002-resume-and-capture.json"
     },
     {
@@ -91,14 +86,7 @@
       "endedAt": "2026-12-20T07:45:29.143Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": {
-        "input_tokens": 15798124,
-        "cached_input_tokens": 15710493,
-        "cache_write_input_tokens": 0,
-        "output_tokens": 54951,
-        "reasoning_output_tokens": 12529,
-        "total_tokens": 15853075
-      },
+      "tokens": null,
       "prompt": null,
       "responseSummary": "Added a bounded skill-plan optimizer with editable learning costs. Production build passed, 27 unit tests passed, 21 synthetic benchmark checks passed, and browser smoke flows passed. Synthetic checks do not establish real-world accuracy.",
       "capabilities": [
@@ -113,8 +101,9 @@
         "evidence/benchmarks/synthetic.json",
         "scripts/smoke.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Shared turn. Usage counted under 001-initial-build.",
+      "turnStartedAt": "2026-12-20T07:23:35.444Z",
       "file": "sessions/003-optimizer-validation.json"
     },
     {
@@ -150,8 +139,9 @@
         "evidence/benchmarks/location-review.json",
         "scripts/review-locations.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T07:58:34.486Z",
       "file": "sessions/004-location-review.json"
     },
     {
@@ -188,8 +178,9 @@
         "tests/matching.test.js",
         "src/data/jobs.json"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:00:59.136Z",
       "file": "sessions/005-skill-requirement-signals.json"
     },
     {
@@ -223,8 +214,9 @@
         ".nvmrc",
         "scripts/smoke.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:10:11.792Z",
       "file": "sessions/006-cloudflare-git-deploy.json"
     },
     {
@@ -259,8 +251,9 @@
         "evidence/benchmarks/skill-review.json",
         "src/lib/matching.js"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:17:58.354Z",
       "file": "sessions/007-skill-cue-review.json"
     },
     {
@@ -297,8 +290,9 @@
         "evidence/benchmarks/accessibility.json",
         ".github/workflows/ci.yml"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:23:30.906Z",
       "file": "sessions/008-ux-accessibility-recovery.json"
     },
     {
@@ -334,8 +328,9 @@
         "scripts/benchmark.mjs",
         "scripts/ux-check.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:37:46.647Z",
       "file": "sessions/009-requirement-aware-simulator.json"
     },
     {
@@ -373,8 +368,9 @@
         "src/App.jsx",
         "scripts/ux-check.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T08:48:02.382Z",
       "file": "sessions/010-feed-reliability.json"
     },
     {
@@ -410,8 +406,9 @@
         "evidence/sessions/",
         "scripts/evidence.mjs"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+      "turnStartedAt": "2026-12-20T09:06:13.558Z",
       "file": "sessions/011-form-alignment-review.json"
     },
     {
@@ -432,8 +429,8 @@
         "reasoning_output_tokens": 2460,
         "total_tokens": 2471081
       },
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole completed Codex turn including tool interactions.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "prompt": null,
       "responseSummary": "Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.",
       "capabilities": [
@@ -453,6 +450,7 @@
         ".github/workflows/sync.yml",
         "https://github.com/ErBharatMalhotra/job-match-lab/pull/1"
       ],
+      "turnStartedAt": "2026-12-20T09:12:23.107Z",
       "file": "sessions/012-feed-audit-and-pr.json"
     },
     {
@@ -474,7 +472,7 @@
         "total_tokens": 819987
       },
       "prompt": null,
-      "telemetryScope": "Whole completed Codex turn including tool interactions.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "responseSummary": "Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.",
       "capabilities": [
         "Workspace inspection",
@@ -490,9 +488,10 @@
         "https://huntr.co/product/resume-tailor",
         "https://epomio.com/tools/career-roadmap/"
       ],
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
       "effortDecision": "Medium effort observed in the session. No explicit setting change was recorded.",
       "capabilityFit": "Repository inspection and tests verified engineering claims. Web research checked competing products and informed the originality assessment.",
+      "turnStartedAt": "2026-12-20T09:33:10.075Z",
       "file": "sessions/013-judging-audit.json"
     },
     {
@@ -514,8 +513,8 @@
         "total_tokens": 4835461
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole completed Codex turn including tool interactions.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort observed in the inherited session. No model setting change was recorded. The work included an independent implementation review and bounded exhaustive checks.",
       "capabilityFit": "The job-feed-audit skill checked the stored snapshot. Shell tests and a recursive oracle checked optimization. Browser automation and axe checked the new UI. CI now runs the snapshot evaluation.",
       "responseSummary": "Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative. PR #2 passed CI and was merged. The deployed JavaScript contains the new budget comparison UI. A GitHub Codex review was requested and no bot review was received before merge.",
@@ -543,6 +542,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609023649",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T09:36:30.187Z",
       "file": "sessions/014-budget-comparison.json"
     },
     {
@@ -564,8 +564,8 @@
         "total_tokens": 4341099
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-      "telemetryScope": "Whole completed Codex turn including tool interactions.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort observed in the inherited session. No explicit model setting change was recorded.",
       "capabilityFit": "Web research verified award announcements. GitHub API inspection checked repository structure and documentation. Local inspection checked evidence fields and common secret patterns.",
       "responseSummary": "Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.",
@@ -583,6 +583,7 @@
         "scripts/render-evidence.py",
         "https://developers.openai.com/blog/build-week-winners"
       ],
+      "turnStartedAt": "2026-12-20T09:48:04.030Z",
       "file": "sessions/015-winner-and-evidence-review.json"
     },
     {
@@ -604,8 +605,8 @@
         "total_tokens": 650388
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Completed turn. Usage from the last recorded token usage event.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort observed in the inherited session. No explicit model setting change was recorded.",
       "capabilityFit": "Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.",
       "responseSummary": "Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.",
@@ -620,6 +621,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979",
         "evidence/benchmarks/accessibility.json"
       ],
+      "turnStartedAt": "2026-12-20T10:14:21.852Z",
       "file": "sessions/016-production-qa-next-step.json"
     },
     {
@@ -641,8 +643,8 @@
         "total_tokens": 7665396
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Completed turn. Usage from the last recorded token usage event.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.",
       "capabilityFit": "Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.",
       "responseSummary": "On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed. PR #3 merged after CI passed. The feed refresh succeeded with 197 indexed postings and four healthy sources. Production UX and accessibility checks passed.",
@@ -665,6 +667,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50614216471",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T10:22:39.713Z",
       "file": "sessions/017-heldout-posting-validation.json"
     },
     {
@@ -686,8 +689,8 @@
         "total_tokens": 9217856
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Completed turn. Timing and usage taken from the final recorded session event.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.",
       "capabilityFit": "Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.",
       "responseSummary": "A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented. PR #4 merged after CI passed. The feed refresh succeeded with 219 indexed postings. Production browser walkthroughs, UX checks and automated accessibility checks passed.",
@@ -710,6 +713,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50617560444",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T10:57:30.700Z",
       "file": "sessions/018-external-validation-and-walkthrough.json"
     },
     {
@@ -719,20 +723,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Live feed sync, automated tests and active-turn telemetry snapshot",
       "startedAt": "2026-12-20T11:16:27.385Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T11:37:22.970Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 11406188,
-        "cached_input_tokens": 11284261,
+        "input_tokens": 12700896,
+        "cached_input_tokens": 12554241,
         "cache_write_input_tokens": 0,
-        "output_tokens": 32477,
-        "reasoning_output_tokens": 10621,
-        "total_tokens": 11438665
+        "output_tokens": 36443,
+        "reasoning_output_tokens": 11664,
+        "total_tokens": 12737339
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.",
       "capabilityFit": "The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.",
       "responseSummary": "Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented. PR #5 passed both CI checks and was merged. The deployed site served the new index. Production UX, nine accessibility states and 15 synthetic persona tasks passed.",
@@ -754,6 +758,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/pull/5",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T11:16:27.385Z",
       "file": "sessions/019-all-field-feed-expansion.json"
     },
     {
@@ -763,20 +768,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Developer-reviewed regression, bounded live link sample and automated browser checks",
       "startedAt": "2026-12-20T11:46:19.174Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T12:04:10.734Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 6262323,
-        "cached_input_tokens": 6188512,
+        "input_tokens": 9802489,
+        "cached_input_tokens": 9711846,
         "cache_write_input_tokens": 0,
-        "output_tokens": 23872,
-        "reasoning_output_tokens": 9049,
-        "total_tokens": 6286195
+        "output_tokens": 28433,
+        "reasoning_output_tokens": 10375,
+        "total_tokens": 9830922
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Medium effort was inherited. Focused regressions and explicit uncertainty handling supported review of matching changes.",
       "capabilityFit": "The job-feed-audit skill guided snapshot review. Shell, Git replay, browser tests and bounded HTTP checks verified the implementation.",
       "responseSummary": "Field sample improved from 40/50 to 50/50 after tuning on the same sample, with one exclusion. Selected skill cues improved from 21/23 to 22/23 on a reused external sample. Location exclusions take precedence. The snapshot has 157 India-supported text labels, 646 restricted and 256 unknown among recent records. Cross-source grouping preserves original links and IDs. The existing snapshot had zero groups after earlier deduplication. A 24-link sample returned 20 reachable and four inconclusive. Browser grouping, UX, accessibility, synthetic personas, build and dependency audit passed. Weekly link sampling is configured. CI exposed an outdated synthetic expectation for an explicit country exclusion. The benchmark was corrected and rerun successfully. PR #7 passed both CI checks and merged. The live site served the new build. Production UX, grouped listing and saved-alternate flows passed, along with all nine automated accessibility states.",
@@ -800,6 +805,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50622134713",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T11:46:19.174Z",
       "file": "sessions/020-job-quality-audit.json"
     },
     {
@@ -809,20 +815,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Developer-reviewed implementation, synthetic benchmark and browser verification",
       "startedAt": "2026-12-20T12:17:11.904Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T12:36:59.939Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 9181362,
-        "cached_input_tokens": 9101137,
+        "input_tokens": 9975594,
+        "cached_input_tokens": 9883532,
         "cache_write_input_tokens": 0,
-        "output_tokens": 30591,
-        "reasoning_output_tokens": 9151,
-        "total_tokens": 9211953
+        "output_tokens": 33797,
+        "reasoning_output_tokens": 9615,
+        "total_tokens": 10009391
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.",
       "capabilityFit": "Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.",
       "responseSummary": "Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured. PR #9 passed both GitHub CI runs and merged. The public site served the new dashboard build. Live UX, grouped listing, synthetic decision flows, accessibility and synthetic walkthrough checks passed. A separate browser smoke test loaded the real index, changed coverage settings and verified persistence without page errors.",
@@ -844,6 +850,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625426185",
         "https://job-match-lab.pages.dev/#decision"
       ],
+      "turnStartedAt": "2026-12-20T12:17:11.904Z",
       "file": "sessions/021-decision-dashboard.json"
     },
     {
@@ -853,20 +860,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Developer-reviewed market comparison, implementation and browser checks",
       "startedAt": "2026-12-20T12:39:50.915Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T13:01:13.393Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 5069187,
-        "cached_input_tokens": 5003356,
+        "input_tokens": 8742325,
+        "cached_input_tokens": 8657978,
         "cache_write_input_tokens": 0,
-        "output_tokens": 22829,
-        "reasoning_output_tokens": 4920,
-        "total_tokens": 5092016
+        "output_tokens": 28775,
+        "reasoning_output_tokens": 6604,
+        "total_tokens": 8771100
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Verified persistence, privacy boundaries, calendar encoding and search deduplication with focused tests.",
       "capabilityFit": "Web research compared advertised features. Headed Playwright opened the live site and local builds for visual inspection. Shell, automated browser tests and CI checked the implementation.",
       "responseSummary": "Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured. PR #11 passed both CI runs and merged. The public alias initially served the previous bundle, so the verified build was published directly with Wrangler. The public alias then served the new bundle. Live browser suites passed, including a headed real-index smoke test of the kit, draft, pipeline and saved search without page errors.",
@@ -890,6 +897,7 @@
         "https://job-match-lab.pages.dev/",
         "https://37c00283.job-match-lab.pages.dev"
       ],
+      "turnStartedAt": "2026-12-20T12:39:50.915Z",
       "file": "sessions/022-workspace-tools.json"
     },
     {
@@ -899,20 +907,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Developer-reviewed implementation, snapshot checks and browser verification",
       "startedAt": "2026-12-20T13:05:18.594Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T13:20:00.297Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 4986416,
-        "cached_input_tokens": 4955944,
+        "input_tokens": 8780723,
+        "cached_input_tokens": 8738524,
         "cache_write_input_tokens": 0,
-        "output_tokens": 15151,
-        "reasoning_output_tokens": 4332,
-        "total_tokens": 5001567
+        "output_tokens": 20184,
+        "reasoning_output_tokens": 5487,
+        "total_tokens": 8800907
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed scenario scope, budget bounds, source cues, local persistence and explicit skill attestation.",
       "capabilityFit": "Shell and Git supported implementation. Headed browser inspection checked layout. Independent optimizer checks, snapshot invariants, browser automation and accessibility checks supported verification.",
       "responseSummary": "Added three editable role, country and budget scenarios with source-level inspection, uncertainty counts and comparisons to the first scenario. Added self-reported skill evidence with explicit confirmation and local storage. Hypothetical skills never enter the profile automatically. 117 unit tests, 8 snapshot scenario comparisons, 10 decision oracle cases, browser flows and 14 automated accessibility states passed. A strict browser selector was fixed after the new inputs introduced ambiguity. Manual assistive technology and human outcomes remain unmeasured. PR #13 passed both CI runs and merged. Wrangler published the build and the live alias served it. Headed live browser checks verified source links and country comparisons on the real index. Added keyboard-focus shortcuts to the scenario and evidence sections and reran unit, browser and accessibility checks.",
@@ -935,6 +943,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50629669394",
         "https://job-match-lab.pages.dev/#decision"
       ],
+      "turnStartedAt": "2026-12-20T13:05:18.594Z",
       "file": "sessions/023-opportunity-scenarios.json"
     },
     {
@@ -944,20 +953,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Developer-labeled fresh sample, regression tests, independent enumeration and browser checks",
       "startedAt": "2026-12-20T13:25:26.145Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T13:44:19.144Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 13798887,
-        "cached_input_tokens": 13736453,
+        "input_tokens": 16485335,
+        "cached_input_tokens": 16394355,
         "cache_write_input_tokens": 0,
-        "output_tokens": 24666,
-        "reasoning_output_tokens": 10479,
-        "total_tokens": 13823553
+        "output_tokens": 30202,
+        "reasoning_output_tokens": 11013,
+        "total_tokens": 16515537
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-      "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed the coverage-bound argument, alternative skill cues and non-nested budget plans.",
       "capabilityFit": "The job-feed-audit skill guided stored feed checks. A paced public API sample supported fresh cue review. Shell, independent enumeration, headed browser inspection and CI verified the changes.",
       "responseSummary": "Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed. PR #15 passed both CI runs and merged at 0047a1e. Fresh sync run 50632377009 succeeded and committed index 1e11148. The feed audit found 10 available and 2 failed sources, 965 recent postings and 101 source-unavailable postings. Wrangler deployed https://5196fc06.job-match-lab.pages.dev. A live Chrome smoke test on the production alias opened the budget analysis and inspected changes with no page errors. The initial deploy attempt used a mistyped account ID and failed before upload, then succeeded with the verified account ID.",
@@ -985,6 +994,7 @@
         "https://5196fc06.job-match-lab.pages.dev",
         "https://job-match-lab.pages.dev/"
       ],
+      "turnStartedAt": "2026-12-20T13:25:26.145Z",
       "file": "sessions/024-planner-reliability.json"
     },
     {
@@ -994,20 +1004,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Fresh external sample with assistant labels and frozen matcher",
       "startedAt": "2026-12-20T13:45:06.771Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T13:52:18.429Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 86566,
-        "cached_input_tokens": 86220,
+        "input_tokens": 2155498,
+        "cached_input_tokens": 2097100,
         "cache_write_input_tokens": 0,
-        "output_tokens": 260,
-        "reasoning_output_tokens": 62,
-        "total_tokens": 86826
+        "output_tokens": 12872,
+        "reasoning_output_tokens": 3938,
+        "total_tokens": 2168370
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL, matching user turn, turn_context and latest token_count at 13:49:29Z.",
-      "telemetryScope": "Partial active-turn snapshot. Final usage and end time unavailable.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Preserved a frozen matcher and labels to avoid tuning on the holdout.",
       "capabilityFit": "Job feed audit skill guided source handling. Official Greenhouse documentation supported bounded public GET collection. Shell and Git captured reproducible artifacts, hashes and tests.",
       "responseSummary": "Collected 13 remote-labelled postings from five Greenhouse boards after six requests, with one board returning 404. Froze 41 selected labels before classification. Agreement was 32/41. Required precision was 7/8 and recall 7/14 on selected cues. No independent human adjudication. Did not change the matcher after seeing results. 124 unit tests and production build passed.",
@@ -1027,6 +1037,7 @@
         "scripts/evaluate-skill-holdout.mjs",
         "tests/skill-holdout.test.js"
       ],
+      "turnStartedAt": "2026-12-20T13:45:06.706Z",
       "file": "sessions/025-external-skill-holdout.json"
     },
     {
@@ -1036,20 +1047,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Frozen assistant-labeled samples, regression tests and deployment inspection",
       "startedAt": "2026-12-20T14:12:44.165Z",
-      "endedAt": null,
+      "endedAt": "2026-12-20T14:32:08.488Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 144264,
-        "cached_input_tokens": 141721,
+        "input_tokens": 7500525,
+        "cached_input_tokens": 7431564,
         "cache_write_input_tokens": 0,
-        "output_tokens": 335,
-        "reasoning_output_tokens": 216,
-        "total_tokens": 144599
+        "output_tokens": 27155,
+        "reasoning_output_tokens": 10379,
+        "total_tokens": 7527680
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL, matching user turn and latest token_count at 14:22:17Z.",
-      "telemetryScope": "Partial active-turn snapshot. Final usage and end time unavailable.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed false required cues, alternatives, multiple evaluation sets and deployment health.",
       "capabilityFit": "Job feed audit guided source checks. Public Greenhouse requests supplied bounded samples. Shell, Git, tests, CI and browser automation supported validation and release checks.",
       "responseSummary": "Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build. PR #18 passed both CI checks and merged. Refresh run 50637325016 succeeded, producing index 0a72ffe. The latest audit reported 9 available sources and 3 failed. Arbeitnow UK and RemoShift returned HTTP 403, while RemoteCategory returned HTML instead of JSON. There were 862 recent postings and 201 retained from unavailable sources. Wrangler deployed https://ecb218b5.job-match-lab.pages.dev. The production alias served the same bundle. Both live browser smoke checks passed with HTTP 200 and no observed errors.",
@@ -1074,6 +1085,7 @@
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50637325016",
         "https://ecb218b5.job-match-lab.pages.dev"
       ],
+      "turnStartedAt": "2026-12-20T14:12:44.017Z",
       "file": "sessions/026-qualification-review.json"
     },
     {
@@ -1083,20 +1095,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Observed code changes, automated checks and bounded assistant-labeled sample",
       "startedAt": "2026-12-21T05:29:25.331Z",
-      "endedAt": null,
+      "endedAt": "2026-12-21T05:49:34.323Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 53941,
-        "cached_input_tokens": 52719,
+        "input_tokens": 10845071,
+        "cached_input_tokens": 10698110,
         "cache_write_input_tokens": 0,
-        "output_tokens": 162,
-        "reasoning_output_tokens": 94,
-        "total_tokens": 54103
+        "output_tokens": 37650,
+        "reasoning_output_tokens": 11371,
+        "total_tokens": 10882721
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL, matching user turn. Last observed token_count at 2026-12-21T05:43:08.296Z.",
-      "telemetryScope": "Token values are last request usage, not total turn usage. Active turn end time unavailable.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed uncertainty handling and source failure behavior, then ran production browser checks.",
       "capabilityFit": "Job feed audit and accessibility skills guided checks. Shell, Git, browser automation and public Greenhouse requests verified implementation and bounded examples.",
       "responseSummary": "Added a source-linked decision guide, sanitized source diagnostics and a scheduled index health check. All 137 unit tests and production build passed. Browser keyboard, mobile, automated accessibility and synthetic resume privacy checks passed. Five newly fetched postings had 6 of 9 selected required cues detected and 0 of 1 selected alternatives falsely required. These are assistant labels and a small targeted sample. A sampled link check found 14 reachable, 0 confirmed missing and 4 inconclusive. Three feeds remained unavailable. No extra sync was made to respect the source request budget.",
@@ -1118,6 +1130,7 @@
         "evidence/benchmarks/launch-link-health.json",
         ".github/workflows/index-health.yml"
       ],
+      "turnStartedAt": "2026-12-21T05:29:25.278Z",
       "file": "sessions/027-decision-launch-review.json"
     },
     {
@@ -1161,20 +1174,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Regression comparisons, bounded follow-up sample and automated preflight tests",
       "startedAt": "2026-12-21T05:50:14.337Z",
-      "endedAt": null,
+      "endedAt": "2026-12-21T06:04:28.337Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 111139,
-        "cached_input_tokens": 110591,
+        "input_tokens": 4738516,
+        "cached_input_tokens": 4686927,
         "cache_write_input_tokens": 0,
-        "output_tokens": 306,
-        "reasoning_output_tokens": 36,
-        "total_tokens": 111445
+        "output_tokens": 21098,
+        "reasoning_output_tokens": 8506,
+        "total_tokens": 4759614
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL, matching turn context and token_count at 2026-12-21T05:56:59.210Z.",
-      "telemetryScope": "Last request usage only. Final turn usage and end time unavailable.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed classifier conflicts and the consequences of repeated source requests.",
       "capabilityFit": "Job feed audit skill guided outage checks. Shell and GitHub API inspected workflow history. Regression tests and bounded public Greenhouse sampling checked classifier changes.",
       "responseSummary": "Selected development required cues improved from 6/9 to 9/9 after tuning. A fresh selected follow-up stayed 3/3 required and 0/1 falsely required. Previous regression sets stayed 37/41, 30/34 and 29/36 after narrowing a false promotion. Labels are assistant-generated and small. Added a six-hour recovery watchdog and 20-hour refresh cooldown using Actions step history. API errors fail closed. Local read-only GitHub API checks correctly identified the active cooldown. 147 tests and production build passed. No additional full feed sync was made during cooldown.",
@@ -1192,6 +1205,7 @@
         ".github/workflows/recover-index.yml",
         "scripts/check-refresh-policy.mjs"
       ],
+      "turnStartedAt": "2026-12-21T05:50:14.229Z",
       "file": "sessions/029-qualification-refresh-recovery.json"
     },
     {
@@ -1263,20 +1277,20 @@
       "reviewedForPublic": true,
       "evidenceType": "Implemented workspace feature and browser verification",
       "startedAt": "2026-12-21T08:30:08.610Z",
-      "endedAt": null,
+      "endedAt": "2026-12-21T08:41:41.301Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": {
-        "input_tokens": 183396,
-        "cached_input_tokens": 183157,
+        "input_tokens": 10257399,
+        "cached_input_tokens": 9924773,
         "cache_write_input_tokens": 0,
-        "output_tokens": 313,
-        "reasoning_output_tokens": 19,
-        "total_tokens": 183709
+        "output_tokens": 24806,
+        "reasoning_output_tokens": 9872,
+        "total_tokens": 10282205
       },
       "prompt": null,
-      "telemetrySource": "Local Codex session JSONL, matching turn context and token_count at 2026-12-21T08:34:16.465Z.",
-      "telemetryScope": "Last request usage only. Final turn usage and end time unavailable.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "effortDecision": "Inherited medium effort. Reviewed local data retention and status transitions.",
       "capabilityFit": "Shell and unit tests checked state transitions. Browser automation exercised the full activity flow and accessibility.",
       "responseSummary": "Added per-application activity timelines, optional contact details, follow-up dates and a due filter. Existing entries receive history only after a new change. Notes can be removed. No background notifications or messages are sent. All 154 unit tests and the production build passed. Browser checks covered persistence, mobile layout, accessibility and absence of external requests using synthetic data.",
@@ -1292,6 +1306,7 @@
         "scripts/application-activity-check.mjs",
         "docs/WORKSPACE-TOOLS.md"
       ],
+      "turnStartedAt": "2026-12-21T06:04:40.696Z",
       "file": "sessions/032-application-activity.json"
     },
     {
@@ -1331,21 +1346,21 @@
       "reviewedForPublic": true,
       "evidenceType": "Observed implementation, local tests and browser checks",
       "startedAt": "2026-12-21T09:16:30.788Z",
-      "endedAt": null,
+      "endedAt": "2026-12-21T09:31:34.083Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "requestedModel": null,
       "configuredEffort": null,
       "tokens": {
-        "input_tokens": 69331,
-        "cached_input_tokens": 68824,
+        "input_tokens": 4908253,
+        "cached_input_tokens": 4813237,
         "cache_write_input_tokens": 0,
-        "output_tokens": 81,
-        "reasoning_output_tokens": 29,
-        "total_tokens": 69412
+        "output_tokens": 25683,
+        "reasoning_output_tokens": 4218,
+        "total_tokens": 4933936
       },
-      "telemetrySource": "Local Codex turn context and token_count event at 2026-12-21T09:24:20.584Z.",
-      "telemetryScope": "Last observed request usage only. This is not a total for the task.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "prompt": null,
       "effortDecision": "Inherited medium effort. Reviewed visual rendering, data semantics and accessibility with automated checks.",
       "capabilityFit": "Repository editing integrated local data. Shell and browser automation verified production output. Canvas screenshots exposed a clipped terrain view, which was adjusted before the final build.",
@@ -1363,6 +1378,7 @@
         "src/lib/career-visual-renderer.js",
         "scripts/career-visualizations-check.mjs"
       ],
+      "turnStartedAt": "2026-12-21T09:16:30.709Z",
       "file": "sessions/034-career-visualizations.json"
     },
     {
@@ -1401,21 +1417,21 @@
       "reviewedForPublic": true,
       "evidenceType": "Live index verification, source review and automated walkthrough",
       "startedAt": "2026-12-22T04:38:46.473Z",
-      "endedAt": null,
+      "endedAt": "2026-12-22T04:49:22.664Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "requestedModel": null,
       "configuredEffort": null,
       "tokens": {
-        "input_tokens": 134807,
-        "cached_input_tokens": 132653,
+        "input_tokens": 7711909,
+        "cached_input_tokens": 7649895,
         "cache_write_input_tokens": 0,
-        "output_tokens": 174,
-        "reasoning_output_tokens": 123,
-        "total_tokens": 134981
+        "output_tokens": 17563,
+        "reasoning_output_tokens": 6233,
+        "total_tokens": 7729472
       },
-      "telemetrySource": "Local Codex turn context and token_count event at 2026-12-22T04:40:28.002Z.",
-      "telemetryScope": "Last observed request at the time of review. This is not a total for the task.",
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+      "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
       "prompt": null,
       "effortDecision": "Inherited medium effort. Focused review on source availability and the production journey.",
       "capabilityFit": "The job feed audit skill guided the read only snapshot check. Browser automation exercised synthetic profiles against production. Official provider documentation informed the source review.",
@@ -1432,6 +1448,7 @@
         "evidence/benchmarks/persona-live-final.json",
         "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50842334183"
       ],
+      "turnStartedAt": "2026-12-22T04:38:46.379Z",
       "file": "sessions/036-release-readiness.json"
     },
     {
@@ -1463,6 +1480,47 @@
         "docs/EVIDENCE.md"
       ],
       "file": "sessions/037-submission-draft.json"
+    },
+    {
+      "id": "038-effort-review",
+      "stage": "Plan / Build / Test / Review / Document / Automate",
+      "task": "Reconcile recorded usage, review budget claims and verify a minimum-cost next step.",
+      "reviewedForPublic": true,
+      "evidenceType": "Local telemetry reconciliation, planner regression and browser review",
+      "startedAt": "2026-12-22T05:58:37.892Z",
+      "endedAt": null,
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "medium",
+      "requestedModel": null,
+      "configuredEffort": null,
+      "tokens": {
+        "input_tokens": 3692248,
+        "cached_input_tokens": 3672099,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5355,
+        "reasoning_output_tokens": 280,
+        "total_tokens": 3697603
+      },
+      "telemetrySource": "Desktop turn context and token_usage_record at 2026-12-22T06:02:07.370Z",
+      "telemetryScope": "Partial active turn. Exclude from completed totals.",
+      "prompt": null,
+      "effortDecision": "Inherited medium. Commit 13c2856 sets out the verification plan. Use deterministic enumeration for bounded correctness checks, with deeper review if discrepancies persist.",
+      "acceptance": "Check shared counters, the omitted affordable skill case, minimum costs across budgets and the linked posting in Chromium.",
+      "capabilityFit": "Local log parsing recovered whole-turn counters. A separate exhaustive test checked the recommendation. Browser automation checked the visible result.",
+      "responseSummary": "Reconciled 29 completed turns. Added private pre-run rationale capture. Corrected the planner scope and showed the cheapest additional posting. All 161 tests, production build, ten snapshot scenarios and dashboard browser checks passed. Added repeated feed failure warnings. Two sources remain unavailable.",
+      "capabilities": [
+        "Shell",
+        "Repository editing",
+        "Browser automation",
+        "Telemetry review"
+      ],
+      "artifacts": [
+        "docs/EFFORT.md",
+        "scripts/reconcile-turns.py",
+        "tests/decision.test.js",
+        "scripts/decision-ui-check.mjs"
+      ],
+      "file": "sessions/038-effort-review.json"
     }
   ]
 }

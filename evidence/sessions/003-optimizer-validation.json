@@ -8,14 +8,7 @@
   "endedAt": "2026-12-20T07:45:29.143Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": {
-    "input_tokens": 15798124,
-    "cached_input_tokens": 15710493,
-    "cache_write_input_tokens": 0,
-    "output_tokens": 54951,
-    "reasoning_output_tokens": 12529,
-    "total_tokens": 15853075
-  },
+  "tokens": null,
   "prompt": null,
   "responseSummary": "Added a bounded skill-plan optimizer with editable learning costs. Production build passed, 27 unit tests passed, 21 synthetic benchmark checks passed, and browser smoke flows passed. Synthetic checks do not establish real-world accuracy.",
   "capabilities": [
@@ -30,6 +23,7 @@
     "evidence/benchmarks/synthetic.json",
     "scripts/smoke.mjs"
   ],
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-  "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn."
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Shared turn. Usage counted under 001-initial-build.",
+  "turnStartedAt": "2026-12-20T07:23:35.444Z"
 }

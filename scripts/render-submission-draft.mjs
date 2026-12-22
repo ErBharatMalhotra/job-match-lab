@@ -20,11 +20,18 @@ let html = '<h1>Job Match Lab</h1><h2>Codex Evidence Pack</h2>' +
   '<p>Reviewed milestone summaries. Usage may describe a single request or a shared turn. Unavailable values are marked.</p>' +
   '<h2>Lifecycle coverage</h2>';
 for (const stage of stages) {
-  html += detail(stage, records.filter(s => s.stage.split(' / ').includes(stage)).map(s => s.id).join(', ') || 'No record');
+  html += detail(stage, records.filter(s => s.stage.split(' / ').includes(stage)).map(s => s.id.split('-')[0]).join(', ') || 'No record');
 }
+const completed = records.filter(r => r.turnStartedAt && r.tokens);
+html += '<h2>Model and effort</h2>' +
+  detail('Completed turns counted once', completed.length) +
+  '<p>Cached inputs are included in inputs. Reasoning tokens are included in outputs. Shared milestones reference the first usage record. Partial snapshots are separate.</p>' +
+  '<p>The planner review used the inherited desktop setting for interpretation. An exhaustive calculation independently checked the recommended hours and coverage on small scenarios.</p>';
 html += '<h2>Milestone records</h2>';
 for (const record of records) {
   html += '<section><h3>' + escape(record.id + ' | ' + record.stage) + '</h3>';
+  if (record.turnStartedAt) html += detail('Turn start', record.turnStartedAt);
+  if (record.acceptance) html += detail('Acceptance check', record.acceptance);
   for (const [label, key] of [
     ['Task','task'], ['Start','startedAt'], ['End','endedAt'], ['Model','model'],
     ['Reasoning effort','reasoningEffort'], ['Requested model','requestedModel'],

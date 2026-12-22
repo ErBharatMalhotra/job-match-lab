@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Observed code changes, automated checks and bounded assistant-labeled sample",
   "startedAt": "2026-12-21T05:29:25.331Z",
-  "endedAt": null,
+  "endedAt": "2026-12-21T05:49:34.323Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 53941,
-    "cached_input_tokens": 52719,
+    "input_tokens": 10845071,
+    "cached_input_tokens": 10698110,
     "cache_write_input_tokens": 0,
-    "output_tokens": 162,
-    "reasoning_output_tokens": 94,
-    "total_tokens": 54103
+    "output_tokens": 37650,
+    "reasoning_output_tokens": 11371,
+    "total_tokens": 10882721
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL, matching user turn. Last observed token_count at 2026-12-21T05:43:08.296Z.",
-  "telemetryScope": "Token values are last request usage, not total turn usage. Active turn end time unavailable.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed uncertainty handling and source failure behavior, then ran production browser checks.",
   "capabilityFit": "Job feed audit and accessibility skills guided checks. Shell, Git, browser automation and public Greenhouse requests verified implementation and bounded examples.",
   "responseSummary": "Added a source-linked decision guide, sanitized source diagnostics and a scheduled index health check. All 137 unit tests and production build passed. Browser keyboard, mobile, automated accessibility and synthetic resume privacy checks passed. Five newly fetched postings had 6 of 9 selected required cues detected and 0 of 1 selected alternatives falsely required. These are assistant labels and a small targeted sample. A sampled link check found 14 reachable, 0 confirmed missing and 4 inconclusive. Three feeds remained unavailable. No extra sync was made to respect the source request budget.",
@@ -39,5 +39,6 @@
     "evidence/benchmarks/decision-cue-review.json",
     "evidence/benchmarks/launch-link-health.json",
     ".github/workflows/index-health.yml"
-  ]
+  ],
+  "turnStartedAt": "2026-12-21T05:29:25.278Z"
 }

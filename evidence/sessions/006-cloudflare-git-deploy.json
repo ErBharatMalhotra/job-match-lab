@@ -29,6 +29,7 @@
     ".nvmrc",
     "scripts/smoke.mjs"
   ],
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-  "telemetryScope": "Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone."
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+  "turnStartedAt": "2026-12-20T08:10:11.792Z"
 }

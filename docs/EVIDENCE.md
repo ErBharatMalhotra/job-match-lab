@@ -18,7 +18,7 @@ reviewed session records in evidence/sessions/.
 From PowerShell, with an authenticated Codex CLI
 
 ~~~powershell
-./scripts/run-codex.ps1 -Stage "Test" -Prompt "Review the simulator tests and fix any failures." -Effort medium
+./scripts/run-codex.ps1 -Stage "Test" -Prompt "Review the simulator tests and fix any failures." -Effort medium -Reason "Known fixtures and bounded scope" -Acceptance "Simulator tests pass and changed cases are explained"
 ~~~
 
 This runs a new Codex task and consumes your available allowance. It records
@@ -41,6 +41,13 @@ The PDF draft is written to the ignored `.evidence-private/` directory.
 Review it against the submission form before exporting the final pack.
 
 ## Desktop session telemetry
+
+See [effort policy](EFFORT.md). Run `python scripts/reconcile-turns.py <private-log>`
+to count unambiguous completed turns. Add `--apply` to refresh matched records
+and inspect the diff before rebuilding. Each total belongs to one milestone.
+The original milestone start remains available alongside the turn start.
+Cached inputs are already included in inputs. Reasoning tokens are part of
+outputs. Never add either subset to total usage.
 
 Local Codex session JSONL can contain turn settings, completion timestamps and
 usage records. Reviewed milestone records may include these observed values.

@@ -17,8 +17,8 @@
     "total_tokens": 650388
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Completed turn. Usage from the last recorded token usage event.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Medium effort observed in the inherited session. No explicit model setting change was recorded.",
   "capabilityFit": "Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.",
   "responseSummary": "Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.",
@@ -32,5 +32,6 @@
     "https://job-match-lab.pages.dev/",
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50609996979",
     "evidence/benchmarks/accessibility.json"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T10:14:21.852Z"
 }

@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Developer-labeled fresh sample, regression tests, independent enumeration and browser checks",
   "startedAt": "2026-12-20T13:25:26.145Z",
-  "endedAt": null,
+  "endedAt": "2026-12-20T13:44:19.144Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 13798887,
-    "cached_input_tokens": 13736453,
+    "input_tokens": 16485335,
+    "cached_input_tokens": 16394355,
     "cache_write_input_tokens": 0,
-    "output_tokens": 24666,
-    "reasoning_output_tokens": 10479,
-    "total_tokens": 13823553
+    "output_tokens": 30202,
+    "reasoning_output_tokens": 11013,
+    "total_tokens": 16515537
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed the coverage-bound argument, alternative skill cues and non-nested budget plans.",
   "capabilityFit": "The job-feed-audit skill guided stored feed checks. A paced public API sample supported fresh cue review. Shell, independent enumeration, headed browser inspection and CI verified the changes.",
   "responseSummary": "Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed. PR #15 passed both CI runs and merged at 0047a1e. Fresh sync run 50632377009 succeeded and committed index 1e11148. The feed audit found 10 available and 2 failed sources, 965 recent postings and 101 source-unavailable postings. Wrangler deployed https://5196fc06.job-match-lab.pages.dev. A live Chrome smoke test on the production alias opened the budget analysis and inspected changes with no page errors. The initial deploy attempt used a mistyped account ID and failed before upload, then succeeded with the verified account ID.",
@@ -45,5 +45,6 @@
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50632377009",
     "https://5196fc06.job-match-lab.pages.dev",
     "https://job-match-lab.pages.dev/"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T13:25:26.145Z"
 }

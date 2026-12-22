@@ -14,3 +14,19 @@ check in the private capture. Use low effort for a bounded copy review,
 medium for a change with known tests and high for interacting constraints
 or an unexplained discrepancy. Stop when the acceptance check passes.
 Report requested settings separately from observed telemetry.
+
+## Review outcome
+
+The historical log contained 29 distinct completed turns for 31 timestamped
+milestones. All reported gpt-6-luna at medium effort. Records 002 and 003
+share 001's usage. Six follow-up records have no separate timestamp.
+The current review used inherited gpt-6.3-astra at medium effort. The change
+in model came from the session configuration. No controlled model comparison
+was performed.
+
+The review found an overstatement when a rare affordable skill fell outside
+the 16 candidates. The dashboard now identifies the least expensive extension
+across every comparable posting. Exhaustive enumeration agreed for all 17
+fixture budgets. The browser check confirmed the extra hours and source link.
+The planner also passed the separate ten-scenario snapshot calculation.
+These checks resolved the discrepancy without a further model run.

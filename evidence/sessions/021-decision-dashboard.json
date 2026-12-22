@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Developer-reviewed implementation, synthetic benchmark and browser verification",
   "startedAt": "2026-12-20T12:17:11.904Z",
-  "endedAt": null,
+  "endedAt": "2026-12-20T12:36:59.939Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 9181362,
-    "cached_input_tokens": 9101137,
+    "input_tokens": 9975594,
+    "cached_input_tokens": 9883532,
     "cache_write_input_tokens": 0,
-    "output_tokens": 30591,
-    "reasoning_output_tokens": 9151,
-    "total_tokens": 9211953
+    "output_tokens": 33797,
+    "reasoning_output_tokens": 9615,
+    "total_tokens": 10009391
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.",
   "capabilityFit": "Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.",
   "responseSummary": "Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured. PR #9 passed both GitHub CI runs and merged. The public site served the new dashboard build. Live UX, grouped listing, synthetic decision flows, accessibility and synthetic walkthrough checks passed. A separate browser smoke test loaded the real index, changed coverage settings and verified persistence without page errors.",
@@ -39,5 +39,6 @@
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625418071",
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50625426185",
     "https://job-match-lab.pages.dev/#decision"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T12:17:11.904Z"
 }

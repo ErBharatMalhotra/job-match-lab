@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Regression comparisons, bounded follow-up sample and automated preflight tests",
   "startedAt": "2026-12-21T05:50:14.337Z",
-  "endedAt": null,
+  "endedAt": "2026-12-21T06:04:28.337Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 111139,
-    "cached_input_tokens": 110591,
+    "input_tokens": 4738516,
+    "cached_input_tokens": 4686927,
     "cache_write_input_tokens": 0,
-    "output_tokens": 306,
-    "reasoning_output_tokens": 36,
-    "total_tokens": 111445
+    "output_tokens": 21098,
+    "reasoning_output_tokens": 8506,
+    "total_tokens": 4759614
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL, matching turn context and token_count at 2026-12-21T05:56:59.210Z.",
-  "telemetryScope": "Last request usage only. Final turn usage and end time unavailable.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed classifier conflicts and the consequences of repeated source requests.",
   "capabilityFit": "Job feed audit skill guided outage checks. Shell and GitHub API inspected workflow history. Regression tests and bounded public Greenhouse sampling checked classifier changes.",
   "responseSummary": "Selected development required cues improved from 6/9 to 9/9 after tuning. A fresh selected follow-up stayed 3/3 required and 0/1 falsely required. Previous regression sets stayed 37/41, 30/34 and 29/36 after narrowing a false promotion. Labels are assistant-generated and small. Added a six-hour recovery watchdog and 20-hour refresh cooldown using Actions step history. API errors fail closed. Local read-only GitHub API checks correctly identified the active cooldown. 147 tests and production build passed. No additional full feed sync was made during cooldown.",
@@ -35,5 +35,6 @@
     "evidence/benchmarks/qualification-followup.json",
     ".github/workflows/recover-index.yml",
     "scripts/check-refresh-policy.mjs"
-  ]
+  ],
+  "turnStartedAt": "2026-12-21T05:50:14.229Z"
 }

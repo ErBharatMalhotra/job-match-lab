@@ -44,6 +44,9 @@ try {
   assert.equal(await page.getByLabel('SQL learning hours').inputValue(), '10');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
   await page.getByLabel('Learning hours', { exact: true }).fill('0');
+  const step = page.getByRole('heading', { name: 'Cheapest next step' }).locator('..');
+  assert.match(await step.innerText(), /10 hours beyond your budget/);
+  assert.equal(await step.getByRole('link').getAttribute('href'), 'https://example.com/jobs/b');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 0);
   await page.getByLabel('Role title', { exact: true }).fill('nurse');
   await page.getByText('No listings with all detected required cues covered in this scope.').waitFor();

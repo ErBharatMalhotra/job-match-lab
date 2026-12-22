@@ -23,6 +23,7 @@ const draft = {
   reviewedForPublic: false, evidenceType: 'CLI event stream with manual review required',
   startedAt: metadata.startedAt, endedAt: metadata.endedAt,
   model: null, reasoningEffort: null,
+  effortDecision: metadata.rationale || null, acceptance: metadata.acceptance || null,
   requestedModel: metadata.requestedModel || null, configuredEffort: metadata.configuredEffort || null,
   tokens: Object.keys(usage).length ? usage : null,
   prompt: metadata.prompt, responseSummary: messages.join('\n\n') || null,
