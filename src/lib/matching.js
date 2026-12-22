@@ -42,6 +42,9 @@ export function extractSkills(text = '') {
   const original = String(text);
   const input = original.toLowerCase();
   return SKILLS.filter(skill => {
+    // "Excel at" describes performance, and fraud warnings are not recruiting skills.
+    if (skill === 'Excel') return /\bexcel\b/i.test(original.replace(/\bexcel\s+at\b/gi, ' '));
+    if (skill === 'Recruiting') return /\brecruiting\b/i.test(original.replace(/\brecruiting\s+(?:fraud|scams?)\b/gi, ' '));
     // Lowercase "react" is often a verb in job descriptions.
     if (skill === 'React') return /\b(?:React|REACT)\b/.test(original) ||
       /\breact(?:\.js|js|\s+(?:developer|development|experience|skills?|framework|components?|hooks?|proficiency))\b/i.test(original) ||
@@ -69,7 +72,7 @@ export function classifySkillEvidence(description = '', title = '') {
     if (/^(requirements|required|required experience|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos esenciales|requisitos obrigatórios|requisitos essenciais|das bringst du mit|dein profil|who you are|role requirements \(must-have\)|what you need|must|must have|must-have qualifications|must have qualifications|must-haves|what (?:we are|we're) looking for(?: in you| in (?:a|an) .+)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
       section = 'required'; minimumSection = /^minimum (?:requirements|qualifications)$/.test(heading); continue;
     }
-    if (/^(preferred|preferred experience|preferred qualifications|preferred ksa(?:'s|s)?|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to haves?|big advantage|advantage|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|requisitos valorables|diferenciais|bonus points \(preferred qualifications\))$/.test(heading)) {
+    if (/^(preferred|preferred experience|preferred qualifications|preferred skills and experience|preferred ksa(?:'s|s)?|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to haves?(?: qualifications)?|big advantage|advantage|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|requisitos valorables|diferenciais|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; minimumSection = false; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;

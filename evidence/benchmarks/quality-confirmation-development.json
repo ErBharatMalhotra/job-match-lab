@@ -1,0 +1,320 @@
+{
+  "scope": "Development regression after post-scoring label corrections and matcher changes. No fresh validation claim.",
+  "matcherSha256": "fd7ea87185a1e9c35d6a9e91fb23c1379f5fb462e81d142de698b649c77233fe",
+  "baseline": {
+    "correct": 12,
+    "total": 27,
+    "confusion": {
+      "required": {
+        "missing": 3,
+        "mentioned": 6,
+        "required": 5
+      },
+      "mentioned": {
+        "mentioned": 5,
+        "missing": 2,
+        "required": 3
+      },
+      "preferred": {
+        "preferred": 2,
+        "mentioned": 1
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 14,
+        "predicted": 8,
+        "truePositive": 5,
+        "precision": 0.625,
+        "recall": 0.35714285714285715
+      },
+      "preferred": {
+        "support": 3,
+        "predicted": 2,
+        "truePositive": 2,
+        "precision": 1,
+        "recall": 0.6666666666666666
+      },
+      "mentioned": {
+        "support": 10,
+        "predicted": 12,
+        "truePositive": 5,
+        "precision": 0.4166666666666667,
+        "recall": 0.5
+      },
+      "missing": {
+        "support": 0,
+        "predicted": 5,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": null
+      }
+    }
+  },
+  "candidate": {
+    "correct": 22,
+    "total": 27,
+    "confusion": {
+      "required": {
+        "mentioned": 2,
+        "required": 12
+      },
+      "mentioned": {
+        "mentioned": 9,
+        "required": 1
+      },
+      "preferred": {
+        "preferred": 1,
+        "mentioned": 2
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 14,
+        "predicted": 13,
+        "truePositive": 12,
+        "precision": 0.9230769230769231,
+        "recall": 0.8571428571428571
+      },
+      "preferred": {
+        "support": 3,
+        "predicted": 1,
+        "truePositive": 1,
+        "precision": 1,
+        "recall": 0.3333333333333333
+      },
+      "mentioned": {
+        "support": 10,
+        "predicted": 13,
+        "truePositive": 9,
+        "precision": 0.6923076923076923,
+        "recall": 0.9
+      },
+      "missing": {
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/infuse/jobs/b2b-content-writer-remote-contract-3650833577",
+      "source": "Himalayas",
+      "skill": "Content writing",
+      "expected": "required",
+      "actual": "mentioned",
+      "baseline": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/infuse/jobs/b2b-content-writer-remote-contract-3650833577",
+      "source": "Himalayas",
+      "skill": "Research",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/wertz-associates/jobs/technical-content-knowledge-manager-tax-research-ai",
+      "source": "Himalayas",
+      "skill": "Accounting",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/wertz-associates/jobs/technical-content-knowledge-manager-tax-research-ai",
+      "source": "Himalayas",
+      "skill": "Research",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/jay-analytix/jobs/sr-it-recruiter-us-canada",
+      "source": "Himalayas",
+      "skill": "Recruiting",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/exclusively-remote/jobs/admin-training-recruiters",
+      "source": "Himalayas",
+      "skill": "Administration",
+      "expected": "required",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/exclusively-remote/jobs/admin-training-recruiters",
+      "source": "Himalayas",
+      "skill": "Recruiting",
+      "expected": "mentioned",
+      "actual": "required",
+      "baseline": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/intersect-power/jobs/material-and-supply-chain-expert",
+      "source": "Himalayas",
+      "skill": "Supply chain",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/intersect-power/jobs/material-and-supply-chain-expert",
+      "source": "Himalayas",
+      "skill": "Procurement",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/intersect-power/jobs/material-and-supply-chain-expert",
+      "source": "Himalayas",
+      "skill": "Logistics",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/consultant-analyst-staff",
+      "source": "Himalayas",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/consultant-analyst-staff",
+      "source": "Himalayas",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/consultant-analyst-staff",
+      "source": "Himalayas",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/meta-care-inc/jobs/director-of-population-health-care-management-operations-rn",
+      "source": "Himalayas",
+      "skill": "Nursing",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/meta-care-inc/jobs/director-of-population-health-care-management-operations-rn",
+      "source": "Himalayas",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/prointegrate/jobs/registered-nurse",
+      "source": "Himalayas",
+      "skill": "Nursing",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/prointegrate/jobs/registered-nurse",
+      "source": "Himalayas",
+      "skill": "Teaching",
+      "expected": "preferred",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/sufs/jobs/senior-designer-ui-ux",
+      "source": "Himalayas",
+      "skill": "Figma",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/sufs/jobs/senior-designer-ui-ux",
+      "source": "Himalayas",
+      "skill": "UX research",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/ams-psr/jobs/user-researcher",
+      "source": "Himalayas",
+      "skill": "UX research",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/ams-psr/jobs/user-researcher",
+      "source": "Himalayas",
+      "skill": "Research",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/ams-psr/jobs/user-researcher",
+      "source": "Himalayas",
+      "skill": "Agile",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/bbg/jobs/accounting-onboarding-specialist-1395911139",
+      "source": "Himalayas",
+      "skill": "Accounting",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859",
+      "source": "Himalayas",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859",
+      "source": "Himalayas",
+      "skill": "Accounting",
+      "expected": "preferred",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859",
+      "source": "Himalayas",
+      "skill": "Financial reporting",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859",
+      "source": "Himalayas",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    }
+  ]
+}

@@ -27,6 +27,8 @@ jobs:
       - run: node scripts/analyze-planner-losses.mjs --check
       - run: node scripts/check-quality-cue-report.mjs
       - run: node scripts/check-quality-cue-report.mjs --followup
+      - run: node scripts/check-quality-cue-report.mjs --confirmation
+      - run: node scripts/check-quality-cue-report.mjs --verification
       - run: node scripts/evaluate-resilience.mjs --check
       - run: node scripts/evaluate-opportunity-review.mjs
       - run: npm run build

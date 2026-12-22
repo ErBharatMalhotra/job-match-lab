@@ -1,0 +1,295 @@
+{
+  "scope": "Same frozen verification labels against the previous release and candidate. Assistant labels, selected cues only.",
+  "baselineRevision": "a90a5ac",
+  "baselineSourceSha256": "18be813835bcf2b1183b54bbd138b60083ca31f8c76028fe3092dad0e9c20ba7",
+  "candidateSourceSha256": "fd7ea87185a1e9c35d6a9e91fb23c1379f5fb462e81d142de698b649c77233fe",
+  "snapshotSha256": [
+    "2d369b361c78f9234502355ba8a773305b935fd75e864dffe87227aaab6d7cb5"
+  ],
+  "baseline": {
+    "correct": 14,
+    "total": 25,
+    "confusion": {
+      "required": {
+        "mentioned": 5,
+        "required": 3,
+        "missing": 1,
+        "preferred": 1
+      },
+      "mentioned": {
+        "mentioned": 10,
+        "missing": 1
+      },
+      "missing": {
+        "mentioned": 2
+      },
+      "preferred": {
+        "required": 1,
+        "preferred": 1
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 10,
+        "predicted": 4,
+        "truePositive": 3,
+        "precision": 0.75,
+        "recall": 0.3
+      },
+      "preferred": {
+        "support": 2,
+        "predicted": 2,
+        "truePositive": 1,
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "mentioned": {
+        "support": 11,
+        "predicted": 17,
+        "truePositive": 10,
+        "precision": 0.5882352941176471,
+        "recall": 0.9090909090909091
+      },
+      "missing": {
+        "support": 2,
+        "predicted": 2,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": 0
+      }
+    }
+  },
+  "candidate": {
+    "correct": 12,
+    "total": 25,
+    "confusion": {
+      "required": {
+        "mentioned": 5,
+        "required": 3,
+        "missing": 1,
+        "preferred": 1
+      },
+      "mentioned": {
+        "mentioned": 8,
+        "preferred": 2,
+        "missing": 1
+      },
+      "missing": {
+        "mentioned": 2
+      },
+      "preferred": {
+        "required": 1,
+        "preferred": 1
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 10,
+        "predicted": 4,
+        "truePositive": 3,
+        "precision": 0.75,
+        "recall": 0.3
+      },
+      "preferred": {
+        "support": 2,
+        "predicted": 4,
+        "truePositive": 1,
+        "precision": 0.25,
+        "recall": 0.5
+      },
+      "mentioned": {
+        "support": 11,
+        "predicted": 15,
+        "truePositive": 8,
+        "precision": 0.5333333333333333,
+        "recall": 0.7272727272727273
+      },
+      "missing": {
+        "support": 2,
+        "predicted": 2,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": 0
+      }
+    }
+  },
+  "improvements": 0,
+  "regressions": 2,
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs",
+      "skill": "Project management",
+      "expected": "required",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs",
+      "skill": "Procurement",
+      "expected": "required",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs",
+      "skill": "Logistics",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/psi-cro/jobs/clinical-lead-project-manager-8930356915",
+      "skill": "Clinical research",
+      "expected": "required",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/psi-cro/jobs/clinical-lead-project-manager-8930356915",
+      "skill": "Project management",
+      "expected": "required",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/psi-cro/jobs/clinical-lead-project-manager-8930356915",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/grant-street-group/jobs/client-solutions-analyst",
+      "skill": "Excel",
+      "expected": "missing",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/grant-street-group/jobs/client-solutions-analyst",
+      "skill": "Recruiting",
+      "expected": "missing",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support",
+      "skill": "Customer support",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support",
+      "skill": "Customer service",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support",
+      "skill": "Zendesk",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/valtech-us/jobs/lead-qa-engineer",
+      "skill": "Agile",
+      "expected": "required",
+      "baseline": "required",
+      "candidate": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/valtech-us/jobs/lead-qa-engineer",
+      "skill": "Excel",
+      "expected": "preferred",
+      "baseline": "required",
+      "candidate": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/j-s-held/jobs/senior-environmental-claims-consultant",
+      "skill": "Project management",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/e4-health/jobs/professional-fee-auditor-educator",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/e4-health/jobs/professional-fee-auditor-educator",
+      "skill": "Medical coding",
+      "expected": "required",
+      "baseline": "missing",
+      "candidate": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/concentrix/jobs/sr-analyst-content-strategist-384605829",
+      "skill": "Excel",
+      "expected": "required",
+      "baseline": "required",
+      "candidate": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/virtual-internships/jobs/student-marketing-executive-fully-remote",
+      "skill": "Social media",
+      "expected": "required",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/virtual-internships/jobs/student-marketing-executive-fully-remote",
+      "skill": "Content writing",
+      "expected": "mentioned",
+      "baseline": "missing",
+      "candidate": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/johns-hopkins-university/jobs/sr-consent-form-specialist-for-priority-review-som-office-of-human-subjects-re",
+      "skill": "Clinical research",
+      "expected": "preferred",
+      "baseline": "preferred",
+      "candidate": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/johns-hopkins-university/jobs/sr-consent-form-specialist-for-priority-review-som-office-of-human-subjects-re",
+      "skill": "Compliance",
+      "expected": "required",
+      "baseline": "preferred",
+      "candidate": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/uoh-ups-inc-ohio/jobs/admin-assoc-ii-brokerage-tue-fri-9a-530p-sat-7a-330p-remote-local",
+      "skill": "Data entry",
+      "expected": "required",
+      "baseline": "required",
+      "candidate": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/uoh-ups-inc-ohio/jobs/admin-assoc-ii-brokerage-tue-fri-9a-530p-sat-7a-330p-remote-local",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/uoh-ups-inc-ohio/jobs/admin-assoc-ii-brokerage-tue-fri-9a-530p-sat-7a-330p-remote-local",
+      "skill": "Logistics",
+      "expected": "mentioned",
+      "baseline": "mentioned",
+      "candidate": "mentioned"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "matcherSha256": "f3e8fe213d8b55db8f40df065cc9b1dff61fbba0fab075beb7cad8160e6f0c7e",
+  "snapshotSha256": [
+    "f863dc40830a27c9d0d86772b6ad89ba1b52b4fa826c40d12acb22ff0a841e4d"
+  ],
+  "scope": "Fresh assistant-labeled confirmation. Selected cues only, including clear semantic equivalents. Not an independent human study.",
+  "policy": "Explicit qualifications are required, advantages preferred, alternatives and duties mentioned. No classifier output was used to select these labels.",
+  "cases": [
+    {
+      "id": "https://himalayas.app/companies/infuse/jobs/b2b-content-writer-remote-contract-3650833577",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/infuse/jobs/b2b-content-writer-remote-contract-3650833577?utm_source=api",
+      "expected": {
+        "Content writing": "required",
+        "Research": "required"
+      },
+      "rationale": "The must-have list asks for B2B content writing and good research skills."
+    },
+    {
+      "id": "https://himalayas.app/companies/wertz-associates/jobs/technical-content-knowledge-manager-tax-research-ai",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/wertz-associates/jobs/technical-content-knowledge-manager-tax-research-ai?utm_source=api",
+      "expected": {
+        "Accounting": "mentioned",
+        "Research": "preferred"
+      },
+      "rationale": "Public accounting describes the tax background. Research workflows are listed under preferred qualifications."
+    },
+    {
+      "id": "https://himalayas.app/companies/jay-analytix/jobs/sr-it-recruiter-us-canada",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/jay-analytix/jobs/sr-it-recruiter-us-canada?utm_source=api",
+      "expected": {
+        "Recruiting": "required"
+      },
+      "rationale": "Five years of IT recruitment is listed under required qualifications."
+    },
+    {
+      "id": "https://himalayas.app/companies/exclusively-remote/jobs/admin-training-recruiters",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/exclusively-remote/jobs/admin-training-recruiters?utm_source=api",
+      "expected": {
+        "Administration": "required",
+        "Recruiting": "mentioned"
+      },
+      "rationale": "Administrative or office support experience is required. Recruitment is a skill to learn."
+    },
+    {
+      "id": "https://himalayas.app/companies/intersect-power/jobs/material-and-supply-chain-expert",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/intersect-power/jobs/material-and-supply-chain-expert?utm_source=api",
+      "expected": {
+        "Supply chain": "mentioned",
+        "Procurement": "mentioned",
+        "Logistics": "mentioned"
+      },
+      "rationale": "Supply chain and procurement appear among alternatives; logistics providers occur in a network description."
+    },
+    {
+      "id": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/consultant-analyst-staff",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/consultant-analyst-staff?utm_source=api",
+      "expected": {
+        "Excel": "required",
+        "Python": "mentioned",
+        "SQL": "mentioned"
+      },
+      "rationale": "Excel proficiency is required. Python and SQL are examples of optional analytics tools."
+    },
+    {
+      "id": "https://himalayas.app/companies/meta-care-inc/jobs/director-of-population-health-care-management-operations-rn",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/meta-care-inc/jobs/director-of-population-health-care-management-operations-rn?utm_source=api",
+      "expected": {
+        "Nursing": "required",
+        "Excel": "required"
+      },
+      "rationale": "The required qualifications specify a nursing degree and license and advanced Excel."
+    },
+    {
+      "id": "https://himalayas.app/companies/prointegrate/jobs/registered-nurse",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/prointegrate/jobs/registered-nurse?utm_source=api",
+      "expected": {
+        "Nursing": "required",
+        "Teaching": "preferred"
+      },
+      "rationale": "An active nursing license is required. Teaching experience is one of the nice-to-have alternatives."
+    },
+    {
+      "id": "https://himalayas.app/companies/sufs/jobs/senior-designer-ui-ux",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/sufs/jobs/senior-designer-ui-ux?utm_source=api",
+      "expected": {
+        "Figma": "required",
+        "UX research": "mentioned"
+      },
+      "rationale": "Figma mastery is a qualification. User research is a role responsibility."
+    },
+    {
+      "id": "https://himalayas.app/companies/ams-psr/jobs/user-researcher",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/ams-psr/jobs/user-researcher?utm_source=api",
+      "expected": {
+        "UX research": "required",
+        "Research": "required",
+        "Agile": "required"
+      },
+      "rationale": "The essential criteria require user research methods, research planning and Agile team experience."
+    },
+    {
+      "id": "https://himalayas.app/companies/bbg/jobs/accounting-onboarding-specialist-1395911139",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/bbg/jobs/accounting-onboarding-specialist-1395911139?utm_source=api",
+      "expected": {
+        "Accounting": "required"
+      },
+      "rationale": "A minimum year of accounting experience is explicitly required."
+    },
+    {
+      "id": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/lithia-driveway/jobs/income-tax-accountant-7935202859?utm_source=api",
+      "expected": {
+        "Excel": "required",
+        "Accounting": "preferred",
+        "Financial reporting": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "rationale": "Excel proficiency is under what you will bring. Accounting experience is preferred. Reporting and compliance are duties."
+    }
+  ]
+}
