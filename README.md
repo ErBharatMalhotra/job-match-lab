@@ -5,6 +5,10 @@ explainable skill simulator, local resume editor and application tracker.
 
 [Open Job Match Lab](https://job-match-lab.pages.dev/) · [Decision dashboard](https://job-match-lab.pages.dev/#decision) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
 
+[90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) ·
+[Judging proof audit](docs/JUDGING-PROOF-AUDIT.md) ·
+[Codex evidence](evidence/EVIDENCE_PACK.md)
+
 Explore [workspace tools](docs/WORKSPACE-TOOLS.md) for saved searches, application
 kits, interview calendars and pipeline filters. Alerts appear when you open the
 workspace with a refreshed index. Letters and notes stay in this browser.

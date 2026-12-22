@@ -1,0 +1,36 @@
+{
+  "id": "041-low-proof-review",
+  "stage": "Review / Test / Document",
+  "task": "Read-only review of planner bounds, fractional costs and next-step claims.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "requestedModel": null,
+  "configuredEffort": "low",
+  "startedAt": "2026-12-22T06:30:27.2880996Z",
+  "endedAt": "2026-12-22T06:30:58.4631865Z",
+  "tokens": {
+    "input_tokens": 91044,
+    "cached_input_tokens": 74308,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 772,
+    "reasoning_output_tokens": 322
+  },
+  "prompt": null,
+  "telemetrySource": "Private CLI plan, result and completed JSON event",
+  "telemetryScope": "One CLI invocation. Effective model and effort were not confirmed by the events.",
+  "effortDecision": "Same bounded correctness review for comparable settings",
+  "acceptance": "Concrete findings with reproducible tests",
+  "capabilityFit": "The same read-only review was requested at each effort setting to compare concrete findings.",
+  "responseSummary": "Identified that coverage proof does not establish globally minimum hours. This is already a documented candidate-pool limit. No files were changed by the review.",
+  "capabilities": [
+    "Codex CLI",
+    "Shell",
+    "Regression tests"
+  ],
+  "artifacts": [
+    "docs/JUDGING-PROOF-AUDIT.md",
+    "tests/decision.test.js",
+    "src/lib/decision.js"
+  ]
+}

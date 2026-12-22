@@ -1,0 +1,925 @@
+{
+  "trainingSnapshotAt": "2026-12-21T16:09:22.710Z",
+  "collectedAt": "2026-12-22T06:35:29.890Z",
+  "summary": {
+    "evaluated": 4,
+    "insufficient": 92,
+    "better": 2,
+    "tied": 2,
+    "worse": 0
+  },
+  "method": "Train on frozen indexed postings. Score complete detected skill gaps on a later, ID-disjoint Himalayas sample. Compare with frequency ranking under the same illustrative costs and budget.",
+  "limitation": "Small query-selected sample, synthetic profiles and costs, heuristic cues, and overlapping scenarios. This does not measure hiring or user outcomes.",
+  "results": [
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 19,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 19,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 22,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 22,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 60,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 60,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 6,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 6,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 16,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 16,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 11,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 11,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 21,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 21,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 10,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 10,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 33,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 33,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 8,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 8,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 2,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 2,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 16,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 16,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 8,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 8,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 31,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 31,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "REST"
+      ],
+      "baselineSkills": [
+        "Copywriting",
+        "Figma"
+      ],
+      "plannerCovered": 1,
+      "baselineCovered": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "CRM",
+        "Research",
+        "REST"
+      ],
+      "baselineSkills": [
+        "Copywriting",
+        "CRM",
+        "Figma",
+        "Project management"
+      ],
+      "plannerCovered": 1,
+      "baselineCovered": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 9,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "REST"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Figma"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 9,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Digital marketing",
+        "Lead generation",
+        "REST"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Sales",
+        "Digital marketing"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "country": "Canada",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Marketing & Content",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 9,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Marketing & Content",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 9,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 3,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 3,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 10,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United States",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 10,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "country": "Canada",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    }
+  ]
+}
