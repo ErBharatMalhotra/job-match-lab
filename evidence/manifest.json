@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:13:58.370Z",
+  "generatedAt": "2026-12-22T06:19:05.741Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1549,6 +1549,33 @@
         "scripts/validate-planner-independent.mjs"
       ],
       "file": "sessions/039-low-high-review.json"
+    },
+    {
+      "id": "040-usefulness-review",
+      "stage": "Understand / Test / Review / Document",
+      "task": "Compare current competing products and evaluate planner coverage against a frequency baseline.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Session settings and usage were not captured for this record.",
+      "effortDecision": "Use provider documentation for feature comparison and a reproducible calculation for measured coverage.",
+      "capabilityFit": "Web research identified overlapping products. Shell execution compared the planner against a frequency baseline on the stored index.",
+      "responseSummary": "Across 30 synthetic scenarios the planner exceeded the baseline in 7 and tied in 23. No human participants were involved. Competitors advertise overlapping features. Full parity and real user outcomes remain unverified.",
+      "capabilities": [
+        "Web research",
+        "Repository editing",
+        "Shell"
+      ],
+      "artifacts": [
+        "docs/ORIGINALITY-REVIEW.md",
+        "scripts/evaluate-usefulness.mjs",
+        "evidence/benchmarks/usefulness-comparison.json"
+      ],
+      "file": "sessions/040-usefulness-review.json"
     }
   ]
 }
