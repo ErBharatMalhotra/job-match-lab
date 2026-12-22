@@ -1,0 +1,25 @@
+{
+  "id": "066-linkedin-login-release",
+  "stage": "Test / Review / Ship / Document",
+  "task": "Deploy and verify LinkedIn OpenID Connect configuration.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop model, effort and usage telemetry unavailable for this milestone.",
+  "effortDecision": "Verify the production authorization redirect without exposing credentials or automating user consent.",
+  "capabilityFit": "Wrangler confirmed encrypted provider secrets and deployed the build. HTTP checks verified the authorization endpoint and callback.",
+  "responseSummary": "LinkedIn OIDC was provisioned in the developer portal. Production reported all three providers available. LinkedIn start returned a 303 with the expected callback, openid profile scope, nonce and secure HttpOnly cookie. Interactive consent and token exchange remain unverified.",
+  "capabilities": [
+    "Cloudflare Wrangler",
+    "Build",
+    "HTTP checks"
+  ],
+  "artifacts": [
+    "https://4b75cc7b.job-match-lab.pages.dev",
+    "docs/ACCOUNT-SETUP.md"
+  ]
+}
