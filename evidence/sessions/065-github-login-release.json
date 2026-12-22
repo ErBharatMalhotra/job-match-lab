@@ -1,0 +1,25 @@
+{
+  "id": "065-github-login-release",
+  "stage": "Test / Review / Ship / Document",
+  "task": "Verify and deploy GitHub sign-in after provider configuration.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop model, effort and usage telemetry unavailable for this milestone.",
+  "effortDecision": "Check production availability, callback and PKCE without accessing or publishing secrets.",
+  "capabilityFit": "Wrangler listed encrypted secret names and deployed the build. HTTP checks verified the authorization redirect.",
+  "responseSummary": "Confirmed encrypted GitHub client credentials were configured. Production reported Google and GitHub available. GitHub start returned a 303 to GitHub with the correct callback, S256 PKCE and secure HttpOnly cookie. Interactive consent and token exchange remain unverified.",
+  "capabilities": [
+    "Cloudflare Wrangler",
+    "Build",
+    "HTTP checks"
+  ],
+  "artifacts": [
+    "https://b1e214e1.job-match-lab.pages.dev",
+    "docs/ACCOUNT-SETUP.md"
+  ]
+}
