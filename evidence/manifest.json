@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T11:59:04.191Z",
+  "generatedAt": "2026-12-22T12:06:00.648Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2385,6 +2385,31 @@
         "docs/ACCOUNT-SETUP.md"
       ],
       "file": "sessions/066-linkedin-login-release.json"
+    },
+    {
+      "id": "067-linkedin-pdf-check",
+      "stage": "Test / Review / Document / Automate",
+      "task": "Verify LinkedIn-style PDF import and document its current limits.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and usage telemetry unavailable for this milestone.",
+      "effortDecision": "Use a synthetic PDF to check text extraction without handling personal profile data.",
+      "capabilityFit": "Repository inspection established the import behavior. Browser automation verified the production flow and a repeatable check was added to CI.",
+      "responseSummary": "A synthetic LinkedIn-style PDF imported name, experience, education and skills text into the editable draft. Structured profile fields remained unchanged. No browser errors or external requests were observed. A genuine LinkedIn export was unavailable, so its layout remains unverified.",
+      "capabilities": [
+        "Repository inspection",
+        "Browser automation",
+        "GitHub Actions"
+      ],
+      "artifacts": [
+        "scripts/linkedin-pdf-check.mjs"
+      ],
+      "file": "sessions/067-linkedin-pdf-check.json"
     }
   ]
 }
