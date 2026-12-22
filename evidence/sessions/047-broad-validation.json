@@ -1,0 +1,21 @@
+{
+  "id": "047-broad-validation",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Validate planning strategies on a broader held-out sample and expose source-linked comparisons in the app.",
+  "reviewedForPublic": true,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "startedAt": "2026-12-22T07:15:15.821Z",
+  "turnStartedAt": "2026-12-22T07:15:15.821Z",
+  "endedAt": null,
+  "tokens": null,
+  "prompt": null,
+  "telemetrySource": "Desktop turn_context",
+  "telemetryScope": "Active turn. Final usage remains unavailable until completion. CLI review usage is recorded separately.",
+  "effortDecision": "Use bounded collection and deterministic checks, with a separate high-effort review for the consequential calculations.",
+  "acceptance": "Compare both baselines on disjoint held-out data, verify review findings, and test the visible workflow.",
+  "capabilityFit": "Public feed documentation guided a bounded collection. Shell checks reproduced results and browser automation found an accessibility issue in the new comparison.",
+  "responseSummary": "Collected 540 records from two sources, retained 420 after index and prior-study exclusions. 170 distinct postings supported 342 overlapping scenarios. Against frequency first the planner was better in 15, tied in 299 and worse in 28. Against cheapest first it was better in 36, tied in 290 and worse in 16. Added source-linked strategy comparisons. 168 unit tests, build, browser and accessibility checks passed after fixes.",
+  "capabilities": ["Web research", "Repository editing", "Shell", "Browser automation", "GitHub Actions"],
+  "artifacts": ["docs/BROAD-VALIDATION.md", "evidence/benchmarks/broad-validation.json", "src/lib/decision.js", "scripts/evaluate-broad-validation.mjs", "docs/JUDGE-WALKTHROUGH.md"]
+}

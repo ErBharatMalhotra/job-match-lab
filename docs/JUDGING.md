@@ -4,6 +4,8 @@ The latest [proof audit](JUDGING-PROOF-AUDIT.md) records the three-effort
 review, fixes, held-out transfer results and release checks. The
 [90-second walkthrough](JUDGE-WALKTHROUGH.md) provides a short path through
 the live product. These are evidence links for self-assessment.
+The [broad validation](BROAD-VALIDATION.md) compares the planner with two
+baselines on held-out postings and records the technical review findings.
 
 See the [release readiness review](RELEASE-READINESS.md) for the latest
 production index, source failures and automated user journey.
