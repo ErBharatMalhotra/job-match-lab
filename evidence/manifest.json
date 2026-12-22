@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T08:07:20.763Z",
+  "generatedAt": "2026-12-22T08:11:20.764Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1952,6 +1952,37 @@
         "docs/JUDGE-WALKTHROUGH.md"
       ],
       "file": "sessions/051-source-resilience-browser-check.json"
+    },
+    {
+      "id": "052-source-resilience-release",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify the merged source-resilient dashboard on the production site.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Shared desktop turn with records 049–051. Final turn usage and settings unavailable.",
+      "effortDecision": "Use deterministic production checks for release verification.",
+      "acceptance": "Confirm deployed asset, live walkthrough, privacy and index hash.",
+      "capabilityFit": "GitHub checks verified the merge. Shell and browser automation checked the deployed asset and user flow.",
+      "responseSummary": "PR 37 merged after both checks passed. Production served the new source sensitivity asset. Live smoke, judge walkthrough, synthetic privacy and index hash checks passed for 2,299 postings.",
+      "capabilities": [
+        "GitHub Actions",
+        "GitHub pull request",
+        "Browser automation",
+        "Shell"
+      ],
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/37",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51007132408",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51007155990",
+        "https://job-match-lab.pages.dev/#decision",
+        "scripts/verify-live-index.mjs"
+      ],
+      "file": "sessions/052-source-resilience-release.json"
     }
   ]
 }
