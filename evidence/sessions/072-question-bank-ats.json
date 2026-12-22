@@ -1,0 +1,18 @@
+{
+  "id": "072-question-bank-ats",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Expand the practice library and add a private resume coverage checker.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop model, effective effort and token telemetry were unavailable. Exact turn timestamps were not recorded in this reviewed summary.",
+  "effortDecision": "Use deterministic scoring and synthetic fixtures for repeatable checks. Review privacy, scoring boundaries and execution isolation carefully.",
+  "capabilityFit": "Repository inspection reused the existing local resume importer and isolated code runner. Public Lever and Greenhouse parsing guides informed the limitations. Unit tests validate generated fixtures; browser automation checks actual import, edits, saved sessions and SQL execution.",
+  "responseSummary": "Added 1,450 practice variants, searchable categories, randomized and timed mocks, and a local ATS coverage estimate with user-confirmed edits. Templates are shared across variants. The checker does not predict an employer's ATS decision. All 213 unit tests, the production build and the new browser flow passed locally.",
+  "capabilities": ["Repository inspection", "Public documentation research", "Code changes", "Unit tests", "Browser automation", "Accessibility checks", "Production build"],
+  "artifacts": ["src/QuestionBank.jsx", "src/lib/question-bank.js", "src/lib/practical-variants.js", "src/lib/bank-session.js", "src/AtsChecker.jsx", "src/lib/ats-check.js", "docs/QUESTION-BANK-ATS.md", "scripts/bank-ats-check.mjs"]
+}

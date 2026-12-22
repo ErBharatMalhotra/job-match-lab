@@ -370,3 +370,27 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .company-check input { margin-top: .2rem; }
 .lab-editor, .lab-data { font-family: ui-monospace, Consolas, monospace !important; }
 .lab-data { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ats-confirm, .bank-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.ats-confirm label, .bank-controls > label:not(.field-label) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.ats-confirm input, .bank-controls input[type="checkbox"] {
+  width: auto;
+}
+.bank-controls {
+  padding: 1rem 0;
+}
+.bank-controls .fine {
+  flex-basis: 100%;
+}
+.bank-list .practice-history > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

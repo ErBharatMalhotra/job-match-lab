@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EXECUTABLE_TASKS } from './lib/executable-practice.js';
 
-export default function ExecutableLab({ store, setStore, onBack, initialLanguage }) {
-  const [id, setId] = useState((EXECUTABLE_TASKS.find(task => task.language === initialLanguage) || EXECUTABLE_TASKS[0]).id);
+export default function ExecutableLab({ store, setStore, onBack, initialLanguage, initialTaskId, backLabel }) {
+  const [id, setId] = useState((EXECUTABLE_TASKS.find(task => task.id === initialTaskId) || EXECUTABLE_TASKS.find(task => task.language === initialLanguage) || EXECUTABLE_TASKS[0]).id);
   const [result, setResult] = useState(null);
   const [running, setRunning] = useState(false);
   const [ready, setReady] = useState(false);
@@ -46,13 +46,15 @@ export default function ExecutableLab({ store, setStore, onBack, initialLanguage
   const select = next => { stop(); setRunning(false); setResult(null); setId(next); };
   return <>
     <iframe ref={frame} title="Isolated JavaScript practice runner" src="/practice-runner.html" sandbox="allow-scripts" hidden onLoad={() => setReady(true)}/>
-    <div className="detail-actions"><button className="button secondary" onClick={onBack}>{initialLanguage ? 'Back to company path' : 'Back to practice packs'}</button></div>
+    <div className="detail-actions"><button className="button secondary" onClick={onBack}>{backLabel || (initialLanguage ? 'Back to company path' : 'Back to practice packs')}</button></div>
     <section className="panel content-panel">
       <h2>Code & SQL lab</h2>
       <p>Run original exercises locally in your browser. JavaScript runs in an isolated, time-limited worker. SQL uses an in-browser SQLite database.</p>
       <label className="company-response">Exercise
         <select value={id} onChange={event => select(event.target.value)}>
-          {EXECUTABLE_TASKS.map(item => <option key={item.id} value={item.id}>{item.language} · {item.title}</option>)}
+          {['JavaScript','SQL'].map(language => <optgroup key={language} label={language}>
+            {EXECUTABLE_TASKS.filter(item => item.language === language).map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+          </optgroup>)}
         </select>
       </label>
       <h3>{task.title}</h3><p>{task.prompt}</p>

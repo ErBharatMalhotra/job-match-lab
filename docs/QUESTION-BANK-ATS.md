@@ -1,0 +1,40 @@
+# Question bank and ATS checker
+
+## Practice library
+
+Open Assessment practice, then Explore question bank. The library contains
+1,450 original practice variants across aptitude (300), logical reasoning
+(300), English (250), work scenarios (250), work preferences (100), company
+cases (150), and runnable coding and SQL (100).
+
+Many variants share a template or technique, with different parameters or
+contexts. They represent 1,450 exercises, not 1,450 independent assessment
+designs. Company cases use the role context from the company paths. These
+exercises have no employer affiliation and do not reproduce actual tests.
+
+Browse by category and difficulty, search, practice individually or start a
+randomized mock. Timed mocks allow one minute per exercise. The clock continues
+while away. Choice answers are scored after finishing. Written work and
+preferences are for self-review. Up to ten bank sessions are saved in the
+local practice workspace. Runnable tasks open in the isolated JavaScript or
+SQLite lab, with synthetic test fixtures.
+
+## ATS checker
+
+Open ATS checker or send a tailored draft from Resume studio. Import a PDF,
+DOCX or TXT file locally, paste a resume, and select an indexed job or paste
+its description. Analyze to capture a baseline. Editing the text recalculates
+coverage. Missing skills can be added only after confirmation. Wording edits
+are individually applied and preserve the supplied facts. Download the
+reviewed text if needed. The checker keeps its draft in page memory.
+
+The estimate weights recognized required cues at 3, preferred cues at 2 and
+other mentions at 1. Optional cues are excluded. A missing denominator
+produces no score. Text matches can be misleading and the supported skill
+vocabulary is finite. The format checks look for text, common headings and
+an email. This estimate cannot reproduce a particular employer's screening
+rules or verify experience.
+
+For context on parsing limitations, see [Lever's parsing guide](https://help.lever.co/s/article/Understanding-Resume-Parsing)
+and [Greenhouse's parsing guidance](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse).
+The implementation uses independent rules.

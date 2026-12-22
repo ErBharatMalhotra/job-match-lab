@@ -51,6 +51,7 @@ jobs:
           node scripts/linkedin-pdf-check.mjs
           node scripts/practice-ui-check.mjs
           node scripts/company-practice-check.mjs
+          node scripts/bank-ats-check.mjs
           node scripts/quality-ui-check.mjs
           node scripts/decision-ui-check.mjs
           node scripts/scenario-ui-check.mjs

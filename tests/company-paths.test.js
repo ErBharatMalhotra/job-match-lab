@@ -39,7 +39,12 @@ describe('company practice paths', () => {
     const solutions = {
       'ticket-counts':'SELECT owner, COUNT(*) FROM tickets GROUP BY owner ORDER BY owner',
       'customer-orders':'SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name ORDER BY c.name',
-      'sales-total':'SELECT region, SUM(amount) FROM sales GROUP BY region HAVING SUM(amount)>100 ORDER BY region'
+      'sales-total':'SELECT region, SUM(amount) FROM sales GROUP BY region HAVING SUM(amount)>100 ORDER BY region',
+      'sql-filter':task => 'SELECT id, amount FROM records WHERE amount >= ' + ((Number(task.id.split('-').at(-1)) + 2) * 10) + ' ORDER BY id',
+      'sql-sum':'SELECT region, SUM(amount) FROM records GROUP BY region ORDER BY region',
+      'sql-having':task => 'SELECT region, SUM(amount) FROM records GROUP BY region HAVING SUM(amount) > ' + ((Number(task.id.split('-').at(-1)) + 2) * 10 + 5) + ' ORDER BY region',
+      'sql-join':'SELECT g.name, COUNT(r.id) FROM regions g LEFT JOIN records r ON r.region=g.name GROUP BY g.name ORDER BY g.name',
+      'sql-distinct':'SELECT COUNT(DISTINCT region) FROM records'
     };
     for (const task of EXECUTABLE_TASKS.filter(t => t.language === 'SQL')) {
       expect(task.setups).toHaveLength(task.expected.length);
@@ -48,7 +53,10 @@ describe('company practice paths', () => {
         try {
           db.run(setup);
           expect(task.expected[i].length).toBeGreaterThan(0);
-          expect(compareRows(db.exec(solutions[task.id])[0].values, task.expected[i])).toBe(true);
+          const key = task.variant ? task.id.replace(/-\d+$/, '') : task.id;
+          const solution = typeof solutions[key] === 'function' ? solutions[key](task) : solutions[key];
+          expect(solution, task.id).toBeTruthy();
+          expect(compareRows(db.exec(solution)[0].values, task.expected[i]), task.id).toBe(true);
         } finally { db.close(); }
       });
     }

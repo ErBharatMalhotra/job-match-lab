@@ -1,3 +1,4 @@
+import { practicalVariants } from './practical-variants.js';
 export const EXECUTABLE_TASKS = [
   {
     id:'unique-ids', language:'JavaScript', title:'Preserve unique IDs',
@@ -61,7 +62,8 @@ export const EXECUTABLE_TASKS = [
     ],
     expected:[[['East',110]],[['South',120],['West',130]]],
     starter:'SELECT region, SUM(amount) AS total_sales\nFROM sales\n-- Filter groups by their total\nORDER BY region;'
-  }
+  },
+  ...practicalVariants()
 ];
 
 export function compareRows(actual, expected) {
