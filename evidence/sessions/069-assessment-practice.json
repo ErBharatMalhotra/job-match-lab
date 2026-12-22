@@ -1,0 +1,18 @@
+{
+  "id": "069-assessment-practice",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Add original, free assessment practice for job seekers.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Model, effort and usage telemetry unavailable for this milestone.",
+  "effortDecision": "Use deterministic scoring and local storage, with review focused on answer mapping, timing and workspace isolation.",
+  "capabilityFit": "Public preparation guidance informed original topics. Repository inspection, unit tests and browser automation verified integration, scoring and accessible interaction.",
+  "responseSummary": "Added nine independent multiple-choice packs with 45 original questions, study and timed modes, local history, explanations and source links. Browser checks cover resume, scoring, timed mode, history and accessibility. No official hiring questions or executable coding environment are included.",
+  "capabilities": ["Repository inspection", "Public documentation research", "Unit tests", "Browser automation", "Accessibility checks", "Build"],
+  "artifacts": ["src/PracticeLab.jsx", "src/lib/practice-packs.js", "src/lib/practice-engine.js", "tests/practice-engine.test.js", "scripts/practice-ui-check.mjs", ".github/workflows/ci.yml"]
+}
