@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:01:59.088Z",
+  "generatedAt": "2026-12-22T13:07:43.690Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2511,6 +2511,32 @@
         "tests/company-paths.test.js"
       ],
       "file": "sessions/070-company-assessment-academy.json"
+    },
+    {
+      "id": "071-runner-readiness",
+      "stage": "Test / Review / Build / Ship",
+      "task": "Fix JavaScript runner readiness during production loading.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and token telemetry were unavailable.",
+      "effortDecision": "A focused UI change disables execution until the isolated frame loads.",
+      "capabilityFit": "Production browser diagnostics identified a slow iframe load after local tests passed. The run button now waits for the load event.",
+      "responseSummary": "The production runner passed with a loaded frame. Updated the button to show loading state and rechecked the build and browser flow.",
+      "capabilities": [
+        "Browser automation",
+        "Production diagnostics",
+        "Build"
+      ],
+      "artifacts": [
+        "src/ExecutableLab.jsx",
+        "scripts/company-practice-check.mjs"
+      ],
+      "file": "sessions/071-runner-readiness.json"
     }
   ]
 }

@@ -63,7 +63,9 @@ export default function ExecutableLab({ store, setStore, onBack, initialLanguage
         <textarea className="lab-editor" value={code} spellCheck={false} maxLength={12000} rows={10}
           onChange={event => setStore(old => ({ ...old, labDrafts:{ ...old.labDrafts, [id]:event.target.value } }))}/>
       </label>
-      <div className="detail-actions"><button className="button primary" disabled={running} onClick={run}>{running ? 'Running…' : 'Run tests'}</button>
+      <div className="detail-actions"><button className="button primary" disabled={running || (task.language === 'JavaScript' && !ready)} onClick={run}>
+        {running ? 'Running…' : task.language === 'JavaScript' && !ready ? 'Loading runner…' : 'Run tests'}
+      </button>
         <button className="button secondary" onClick={() => {
           stop(); setRunning(false); setResult(null);
           setStore(old => ({ ...old, labDrafts:{ ...old.labDrafts, [id]:task.starter } }));
