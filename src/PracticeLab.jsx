@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
+import CompanyPaths from './CompanyPaths.jsx';
+import ExecutableLab from './ExecutableLab.jsx';
 
 function remaining(deadline, time) {
   const seconds = Math.max(0, Math.ceil((deadline - time) / 1000));
@@ -11,6 +13,7 @@ export default function PracticeLab({ store, setStore, storageWarning }) {
   const [resultId, setResultId] = useState('latest');
   const [mode, setMode] = useState('study');
   const [confirm, setConfirm] = useState('');
+  const [labReturn, setLabReturn] = useState(null);
   const [time, setTime] = useState(Date.now);
   const active = store.active;
   const send = action => setStore(old => updatePractice(old, action, Date.now()));
@@ -45,7 +48,21 @@ export default function PracticeLab({ store, setStore, storageWarning }) {
       <p>Practice original questions, review explanations and track your progress locally.</p></div>
     <p className="notice">Independent multiple-choice practice. Company names describe the preparation focus. These packs are not official assessments or predictions of hiring results. Coding exercises are reasoning questions without a code runner.</p>
     {storageWarning && <p className="notice">Browser storage is unavailable. Progress may be lost when you leave.</p>}
+    {view === 'paths' && <CompanyPaths store={store} setStore={setStore} onBack={() => { setLabReturn(null); setView('catalog'); }}
+      initialPath={labReturn?.pathId} initialStage={labReturn?.stageIndex}
+      onLab={context => { setLabReturn(context); setView('lab'); }}/>}
+    {view === 'lab' && <ExecutableLab store={store} setStore={setStore} initialLanguage={labReturn?.language}
+      onBack={() => { if (labReturn) setView('paths'); else setView('catalog'); }}/>}
     {view === 'catalog' && <>
+      <section className="panel content-panel">
+        <h2>Company practice paths</h2>
+        <p>Explore 50 role-focused paths with writing, reasoning, work scenarios and role exercises.</p>
+        <button className="button primary" onClick={() => { setLabReturn(null); setView('paths'); }}>Explore company paths</button>
+      </section>
+      <section className="panel content-panel">
+        <h2>Code & SQL lab</h2><p>Run JavaScript and SQLite exercises against local test cases.</p>
+        <button className="button primary" onClick={() => { setLabReturn(null); setView('lab'); }}>Open code & SQL lab</button>
+      </section>
       {active && <section className="panel content-panel practice-active"><h2>Practice in progress</h2>
         <p>{getPracticePack(active.packId)?.title} · {active.mode === 'timed' ? 'Timed' : 'Study'}</p>
         <div className="detail-actions"><button className="button primary" onClick={() => setView('session')}>Resume practice</button>

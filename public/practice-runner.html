@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'">
+<title>Isolated practice runner</title></head><body>
+<script>
+function runSolution() {
+  self.onmessage = event => {
+    try {
+      const { code, cases } = event.data;
+      const solution = new Function('"use strict";\n' + code + '\n;return typeof solution === "function" ? solution : null;')();
+      if (!solution) throw new Error('Define a function named solution.');
+      const results = cases.map(test => {
+        const actual = solution(...test.args);
+        return { passed:JSON.stringify(actual) === JSON.stringify(test.expected),
+          actual:JSON.stringify(actual)?.slice(0, 500) ?? 'undefined' };
+      });
+      self.postMessage({ results });
+    } catch (error) { self.postMessage({ error:String(error.message || error).slice(0, 500) }); }
+  };
+}
+let worker, timer, url;
+function stop() {
+  clearTimeout(timer);
+  if (worker) worker.terminate();
+  if (url) URL.revokeObjectURL(url);
+  worker = null; url = null;
+}
+// Only the opaque-origin sandbox may accept requests from its parent.
+if (self.origin === 'null') window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'run-practice') return;
+  const { id, code, cases } = event.data;
+  if (typeof code !== 'string' || code.length > 12000 || !Array.isArray(cases) || cases.length > 10) return;
+  stop();
+  const reply = result => { stop(); parent.postMessage({ type:'practice-result', id, ...result }, '*'); };
+  try {
+    url = URL.createObjectURL(new Blob(['(' + runSolution.toString() + ')()'], { type:'text/javascript' }));
+    worker = new Worker(url);
+    worker.onmessage = message => reply(message.data);
+    worker.onerror = () => reply({ error:'The isolated runner could not execute this code.' });
+    timer = setTimeout(() => reply({ error:'Time limit exceeded.' }), 3000);
+    worker.postMessage({ code, cases });
+  } catch (error) { reply({ error:String(error.message || error) }); }
+});
+</script>
+</body></html>

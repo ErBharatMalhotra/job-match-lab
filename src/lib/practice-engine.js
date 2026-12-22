@@ -33,24 +33,25 @@ export function scorePractice(attempt) {
 export function updatePractice(store, action, time = Date.now(), random = Math.random, id) {
   const current = store?.active || null;
   const history = Array.isArray(store?.history) ? store.history : [];
-  const finish = (attempt, reason) => ({ active: null, history: [
+  const base = { ...store, history };
+  const finish = (attempt, reason) => ({ ...base, active: null, history: [
     { ...attempt, finishedAt: time, reason }, ...history.filter(item => item.id !== attempt.id)
   ].slice(0, 30) });
   if (current?.deadline && time >= current.deadline) return finish(current, 'time');
   if (action.type === 'start' && !current) {
     const active = createPracticeAttempt(action.packId, action.mode, time, random, id);
-    return { active, history };
+    return { ...base, active };
   }
-  if (!current) return { active: null, history };
-  if (action.type === 'discard') return { active: null, history };
+  if (!current) return { ...base, active: null };
+  if (action.type === 'discard') return { ...base, active: null };
   if (action.type === 'finish') return finish(current, 'submitted');
   if (action.type === 'answer') {
     const question = current.questions.find(item => item.id === action.questionId);
     if (!question || !Number.isInteger(action.answer) || action.answer < 0 || action.answer >= question.options.length)
-      return { active: current, history };
-    return { active: { ...current, answers: { ...current.answers, [question.id]: action.answer } }, history };
+      return { ...base, active: current };
+    return { ...base, active: { ...current, answers: { ...current.answers, [question.id]: action.answer } } };
   }
   if (action.type === 'navigate' && Number.isInteger(action.index) && action.index >= 0 && action.index < current.questions.length)
-    return { active: { ...current, index: action.index }, history };
-  return { active: current, history };
+    return { ...base, active: { ...current, index: action.index } };
+  return { ...base, active: current };
 }

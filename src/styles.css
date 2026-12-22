@@ -360,3 +360,13 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .practice-review h3, .practice-review p { margin-top: 7px; }
 .practice-confirm { margin-top: 14px; padding: 12px; background: #f2f1ff; border-radius: 10px; }
 .practice-confirm p { margin-bottom: 8px; }
+.company-response { display: grid; gap: .5rem; margin: 1rem 0; font-weight: 600; }
+.company-response input, .company-response textarea { width: 100%; padding: .7rem .85rem; border: 1px solid var(--line, #cbd5e1); border-radius: .65rem; color: #17243b; background: #fff; font: inherit; }
+.company-response textarea { resize: vertical; font-weight: 400; }
+.company-stage-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.company-exercise { margin: .8rem 0; }
+.company-feedback { margin-top: 1rem; padding: 1rem; border: 1px solid #cbd5e1; border-radius: .75rem; background: #f8fafc; color: #17243b; }
+.company-check { display: flex; gap: .6rem; align-items: flex-start; margin: .6rem 0; }
+.company-check input { margin-top: .2rem; }
+.lab-editor, .lab-data { font-family: ui-monospace, Consolas, monospace !important; }
+.lab-data { white-space: pre-wrap; overflow-wrap: anywhere; }

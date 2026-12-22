@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:31:09.012Z",
+  "generatedAt": "2026-12-22T13:01:59.088Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2474,6 +2474,43 @@
         ".github/workflows/ci.yml"
       ],
       "file": "sessions/069-assessment-practice.json"
+    },
+    {
+      "id": "070-company-assessment-academy",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Expand assessment practice into 50 company paths and a local code and SQL lab.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and token telemetry were unavailable for this task.",
+      "effortDecision": "Use deterministic checking for objective tasks and self-review for written work. Reserve deeper review for code isolation, SQL execution and local data preservation.",
+      "capabilityFit": "Public employer guidance informed the source register. Repository inspection found a practice-state overwrite risk. Unit tests, a production build and browser automation verified the changes.",
+      "responseSummary": "Added 50 suggested role paths, original scenario exercises, optional work-preference reflection, published examples where available, and a source register. Added three JavaScript and three SQLite exercises. Local tests passed, including isolated execution timeout, SQL errors, saved progress and accessibility checks.",
+      "capabilities": [
+        "Repository inspection",
+        "Public documentation research",
+        "Dependency integration",
+        "Unit tests",
+        "Browser automation",
+        "Accessibility checks",
+        "Build"
+      ],
+      "artifacts": [
+        "src/lib/company-paths.js",
+        "src/lib/company-exercises.js",
+        "src/CompanyPaths.jsx",
+        "src/ExecutableLab.jsx",
+        "public/practice-runner.html",
+        "src/sql-practice.worker.js",
+        "docs/COMPANY-PATHS.md",
+        "scripts/company-practice-check.mjs",
+        "tests/company-paths.test.js"
+      ],
+      "file": "sessions/070-company-assessment-academy.json"
     }
   ]
 }

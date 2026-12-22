@@ -158,3 +158,21 @@ user is away. Attempts can be resumed locally, and completed attempts show
 answer explanations and a score for the questions attempted. The workspace
 keeps up to 30 results in browser storage, scoped to the signed-in workspace
 when applicable. Results are not shared with employers or used as hiring predictions.
+
+### Company paths and executable lab
+
+Company paths cover 50 employers with one suggested role per employer.
+Each path combines shared foundational exercises, scenario-specific prompts
+and an original role exercise with a self-review checklist. Published process
+examples appear where a specific public guide was reviewed. Other paths link
+to a public overview and leave exact rounds unverified. Examples can be
+regional or historical and actual hiring steps vary. The exercises are
+independent and have no employer affiliation.
+
+Responses and code drafts stay in the local practice workspace. Written
+responses use a self-review checklist. Work preferences have no hiring score.
+The separate lab includes three JavaScript tasks and three SQLite tasks.
+JavaScript runs in a sandboxed, time-limited worker. SQLite runs locally in
+a worker using sql.js. Tests are for practice and are visible to the browser.
+The [source register](COMPANY-PATHS.md) records published examples and gaps.
+Regenerate it with npm run report:companies after reviewing source changes.
