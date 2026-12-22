@@ -319,3 +319,20 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 @media (max-width: 600px) {
   .activity-form { grid-template-columns: 1fr; }
 }
+
+.account-entry {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line);
+  border-radius: 10px; background: transparent; color: inherit; font: inherit;
+  font-size: 13px; font-weight: 650; cursor: pointer; text-align: left;
+}
+.account-entry:hover { background: rgba(125, 125, 150, .12); }
+.account-modal h3 { margin: 18px 0 6px; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.account-actions form { margin: 0; }
+.account-actions a { text-decoration: none; }
+.account-check { display: flex; gap: 8px; align-items: start; margin: 16px 0; font-size: 13px; }
+.account-check input { width: auto; }
+.account-delete { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.account-delete summary { cursor: pointer; font-weight: 650; }
+.account-modal button:disabled { opacity: .55; cursor: not-allowed; }
