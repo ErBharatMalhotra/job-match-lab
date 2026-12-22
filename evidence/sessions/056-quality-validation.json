@@ -1,0 +1,28 @@
+{
+  "id": "056-quality-validation",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Validate the planner and qualification cues against independent calculations and fresh source text.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop model, effort and usage were not independently available for this milestone.",
+  "effortDecision": "Use exhaustive small cases for correctness and a separately collected sample for cue interpretation. Preserve errors and sample limitations.",
+  "capabilityFit": "Repository edits and tests checked planner objectives. Paced public-source requests and frozen labels exposed heading and version alias failures.",
+  "responseSummary": "An exhaustive oracle checks 40 seeded fixtures and 1,000 grid points for both goals. Fresh follow-up agreement was 16/29 selected cues. Subsequent development changes reached 21/29 on the same labels. This is not independent validation of the final matcher. The earlier 25/25 result is a development regression.",
+  "capabilities": [
+    "Repository editing",
+    "Shell",
+    "Unit tests",
+    "Source research"
+  ],
+  "artifacts": [
+    "docs/QUALITY-CLOSURE.md",
+    "tests/planner-oracle.test.js",
+    "evidence/benchmarks/quality-followup-results.json",
+    "evidence/benchmarks/quality-followup-development.json"
+  ]
+}
