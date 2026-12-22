@@ -1,0 +1,307 @@
+{
+  "snapshotAt": "2026-12-21T16:09:22.710Z",
+  "method": "Synthetic profiles, fixed 20 hours per skill. Frequency baseline selects the most frequent missing skills within budget. Counts use detected cues.",
+  "limitation": "No human participants. Coverage does not establish eligibility or hiring outcomes.",
+  "results": [
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 10,
+      "comparableGaps": 7,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "comparableGaps": 7,
+      "frequencyBaseline": 0,
+      "planner": 1,
+      "upperBound": 1
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "comparableGaps": 7,
+      "frequencyBaseline": 1,
+      "planner": 2,
+      "upperBound": 2
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 10,
+      "comparableGaps": 19,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "comparableGaps": 19,
+      "frequencyBaseline": 0,
+      "planner": 1,
+      "upperBound": 5
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "comparableGaps": 19,
+      "frequencyBaseline": 0,
+      "planner": 2,
+      "upperBound": 7
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 10,
+      "comparableGaps": 1,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "comparableGaps": 1,
+      "frequencyBaseline": 1,
+      "planner": 1,
+      "upperBound": 1
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "comparableGaps": 1,
+      "frequencyBaseline": 1,
+      "planner": 1,
+      "upperBound": 1
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 10,
+      "comparableGaps": 14,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "comparableGaps": 14,
+      "frequencyBaseline": 4,
+      "planner": 4,
+      "upperBound": 6
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "comparableGaps": 14,
+      "frequencyBaseline": 5,
+      "planner": 6,
+      "upperBound": 9
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 10,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 10,
+      "comparableGaps": 7,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "comparableGaps": 7,
+      "frequencyBaseline": 4,
+      "planner": 4,
+      "upperBound": 4
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "comparableGaps": 7,
+      "frequencyBaseline": 4,
+      "planner": 5,
+      "upperBound": 5
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 10,
+      "comparableGaps": 1,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "comparableGaps": 1,
+      "frequencyBaseline": 1,
+      "planner": 1,
+      "upperBound": 1
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "comparableGaps": 1,
+      "frequencyBaseline": 1,
+      "planner": 1,
+      "upperBound": 1
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 10,
+      "comparableGaps": 6,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "comparableGaps": 6,
+      "frequencyBaseline": 2,
+      "planner": 2,
+      "upperBound": 2
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "comparableGaps": 6,
+      "frequencyBaseline": 2,
+      "planner": 3,
+      "upperBound": 3
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 10,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 10,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "comparableGaps": 0,
+      "frequencyBaseline": 0,
+      "planner": 0,
+      "upperBound": 0
+    }
+  ]
+}
