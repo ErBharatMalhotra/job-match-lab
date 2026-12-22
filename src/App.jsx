@@ -398,9 +398,9 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       {result.nextStep && <div className="plan-explanation">
         <h3>Cheapest next step</h3>
         <p>Keep your plan and add <b>{result.nextStep.skills.join(' + ')}</b> to cover the detected {basis === 'required' ? 'requirements' : 'mentions'} for another posting.</p>
-        <p className="fine">{Number(result.nextStep.cost.toFixed(6))} estimated hours of learning · {result.nextStep.extra
-          ? Number(result.nextStep.extra.toFixed(6)) + ' hours beyond your budget'
-          : 'Fits within your remaining budget'}{result.nextStep.outsidePool && ' · Includes skills outside the planner’s top 16'}</p>
+        <p className="fine">{Number(result.nextStep.cost.toFixed(10))} estimated hours of learning · {result.nextStep.extra
+          ? Number(result.nextStep.extra.toFixed(10)) + ' hours beyond your budget'
+          : 'Fits within your remaining budget'}{result.nextStep.exceedsBudgetLimit && ' · Exceeds the 1,000-hour planner limit'}{result.nextStep.outsidePool && ' · Includes skills outside the planner’s top 16'}</p>
         <a href={safeUrl(result.nextStep.job.url)} target="_blank" rel="noreferrer">{result.nextStep.job.title} · {result.nextStep.job.company} ↗</a>
         <p className="fine">Hypothetical only. This checks every comparable listing while keeping the current skill plan fixed.</p>
       </div>}

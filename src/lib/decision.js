@@ -7,6 +7,12 @@ const bounded = (value, fallback, min, max) => {
   return value !== '' && Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
 };
 
+// Keep arithmetic in integer units so decimal input does not create false
+// budget violations or tie breaks. Inputs are rounded to ten decimal places.
+const HOUR_UNITS = 10_000_000_000;
+const hourUnits = hours => Math.round(hours * HOUR_UNITS);
+const unitHours = units => units / HOUR_UNITS;
+
 export function decisionSettings(value = {}) {
   const input = value && typeof value === 'object' ? value : {};
   const costs = Object.fromEntries(Object.entries(input.costs && typeof input.costs === 'object' ? input.costs : {})
@@ -45,7 +51,7 @@ function prepareDecision(jobs, profile, options) {
       for (const skill of missing) frequency.set(skill, (frequency.get(skill) || 0) + 1);
     }
   }
-  const skillHours = skill => bounded(costs[skill] ?? 20, 20, 1, 1000);
+  const skillHours = skill => unitHours(hourUnits(bounded(costs[skill] ?? 20, 20, 1, 1000)));
   const candidates = [...frequency].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, CANDIDATE_LIMIT).map(([skill, count]) => ({ skill, count, hours: skillHours(skill) }));
   const positions = new Map(candidates.map((candidate, i) => [candidate.skill, i]));
@@ -61,22 +67,23 @@ function prepareDecision(jobs, profile, options) {
   }
   for (let mask = 1; mask < size; mask++) {
     const bit = mask & -mask;
-    usedHours[mask] = usedHours[mask ^ bit] + candidates[31 - Math.clz32(bit)].hours;
+    usedHours[mask] = usedHours[mask ^ bit] + hourUnits(candidates[31 - Math.clz32(bit)].hours);
   }
   const gapHours = gaps.map(gap => ({ ...gap, inPool: gap.missing.every(s => positions.has(s)),
-    hours: gap.missing.reduce((sum, skill) => sum + skillHours(skill), 0) }));
+    units: gap.missing.reduce((sum, skill) => sum + hourUnits(skillHours(skill)), 0) }));
   return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, skillHours, totalMissingSkills: frequency.size };
 }
 
 function solveDecision(prepared, budget) {
   const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
-  const hours = bounded(budget, 40, 0, 1000);
+  const hours = unitHours(hourUnits(bounded(budget, 40, 0, 1000)));
+  const budgetUnits = hourUnits(hours);
   let best = { mask: 0, hours: 0, count: 0 };
   for (let mask = 1; mask < coverage.length; mask++) {
     const used = usedHours[mask];
-    if (used > hours + 1e-9) continue;
+    if (used > budgetUnits) continue;
     const count = coverage[mask];
-    if (count > best.count || (count === best.count && used < best.hours - 1e-9)) best = { mask, hours: used, count };
+    if (count > best.count || (count === best.count && used < best.hours)) best = { mask, hours: used, count };
   }
   const selected = candidates.filter((_, i) => best.mask & (1 << i));
   const newly = eligible.filter(gap => (gap.mask & best.mask) === gap.mask).map(gap => gap.job);
@@ -84,7 +91,7 @@ function solveDecision(prepared, budget) {
     const without = best.mask & ~(1 << positions.get(candidate.skill));
     return { skill: candidate.skill, postingsLost: best.count - eligible.filter(gap => (gap.mask & without) === gap.mask).length };
   });
-  const affordable = gapHours.filter(gap => gap.hours <= hours + 1e-9);
+  const affordable = gapHours.filter(gap => gap.units <= budgetUnits);
   const omittedAffordable = affordable.filter(gap => !gap.inPool).length;
   // Any plan covers at most the best in-pool count plus all affordable
   // postings that require an omitted skill. This is a coverage bound.
@@ -98,14 +105,16 @@ function solveDecision(prepared, budget) {
   for (const gap of gapHours) {
     const skills = gap.missing.filter(s => !chosen.has(s));
     if (!skills.length) continue;
-    const cost = skills.reduce((sum, s) => sum + prepared.skillHours(s), 0);
-    if (!nextStep || cost < nextStep.cost) {
-      const extra = best.hours + cost - hours;
-      nextStep = { job: gap.job, skills, cost, extra: extra > 1e-9 ? extra : 0, outsidePool: !gap.inPool };
+    const costUnits = skills.reduce((sum, s) => sum + hourUnits(prepared.skillHours(s)), 0);
+    const cost = unitHours(costUnits);
+    if (!nextStep || costUnits < hourUnits(nextStep.cost)) {
+      const extra = Math.max(0, best.hours + costUnits - budgetUnits);
+      nextStep = { job: gap.job, skills, cost, extra: unitHours(extra),
+        exceedsBudgetLimit: best.hours + costUnits > hourUnits(1000), outsidePool: !gap.inPool };
     }
   }
   return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
-    hours: best.hours, budget: hours, contributions, optimality };
+    hours: unitHours(best.hours), budget: hours, contributions, optimality };
 }
 
 export function buildDecision(jobs, profile, options = {}) {
