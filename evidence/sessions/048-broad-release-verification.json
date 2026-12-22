@@ -1,0 +1,19 @@
+{
+  "id": "048-broad-release-verification",
+  "stage": "Ship / Test / Review / Document / Automate",
+  "task": "Verify the merged strategy comparison on the production site.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Shared desktop turn with record 047. No separate usage counted.",
+  "effortDecision": "Use deterministic production checks after the merge.",
+  "acceptance": "Confirm the deployed strategy comparison, live walkthrough, privacy and index hash.",
+  "capabilityFit": "GitHub Actions checked the change. Browser automation and a production asset check verified the release.",
+  "responseSummary": "PR 35 merged after both quality checks passed. The new production asset was observed at 07:32 UTC on 22 December. Live smoke, judge walkthrough, synthetic resume privacy and index hash verification passed. A Codex bot review was requested and had no response at verification time. The separate CLI review is recorded in 046.",
+  "capabilities": ["GitHub Actions", "GitHub pull request", "Browser automation", "Shell"],
+  "artifacts": ["https://github.com/ErBharatMalhotra/job-match-lab/pull/35", "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51000736430", "https://job-match-lab.pages.dev/#decision", "scripts/judge-demo.mjs"]
+}
