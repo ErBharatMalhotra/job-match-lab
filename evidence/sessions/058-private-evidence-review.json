@@ -1,0 +1,26 @@
+{
+  "id": "058-private-evidence-review",
+  "stage": "Review / Document",
+  "task": "Expand the private conversation appendix and prepare the submission draft.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop model, effort and usage were not independently available for this milestone.",
+  "effortDecision": "Review available records and use an explicitly partial appendix. Do not infer missing model settings or token counts.",
+  "capabilityFit": "Local log inspection and a private PDF renderer support evidence review without publishing raw conversations.",
+  "responseSummary": "Matched 32 turns and 194 visible messages across local logs. Four timestamped milestones could not be matched. The appendix excludes tool output, images and internal reasoning. Private drafts remain ignored by Git.",
+  "capabilities": [
+    "Shell",
+    "Repository editing",
+    "Document rendering"
+  ],
+  "artifacts": [
+    "scripts/export-private-transcript-expanded.py",
+    "scripts/render-submission-draft.mjs",
+    "docs/QUALITY-CLOSURE.md"
+  ]
+}

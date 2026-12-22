@@ -1,0 +1,300 @@
+{
+  "scope": "Development regression after post-scoring label corrections and matcher changes. No fresh validation claim.",
+  "matcherSha256": "f3e8fe213d8b55db8f40df065cc9b1dff61fbba0fab075beb7cad8160e6f0c7e",
+  "baseline": {
+    "correct": 13,
+    "total": 25,
+    "confusion": {
+      "required": {
+        "required": 4,
+        "mentioned": 4
+      },
+      "preferred": {
+        "mentioned": 5,
+        "preferred": 2,
+        "required": 2
+      },
+      "mentioned": {
+        "mentioned": 7,
+        "preferred": 1
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 8,
+        "predicted": 6,
+        "truePositive": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.5
+      },
+      "preferred": {
+        "support": 9,
+        "predicted": 3,
+        "truePositive": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.2222222222222222
+      },
+      "mentioned": {
+        "support": 8,
+        "predicted": 16,
+        "truePositive": 7,
+        "precision": 0.4375,
+        "recall": 0.875
+      },
+      "missing": {
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    }
+  },
+  "candidate": {
+    "correct": 25,
+    "total": 25,
+    "confusion": {
+      "required": {
+        "required": 8
+      },
+      "preferred": {
+        "preferred": 9
+      },
+      "mentioned": {
+        "mentioned": 8
+      }
+    },
+    "perClass": {
+      "required": {
+        "support": 8,
+        "predicted": 8,
+        "truePositive": 8,
+        "precision": 1,
+        "recall": 1
+      },
+      "preferred": {
+        "support": 9,
+        "predicted": 9,
+        "truePositive": 9,
+        "precision": 1,
+        "recall": 1
+      },
+      "mentioned": {
+        "support": 8,
+        "predicted": 8,
+        "truePositive": 8,
+        "precision": 1,
+        "recall": 1
+      },
+      "missing": {
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/aledade/jobs/bi-lead-analyst-enterprise",
+      "source": "Himalayas",
+      "skill": "SQL",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/aledade/jobs/bi-lead-analyst-enterprise",
+      "source": "Himalayas",
+      "skill": "Project management",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience",
+      "source": "Himalayas",
+      "skill": "SQL",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience",
+      "source": "Himalayas",
+      "skill": "Google Analytics",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience",
+      "source": "Himalayas",
+      "skill": "Git",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience",
+      "source": "Himalayas",
+      "skill": "Python",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/bakertilly/jobs/tax-manager-flow-through",
+      "source": "Himalayas",
+      "skill": "Project management",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "preferred"
+    },
+    {
+      "id": "https://himalayas.app/companies/lingoda/jobs/senior-accountant-debitorenmanagement-alle-geschlechter",
+      "source": "Himalayas",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/lingoda/jobs/senior-accountant-debitorenmanagement-alle-geschlechter",
+      "source": "Himalayas",
+      "skill": "CRM",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/the-nielsen-company/jobs/senior-communications-specialist-i",
+      "source": "Himalayas",
+      "skill": "Figma",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/the-nielsen-company/jobs/senior-communications-specialist-i",
+      "source": "Himalayas",
+      "skill": "Salesforce",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/mercury/jobs/marketing-compliance-specialist",
+      "source": "Himalayas",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/mercury/jobs/marketing-compliance-specialist",
+      "source": "Himalayas",
+      "skill": "Quality assurance",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency",
+      "source": "Himalayas",
+      "skill": "SEO",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency",
+      "source": "Himalayas",
+      "skill": "Figma",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency",
+      "source": "Himalayas",
+      "skill": "HTML",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency",
+      "source": "Himalayas",
+      "skill": "CSS",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/commonsku/jobs/manager-product-design",
+      "source": "Himalayas",
+      "skill": "Figma",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/commonsku/jobs/manager-product-design",
+      "source": "Himalayas",
+      "skill": "React",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "source": "Himalayas",
+      "skill": "C++",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "source": "Himalayas",
+      "skill": "Python",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "source": "Himalayas",
+      "skill": "Docker",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "source": "Himalayas",
+      "skill": "Linux",
+      "expected": "preferred",
+      "actual": "preferred",
+      "baseline": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/sporty-group/jobs/senior-android-engineer",
+      "source": "Himalayas",
+      "skill": "Java",
+      "expected": "required",
+      "actual": "required",
+      "baseline": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/sporty-group/jobs/senior-android-engineer",
+      "source": "Himalayas",
+      "skill": "Git",
+      "expected": "mentioned",
+      "actual": "mentioned",
+      "baseline": "mentioned"
+    }
+  ]
+}

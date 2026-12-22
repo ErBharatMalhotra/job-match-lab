@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "matcherSha256": "d6a251c67d5b9c060575070b96e7eb46cbbb06e0dc1e3f7dad73f2c4f762e5ba",
+  "snapshotSha256": [
+    "e76dd21ae7e2a0c37997a9f4c6e1eb15f4bacc2c1a62cabaaab9ef0359a8f668",
+    "befe3e800e88dc42b867ad79df5b76ad1bdfd2433be4846f06b91f17b0545b0d"
+  ],
+  "scope": "Assistant-selected cues, frozen before classifier execution. Labels are subjective and cover only selected skills.",
+  "policy": "Required is an explicit qualification, preferred is a stated advantage, and duties or alternatives are mentioned.",
+  "cases": [
+    {
+      "id": "https://himalayas.app/companies/aledade/jobs/bi-lead-analyst-enterprise",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/aledade/jobs/bi-lead-analyst-enterprise?utm_source=api",
+      "expected": {
+        "SQL": "required",
+        "Project management": "preferred"
+      },
+      "rationale": "SQL proficiency is in minimum qualifications; project management is under preferred KSA."
+    },
+    {
+      "id": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/improvado/jobs/senior-data-analyst-marketing-experience?utm_source=api",
+      "expected": {
+        "SQL": "required",
+        "Google Analytics": "preferred",
+        "Git": "mentioned",
+        "Python": "mentioned"
+      },
+      "rationale": "SQL is a minimum experience; analytics is nice to have; Git is a duty and Python is one scripting option."
+    },
+    {
+      "id": "https://himalayas.app/companies/bakertilly/jobs/tax-manager-flow-through",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/bakertilly/jobs/tax-manager-flow-through?utm_source=api",
+      "expected": {
+        "Project management": "required"
+      },
+      "rationale": "Project management is included in minimum qualifications."
+    },
+    {
+      "id": "https://himalayas.app/companies/lingoda/jobs/senior-accountant-debitorenmanagement-alle-geschlechter",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/lingoda/jobs/senior-accountant-debitorenmanagement-alle-geschlechter?utm_source=api",
+      "expected": {
+        "Excel": "required",
+        "CRM": "required"
+      },
+      "rationale": "The profile section asks for advanced Excel and confident CRM use."
+    },
+    {
+      "id": "https://himalayas.app/companies/the-nielsen-company/jobs/senior-communications-specialist-i",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/the-nielsen-company/jobs/senior-communications-specialist-i?utm_source=api",
+      "expected": {
+        "Figma": "mentioned",
+        "Salesforce": "mentioned"
+      },
+      "rationale": "Figma appears in a familiarity list and Salesforce is one of several email tools."
+    },
+    {
+      "id": "https://himalayas.app/companies/mercury/jobs/marketing-compliance-specialist",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/mercury/jobs/marketing-compliance-specialist?utm_source=api",
+      "expected": {
+        "Compliance": "mentioned",
+        "Quality assurance": "mentioned"
+      },
+      "rationale": "Compliance is the role domain and quality assurance is one option among related backgrounds."
+    },
+    {
+      "id": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/radish-lab/jobs/senior-ui-ux-designer-at-social-impact-focused-design-agency?utm_source=api",
+      "expected": {
+        "SEO": "required",
+        "Figma": "required",
+        "HTML": "preferred",
+        "CSS": "preferred"
+      },
+      "rationale": "Requirements name SEO and Figma. HTML/CSS are nice to have."
+    },
+    {
+      "id": "https://himalayas.app/companies/commonsku/jobs/manager-product-design",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/commonsku/jobs/manager-product-design?utm_source=api",
+      "expected": {
+        "Figma": "required",
+        "React": "mentioned"
+      },
+      "rationale": "Figma mastery is requested; React is one example of a component library."
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer?utm_source=api",
+      "expected": {
+        "C++": "required",
+        "Python": "required",
+        "Docker": "required",
+        "Linux": "required"
+      },
+      "rationale": "The requirements name these technologies or Linux development directly."
+    },
+    {
+      "id": "https://himalayas.app/companies/sporty-group/jobs/senior-android-engineer",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/sporty-group/jobs/senior-android-engineer?utm_source=api",
+      "expected": {
+        "Java": "required",
+        "Git": "mentioned"
+      },
+      "rationale": "Java proficiency is requested alongside Kotlin; Git is listed as a tool."
+    },
+    {
+      "id": "8989760002",
+      "source": "Greenhouse",
+      "url": "https://app.careerpuck.com/job-board/lyft/job/8989760002?gh_jid=8989760002",
+      "expected": {},
+      "rationale": "No clear selected supported skill cue in the reviewed claims background; excluded from cue scoring."
+    }
+  ]
+}

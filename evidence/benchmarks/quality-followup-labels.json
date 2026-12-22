@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "matcherSha256": "3318ecb4645313bf467889677bcb60d71dfc763400122152baf74cd746dae344",
+  "snapshotSha256": [
+    "2da34e4bc914e9c7114d30d4d8c420ac43c8ae0a206ff6f512271fc595be9aa7"
+  ],
+  "scope": "Assistant-selected follow-up cues frozen before scoring. Selected skills only.",
+  "policy": "Explicit qualifications are required, advantages preferred, duties and alternatives mentioned. Translate clear source-language cues when possible.",
+  "cases": [
+    {
+      "id": "https://himalayas.app/companies/coalition/jobs/senior-incident-response-analyst",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/coalition/jobs/senior-incident-response-analyst?utm_source=api",
+      "expected": {
+        "Linux": "required",
+        "Research": "mentioned"
+      },
+      "rationale": "Linux is in qualifications. Security Research is a partner team."
+    },
+    {
+      "id": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/iam-rbac-engineer-analyst",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/iam-rbac-engineer-analyst?utm_source=api",
+      "expected": {
+        "SQL": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "rationale": "SQL is one of several alternatives. Compliance describes stakeholders."
+    },
+    {
+      "id": "https://himalayas.app/companies/gobots-solucoes-inteligentes-ltda/jobs/customer-success-analyst-latam",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/gobots-solucoes-inteligentes-ltda/jobs/customer-success-analyst-latam?utm_source=api",
+      "expected": {
+        "CRM": "preferred"
+      },
+      "rationale": "CRM is listed under differentiators."
+    },
+    {
+      "id": "https://himalayas.app/companies/sprinto/jobs/enterprise-account-manager-north-america",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/sprinto/jobs/enterprise-account-manager-north-america?utm_source=api",
+      "expected": {
+        "CRM": "mentioned",
+        "Sales": "mentioned",
+        "Compliance": "preferred"
+      },
+      "rationale": "CRM is a workflow duty, sales is one background option, and compliance experience is a plus."
+    },
+    {
+      "id": "https://himalayas.app/companies/pantheon/jobs/senior-marketing-project-manager",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/pantheon/jobs/senior-marketing-project-manager?utm_source=api",
+      "expected": {
+        "Project management": "mentioned",
+        "Administration": "mentioned",
+        "Sales": "mentioned"
+      },
+      "rationale": "Project management is one of several backgrounds and tools are examples. Administration and sales occur in duties."
+    },
+    {
+      "id": "https://himalayas.app/companies/definium-therapeutics/jobs/associate-director-site-engagement-access-manager-southwest-8-available-pos",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/definium-therapeutics/jobs/associate-director-site-engagement-access-manager-southwest-8-available-pos?utm_source=api",
+      "expected": {
+        "CRM": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "rationale": "CRM and compliance describe responsibilities."
+    },
+    {
+      "id": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282?utm_source=api",
+      "expected": {
+        "Java": "required",
+        "Spring": "required",
+        "Angular": "required",
+        "TypeScript": "required"
+      },
+      "rationale": "Requisitos lists these technologies as backend and frontend requirements."
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer?utm_source=api",
+      "expected": {
+        "JavaScript": "required",
+        "HTML": "required",
+        "CSS": "required",
+        "Figma": "required",
+        "Customer service": "required"
+      },
+      "rationale": "Required qualifications explicitly mention front-end skills, Figma, and customer service experience."
+    },
+    {
+      "id": "https://himalayas.app/companies/monzo/jobs/principal-business-borrowing-underwriting",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/monzo/jobs/principal-business-borrowing-underwriting?utm_source=api",
+      "expected": {
+        "Customer service": "mentioned"
+      },
+      "rationale": "Customer service occurs in the company background."
+    },
+    {
+      "id": "https://himalayas.app/companies/verndale/jobs/fp-a-associate",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/verndale/jobs/fp-a-associate?utm_source=api",
+      "expected": {
+        "Excel": "required",
+        "Financial analysis": "mentioned",
+        "Accounting": "preferred"
+      },
+      "rationale": "Excel is a qualification, financial analysis is one of several role backgrounds, public accounting is a plus."
+    },
+    {
+      "id": "https://himalayas.app/companies/busuu/jobs/freelance-mandarin-teacher-remote-5160776189",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/busuu/jobs/freelance-mandarin-teacher-remote-5160776189?utm_source=api",
+      "expected": {
+        "Teaching": "required",
+        "Negotiation": "required"
+      },
+      "rationale": "Teaching experience is explicit and negotiation is listed among topics the teacher should be comfortable teaching."
+    },
+    {
+      "id": "https://himalayas.app/companies/think-academy-us/jobs/1-on-1-math-competition-tutor-us-remote-part-time",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/think-academy-us/jobs/1-on-1-math-competition-tutor-us-remote-part-time?utm_source=api",
+      "expected": {
+        "Teaching": "preferred"
+      },
+      "rationale": "Competition teaching experience is highly preferred."
+    }
+  ]
+}

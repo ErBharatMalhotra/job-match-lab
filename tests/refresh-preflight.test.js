@@ -37,4 +37,11 @@ describe('GitHub refresh preflight', () => {
       : { body: { jobs: [] } });
     expect(JSON.parse(result.stdout)).toMatchObject({ allow: false, active: true });
   });
+  it('also blocks a primary refresh while another run is active', async () => {
+    const now = new Date().toISOString();
+    const result = await check('primary', url => url.includes('workflows/')
+      ? { body: { workflow_runs: [{ id: 1, status: 'in_progress', created_at: now, updated_at: now }] } }
+      : { body: { jobs: [] } });
+    expect(JSON.parse(result.stdout)).toMatchObject({ allow: false, active: true, reason:'A refresh workflow is active' });
+  });
 });

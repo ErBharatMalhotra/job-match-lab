@@ -76,3 +76,14 @@ For a Unicode preserving PDF with the available visible conversation, run
 exporting the transcript. Omit the flag for the summary only version. The
 draft is written to `.evidence-private/`. Review it for personal information,
 missing turns and the 10 MB upload limit before submitting.
+
+To search all local session logs for timestamp-matched project turns, run
+
+~~~powershell
+python scripts/audit-evidence-telemetry.py
+python scripts/export-private-transcript-expanded.py "$HOME/.codex/sessions"
+node scripts/render-submission-draft.mjs --expanded-transcript
+~~~
+
+The expanded draft is separate from the earlier draft. It can still omit
+unmatched turns and requires a privacy review before upload.

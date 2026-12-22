@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "matcherSha256": "3318ecb4645313bf467889677bcb60d71dfc763400122152baf74cd746dae344",
+  "snapshotSha256": [
+    "2da34e4bc914e9c7114d30d4d8c420ac43c8ae0a206ff6f512271fc595be9aa7"
+  ],
+  "labelsSha256": "1ee74442f3c4d2724137a4adf76d9d153759c4e152ac4253d6ce3874c3acb63d",
+  "scope": "Assistant-selected follow-up cues frozen before scoring. Selected skills only.",
+  "limitations": "Assistant labels, selected cues only, small nonrepresentative sample. No independent review. No hiring outcomes.",
+  "correct": 16,
+  "total": 29,
+  "confusion": {
+    "required": {
+      "required": 5,
+      "mentioned": 5,
+      "missing": 3
+    },
+    "mentioned": {
+      "mentioned": 11,
+      "required": 1
+    },
+    "preferred": {
+      "mentioned": 3,
+      "required": 1
+    }
+  },
+  "perClass": {
+    "required": {
+      "support": 13,
+      "predicted": 7,
+      "truePositive": 5,
+      "precision": 0.7142857142857143,
+      "recall": 0.38461538461538464
+    },
+    "preferred": {
+      "support": 4,
+      "predicted": 0,
+      "truePositive": 0,
+      "precision": null,
+      "recall": 0
+    },
+    "mentioned": {
+      "support": 12,
+      "predicted": 19,
+      "truePositive": 11,
+      "precision": 0.5789473684210527,
+      "recall": 0.9166666666666666
+    },
+    "missing": {
+      "support": 0,
+      "predicted": 3,
+      "truePositive": 0,
+      "precision": 0,
+      "recall": null
+    }
+  },
+  "results": [
+    {
+      "id": "https://himalayas.app/companies/coalition/jobs/senior-incident-response-analyst",
+      "source": "Himalayas",
+      "skill": "Linux",
+      "expected": "required",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/coalition/jobs/senior-incident-response-analyst",
+      "source": "Himalayas",
+      "skill": "Research",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/iam-rbac-engineer-analyst",
+      "source": "Himalayas",
+      "skill": "SQL",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/iam-rbac-engineer-analyst",
+      "source": "Himalayas",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/gobots-solucoes-inteligentes-ltda/jobs/customer-success-analyst-latam",
+      "source": "Himalayas",
+      "skill": "CRM",
+      "expected": "preferred",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/sprinto/jobs/enterprise-account-manager-north-america",
+      "source": "Himalayas",
+      "skill": "CRM",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/sprinto/jobs/enterprise-account-manager-north-america",
+      "source": "Himalayas",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/sprinto/jobs/enterprise-account-manager-north-america",
+      "source": "Himalayas",
+      "skill": "Compliance",
+      "expected": "preferred",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/pantheon/jobs/senior-marketing-project-manager",
+      "source": "Himalayas",
+      "skill": "Project management",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/pantheon/jobs/senior-marketing-project-manager",
+      "source": "Himalayas",
+      "skill": "Administration",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/pantheon/jobs/senior-marketing-project-manager",
+      "source": "Himalayas",
+      "skill": "Sales",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/definium-therapeutics/jobs/associate-director-site-engagement-access-manager-southwest-8-available-pos",
+      "source": "Himalayas",
+      "skill": "CRM",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/definium-therapeutics/jobs/associate-director-site-engagement-access-manager-southwest-8-available-pos",
+      "source": "Himalayas",
+      "skill": "Compliance",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282",
+      "source": "Himalayas",
+      "skill": "Java",
+      "expected": "required",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282",
+      "source": "Himalayas",
+      "skill": "Spring",
+      "expected": "required",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282",
+      "source": "Himalayas",
+      "skill": "Angular",
+      "expected": "required",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/twtspain/jobs/analista-programador-a-full-stack-java-angular-100-remoto-espana-6329911282",
+      "source": "Himalayas",
+      "skill": "TypeScript",
+      "expected": "required",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "skill": "JavaScript",
+      "expected": "required",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "skill": "HTML",
+      "expected": "required",
+      "actual": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "skill": "CSS",
+      "expected": "required",
+      "actual": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "skill": "Figma",
+      "expected": "required",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/valleysoft/jobs/senior-servicenow-front-end-ui-builder-developer",
+      "source": "Himalayas",
+      "skill": "Customer service",
+      "expected": "required",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/monzo/jobs/principal-business-borrowing-underwriting",
+      "source": "Himalayas",
+      "skill": "Customer service",
+      "expected": "mentioned",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/verndale/jobs/fp-a-associate",
+      "source": "Himalayas",
+      "skill": "Excel",
+      "expected": "required",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/verndale/jobs/fp-a-associate",
+      "source": "Himalayas",
+      "skill": "Financial analysis",
+      "expected": "mentioned",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/verndale/jobs/fp-a-associate",
+      "source": "Himalayas",
+      "skill": "Accounting",
+      "expected": "preferred",
+      "actual": "required"
+    },
+    {
+      "id": "https://himalayas.app/companies/busuu/jobs/freelance-mandarin-teacher-remote-5160776189",
+      "source": "Himalayas",
+      "skill": "Teaching",
+      "expected": "required",
+      "actual": "mentioned"
+    },
+    {
+      "id": "https://himalayas.app/companies/busuu/jobs/freelance-mandarin-teacher-remote-5160776189",
+      "source": "Himalayas",
+      "skill": "Negotiation",
+      "expected": "required",
+      "actual": "missing"
+    },
+    {
+      "id": "https://himalayas.app/companies/think-academy-us/jobs/1-on-1-math-competition-tutor-us-remote-part-time",
+      "source": "Himalayas",
+      "skill": "Teaching",
+      "expected": "preferred",
+      "actual": "mentioned"
+    }
+  ]
+}

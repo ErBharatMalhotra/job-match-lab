@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
+const expandedTranscript = process.argv.includes('--expanded-transcript');
 const manifest = JSON.parse(await readFile('evidence/manifest.json', 'utf8'));
 const records = manifest.sessions || [];
 if (!records.length || records.some(s => !s.reviewedForPublic || s.prompt || s.rawTranscript)) {
@@ -43,8 +44,8 @@ for (const record of records) {
   html += detail('Capabilities', (record.capabilities || []).join(', '));
   html += detail('Artifacts', (record.artifacts || []).join(', ')) + '</section>';
 }
-if (includeTranscript) {
-  const transcript = JSON.parse(await readFile('.evidence-private/project-transcript.json', 'utf8'));
+if (includeTranscript || expandedTranscript) {
+  const transcript = JSON.parse(await readFile('.evidence-private/project-transcript' + (expandedTranscript ? '-expanded' : '') + '.json', 'utf8'));
   html += '<article><h2>Available conversation appendix</h2><p>' + escape(transcript.warning) +
     '</p><p>This appendix contains available visible messages from matched project turns. Tool output, images and internal reasoning are excluded.</p>';
   if (transcript.unmatchedMilestones?.length) {
@@ -77,7 +78,7 @@ try {
   await page.setContent(document);
   await page.evaluate(() => window.document.fonts.ready);
   await mkdir('.evidence-private', { recursive: true });
-  const path = '.evidence-private/Codex-Evidence-Pack-' + (includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
+  const path = '.evidence-private/Codex-Evidence-Pack-' + (expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
   await page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="font:9px Arial;color:#526079;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>Job Match Lab | Codex Evidence Pack</span><span class="pageNumber"></span></div>' });

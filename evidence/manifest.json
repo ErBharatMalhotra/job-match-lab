@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T08:32:02.564Z",
+  "generatedAt": "2026-12-22T08:57:17.249Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2074,6 +2074,91 @@
         "https://job-match-lab.pages.dev/#decision"
       ],
       "file": "sessions/055-skill-stability-release.json"
+    },
+    {
+      "id": "056-quality-validation",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Validate the planner and qualification cues against independent calculations and fresh source text.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and usage were not independently available for this milestone.",
+      "effortDecision": "Use exhaustive small cases for correctness and a separately collected sample for cue interpretation. Preserve errors and sample limitations.",
+      "capabilityFit": "Repository edits and tests checked planner objectives. Paced public-source requests and frozen labels exposed heading and version alias failures.",
+      "responseSummary": "An exhaustive oracle checks 40 seeded fixtures and 1,000 grid points for both goals. Fresh follow-up agreement was 16/29 selected cues. Subsequent development changes reached 21/29 on the same labels. This is not independent validation of the final matcher. The earlier 25/25 result is a development regression.",
+      "capabilities": [
+        "Repository editing",
+        "Shell",
+        "Unit tests",
+        "Source research"
+      ],
+      "artifacts": [
+        "docs/QUALITY-CLOSURE.md",
+        "tests/planner-oracle.test.js",
+        "evidence/benchmarks/quality-followup-results.json",
+        "evidence/benchmarks/quality-followup-development.json"
+      ],
+      "file": "sessions/056-quality-validation.json"
+    },
+    {
+      "id": "057-release-policy-review",
+      "stage": "Test / Review / Document / Automate",
+      "task": "Review refresh scheduling, planner losses and evidence telemetry.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and usage were not independently available for this milestone.",
+      "effortDecision": "Use read-only production checks and simulated preflight tests to avoid repeated provider requests. Preserve unavailable telemetry.",
+      "capabilityFit": "Shell and GitHub Actions logs verified refresh behavior. Automated checks verify frozen report summaries and loss counts.",
+      "responseSummary": "The 08:49 UTC scheduled run skipped fetching during cooldown. The production index hash matched. Two stored sources returned HTTP 403. Added active-run protection to primary preflight. Reviewed 28 frequency and 16 cheapest baseline losses. Telemetry audit matched 25/55 records at audit time.",
+      "capabilities": [
+        "Shell",
+        "GitHub Actions",
+        "Unit tests",
+        "Repository editing"
+      ],
+      "artifacts": [
+        "src/lib/refresh-policy.js",
+        "tests/refresh-preflight.test.js",
+        "evidence/benchmarks/planner-loss-analysis.json",
+        "evidence/benchmarks/telemetry-audit.json"
+      ],
+      "file": "sessions/057-release-policy-review.json"
+    },
+    {
+      "id": "058-private-evidence-review",
+      "stage": "Review / Document",
+      "task": "Expand the private conversation appendix and prepare the submission draft.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and usage were not independently available for this milestone.",
+      "effortDecision": "Review available records and use an explicitly partial appendix. Do not infer missing model settings or token counts.",
+      "capabilityFit": "Local log inspection and a private PDF renderer support evidence review without publishing raw conversations.",
+      "responseSummary": "Matched 32 turns and 194 visible messages across local logs. Four timestamped milestones could not be matched. The appendix excludes tool output, images and internal reasoning. Private drafts remain ignored by Git.",
+      "capabilities": [
+        "Shell",
+        "Repository editing",
+        "Document rendering"
+      ],
+      "artifacts": [
+        "scripts/export-private-transcript-expanded.py",
+        "scripts/render-submission-draft.mjs",
+        "docs/QUALITY-CLOSURE.md"
+      ],
+      "file": "sessions/058-private-evidence-review.json"
     }
   ]
 }
