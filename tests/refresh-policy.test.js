@@ -7,6 +7,7 @@ const snapshot = hours => ({ generatedAt: ago(hours), sourceStatus: [{ state: 'o
 
 describe('refresh policy', () => {
   it('limits primary attempts including failed attempts', () => {
+    expect(refreshPolicy({ mode:'primary', snapshot:{ ...snapshot(30), lastFeedAttemptAt:ago(2) }, now }).allow).toBe(false);
     expect(refreshPolicy({ mode: 'primary', snapshot: snapshot(30), lastAttemptAt: ago(19), now }).allow).toBe(false);
     expect(refreshPolicy({ mode: 'primary', snapshot: snapshot(30), lastAttemptAt: ago(20), now }).allow).toBe(true);
     expect(refreshPolicy({ mode: 'primary', lastAttemptAt: 'invalid', now }).allow).toBe(false);

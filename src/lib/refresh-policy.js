@@ -13,6 +13,10 @@ export function refreshPolicy({ mode, snapshot, lastAttemptAt = null, active = f
   if (!['primary', 'recovery'].includes(mode)) throw new Error('Unknown refresh mode');
   const attempted = validTime(lastAttemptAt, now);
   if (lastAttemptAt && attempted === null) return { allow: false, reason: 'Invalid attempt timestamp' };
+  const storedAttempt = validTime(snapshot?.lastFeedAttemptAt, now);
+  if (snapshot?.lastFeedAttemptAt && storedAttempt === null) return { allow:false, reason:'Invalid stored attempt timestamp' };
+  if (storedAttempt !== null && now - storedAttempt < MIN_REFRESH_INTERVAL)
+    return { allow:false, reason:'Refresh cooldown is active' };
   if (attempted !== null && now - attempted < MIN_REFRESH_INTERVAL)
     return { allow: false, reason: 'Refresh cooldown is active' };
   if (active) return { allow: false, reason: 'A refresh workflow is active' };

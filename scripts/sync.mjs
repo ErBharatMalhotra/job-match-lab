@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { fromHimalayas, fromJobicy, fromRemotive, fromRemoteOK, fromGreenhouse, fromLever, fromAshby, fromSmartRecruiters } from '../src/lib/adapters.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
 import { readFeedJson } from '../src/lib/feed-response.js';
+import { createFeedRequester, sourceBackoff, sourceRequestBudget } from '../src/lib/feed-request-policy.js';
+import { fetchUsajobs, usajobsHeaders } from '../src/lib/usajobs-feed.js';
+import { refreshPolicy } from '../src/lib/refresh-policy.js';
 import { additionalSources } from './additional-sources.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -13,11 +16,25 @@ const results = [];
 const status = [];
 const headers = { 'User-Agent': 'JobMatchLab/1.0 (scheduled public feed reader)', Accept: 'application/json' };
 
-async function request(url) {
-  const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error('HTTP ' + response.status + (response.headers.get('retry-after') ? ' retry-after=' + response.headers.get('retry-after') : ''));
-  return response;
+// Load persisted cooldowns before making any provider request.
+let previous = { jobs: [], sourceStatus: [] };
+try {
+  previous = JSON.parse(await readFile(output, 'utf8'));
+  if (!Array.isArray(previous.jobs) || !Array.isArray(previous.sourceStatus)) throw new Error('Invalid existing index');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
 }
+const priorStatus = new Map(previous.sourceStatus.map(s => [s.source.toLowerCase(), s]));
+const policy = refreshPolicy({ mode:'primary', snapshot:previous });
+if (!policy.allow) { console.log('Feed sync skipped:', policy.reason); process.exit(0); }
+const attemptTime = new Date().toISOString();
+const guardedRequest = createFeedRequester({ headers, previousStatuses:previous.sourceStatus });
+let currentSource = '', sourceRequests = 0;
+const request = (url, options) => {
+  if (!currentSource || sourceRequests >= sourceRequestBudget(currentSource)) throw new Error('Source request budget exhausted');
+  sourceRequests++;
+  return guardedRequest(url, options);
+};
 const get = async url => readFeedJson(await request(url));
 const getText = async url => (await request(url)).text();
 
@@ -27,16 +44,25 @@ function list(value, name) {
 }
 
 async function run(name, fetchJobs) {
+  const prior = priorStatus.get(name.toLowerCase());
+  if (Date.parse(prior?.retryAt || '') > Date.now()) {
+    status.push({ ...prior, source:name, state:'failed', skipped:true, requests:0, checkedAt:new Date().toISOString(),
+      error:'Source cooldown active' });
+    console.log(name, 'skipped until', prior.retryAt);
+    return;
+  }
+  currentSource = name; sourceRequests = 0;
   try {
     const jobs = (await fetchJobs()).filter(Boolean).filter(j => j.remote !== false);
     const checkedAt = new Date().toISOString();
     results.push(...jobs.map(job => ({ ...job, sourceKey: name.toLowerCase() })));
-    status.push({ source: name, state: 'ok', records: jobs.length, checkedAt });
+    status.push({ source: name, state:'ok', records:jobs.length, requests:sourceRequests, checkedAt });
     console.log(name, jobs.length, 'remote postings');
   } catch (error) {
-    status.push({ source: name, state: 'failed', error: error.message, checkedAt: new Date().toISOString() });
+    status.push({ source: name, state:'failed', requests:sourceRequests, error:error.message, checkedAt:new Date().toISOString(),
+      ...sourceBackoff(prior, error) });
     console.error(name, error.message);
-  }
+  } finally { currentSource = ''; }
 }
 
 await run('Himalayas', async () => {
@@ -76,6 +102,12 @@ await run('Remote OK', async () => {
 
 for (const [name, fetchJobs] of additionalSources(get, getText)) await run(name, fetchJobs);
 
+const federalHeaders = usajobsHeaders(process.env.USAJOBS_API_KEY, process.env.USAJOBS_EMAIL);
+if (federalHeaders) await run('USAJOBS', () => fetchUsajobs(request, readFeedJson, federalHeaders));
+else if (priorStatus.has('usajobs')) await run('USAJOBS', async () => {
+  throw new Error('USAJOBS credentials unavailable');
+});
+
 const config = JSON.parse(await readFile(root + '/config/company-boards.json', 'utf8'));
 for (const board of config.boards.filter(b => b.enabled)) {
   const slug = encodeURIComponent(board.slug);
@@ -101,13 +133,6 @@ for (const board of config.boards.filter(b => b.enabled)) {
 }
 
 // Keep the last known observations when a feed fails or omits a posting.
-let previous = { jobs: [], sourceStatus: [] };
-try {
-  previous = JSON.parse(await readFile(output, 'utf8'));
-  if (!Array.isArray(previous.jobs) || !Array.isArray(previous.sourceStatus)) throw new Error('Invalid existing index');
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
 // Older indexes predate per-board source keys.
 previous.jobs = previous.jobs.map(job => {
   if (job.sourceKey) return job;
@@ -118,6 +143,7 @@ const incoming = results.map(job => ({
   ...job, ...(job.description ? { descriptionHash: createHash('sha256').update(job.description).digest('hex') } : {})
 }));
 const index = mergeFeedSnapshots(previous, incoming, status);
+index.lastFeedAttemptAt = attemptTime;
 await mkdir(dirname(output), { recursive: true });
 const serialized = JSON.stringify(index, null, 2) + '\n';
 await writeFile(output + '.tmp', serialized);

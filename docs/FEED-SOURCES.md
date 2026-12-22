@@ -67,3 +67,5 @@ deployment is visible. The check does not trigger a deployment or guarantee
 that a scheduled workflow will run. Run
 `node scripts/verify-live-index.mjs --once` for a read-only check against the
 local snapshot.
+
+See [platform coverage and source protection](PLATFORM-COVERAGE.md) for provider access, optional USAJOBS setup and request safeguards.

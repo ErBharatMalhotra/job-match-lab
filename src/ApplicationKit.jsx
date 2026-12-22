@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { calendarEvent, draftLetter, emptyKit, interviewQuestions, LETTER_TYPES } from './lib/application-kit.js';
 import { safeUrl } from './lib/matching.js';
+import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
 
 function download(name, content, type) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -13,12 +14,14 @@ function download(name, content, type) {
 
 const checklist = ['Verify the original listing and eligibility', 'Review the tailored resume', 'Review the letter and contact details', 'Submit on the employer website'];
 
-export default function ApplicationKit({ job, profile, data, onChange, onBrowse, onResume, storageWarning }) {
+export default function ApplicationKit({ job, profile, data, onChange, onBrowse, onResume, storageWarning, saved = {} }) {
   const [type, setType] = useState('Cover letter');
   const [notice, setNotice] = useState('');
   if (!job) return <div className="subpage"><div className="page-intro"><h1>Application kit</h1><p>Choose a role to prepare its application materials.</p></div>
     <button className="button primary" onClick={onBrowse}>Browse jobs</button></div>;
   const kit = { ...emptyKit(), ...data };
+  const matches = applicationMatches(job, saved, job.id);
+  const alreadySubmitted = wasSubmitted(saved[job.id]);
   const letter = kit.letters[type] || '';
   const update = patch => { onChange({ ...kit, ...patch }); setNotice(''); };
   const saveLetter = text => update({ letters: { ...kit.letters, [type]: text } });
@@ -31,6 +34,9 @@ export default function ApplicationKit({ job, profile, data, onChange, onBrowse,
   return <div className="subpage kit-page">
     <div className="page-intro"><div className="eyebrow">APPLICATION WORKSPACE</div><h1>Application kit</h1>
       <p>Prepare letters, interview notes and next steps for this role.</p></div>
+    {alreadySubmitted && <p className="notice">This listing is already marked as applied or later. Check your application history before submitting again.</p>}
+    {matches.map(match => <p className="notice" key={match.id}>Possible duplicate · {match.company} · {match.title} · {match.status}
+      {' '}({match.certainty}). Check the original listing before applying.</p>)}
     <section className="panel content-panel"><h2>{job.title}</h2><p className="muted">{job.company} · {job.location}</p>
       <a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View original listing</a>
       <button className="button secondary kit-browse" onClick={onResume}>Tailor resume</button>
