@@ -21,6 +21,8 @@ jobs:
       - run: npm run review:fields -- --check
       - run: node scripts/evaluate-decisions.mjs
       - run: node scripts/evaluate-scenarios.mjs
+      - run: node scripts/evaluate-source-transfer.mjs --check
+      - run: node scripts/evaluate-fresh-transfer.mjs --check
       - run: node scripts/evaluate-opportunity-review.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
@@ -44,6 +46,7 @@ jobs:
           node scripts/workspace-tools-check.mjs
           node scripts/application-activity-check.mjs
           node scripts/opportunity-review-ui-check.mjs
+          node scripts/judge-demo.mjs
           node scripts/privacy-check.mjs
           npm run test:a11y
           WALKTHROUGH_OUTPUT="$RUNNER_TEMP/persona-walkthrough.json" npm run test:personas

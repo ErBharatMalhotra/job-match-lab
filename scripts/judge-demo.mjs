@@ -1,0 +1,37 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { setReferenceTime } from './browser-test-clock.mjs';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const url = process.env.APP_URL || 'http://127.0.0.1:4173/';
+const screenshots = process.argv.includes('--screenshots');
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await setReferenceTime(page);
+  await page.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Demo profile', country: 'United States', skills: ['JavaScript', 'React', 'Git'],
+    bullets: [], isSample: true
+  })));
+  if (screenshots) await mkdir('.evidence-private/judge-demo', { recursive: true });
+  const shot = async name => {
+    if (screenshots) await page.screenshot({ path: '.evidence-private/judge-demo/' + name + '.png' });
+  };
+  const response = await page.goto(url.replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
+  assert.equal(response.status(), 200);
+  await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  await shot('01-decision');
+  await page.getByLabel('Learning hours', { exact: true }).fill('80');
+  await page.getByRole('button', { name: 'Analyze budget trade-offs' }).click();
+  await page.getByRole('heading', { name: '10h budget' }).waitFor();
+  await shot('02-budget');
+  await page.getByText('Inspect changes').first().click();
+  assert.equal(await page.locator('.frontier-row details[open]').count(), 1);
+  await shot('03-sources');
+  console.log('Judge walkthrough passed: sample profile, budget comparison and source inspection.');
+} finally { await browser.close(); }

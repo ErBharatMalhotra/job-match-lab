@@ -18,6 +18,24 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('compares fractional costs and budgets without a tolerance that changes the result', () => {
+    const rows = [job('a', ['Docker']), job('b', ['SQL'])];
+    const result = buildDecision(rows, profile, { now, budget: 2, costs: { Docker: 1.0000000005, SQL: 1 } });
+    expect(result.selected).toEqual(['SQL']);
+    const tight = buildDecision([rows[0]], profile, { now, budget: 1, costs: { Docker: 1.0000000005 } });
+    expect(tight.newly).toHaveLength(0);
+    expect(tight.optimality.upperBound).toBe(0);
+    expect(tight.nextStep.extra).toBe(0.0000000005);
+    const decimal = buildDecision([job('c', ['SQL', 'Python'])], profile,
+      { now, budget: 2.4, costs: { SQL: 1.1, Python: 1.3 } });
+    expect(decimal.hours).toBe(2.4);
+    expect(decimal.newly).toHaveLength(1);
+  });
+  it('labels an extension beyond the configurable budget limit', () => {
+    const rows = [job('a', ['SQL']), job('b', ['SQL']), job('c', ['Python'])];
+    const result = buildDecision(rows, profile, { now, budget: 1000, costs: { SQL: 999, Python: 2 } });
+    expect(result.nextStep).toMatchObject({ cost: 2, extra: 1, exceedsBudgetLimit: true });
+  });
   it('matches exhaustive extension costs across all budgets with overlapping gaps', () => {
     const pool = ['SQL', 'Python', 'Git', 'Docker'];
     const costs = { SQL: 2, Python: 3, Git: 4, Docker: 7 };

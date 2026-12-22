@@ -1,0 +1,29 @@
+# 90-second judge walkthrough
+
+Open the [Apply now or learn first dashboard](https://job-match-lab.pages.dev/#decision).
+The initial profile is illustrative. Choose a country and confirmed skills
+to explore your own scope. The profile remains in browser storage.
+
+1. **0–20 seconds** — Show the profile, country and coverage basis. Explain
+   that the dashboard uses recently observed listings and detected skill cues.
+2. **20–40 seconds** — Compare Apply now with Learn first. Open a listing
+   and point to its original source and the detected missing skills.
+3. **40–65 seconds** — Change Learning hours and select Analyze budget
+   trade-offs. Open Inspect changes to show gained and lost listings.
+4. **65–90 seconds** — Show the cheapest next step and its budget limit
+   warning when relevant. Return to a listing and open Tailor resume.
+   Use confirmed facts and save the application locally.
+
+Counts vary with the indexed postings and selected profile. Skill coverage
+cannot establish work authorization, vacancy status or hiring probability.
+
+For a repeatable browser walkthrough, start `npm run preview` after
+`npm run build`, then run
+
+~~~powershell
+node scripts/judge-demo.mjs --screenshots
+~~~
+
+Screenshots are written to the ignored `.evidence-private/judge-demo/`
+folder. Set `APP_URL` to check the live site. This script uses an illustrative
+profile and checks the budget comparison and source inspection.

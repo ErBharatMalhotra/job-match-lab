@@ -1,0 +1,786 @@
+{
+  "snapshotAt": "2026-12-21T16:09:22.710Z",
+  "sources": [
+    "Himalayas",
+    "RemoteJobs.org",
+    "RemoteCategory"
+  ],
+  "summary": {
+    "evaluated": 16,
+    "insufficient": 44,
+    "better": 1,
+    "tied": 15,
+    "worse": 0
+  },
+  "method": "Leave one primary source out. Plan on other sources, then count fully covered missing-skill sets on the held-out source. Compare with frequency-ranked skills under the same illustrative costs and budget.",
+  "limitation": "Synthetic profiles and costs, heuristic skill cues and a single stored snapshot. Grouped listings can have alternate source links. Source splits are not independent users or hiring outcomes. Scenarios overlap.",
+  "results": [
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 17,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "SEO"
+      ],
+      "baselineSkills": [
+        "REST",
+        "TypeScript"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 17,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "SQL",
+        "Python",
+        "SEO"
+      ],
+      "baselineSkills": [
+        "REST",
+        "CI/CD",
+        "TypeScript",
+        "Administration"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 1,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 1,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 11,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Product management"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Product management"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 11,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Product management",
+        "Quality assurance"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Product management",
+        "REST",
+        "Accounting"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 4,
+      "heldoutGaps": 3,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research"
+      ],
+      "baselineSkills": [
+        "Research"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 4,
+      "heldoutGaps": 3,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Sales"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Sales"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "Himalayas",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 3,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Customer service"
+      ],
+      "baselineSkills": [
+        "Customer service"
+      ],
+      "plannerCovered": 1,
+      "baselineCovered": 1
+    },
+    {
+      "source": "Himalayas",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 3,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Customer service"
+      ],
+      "baselineSkills": [
+        "Customer service",
+        "Administration",
+        "Compliance",
+        "Logistics"
+      ],
+      "plannerCovered": 1,
+      "baselineCovered": 1
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "Himalayas",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [],
+      "baselineSkills": [
+        "Next.js",
+        "REST"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 2,
+      "status": "evaluated",
+      "plannerSkills": [
+        "CRM",
+        "REST"
+      ],
+      "baselineSkills": [
+        "Next.js",
+        "CRM",
+        "REST",
+        "TypeScript"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 14,
+      "heldoutGaps": 5,
+      "status": "evaluated",
+      "plannerSkills": [
+        "SEO"
+      ],
+      "baselineSkills": [
+        "REST",
+        "TypeScript"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 14,
+      "heldoutGaps": 5,
+      "status": "evaluated",
+      "plannerSkills": [
+        "REST",
+        "SEO",
+        "CRM"
+      ],
+      "baselineSkills": [
+        "REST",
+        "TypeScript",
+        "AWS",
+        "Next.js"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 12,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Product management"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Product management"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 12,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "Product management",
+        "Procurement",
+        "Quality assurance"
+      ],
+      "baselineSkills": [
+        "Research",
+        "Product management",
+        "REST",
+        "Accounting"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 6,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Sales"
+      ],
+      "baselineSkills": [
+        "Sales"
+      ],
+      "plannerCovered": 0,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 6,
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Sales",
+        "Financial analysis",
+        "Research"
+      ],
+      "baselineSkills": [
+        "Sales",
+        "SQL",
+        "Customer service"
+      ],
+      "plannerCovered": 1,
+      "baselineCovered": 0
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteJobs.org",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 19,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 19,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 13,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 7,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 1,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 5,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 40,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    },
+    {
+      "source": "RemoteCategory",
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "budget": 80,
+      "trainingGaps": 0,
+      "heldoutGaps": 0,
+      "status": "insufficient data"
+    }
+  ]
+}

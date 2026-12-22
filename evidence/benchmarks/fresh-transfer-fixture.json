@@ -1,0 +1,245 @@
+{
+  "collectedAt": "2026-12-22T06:35:29.890Z",
+  "source": "Himalayas public search API",
+  "privateSnapshotSha256": "547e6c717b32bd0bcd57bb20acb6f03d52aac3b54261d83a51a0ac9868efda53",
+  "selection": "First two unseen unique records per fixed query, one page each.",
+  "requests": 6,
+  "collected": 12,
+  "excludedIndexedOrRepeated": 1,
+  "jobs": [
+    {
+      "id": "https://himalayas.app/companies/instacart/jobs/sales-compensation-analyst",
+      "title": "Sales Compensation Analyst",
+      "url": "https://himalayas.app/companies/instacart/jobs/sales-compensation-analyst?utm_source=api",
+      "source": "Himalayas",
+      "location": "United States",
+      "field": "Sales & Business Development",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Salesforce",
+        "CRM",
+        "Financial analysis",
+        "Sales",
+        "Administration",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "Excel": "mentioned",
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Financial analysis": "mentioned",
+        "Sales": "mentioned",
+        "Administration": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/inetum/jobs/dlp-operator",
+      "title": "DLP Operator",
+      "url": "https://himalayas.app/companies/inetum/jobs/dlp-operator?utm_source=api",
+      "source": "Himalayas",
+      "location": "Portugal",
+      "field": "Other",
+      "skills": [
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Compliance": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/dougs/jobs/collaborateur-comptable-e-commerce-h-f-9884967083",
+      "title": "Collaborateur comptable e-commerce H/F",
+      "url": "https://himalayas.app/companies/dougs/jobs/collaborateur-comptable-e-commerce-h-f-9884967083?utm_source=api",
+      "source": "Himalayas",
+      "location": "France",
+      "field": "Other",
+      "skills": [],
+      "skillEvidence": {},
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/goglobal-com/jobs/accounting-specialist-colombia",
+      "title": "Accounting Specialist - Colombia",
+      "url": "https://himalayas.app/companies/goglobal-com/jobs/accounting-specialist-colombia?utm_source=api",
+      "source": "Himalayas",
+      "location": "Colombia",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Excel",
+        "Accounting",
+        "Bookkeeping",
+        "Payroll",
+        "Agile",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Excel": "required",
+        "Accounting": "required",
+        "Bookkeeping": "mentioned",
+        "Payroll": "required",
+        "Agile": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/v360/jobs/analista-de-suporte-junior",
+      "title": "Analista de Suporte Junior",
+      "url": "https://himalayas.app/companies/v360/jobs/analista-de-suporte-junior?utm_source=api",
+      "source": "Himalayas",
+      "location": "Brazil",
+      "field": "Other",
+      "skills": [
+        "GCP",
+        "Excel"
+      ],
+      "skillEvidence": {
+        "GCP": "mentioned",
+        "Excel": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/akvelon/jobs/marketing-specialist-emea-part-time",
+      "title": "Marketing Specialist (EMEA) – Part-time",
+      "url": "https://himalayas.app/companies/akvelon/jobs/marketing-specialist-emea-part-time?utm_source=api",
+      "source": "Himalayas",
+      "location": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "field": "Marketing & Content",
+      "skills": [
+        "Digital marketing",
+        "Video editing",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Digital marketing": "preferred",
+        "Video editing": "preferred",
+        "Research": "required"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/freshprintsshop/jobs/sales-recruiter",
+      "title": "Sales Recruiter",
+      "url": "https://himalayas.app/companies/freshprintsshop/jobs/sales-recruiter?utm_source=api",
+      "source": "Himalayas",
+      "location": "India",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales",
+        "Recruiting"
+      ],
+      "skillEvidence": {
+        "Sales": "required",
+        "Recruiting": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/codekeeper/jobs/product-designer",
+      "title": "Product Designer",
+      "url": "https://himalayas.app/companies/codekeeper/jobs/product-designer?utm_source=api",
+      "source": "Himalayas",
+      "location": "Indonesia",
+      "field": "Design & Creative",
+      "skills": [
+        "Figma",
+        "Excel",
+        "Copywriting",
+        "Product management",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "required",
+        "Excel": "mentioned",
+        "Copywriting": "required",
+        "Product management": "mentioned",
+        "Research": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/db-services/jobs/ux-ui-designer-senior-remoto-brasil",
+      "title": "UX/UI Designer Sênior [Remoto - Brasil]",
+      "url": "https://himalayas.app/companies/db-services/jobs/ux-ui-designer-senior-remoto-brasil?utm_source=api",
+      "source": "Himalayas",
+      "location": "Brazil",
+      "field": "Design & Creative",
+      "skills": [
+        "Figma",
+        "Google Analytics",
+        "Agile",
+        "UX research",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "required",
+        "Google Analytics": "required",
+        "Agile": "required",
+        "UX research": "mentioned",
+        "Research": "required"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/gitlab-com/jobs/senior-software-engineer-go-security-platform-secrets-manager",
+      "title": "Senior Software Engineer (Go), Security Platform: Secrets Manager",
+      "url": "https://himalayas.app/companies/gitlab-com/jobs/senior-software-engineer-go-security-platform-secrets-manager?utm_source=api",
+      "source": "Himalayas",
+      "location": "Poland",
+      "field": "Technology",
+      "skills": [
+        "Go",
+        "PostgreSQL",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Sales",
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Go": "required",
+        "PostgreSQL": "required",
+        "Kubernetes": "required",
+        "Terraform": "optional",
+        "CI/CD": "mentioned",
+        "Sales": "required",
+        "Recruiting": "required",
+        "Compliance": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    },
+    {
+      "id": "https://himalayas.app/companies/seidor-gesein/jobs/desarrollador-a-full-stack-angular-y-net",
+      "title": "Desarrollador/a Full Stack Angular y .NET",
+      "url": "https://himalayas.app/companies/seidor-gesein/jobs/desarrollador-a-full-stack-angular-y-net?utm_source=api",
+      "source": "Himalayas",
+      "location": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden",
+      "field": "Technology",
+      "skills": [
+        "Angular"
+      ],
+      "skillEvidence": {
+        "Angular": "mentioned"
+      },
+      "feedState": "seen",
+      "lastSeenAt": "2026-12-22T06:35:29.890Z"
+    }
+  ]
+}
