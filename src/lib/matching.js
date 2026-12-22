@@ -29,6 +29,8 @@ const aliases = {
   'GCP': ['gcp', 'google cloud'],
   'CI/CD': ['ci/cd', 'continuous integration'],
   'Spring': ['spring boot', 'spring framework'],
+  'HTML': ['html', 'html5'],
+  'CSS': ['css', 'css3'],
   'Go': ['golang', 'go programming', 'go language']
 };
 
@@ -37,12 +39,22 @@ function escapeRegex(value) {
 }
 
 export function extractSkills(text = '') {
-  const input = String(text).toLowerCase();
-  return SKILLS.filter(skill => (aliases[skill] || [skill.toLowerCase()]).some(alias => {
+  const original = String(text);
+  const input = original.toLowerCase();
+  return SKILLS.filter(skill => {
+    // Lowercase "react" is often a verb in job descriptions.
+    if (skill === 'React') return /\b(?:React|REACT)\b/.test(original) ||
+      /\breact(?:\.js|js|\s+(?:developer|development|experience|skills?|framework|components?|hooks?|proficiency))\b/i.test(original) ||
+      /\b(?:using|with)\s+react\b/i.test(original) ||
+      /(?:^|[,/|])\s*react\s*(?:$|[,/|])/i.test(original);
+    return (aliases[skill] || [skill.toLowerCase()]).some(alias => {
     const pattern = new RegExp('(^|[^a-z0-9])' + escapeRegex(alias) + '(?=$|[^a-z0-9])', 'i');
     return pattern.test(input);
-  }) || (skill === 'Go' && (/\b(?:[Ii]n|[Uu]sing|[Ww]ith)\s+Go(?=\s*(?:[,;./]|or\b|and\b|for\b|to\b|$))/.test(String(text)) ||
-    /\b(?:Python|Java|Rust|JavaScript|TypeScript|C\+\+)\s*(?:,\s*(?:or\s+)?|\s+(?:or|and)\s+)Go\b/.test(String(text)))));
+    }) || (skill === 'Go' && (
+      /\b(?:[Ii]n|[Uu]sing|[Ww]ith)\s+Go(?=\s*(?:[,;./]|or\b|and\b|for\b|to\b|$))/.test(original) ||
+      /\b(?:Python|Java|Rust|JavaScript|TypeScript|C\+\+)\s*(?:,\s*(?:or\s+)?|\s+(?:or|and)\s+)Go\b/.test(original)
+    ));
+  });
 }
 
 // Conservative, explainable cues. Scope inline cues to the named skill.
@@ -52,14 +64,16 @@ export function classifySkillEvidence(description = '', title = '') {
   let section = null;
   let minimumSection = false;
   for (const line of String(description).split(/\n+/)) {
-    const heading = line.trim().replace(/^[*>;\s]+/, '').replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
-    if (/^(requirements|required|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos obrigatórios|who you are|role requirements \(must-have\)|what you need|must have|must-haves|what (?:we are|we're) looking for(?: in you)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
+    const heading = line.trim().replace(/^[*>;\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D]+/u, '')
+      .replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
+    if (/^(requirements|required|required experience|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos esenciales|requisitos obrigatórios|requisitos essenciais|das bringst du mit|dein profil|who you are|role requirements \(must-have\)|what you need|must|must have|must-have qualifications|must have qualifications|must-haves|what (?:we are|we're) looking for(?: in you| in (?:a|an) .+)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
       section = 'required'; minimumSection = /^minimum (?:requirements|qualifications)$/.test(heading); continue;
     }
-    if (/^(preferred|preferred qualifications|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to have|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|bonus points \(preferred qualifications\))$/.test(heading)) {
+    if (/^(preferred|preferred experience|preferred qualifications|preferred ksa(?:'s|s)?|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to haves?|big advantage|advantage|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|requisitos valorables|diferenciais|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; minimumSection = false; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
+    if (section && /^(backend|frontend|back end|front end)$/.test(heading)) continue;
     if ((line.trim().endsWith(':') && heading.split(/\s+/).length <= 8) ||
         /^(responsibilities|what you(?:'ll| will) do(?: at .+)?|what you(?:'ll| will) achieve|about us|benefits|what we offer|about the role)$/.test(heading)) {
       section = null; minimumSection = false; continue;
@@ -71,7 +85,8 @@ export function classifySkillEvidence(description = '', title = '') {
         // Parenthesized lists commonly describe alternatives or examples.
         // Avoid promoting a listed option to an individual requirement.
         const withoutOptionLists = clause.replace(/\([^)]*\)/g, group =>
-          extractSkills(group).length > 1 && /,|\bor\b|\bexempl?\w*\b/i.test(group) ? '' : group);
+          (extractSkills(group).length > 1 && /,|\bor\b|\bexempl?\w*\b/i.test(group)) ||
+          /\bor (?:similar|equivalent|other|another)\b/i.test(group) ? '' : group);
         if (!extractSkills(withoutOptionLists).includes(skill)) continue;
         const skillAliases = s => s === 'Go' ? [...aliases.Go, 'go'] : aliases[s] || [s.toLowerCase()];
         const names = skillAliases(skill).map(escapeRegex).join('|');
@@ -89,7 +104,7 @@ export function classifySkillEvidence(description = '', title = '') {
         const required = matches('required|mandatory|must have|must know') && !optional;
         const labels = [optional && 'optional', preferred && 'preferred', required && 'required'].filter(Boolean);
         const withoutExamples = clause.replace(/\((?:e\.g\.|for example|such as|exemplo:)[^)]*\)/gi, '');
-        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|any of the following|languages? like|geared toward|focused on)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
+        const exampleOrProviderList = /\b(?:such as|for example|or comparable|or equivalent|or similar|or other|or another|any of the following|languages? like|geared toward|focused on)\b|\be\.g\.|\bcertifications?\b.{0,90}\b(?:from|by)\b/i.test(withoutExamples);
         if (!extractSkills(withoutExamples).includes(skill)) continue;
         const skillNames = skills.flatMap(skillAliases).map(escapeRegex).join('|');
         const alternativePattern = new RegExp('(?:' + skillNames + ')\\s+(?:or|and/or)\\s+(?:' + skillNames + ')(?![a-z0-9])', 'gi');

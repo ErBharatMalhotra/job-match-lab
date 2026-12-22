@@ -1,0 +1,224 @@
+{
+  "scope": "Post hoc analysis of frozen broad validation. Scenarios overlap and postings repeat. Counts are not independent outcomes. Examples illustrate differences, not causal explanations.",
+  "reportSha256": "fe8a2b72990ca6d0b123fc9424f84dd22b0fca4056d1967356343d93911b4fb2",
+  "fixtureSha256": "a17a3adebe0e52bd9f266012141f4507170948d99ae36ad6d851959dbf98f737",
+  "frequency": {
+    "lossScenarios": 28,
+    "fields": {
+      "Technology": 6,
+      "Finance & Accounting": 2,
+      "Customer Support": 1,
+      "Marketing & Content": 2,
+      "Sales & Business Development": 10,
+      "Operations & Administration": 3,
+      "Education": 2,
+      "Healthcare": 2
+    },
+    "lostOccurrences": 41,
+    "gainedOccurrences": 4,
+    "distinctLostPostings": 24,
+    "distinctGainedPostings": 3,
+    "lostOccurrencesBySource": {
+      "Jobicy": 25,
+      "Himalayas": 16
+    },
+    "examples": [
+      {
+        "field": "Technology",
+        "country": "United States",
+        "basis": "required",
+        "costModel": "uniform",
+        "budget": 20,
+        "plannerSkills": [
+          "Kubernetes"
+        ],
+        "baselineSkills": [
+          "Python"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:156098",
+            "title": "Applied AI Engineer",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/156098-applied-ai-engineer-2",
+            "skillEvidence": {
+              "Python": "required",
+              "AWS": "preferred",
+              "Terraform": "mentioned",
+              "REST": "preferred",
+              "Research": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      },
+      {
+        "field": "Finance & Accounting",
+        "country": "United States",
+        "basis": "mentions",
+        "costModel": "uniform",
+        "budget": 20,
+        "plannerSkills": [
+          "Research"
+        ],
+        "baselineSkills": [
+          "Compliance"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:163650",
+            "title": "Senior Corporate Accounting & Compliance Analyst II",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/163650-senior-corporate-accounting-compliance-analyst-ii",
+            "skillEvidence": {
+              "Accounting": "mentioned",
+              "Compliance": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      },
+      {
+        "field": "Customer Support",
+        "country": "United States",
+        "basis": "mentions",
+        "costModel": "uniform",
+        "budget": 80,
+        "plannerSkills": [
+          "Compliance",
+          "CRM",
+          "Patient care",
+          "Accounting"
+        ],
+        "baselineSkills": [
+          "Compliance",
+          "CRM",
+          "Sales",
+          "Salesforce"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:155978",
+            "title": "Customer Success Manager",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/155978-customer-success-manager-53",
+            "skillEvidence": {
+              "Salesforce": "mentioned",
+              "Sales": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      }
+    ]
+  },
+  "cheapest": {
+    "lossScenarios": 16,
+    "fields": {
+      "Technology": 4,
+      "Finance & Accounting": 1,
+      "Customer Support": 2,
+      "Marketing & Content": 1,
+      "Sales & Business Development": 4,
+      "Operations & Administration": 3,
+      "Education": 1
+    },
+    "lostOccurrences": 19,
+    "gainedOccurrences": 1,
+    "distinctLostPostings": 15,
+    "distinctGainedPostings": 1,
+    "lostOccurrencesBySource": {
+      "Jobicy": 10,
+      "Himalayas": 9
+    },
+    "examples": [
+      {
+        "field": "Technology",
+        "country": "United States",
+        "basis": "required",
+        "costModel": "uniform",
+        "budget": 20,
+        "plannerSkills": [
+          "Kubernetes"
+        ],
+        "baselineSkills": [
+          "Python"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:156098",
+            "title": "Applied AI Engineer",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/156098-applied-ai-engineer-2",
+            "skillEvidence": {
+              "Python": "required",
+              "AWS": "preferred",
+              "Terraform": "mentioned",
+              "REST": "preferred",
+              "Research": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      },
+      {
+        "field": "Finance & Accounting",
+        "country": "United States",
+        "basis": "mentions",
+        "costModel": "uniform",
+        "budget": 20,
+        "plannerSkills": [
+          "Research"
+        ],
+        "baselineSkills": [
+          "Compliance"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:163650",
+            "title": "Senior Corporate Accounting & Compliance Analyst II",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/163650-senior-corporate-accounting-compliance-analyst-ii",
+            "skillEvidence": {
+              "Accounting": "mentioned",
+              "Compliance": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      },
+      {
+        "field": "Customer Support",
+        "country": "United States",
+        "basis": "mentions",
+        "costModel": "uniform",
+        "budget": 80,
+        "plannerSkills": [
+          "Compliance",
+          "CRM",
+          "Patient care",
+          "Accounting"
+        ],
+        "baselineSkills": [
+          "Compliance",
+          "CRM",
+          "Sales",
+          "Salesforce"
+        ],
+        "lost": [
+          {
+            "id": "jobicy:155978",
+            "title": "Customer Success Manager",
+            "source": "Jobicy",
+            "url": "https://jobicy.com/jobs/155978-customer-success-manager-53",
+            "skillEvidence": {
+              "Salesforce": "mentioned",
+              "Sales": "mentioned"
+            }
+          }
+        ],
+        "gainedCount": 0
+      }
+    ]
+  }
+}

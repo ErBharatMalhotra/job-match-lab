@@ -1,0 +1,35 @@
+{
+  "scope": "Post-scoring label corrections after checking section headings. Original labels and scores remain frozen.",
+  "changes": [
+    {
+      "id": "https://himalayas.app/companies/bakertilly/jobs/tax-manager-flow-through",
+      "skill": "Project management",
+      "expected": "preferred",
+      "reason": "The line is under Preferred Qualifications."
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "skill": "C++",
+      "expected": "preferred",
+      "reason": "The line is under Big advantage or Advantage."
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "skill": "Python",
+      "expected": "preferred",
+      "reason": "The line is under Big advantage or Advantage."
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "skill": "Docker",
+      "expected": "preferred",
+      "reason": "The line is under Big advantage or Advantage."
+    },
+    {
+      "id": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer",
+      "skill": "Linux",
+      "expected": "preferred",
+      "reason": "The line is under Big advantage or Advantage."
+    }
+  ]
+}
