@@ -5,6 +5,7 @@ explainable skill simulator, local resume editor and application tracker.
 
 [Open Job Match Lab](https://job-match-lab.pages.dev/) · [Decision dashboard](https://job-match-lab.pages.dev/#decision) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
 
+[Account setup and privacy](docs/ACCOUNT-SETUP.md) ·
 [90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) ·
 [Judging proof audit](docs/JUDGING-PROOF-AUDIT.md) ·
 [Broad validation](docs/BROAD-VALIDATION.md) ·

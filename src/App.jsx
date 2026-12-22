@@ -18,6 +18,7 @@ import { SOURCE_URLS } from './lib/sources.js';
 import { groupListings } from './lib/listings.js';
 import { buildDecision, decisionSettings } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
+import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
 import './styles.css';
 
 const CareerVisualization = React.lazy(() => import('./CareerVisualization.jsx'));
@@ -70,14 +71,14 @@ const colors = ['#6558c7', '#176e78', '#a34e38', '#3f69ba', '#72518a', '#347663'
 
 function readLocal(key, fallback) {
   try {
-    const value = localStorage.getItem(key);
+    const value = localStorage.getItem(workspaceKey(key));
     const parsed = value ? JSON.parse(value) : null;
     return parsed && typeof parsed === typeof fallback && !Array.isArray(parsed) ? parsed : fallback;
   }
   catch { return fallback; }
 }
 function writeLocal(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+  try { localStorage.setItem(workspaceKey(key), JSON.stringify(value)); return true; } catch { return false; }
 }
 function useDialogFocus(ref, onClose, active = true) {
   const closeRef = useRef(onClose);
@@ -162,14 +163,89 @@ function ProfileModal({ profile, onClose, onSave }) {
   const toggle = skill => setDraft(d => ({ ...d, skills: d.skills.includes(skill) ? d.skills.filter(x => x !== skill) : [...d.skills, skill] }));
   return <div className="overlay" onMouseDown={onClose}>
     <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
-      <div className="modal-head"><div><div className="eyebrow">LOCAL PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
-      <p className="muted">Your profile stays in this browser. Confirm only skills you actually have.</p>
+      <div className="modal-head"><div><div className="eyebrow">YOUR PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
+      <p className="muted">Changes stay in this browser until you choose to save profile settings to your account. Confirm only skills you actually have.</p>
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
       <input className="skill-search" aria-label="Filter confirmed skills" placeholder="Filter skills" value={skillQuery} onChange={e => setSkillQuery(e.target.value)}/>
       <div className="skill-picker">{SKILLS.filter(skill => skill.toLowerCase().includes(skillQuery.toLowerCase())).map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
       <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
+    </section>
+  </div>;
+}
+const accountProviders = [['google', 'Google'], ['github', 'GitHub'], ['linkedin', 'LinkedIn']];
+function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit, initialNotice }) {
+  const ref = useRef(null);
+  const [notice, setNotice] = useState(initialNotice || '');
+  const [busy, setBusy] = useState(false);
+  const [clearDevice, setClearDevice] = useState(false);
+  const [confirm, setConfirm] = useState('');
+  const user = account?.user;
+  useDialogFocus(ref, onClose);
+  const run = async action => {
+    setBusy(true); setNotice('');
+    try { await action(); } catch (error) { setNotice(error.code === 'reauth_required'
+      ? 'Sign out and sign in again before deleting your account.' : 'Account request failed. Please try again.'); }
+    finally { setBusy(false); }
+  };
+  const settings = p => ({ name: p.name, country: p.country, skills: p.skills });
+  const applySettings = p => setProfile(old => ({ ...old, ...settings(p), isSample: !!p.isSample }));
+  const signOut = () => run(async () => {
+    await accountRequest('logout', 'POST');
+    if (clearDevice) { try { clearAccountWorkspace(user.id); } catch { /* Storage may be blocked. */ } }
+    notifyAccountChange();
+    window.location.replace('/');
+  });
+  const deleteAccount = () => run(async () => {
+    await accountRequest('delete', 'POST', { confirm: 'DELETE' });
+    try { clearAccountWorkspace(user.id); } catch { /* Storage may be blocked. */ }
+    notifyAccountChange();
+    window.location.replace('/');
+  });
+  return <div className="overlay" onMouseDown={onClose}>
+    <section ref={ref} className="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" onMouseDown={e => e.stopPropagation()}>
+      <div className="modal-head"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h2 id="account-title">{user ? 'Your account' : 'Sign in to Job Match Lab'}</h2></div>
+        <button className="icon-button" onClick={onClose} aria-label="Close account"><X size={19}/></button></div>
+      {user ? <>
+        <p className="muted">Signed in as <b>{user.name}</b>. Your workspace is separate from other accounts.</p>
+        <h3>Profile settings</h3>
+        <p className="fine">Save only your display name, country and confirmed skills to your account. Resumes and applications stay in this browser.</p>
+        <div className="account-actions">
+          {profile.isSample && <button className="button secondary" onClick={onEdit}>Set up your profile</button>}
+          <button className="button primary" disabled={busy || profile.isSample} onClick={() => run(async () => {
+            const result = await accountRequest('profile', 'PUT', settings(profile));
+            onAccount(old => ({ ...old, profile: result.profile })); setNotice('Profile settings saved to your account.');
+          })}>Save profile to account</button>
+          {account.profile && <button className="button secondary" disabled={busy} onClick={() => {
+            applySettings(account.profile); setNotice('Account profile settings loaded into this browser.');
+          }}>Load account profile</button>}
+          {readGuestProfile() && <button className="button secondary" disabled={busy} onClick={() => {
+            const guest = readGuestProfile();
+            if (guest) { applySettings(guest); setNotice('Guest profile settings copied locally. Save to account to sync.'); }
+          }}>Copy guest profile settings</button>}
+        </div>
+        <h3>Connected sign-in methods</h3>
+        <p className="fine">Connecting a method or deleting an account requires a sign-in within the last 15 minutes.</p>
+        <div className="account-actions">{accountProviders.map(([id, label]) => account.linked.includes(id)
+          ? <span className="pill green" key={id}>{label} connected</span>
+          : account.available.includes(id) && <form key={id} method="post" action={'/api/auth/' + id + '/start'}>
+            <button className="button secondary" disabled={busy}>Connect {label}</button></form>)}</div>
+        <label className="account-check"><input type="checkbox" checked={clearDevice} onChange={e => setClearDevice(e.target.checked)}/>
+          Remove this account's local workspace from this browser when signing out</label>
+        <button className="button secondary" disabled={busy} onClick={signOut}>Sign out</button>
+        <details className="account-delete"><summary>Delete account</summary>
+          <p className="fine">Deletes your server account and saved profile settings, and removes this account's workspace from this browser. Other devices retain their local data.</p>
+          <label className="field-label">Type DELETE to confirm<input value={confirm} onChange={e => setConfirm(e.target.value)} autoComplete="off"/></label>
+          <button className="button secondary" disabled={busy || confirm !== 'DELETE'} onClick={deleteAccount}>Delete account permanently</button>
+        </details>
+      </> : <>
+        <p className="muted">Sign in to keep your profile settings available across devices. You can also continue using the local workspace.</p>
+        <div className="account-actions">{accountProviders.map(([id, label]) => account?.available?.includes(id)
+          ? <a className="button secondary" key={id} href={'/api/auth/' + id + '/start'}>Continue with {label}</a>
+          : <button className="button secondary" key={id} disabled>{label} · setup pending</button>)}</div>
+      </>}
+      {notice && <p className="fine" role="status">{notice}</p>}
     </section>
   </div>;
 }
@@ -676,7 +752,37 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       {savedNotice && <p className="fine no-print" role="status">{storageWarning ? 'Changes are only in memory until browser storage is available.' : savedNotice}</p>}
     </section></div></div>;
 }
-export default function App() {
+export default function App({ initialAccount = null }) {
+  const [account, setAccount] = useState(initialAccount);
+  const [authNotice] = useState(() => {
+    const value = new URLSearchParams(window.location.search).get('auth');
+    return value === 'signed_in' ? 'Signed in successfully.' : value === 'linked' ? 'Sign-in method connected.' : value === 'link_conflict'
+      ? 'That sign-in method belongs to another account.' : value === 'reauth'
+      ? 'Sign out and sign in again before connecting a sign-in method.' : value ? 'Sign-in was cancelled or could not be completed. Please try again.' : '';
+  });
+  const [accountOpen, setAccountOpen] = useState(!!authNotice);
+  useEffect(() => {
+    if (authNotice) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('auth') === 'signed_in') notifyAccountChange();
+      url.searchParams.delete('auth');
+      window.history.replaceState(null, '', url);
+    }
+    const check = async () => {
+      const current = await loadAccount();
+      if (current && (current.user?.id || null) !== (initialAccount?.user?.id || null)) window.location.reload();
+    };
+    window.addEventListener('focus', check);
+    const onStorage = event => { if (event.key === 'jml-auth-change') window.location.reload(); };
+    const onVisible = () => { if (document.visibilityState === 'visible') check(); };
+    window.addEventListener('storage', onStorage);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('focus', check);
+      window.removeEventListener('storage', onStorage);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [authNotice, initialAccount]);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60000);
@@ -714,7 +820,9 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
-  const [profile, setProfileState] = useState(() => readLocal('jml-profile', initialProfile));
+  const [profile, setProfileState] = useState(() => readLocal('jml-profile', account?.user
+    ? { name: account.user.name, country: 'India', skills: [], bullets: [], isSample: !account.profile,
+      ...(account.profile || {}) } : initialProfile));
   const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
   const [scenarios, setScenarios] = useState(() => readLocal('jml-scenarios', {}));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
@@ -802,7 +910,8 @@ export default function App() {
       <div className="brand"><span className="brand-mark"><Layers3 size={23}/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
       <div className="nav-label">WORKSPACE</div>
       <nav aria-label="Workspace">{pages.map(([id, label, Icon]) => <button key={id} aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={19}/><span>{label}</span>{page === id && <i/>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="local-indicator"><span/> Local workspace</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
+      <div className="sidebar-bottom"><button className="account-entry" onClick={() => { setAccountOpen(true); setMenu(false); }}><Settings2 size={16}/> {account?.user ? 'Account settings' : 'Sign in / Account'}</button>
+        <div className="local-indicator"><span/> {account?.user ? 'Private account workspace' : 'Local workspace'}</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
     </aside>
     {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
     <main id="main-content" className="main" tabIndex={-1}>
@@ -852,9 +961,12 @@ export default function App() {
         </section>}</>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
-      <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private local profile</span></footer>
+      <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private workspace</span></footer>
       </div>
     </main>
     {modal && <ProfileModal profile={profile} onClose={() => setModal(false)} onSave={p => { setProfile(p); setModal(false); }}/>}
+    {accountOpen && <AccountModal account={account} profile={profile} setProfile={setProfile} onAccount={setAccount}
+      onEdit={() => { setAccountOpen(false); setModal(true); }}
+      initialNotice={authNotice} onClose={() => setAccountOpen(false)}/>}
   </div>;
 }

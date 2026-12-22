@@ -15,6 +15,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run check:functions
       - run: npm run benchmark
       - run: npm run evaluate:plans -- --check
       - run: npm run review:locations
@@ -46,6 +47,7 @@ jobs:
             sleep 1
           done
           npm run test:ux
+          node scripts/account-ui-check.mjs
           node scripts/quality-ui-check.mjs
           node scripts/decision-ui-check.mjs
           node scripts/scenario-ui-check.mjs

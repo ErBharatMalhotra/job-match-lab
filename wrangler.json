@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "job-match-lab",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-20",
+  "vars": {
+    "AUTH_ORIGIN": "https://job-match-lab.pages.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "job-match-lab-accounts",
+      "database_id": "740b8f73-06f2-48ba-9840-7daeee9961b9",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "preview": {
+      "vars": {},
+      "d1_databases": []
+    }
+  }
+}

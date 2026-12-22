@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:37:05.380Z",
+  "generatedAt": "2026-12-22T11:19:07.953Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2248,6 +2248,36 @@
         "https://2c18ad11.job-match-lab.pages.dev"
       ],
       "file": "sessions/061-fresh-cue-release.json"
+    },
+    {
+      "id": "062-private-accounts",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Add optional social sign-in and separate personal workspaces.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and complete usage telemetry were unavailable for this milestone.",
+      "effortDecision": "Review authentication and privacy boundaries carefully because identity linking and account deletion affect access to personal data.",
+      "capabilityFit": "Repository inspection established the local storage boundary. Official provider documentation informed OAuth and OIDC validation. Shell, database migration tools and browser automation verified the implementation.",
+      "responseSummary": "Implemented optional Google, GitHub and LinkedIn flows, explicit linking, recent sign-in checks, private browser workspaces and opt-in profile settings. Applied production D1 migrations and configured the rate-limit secret. Provider credentials remain unconfigured. Unit tests, build, function compilation, browser account switching, accessibility, UX and privacy checks passed. Provider round-trips remain unverified without registered clients.",
+      "capabilities": [
+        "Repository inspection",
+        "Official documentation research",
+        "Cloudflare Wrangler",
+        "Automated tests",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "docs/ACCOUNT-SETUP.md",
+        "server/account-api.js",
+        "tests/account-api.test.js",
+        "scripts/account-ui-check.mjs"
+      ],
+      "file": "sessions/062-private-accounts.json"
     }
   ]
 }
