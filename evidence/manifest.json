@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:06:00.648Z",
+  "generatedAt": "2026-12-22T12:16:13.677Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2410,6 +2410,37 @@
         "scripts/linkedin-pdf-check.mjs"
       ],
       "file": "sessions/067-linkedin-pdf-check.json"
+    },
+    {
+      "id": "068-structured-resume-import",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Populate local profiles from resume and LinkedIn PDF imports.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop model, effort and usage telemetry unavailable for this milestone.",
+      "effortDecision": "Use deterministic local parsing and an editable confirmation step to preserve user control over profile facts.",
+      "capabilityFit": "Repository inspection identified the existing text-only importer. Official OIDC documentation clarified profile access. Unit tests and browser checks exercised parsing, privacy and the review flow.",
+      "responseSummary": "Added structured import in profile settings and Resume studio. The importer detects name, headline, contact, supported country, education, experience and known skills. It separates common two-column PDFs and allows review before applying. 198 tests, build, synthetic two-column PDF browser check, smoke, privacy, accessibility, account and UX checks passed locally. Genuine LinkedIn exports and other layouts remain unverified.",
+      "capabilities": [
+        "Repository inspection",
+        "Official documentation research",
+        "Unit tests",
+        "Browser automation",
+        "Build"
+      ],
+      "artifacts": [
+        "src/lib/resume-profile.js",
+        "src/lib/pdf-layout.js",
+        "src/ResumeProfileImport.jsx",
+        "tests/resume-profile.test.js",
+        "scripts/linkedin-pdf-check.mjs"
+      ],
+      "file": "sessions/068-structured-resume-import.json"
     }
   ]
 }

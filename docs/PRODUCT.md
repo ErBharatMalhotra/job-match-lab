@@ -126,3 +126,20 @@ Each listing provides a source-linked decision guide covering freshness,
 profile confirmation, location and detected required and preferred cues.
 Sample profiles and uncertain evidence are labeled. The guide cannot verify
 qualifications, work authorization or vacancy status.
+
+
+## Resume and LinkedIn PDF import
+
+Users can import a PDF, DOCX or TXT from Edit your profile or Resume studio.
+The browser extracts recognizable name, headline, contact, country, education,
+experience and skills into an editable review. Applying the review updates
+the local workspace. Existing fields without detected values are preserved,
+and sample claims are cleared. Suggested skills need user confirmation.
+
+LinkedIn sign-in provides the account name and identifier. Full work history,
+education and skills are not available through the configured OIDC scopes.
+Users can upload their own LinkedIn Save to PDF export for those fields.
+Text-based two-column PDFs are supported heuristically. Scans, unusual layouts,
+unsupported languages and unrecognized skills may need manual corrections.
+No resume is uploaded to the server. Only explicitly saved account profile
+settings are synced under the account feature.

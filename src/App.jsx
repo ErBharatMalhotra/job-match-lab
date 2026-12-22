@@ -13,6 +13,8 @@ import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
+import ResumeProfileImport from './ResumeProfileImport.jsx';
+import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { groupListings } from './lib/listings.js';
@@ -165,6 +167,7 @@ function ProfileModal({ profile, onClose, onSave }) {
     <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
       <div className="modal-head"><div><div className="eyebrow">YOUR PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
       <p className="muted">Changes stay in this browser until you choose to save profile settings to your account. Confirm only skills you actually have.</p>
+      <ResumeProfileImport onApply={parsed => onSave(mergeImportedProfile(draft, parsed))}/>
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
@@ -679,7 +682,6 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
   const [overrides, setOverrides] = useState(compatible ? previous.overrides : {});
   const [savedNotice, setSavedNotice] = useState('');
   const [draft, setDraft] = useState(profile.bullets.join('\n'));
-  const [importStatus, setImportStatus] = useState('');
   const workingVersions = useRef({});
   const job = jobs.find(j => j.id === resumeJob);
   const bullets = profile.bullets.filter(Boolean);
@@ -703,17 +705,14 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
     saveVersion(versionKey, { sourceBullets: [...profile.bullets], selected: included, overrides, savedAt: new Date().toISOString() });
     setSavedNotice('Version saved in this browser.');
   };
-  const importFile = async event => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setImportStatus('Reading locally…');
-    try {
-      const { readResume } = await import('./lib/resume-import.js');
-      const text = await readResume(file);
-      setDraft(text);
-      setImportStatus('Imported locally. Remove contact details and edit into one experience bullet per line before updating evidence.');
-    } catch (error) { setImportStatus(error.message || 'Could not read this file. Paste its text instead.'); }
-    event.target.value = '';
+  const applyImport = parsed => {
+    const next = mergeImportedProfile(profile, parsed);
+    setProfile(next);
+    setDraft(next.bullets.join('\n'));
+    workingVersions.current = {};
+    setSelected(null);
+    setOverrides({});
+    setSavedNotice('Profile imported locally.');
   };
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">APPLICATION MATERIALS</div><h1>Resume studio</h1><p>Select and reorder your own confirmed experience for a target role.</p></div>
     <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
@@ -724,8 +723,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       <label className="field-label">Professional headline<input placeholder="e.g. Frontend Developer" value={profile.headline || ''} onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}/></label>
       <label className="field-label">Contact or portfolio link<input placeholder="Email · portfolio URL" value={profile.contact || ''} onChange={e => setProfile(p => ({ ...p, contact: e.target.value }))}/></label>
       <label className="field-label">Education<input placeholder="Degree · institution · year" value={profile.education || ''} onChange={e => setProfile(p => ({ ...p, education: e.target.value }))}/></label>
-      <label className="field-label">Import resume locally<input type="file" accept=".pdf,.docx,.txt" onChange={importFile}/></label>
-      {importStatus && <p className="fine" role="status">{importStatus}</p>}
+      <ResumeProfileImport onApply={applyImport}/>
       <label className="field-label">Confirmed experience, one bullet per line<textarea rows="7" value={draft} onChange={e => setDraft(e.target.value)}/></label>
       <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); workingVersions.current = {}; setSelected(null); setOverrides({}); setSavedNotice('Experience updated.'); }}>Update evidence</button>
       <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>
