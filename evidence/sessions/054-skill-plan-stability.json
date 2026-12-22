@@ -1,0 +1,31 @@
+{
+  "id": "054-skill-plan-stability",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Add an interactive skill-hour stability comparison to the learning plan.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final turn usage unavailable.",
+  "effortDecision": "Use deterministic threshold calculations and exhaustive grid checks for the planner interaction.",
+  "acceptance": "Match the regular planner for each whole-hour estimate under both goals, show changed postings and apply estimates only on request.",
+  "capabilityFit": "Repository editing extended the existing planner. Shell and browser automation checked calculations, visible controls, accessibility and privacy.",
+  "responseSummary": "Added whole-hour stability ranges, nearest recommendation changes and gained/lost examples. Tests compared all 1,000 grid points under both goals with fractional other costs. 172 tests, build, browser flows, 17 accessibility states and privacy checks passed. Fractional transitions between grid points remain untested.",
+  "capabilities": [
+    "Repository editing",
+    "Shell",
+    "Unit tests",
+    "Browser automation",
+    "Accessibility checks"
+  ],
+  "artifacts": [
+    "src/SkillPlanStability.jsx",
+    "src/lib/decision.js",
+    "tests/decision.test.js",
+    "docs/DECISION-PLANNER.md",
+    "docs/JUDGE-WALKTHROUGH.md"
+  ]
+}

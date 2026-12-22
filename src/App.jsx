@@ -4,6 +4,7 @@ import ApplicationKit from './ApplicationKit.jsx';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
+import SkillPlanStability from './SkillPlanStability.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
 import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
 import { OpportunityScenarios, SkillEvidence } from './OpportunityScenarios.jsx';
@@ -409,6 +410,9 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <ul>{result.contributions.map(c => <li key={c.skill}><b>{c.skill}</b> · {c.postingsLost} additional postings depend on it in this plan</li>)}</ul>
         <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
         : <p className="fine">{result.candidates.length ? 'No combination in the selected pool adds coverage within this budget.' : 'No missing skills detected in the comparable listings.'}</p>}
+      {!!result.candidates.length && <SkillPlanStability jobs={jobs} profile={profile} settings={settings} now={now}
+        candidates={result.candidates} selected={result.selected}
+        onApply={(skill, hours) => setCosts(old => ({ ...old, [skill]: hours }))}/>}
       {!!result.counts.comparable && <details className="plan-explanation">
         <summary>Compare planning strategies</summary>
         <p className="fine">Each strategy uses the same scope, budget and skill-hour estimates. Counts show additional listings with detected cues covered.</p>
