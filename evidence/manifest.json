@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T07:33:31.381Z",
+  "generatedAt": "2026-12-22T08:07:20.763Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1864,6 +1864,94 @@
         "scripts/judge-demo.mjs"
       ],
       "file": "sessions/048-broad-release-verification.json"
+    },
+    {
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+      "id": "049-source-resilient-planning",
+      "stage": "Understand / Plan / Build / Test / Review",
+      "task": "Add an optional source-loss planning objective and an inspectable sensitivity indicator.",
+      "effortDecision": "Inherited settings. Use exhaustive small-case tests for the consequential optimization logic.",
+      "acceptance": "Preserve the default goal, handle unknown providers, and check the new objective against an independent enumeration.",
+      "capabilityFit": "Repository inspection and editing preserved existing settings and budget flows. Shell tests checked the optimization and fallback.",
+      "responseSummary": "Added the source-resilient goal, provider counts and explicit fallback. A separate enumeration checked 25 generated small cases, including cost and budget trade-offs.",
+      "capabilities": [
+        "Repository inspection",
+        "Repository editing",
+        "Shell",
+        "Unit tests"
+      ],
+      "artifacts": [
+        "src/lib/decision.js",
+        "src/App.jsx",
+        "tests/decision.test.js",
+        "docs/SOURCE-RESILIENCE.md"
+      ],
+      "file": "sessions/049-source-resilient-planning.json"
+    },
+    {
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+      "id": "050-source-resilience-holdout",
+      "stage": "Plan / Test / Review / Document / Automate",
+      "task": "Collect a bounded prospective holdout and compare the two goals with greedy baselines.",
+      "effortDecision": "Use deterministic evaluation and frozen inputs to make outcomes reproducible.",
+      "acceptance": "Report wins, ties, losses, insufficient data and source availability without tuning on holdout.",
+      "capabilityFit": "Public API documentation guided bounded requests. Shell and frozen fixtures reproduced the study; CI runs the check.",
+      "responseSummary": "Collected 463 records across three feeds and retained 329 after exclusions. 168 of 720 scenarios were evaluable across 64 distinct postings. Only 18 had two providers; resilient and coverage tied on remaining coverage in all 18. Total coverage versus coverage had 2 wins, 164 ties and 2 losses. No hiring outcomes were measured.",
+      "capabilities": [
+        "Web research",
+        "Public API requests",
+        "Shell",
+        "GitHub Actions"
+      ],
+      "artifacts": [
+        "docs/SOURCE-RESILIENCE.md",
+        "evidence/benchmarks/resilience-holdout.json",
+        "scripts/evaluate-resilience.mjs"
+      ],
+      "file": "sessions/050-source-resilience-holdout.json"
+    },
+    {
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+      "id": "051-source-resilience-browser-check",
+      "stage": "Test / Review / Document / Ship",
+      "task": "Check the updated dashboard and judge walkthrough in a production build.",
+      "effortDecision": "Use browser automation for visible behavior and accessibility checks for the new controls.",
+      "acceptance": "Pass unit and build checks, the dashboard browser flow, walkthrough, accessibility and privacy checks.",
+      "capabilityFit": "Browser automation verified persisted goals, source counts and mobile layout. A fixture assertion was updated after the test provider labels changed.",
+      "responseSummary": "170 unit tests and the production build passed. Browser flows, 16 automated accessibility states, the judge walkthrough and synthetic resume privacy checks passed. The sample preview showed 15 of 20 additional listings remaining after removing the largest provider. Production verification follows merge.",
+      "capabilities": [
+        "Browser automation",
+        "Shell",
+        "Accessibility checks"
+      ],
+      "artifacts": [
+        "scripts/decision-ui-check.mjs",
+        "scripts/judge-demo.mjs",
+        "scripts/accessibility-check.mjs",
+        "docs/JUDGE-WALKTHROUGH.md"
+      ],
+      "file": "sessions/051-source-resilience-browser-check.json"
     }
   ]
 }

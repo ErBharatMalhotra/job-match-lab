@@ -76,6 +76,7 @@ try {
   })));
   const comparisonJobs = [make('a', ['SQL', 'Python']), make('b', ['SQL', 'Python']),
     make('c', ['SQL', 'Python']), make('d', ['Git']), make('e', ['Git'])];
+  comparisonJobs.forEach((job, i) => { job.source = i < 3 ? 'Provider A' : i === 3 ? 'Provider B' : 'Provider C'; });
   await comparison.route('**/assets/jobs-*.json', route => route.fulfill({
     json: { generatedAt: now, jobs: comparisonJobs, sourceStatus: [] }
   }));
@@ -83,9 +84,18 @@ try {
   await comparison.getByLabel('Learning hours', { exact: true }).fill('20');
   await comparison.getByText('Compare planning strategies', { exact: true }).click();
   const strategies = comparison.locator('details').filter({ hasText: 'Compare planning strategies' }).first();
-  assert.match(await strategies.innerText(), /Planner only.*Test/s);
+  assert.match(await strategies.innerText(), /Planner only.*Provider B/s);
   assert.equal(await strategies.getByRole('link', { name: /Software Engineer d/ }).first().getAttribute('href'),
     'https://example.com/jobs/d');
+  await comparison.getByLabel('Learning hours', { exact: true }).fill('40');
+  await comparison.getByLabel('Planning goal').selectOption('resilient');
+  const sensitivity = comparison.getByRole('heading', { name: 'Source sensitivity' }).locator('..');
+  assert.match(await sensitivity.innerText(), /1 of 2 additional listings remain/);
+  await sensitivity.getByText('Inspect provider counts').click();
+  assert.match(await sensitivity.innerText(), /Provider B/);
+  await comparison.reload({ waitUntil: 'networkidle' });
+  assert.equal(await comparison.getByLabel('Planning goal').inputValue(), 'resilient');
+  await comparison.getByLabel('Planning goal').selectOption('coverage');
   await comparison.close();
   console.log('Decision dashboard budget, filters, uncertainty, save, resume and mobile flows passed.');
 } finally { await browser.close(); }

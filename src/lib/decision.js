@@ -21,6 +21,7 @@ export function decisionSettings(value = {}) {
   return { field: JOB_FIELDS.includes(input.field) ? input.field : 'all',
     query: typeof input.query === 'string' ? input.query.slice(0, 120) : '',
     basis: input.basis === 'mentions' ? 'mentions' : 'required',
+    goal: input.goal === 'resilient' ? 'resilient' : 'coverage',
     budget: bounded(input.budget === '' ? 0 : input.budget ?? 40, 40, 0, 1000), costs };
 }
 
@@ -60,10 +61,27 @@ function prepareDecision(jobs, profile, options) {
   const size = 2 ** candidates.length;
   const coverage = new Uint32Array(size);
   const usedHours = new Float64Array(size);
+  const sourceCounts = new Map();
+  let unknownSource = 0;
+  for (const gap of gaps) {
+    const source = typeof gap.job.source === 'string' ? gap.job.source.trim() : '';
+    if (!source) unknownSource++;
+    else sourceCounts.set(source, (sourceCounts.get(source) || 0) + 1);
+  }
+  const assessable = sourceCounts.size >= 2 && unknownSource === 0;
+  const goal = options.goal === 'resilient' && assessable ? 'resilient' : 'coverage';
+  const sourceCoverage = goal === 'resilient'
+    ? new Map([...sourceCounts.keys()].map(source => [source, new Uint32Array(size)])) : null;
   for (const gap of eligible) coverage[gap.mask]++;
+  if (sourceCoverage) for (const gap of eligible) sourceCoverage.get(gap.job.source.trim())[gap.mask]++;
   // Subset sums give the number of postings covered by each skill combination.
   for (let bit = 1; bit < size; bit *= 2) {
     for (let mask = 0; mask < size; mask++) if (mask & bit) coverage[mask] += coverage[mask ^ bit];
+  }
+  if (sourceCoverage) for (const countsByMask of sourceCoverage.values()) {
+    for (let bit = 1; bit < size; bit *= 2) {
+      for (let mask = 0; mask < size; mask++) if (mask & bit) countsByMask[mask] += countsByMask[mask ^ bit];
+    }
   }
   for (let mask = 1; mask < size; mask++) {
     const bit = mask & -mask;
@@ -71,19 +89,30 @@ function prepareDecision(jobs, profile, options) {
   }
   const gapHours = gaps.map(gap => ({ ...gap, inPool: gap.missing.every(s => positions.has(s)),
     units: gap.missing.reduce((sum, skill) => sum + hourUnits(skillHours(skill)), 0) }));
-  return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, skillHours, totalMissingSkills: frequency.size };
+  return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, skillHours,
+    totalMissingSkills: frequency.size, sourceCounts, unknownSource, assessable, goal, sourceCoverage };
 }
 
 function solveDecision(prepared, budget) {
   const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
   const hours = unitHours(hourUnits(bounded(budget === '' ? 0 : budget, 40, 0, 1000)));
   const budgetUnits = hourUnits(hours);
-  let best = { mask: 0, hours: 0, count: 0 };
+  let best = { mask: 0, hours: 0, count: 0, floor: 0 }, maxPoolCount = 0;
   for (let mask = 1; mask < coverage.length; mask++) {
     const used = usedHours[mask];
     if (used > budgetUnits) continue;
     const count = coverage[mask];
-    if (count > best.count || (count === best.count && used < best.hours)) best = { mask, hours: used, count };
+    maxPoolCount = Math.max(maxPoolCount, count);
+    let floor = count;
+    if (prepared.sourceCoverage) {
+      let largest = 0;
+      for (const byMask of prepared.sourceCoverage.values()) largest = Math.max(largest, byMask[mask]);
+      floor = count - largest;
+    }
+    const better = prepared.goal === 'resilient'
+      ? floor > best.floor || (floor === best.floor && (count > best.count || (count === best.count && used < best.hours)))
+      : count > best.count || (count === best.count && used < best.hours);
+    if (better) best = { mask, hours: used, count, floor };
   }
   const selected = candidates.filter((_, i) => best.mask & (1 << i));
   const newly = eligible.filter(gap => (gap.mask & best.mask) === gap.mask).map(gap => gap.job);
@@ -95,12 +124,22 @@ function solveDecision(prepared, budget) {
   const omittedAffordable = affordable.filter(gap => !gap.inPool).length;
   // Any plan covers at most the best in-pool count plus all affordable
   // postings that require an omitted skill. This is a coverage bound.
-  const upperBound = Math.min(affordable.length, best.count + omittedAffordable);
+  const upperBound = Math.min(affordable.length, maxPoolCount + omittedAffordable);
   const optimality = { candidateLimit: CANDIDATE_LIMIT, totalMissingSkills, omittedAffordable,
     upperBound, lowerBound: best.count, coverageProven: upperBound === best.count };
   // Keep the chosen skills fixed. Every additional posting requires its entire
   // remaining gap, so the cheapest nonempty gap is an exact next step.
   const chosen = new Set(selected.map(c => c.skill));
+  const bySource = new Map([...prepared.sourceCounts].map(([source, gaps]) => [source, { source, gaps, covered: 0 }]));
+  for (const job of newly) {
+    const source = typeof job.source === 'string' ? job.source.trim() : '';
+    if (bySource.has(source)) bySource.get(source).covered++;
+  }
+  const sourceRows = [...bySource.values()].sort((a, b) => b.covered - a.covered || a.source.localeCompare(b.source));
+  const largestSourceLoss = prepared.assessable ? sourceRows[0].covered : null;
+  const sourceSensitivity = { assessable: prepared.assessable, unknownSource: prepared.unknownSource, sources: sourceRows,
+    largestSourceLoss, remainingWithoutLargest: prepared.assessable ? newly.length - largestSourceLoss : null,
+    goal: prepared.goal };
   const frequency = new Map();
   for (const gap of gapHours) for (const skill of gap.missing) {
     frequency.set(skill, (frequency.get(skill) || 0) + 1);
@@ -139,7 +178,7 @@ function solveDecision(prepared, budget) {
     }
   }
   return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
-    hours: unitHours(best.hours), budget: hours, contributions, optimality, strategyComparisons };
+    hours: unitHours(best.hours), budget: hours, contributions, optimality, strategyComparisons, sourceSensitivity };
 }
 
 export function buildDecision(jobs, profile, options = {}) {

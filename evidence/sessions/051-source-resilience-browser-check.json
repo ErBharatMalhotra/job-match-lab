@@ -1,0 +1,28 @@
+{
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+  "id": "051-source-resilience-browser-check",
+  "stage": "Test / Review / Document / Ship",
+  "task": "Check the updated dashboard and judge walkthrough in a production build.",
+  "effortDecision": "Use browser automation for visible behavior and accessibility checks for the new controls.",
+  "acceptance": "Pass unit and build checks, the dashboard browser flow, walkthrough, accessibility and privacy checks.",
+  "capabilityFit": "Browser automation verified persisted goals, source counts and mobile layout. A fixture assertion was updated after the test provider labels changed.",
+  "responseSummary": "170 unit tests and the production build passed. Browser flows, 16 automated accessibility states, the judge walkthrough and synthetic resume privacy checks passed. The sample preview showed 15 of 20 additional listings remaining after removing the largest provider. Production verification follows merge.",
+  "capabilities": [
+    "Browser automation",
+    "Shell",
+    "Accessibility checks"
+  ],
+  "artifacts": [
+    "scripts/decision-ui-check.mjs",
+    "scripts/judge-demo.mjs",
+    "scripts/accessibility-check.mjs",
+    "docs/JUDGE-WALKTHROUGH.md"
+  ]
+}
