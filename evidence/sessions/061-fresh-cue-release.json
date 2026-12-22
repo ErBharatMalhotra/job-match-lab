@@ -1,0 +1,28 @@
+{
+  "id": "061-fresh-cue-release",
+  "stage": "Test / Review / Ship / Document / Automate",
+  "task": "Verify the targeted cue release in production.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final usage unavailable for this milestone.",
+  "effortDecision": "Check deployment identity and live flows before recording release proof.",
+  "capabilityFit": "GitHub checks tested the release, Wrangler verified the production commit and browser checks verified live flows.",
+  "responseSummary": "PR 44 passed both checks and merged as 1422a1d. Cloudflare listed the commit in production. Live smoke, judge walkthrough, privacy and index hash checks passed. Existing stored skill cues await the next successful sync.",
+  "capabilities": [
+    "GitHub Actions",
+    "Cloudflare deployment inspection",
+    "Browser automation",
+    "Shell"
+  ],
+  "artifacts": [
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/44",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51023490364",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51023500549",
+    "https://2c18ad11.job-match-lab.pages.dev"
+  ]
+}
