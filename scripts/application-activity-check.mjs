@@ -35,6 +35,10 @@ try {
   await page.getByLabel('Activity note').fill('Interview arranged');
   await page.getByRole('button', { name: 'Add note' }).click();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByLabel('Status for Data Analyst').selectOption('Applied');
+  await page.getByRole('button', { name:'Open application kit for Data Analyst' }).click();
+  await page.getByText(/This listing is already marked as applied or later/).waitFor();
+  await page.getByRole('button', { name:'Applications', exact:true }).click();
   await page.getByLabel('Status for Data Analyst').selectOption('Interview');
   await page.getByRole('button', { name: /Follow-ups due · 1/ }).click();
   await page.locator('.activity-details summary').click();

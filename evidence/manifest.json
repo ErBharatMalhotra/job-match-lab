@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:36:12.037Z",
+  "generatedAt": "2026-12-22T13:52:23.292Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2573,6 +2573,40 @@
         "scripts/bank-ats-check.mjs"
       ],
       "file": "sessions/072-question-bank-ats.json"
+    },
+    {
+      "id": "073-feed-safeguards-platform-research",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Protect scheduled feed requests and application tracking, and research wider platform coverage.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "startedAt": null,
+      "endedAt": null,
+      "prompt": null,
+      "telemetryScope": "Effective desktop model, effort and token telemetry were unavailable. Exact turn timestamps were not recorded in this summary.",
+      "effortDecision": "Review persistence, credential handling, redirects and source terms carefully. Use deterministic request and application fixtures to avoid unnecessary provider traffic.",
+      "capabilityFit": "Official provider documentation informed the access register. Repository inspection identified the scheduled sync and manual application flow. Unit tests and browser automation cover backoff, duplicate warnings and existing flows.",
+      "responseSummary": "Added per-source request budgets, host pacing, persistent backoff, Retry-After handling, a stored refresh cooldown and duplicate application warnings. Added an optional USAJOBS connector requiring registered credentials. Documented access limits for major platforms. The connector was tested with fixtures; no live key was available.",
+      "capabilities": [
+        "Repository inspection",
+        "Official documentation research",
+        "Code changes",
+        "Unit tests",
+        "Browser automation",
+        "Production build"
+      ],
+      "artifacts": [
+        "src/lib/feed-request-policy.js",
+        "src/lib/refresh-policy.js",
+        "src/lib/usajobs-feed.js",
+        "src/lib/application-duplicates.js",
+        "scripts/sync.mjs",
+        "docs/PLATFORM-COVERAGE.md",
+        "tests/feed-request-policy.test.js"
+      ],
+      "file": "sessions/073-feed-safeguards-platform-research.json"
     }
   ]
 }

@@ -29,6 +29,9 @@ jobs:
         if: steps.policy.outputs.allow == 'true'
       - name: Refresh feeds
         id: refresh
+        env:
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
         if: steps.policy.outputs.allow == 'true'
         continue-on-error: true
         run: npm run sync

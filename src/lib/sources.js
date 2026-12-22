@@ -1,4 +1,5 @@
 export const SOURCE_URLS = {
+  USAJOBS: 'https://www.usajobs.gov',
   Himalayas: 'https://himalayas.app',
   Jobicy: 'https://jobicy.com',
   Remotive: 'https://remotive.com',

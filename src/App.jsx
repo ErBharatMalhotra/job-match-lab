@@ -20,6 +20,7 @@ import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { groupListings } from './lib/listings.js';
+import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
 import { buildDecision, decisionSettings } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
@@ -285,6 +286,8 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
     <button className="button secondary kit-open" onClick={onKit}><ClipboardList size={15}/> Open application kit</button>
     <p className="fine">Opening a kit saves the role to Applications in this browser.</p>
     {SOURCE_URLS[job.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(job.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[job.source]} target="_blank" rel="noreferrer">{job.source}</a></p>}
+    {job.source === 'USAJOBS' && <p className="fine">Independent workspace. Not operated or endorsed by OPM or USAJOBS.
+      {' '}Verify eligibility and application instructions on the official announcement.</p>}
     {!!job.alternates?.length && <div className="detail-section"><h3>Other sources for this role</h3>
       <p className="fine">Matching title, company and location. Verify each original listing.</p>
       {job.alternates.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a></p>)}
@@ -866,6 +869,16 @@ export default function App({ initialAccount = null }) {
   const setProfile = value => setProfileState(value);
   const changeSaved = fn => setSaved(fn);
   const updateEntry = (id, fn) => changeSaved(old => old[id] ? { ...old, [id]: fn(old[id]) } : old);
+  const updateApplicationStatus = (id, status) => {
+    const entry = saved[id];
+    if (!entry) return;
+    if (status === 'Applied' && entry.status !== 'Applied') {
+      const possible = applicationMatches(entry.job, saved, id);
+      if ((wasSubmitted(entry) || possible.some(item => item.submitted)) &&
+          !window.confirm('This role may already have an application. Record another applied status?')) return;
+    }
+    updateEntry(id, old => changeApplicationStatus(old, status));
+  };
   const removeApplication = id => {
     if (!saved[id]) return;
     setRemoved({ id, entry: saved[id] });
@@ -949,7 +962,7 @@ export default function App({ initialAccount = null }) {
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
-        update={(id, status) => updateEntry(id, old => changeApplicationStatus(old, status))}
+        update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
       {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application
         <select value={kitTarget.job?.id || ''} onChange={e => {
@@ -961,7 +974,7 @@ export default function App({ initialAccount = null }) {
           {kitTarget.job && !saved[kitTarget.job.id] && <option value={kitTarget.job.id}>{kitTarget.job.title} · {kitTarget.job.company}</option>}
           {Object.entries(saved).filter(([, entry]) => entry.job).map(([id, entry]) => <option key={id} value={id}>{entry.job.title} · {entry.job.company}</option>)}
         </select></label>
-        <ApplicationKit key={kitTarget.job?.id || 'none'} job={kitTarget.job} profile={profile}
+        <ApplicationKit key={kitTarget.job?.id || 'none'} job={kitTarget.job} profile={profile} saved={saved}
           data={kits[kitTarget.job?.id]} storageWarning={storageWarning} onBrowse={() => navigate('discover')}
           onResume={() => startResume(kitTarget.job.id)}
           onChange={value => setKits(old => ({ ...old, [kitTarget.job.id]: value }))}/>
