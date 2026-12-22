@@ -1,0 +1,28 @@
+{
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+  "id": "050-source-resilience-holdout",
+  "stage": "Plan / Test / Review / Document / Automate",
+  "task": "Collect a bounded prospective holdout and compare the two goals with greedy baselines.",
+  "effortDecision": "Use deterministic evaluation and frozen inputs to make outcomes reproducible.",
+  "acceptance": "Report wins, ties, losses, insufficient data and source availability without tuning on holdout.",
+  "capabilityFit": "Public API documentation guided bounded requests. Shell and frozen fixtures reproduced the study; CI runs the check.",
+  "responseSummary": "Collected 463 records across three feeds and retained 329 after exclusions. 168 of 720 scenarios were evaluable across 64 distinct postings. Only 18 had two providers; resilient and coverage tied on remaining coverage in all 18. Total coverage versus coverage had 2 wins, 164 ties and 2 losses. No hiring outcomes were measured.",
+  "capabilities": [
+    "Web research",
+    "Public API requests",
+    "Shell",
+    "GitHub Actions"
+  ],
+  "artifacts": [
+    "docs/SOURCE-RESILIENCE.md",
+    "evidence/benchmarks/resilience-holdout.json",
+    "scripts/evaluate-resilience.mjs"
+  ]
+}

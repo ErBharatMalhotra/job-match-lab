@@ -1,0 +1,29 @@
+{
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final usage were unavailable for this turn. Public record is a reviewed summary.",
+  "id": "049-source-resilient-planning",
+  "stage": "Understand / Plan / Build / Test / Review",
+  "task": "Add an optional source-loss planning objective and an inspectable sensitivity indicator.",
+  "effortDecision": "Inherited settings. Use exhaustive small-case tests for the consequential optimization logic.",
+  "acceptance": "Preserve the default goal, handle unknown providers, and check the new objective against an independent enumeration.",
+  "capabilityFit": "Repository inspection and editing preserved existing settings and budget flows. Shell tests checked the optimization and fallback.",
+  "responseSummary": "Added the source-resilient goal, provider counts and explicit fallback. A separate enumeration checked 25 generated small cases, including cost and budget trade-offs.",
+  "capabilities": [
+    "Repository inspection",
+    "Repository editing",
+    "Shell",
+    "Unit tests"
+  ],
+  "artifacts": [
+    "src/lib/decision.js",
+    "src/App.jsx",
+    "tests/decision.test.js",
+    "docs/SOURCE-RESILIENCE.md"
+  ]
+}

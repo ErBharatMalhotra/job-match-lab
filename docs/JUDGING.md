@@ -6,6 +6,8 @@ review, fixes, held-out transfer results and release checks. The
 the live product. These are evidence links for self-assessment.
 The [broad validation](BROAD-VALIDATION.md) compares the planner with two
 baselines on held-out postings and records the technical review findings.
+The [source resilience study](SOURCE-RESILIENCE.md) tests the optional
+source-loss goal and reports its limited two-provider sample.
 
 See the [release readiness review](RELEASE-READINESS.md) for the latest
 production index, source failures and automated user journey.

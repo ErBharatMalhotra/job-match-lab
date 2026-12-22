@@ -16,10 +16,10 @@ function Changes({ row }) {
 
 export default function BudgetFrontier({ jobs, profile, settings, now }) {
   const [open, setOpen] = useState(false);
-  const { field, query, basis, costs, budget } = settings;
-  const rows = useMemo(() => open ? buildBudgetFrontier(jobs, profile, { field, query, basis, costs, now },
+  const { field, query, basis, costs, budget, goal } = settings;
+  const rows = useMemo(() => open ? buildBudgetFrontier(jobs, profile, { field, query, basis, costs, goal, now },
     [0, 10, 20, 40, 80, Number(budget) || 0, Math.min(1000, (Number(budget) || 0) * 2)]) : [],
-  [open, jobs, profile, field, query, basis, costs, now, budget]);
+  [open, jobs, profile, field, query, basis, costs, goal, now, budget]);
   return <section className="panel content-panel frontier-panel">
     <h2>Learning budget trade-offs</h2>
     <p className="muted">Compare fixed budgets with your current budget and twice that amount. Each plan uses the same candidate pool.</p>

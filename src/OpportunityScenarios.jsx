@@ -25,8 +25,8 @@ export function OpportunityScenarios({ jobs, profile, now, settings, store, setS
   const runs = Array.isArray(store?.runs) ? normalizeScenarios(store.runs, defaults) : null;
   const dirty = JSON.stringify(drafts) !== JSON.stringify(runs);
   const results = useMemo(() => runs ? compareScenarios(jobs, profile, runs, {
-    now, basis: settings.basis, costs: settings.costs
-  }) : [], [jobs, profile, now, runs && JSON.stringify(runs), settings.basis, settings.costs]);
+    now, basis: settings.basis, costs: settings.costs, goal: settings.goal
+  }) : [], [jobs, profile, now, runs && JSON.stringify(runs), settings.basis, settings.costs, settings.goal]);
   const change = (index, key, value) => setStore(old => ({
     ...old, drafts: drafts.map((row, i) => i === index ? { ...row, [key]: value } : row)
   }));

@@ -331,15 +331,15 @@ function DecisionJobs({ title, description, jobs, skills, profile, now, onEdit, 
 }
 
 function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, scenarios, setScenarios, loading, loadError, onSave, onResume, onEdit, onExplore }) {
-  const { field, query, budget, costs, basis } = settings;
+  const { field, query, budget, costs, basis, goal } = settings;
   const update = (key, value) => setSettings(old => ({ ...old, [key]: typeof value === 'function' ? value(old[key]) : value }));
   const setField = value => update('field', value);
   const setQuery = value => update('query', value.slice(0, 120));
   const setBudget = value => update('budget', value);
   const setCosts = value => update('costs', value);
   const [notice, setNotice] = useState('');
-  const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, now }),
-    [jobs, profile, field, query, budget, costs, basis, now]);
+  const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, goal, now }),
+    [jobs, profile, field, query, budget, costs, basis, goal, now]);
   const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
   const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };
   const jumpTo = id => {
@@ -366,6 +366,9 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <label className="field-label">Learning hours<input type="number" min="0" max="1000" value={budget} onChange={e => setBudget(e.target.value === '' ? '' : Math.max(0, Math.min(1000, Number(e.target.value))))} onBlur={() => setBudget(budget === '' ? 0 : budget)}/></label>
         <label className="field-label">Coverage basis<select value={basis} onChange={e => update('basis', e.target.value)}>
           <option value="required">Explicit required cues</option><option value="mentions">All detected mentions</option></select></label>
+        <label className="field-label">Planning goal<select value={goal} onChange={e => update('goal', e.target.value)}>
+          <option value="coverage">Most additional listings</option>
+          <option value="resilient">Keep coverage after one source is removed</option></select></label>
       </div>
       <p className="fine">Country: {profile.country} · {profile.skills.length} confirmed skills · Only recently observed listings are compared.</p>
       <div className="decision-actions">
@@ -386,7 +389,18 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <p className="fine">Skills without an edited estimate use 20 hours, including skills outside the candidate pool.</p>
       <p className="fine">{result.optimality.coverageProven
         ? 'Maximum detected coverage is proven across affordable skill combinations.'
-        : `Coverage is between ${result.newly.length} and ${result.optimality.upperBound} additional listings. Some affordable listings require skills outside the candidate pool.`}</p>
+        : `This plan covers ${result.newly.length} additional listings. The maximum possible is at most ${result.optimality.upperBound}.`}</p>
+      {goal === 'resilient' && result.sourceSensitivity.goal !== 'resilient' &&
+        <p className="notice">Source resilience needs at least two known providers and no unknown providers in the skill gaps. This plan uses the coverage goal.</p>}
+      <div className="plan-explanation">
+        <h3>Source sensitivity</h3>
+        {result.sourceSensitivity.assessable ? <>
+          <p>After removing the largest contributing provider, <b>{result.sourceSensitivity.remainingWithoutLargest}</b> of {result.newly.length} additional listings remain.</p>
+          <details><summary>Inspect provider counts</summary><ul>{result.sourceSensitivity.sources.map(row =>
+            <li key={row.source}>{row.source} · {row.covered} covered of {row.gaps} listings with gaps</li>)}</ul></details>
+        </> : <p className="fine">Sensitivity cannot be assessed with fewer than two known providers or with unknown provider data.</p>}
+        <p className="fine">Counts use the primary provider for each listing. Providers may share listings. This measures sensitivity in the current index.</p>
+      </div>
       {!!result.candidates.length && <div className="cost-grid">{result.candidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"
           value={costs[candidate.skill] ?? 20} onChange={e => setCosts(old => ({ ...old, [candidate.skill]: e.target.value === '' ? '' : Math.max(1, Math.min(1000, Number(e.target.value))) }))}

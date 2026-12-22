@@ -56,6 +56,13 @@ A skill's
 contribution is the number of newly covered postings lost when it is removed
 from the selected combination. Contributions can overlap.
 
+Planning goal can also prioritize coverage after the largest contributing
+primary provider is removed. The planner breaks ties by total coverage and
+then estimated hours. It falls back to the coverage goal when provider data
+is insufficient. Source sensitivity shows the observed provider counts.
+Provider labels can overlap through syndication. See the
+[source resilience study](SOURCE-RESILIENCE.md) for results and limitations.
+
 Analyze budget trade-offs to compare fixed budgets and the current budget.
 Each step reports gained and lost posting IDs, net coverage and net gain per
 ten additional budget hours. A larger budget can replace a skill combination,

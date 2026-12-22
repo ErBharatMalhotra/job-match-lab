@@ -26,6 +26,11 @@ try {
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
   await shot('01-decision');
+  await page.getByLabel('Planning goal').selectOption('resilient');
+  await page.getByRole('heading', { name: 'Source sensitivity' }).waitFor();
+  await page.getByRole('heading', { name: 'Source sensitivity' }).scrollIntoViewIfNeeded();
+  await shot('02-source-sensitivity');
+  await page.getByLabel('Planning goal').selectOption('coverage');
   const strategies = page.getByText('Compare planning strategies', { exact: true });
   await strategies.click();
   await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
@@ -39,5 +44,5 @@ try {
   await page.getByText('Inspect changes').first().click();
   assert.equal(await page.locator('.frontier-row details[open]').count(), 1);
   await shot('03-sources');
-  console.log('Judge walkthrough passed: sample profile, budget comparison and source inspection.');
+  console.log('Judge walkthrough passed: sample profile, source sensitivity, budget comparison and source inspection.');
 } finally { await browser.close(); }

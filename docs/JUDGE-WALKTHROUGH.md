@@ -6,9 +6,10 @@ to explore your own scope. The profile remains in browser storage.
 
 1. **0–20 seconds** — Show the profile, country and coverage basis. Explain
    that the dashboard uses recently observed listings and detected skill cues.
-2. **20–40 seconds** — Compare Apply now with Learn first. Expand Compare
-   planning strategies to inspect frequency and cheapest-first results and
-   source links for any differing listings.
+2. **20–40 seconds** — Compare Apply now with Learn first. Change Planning
+   goal to keep coverage after one source is removed. Inspect Source sensitivity
+   and provider counts when available. Explain the fallback if data is sparse.
+   Expand Compare planning strategies to inspect baseline results and links.
 3. **40–65 seconds** — Change Learning hours and select Analyze budget
    trade-offs. Open Inspect changes to show gained and lost listings.
 4. **65–90 seconds** — Show the cheapest next step and its budget limit

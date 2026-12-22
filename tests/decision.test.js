@@ -18,6 +18,50 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('can retain coverage across providers and explains the coverage trade-off', () => {
+    const rows = [
+      ...Array.from({ length: 5 }, (_, i) => job('a' + i, ['SQL'], { source: 'A' })),
+      ...Array.from({ length: 2 }, (_, i) => job('b' + i, ['Python'], { source: 'B' })),
+      ...Array.from({ length: 2 }, (_, i) => job('c' + i, ['Python'], { source: 'C' }))
+    ];
+    const normal = buildDecision(rows, profile, { now, budget: 20 });
+    const resilient = buildDecision(rows, profile, { now, budget: 20, goal: 'resilient' });
+    expect(normal.selected).toEqual(['SQL']);
+    expect(normal.sourceSensitivity.remainingWithoutLargest).toBe(0);
+    expect(resilient.selected).toEqual(['Python']);
+    expect(resilient.sourceSensitivity).toMatchObject({ goal: 'resilient', assessable: true,
+      largestSourceLoss: 2, remainingWithoutLargest: 2 });
+    expect(resilient.optimality).toMatchObject({ lowerBound: 4, upperBound: 5, coverageProven: false });
+    expect(buildDecision(rows.slice(0, 5), profile, { now, budget: 20, goal: 'resilient' })
+      .sourceSensitivity).toMatchObject({ goal: 'coverage', assessable: false });
+    expect(buildDecision([...rows, job('unknown', ['Git'])], profile, { now, budget: 20, goal: 'resilient' })
+      .sourceSensitivity).toMatchObject({ goal: 'coverage', unknownSource: 1 });
+  });
+  it('matches exhaustive source-resilience objectives on small generated cases', () => {
+    const skills = ['SQL', 'Python', 'Git', 'Docker', 'Excel'];
+    for (let seed = 1; seed <= 25; seed++) {
+      const rows = Array.from({ length: 15 }, (_, i) => job(String(i),
+        skills.filter((_, k) => ((seed * (i + 3) + i * 7 + k * 11) >> (k % 3)) % 3 === 0),
+        { source: ['A', 'B', 'C'][i % 3] }));
+      const costs = Object.fromEntries(skills.map((skill, i) => [skill, 1 + (seed + i * 3) % 5]));
+      const budget = seed % 12;
+      const result = buildDecision(rows, { country: 'India', skills: [] }, { now, budget, costs, goal: 'resilient' });
+      let best = { floor: 0, count: 0, hours: 0 };
+      for (let mask = 0; mask < 2 ** skills.length; mask++) {
+        const selected = skills.filter((_, i) => mask & (1 << i));
+        const hours = selected.reduce((sum, s) => sum + costs[s], 0);
+        if (hours > budget) continue;
+        const covered = rows.filter(r => r.skills.length && r.skills.every(s => selected.includes(s)));
+        const largest = Math.max(...['A', 'B', 'C'].map(source => covered.filter(r => r.source === source).length));
+        const floor = covered.length - largest, count = covered.length;
+        if (floor > best.floor || (floor === best.floor && (count > best.count || (count === best.count && hours < best.hours))))
+          best = { floor, count, hours };
+      }
+      expect(result.newly.length).toBe(best.count);
+      expect(result.hours).toBe(best.hours);
+      expect(result.sourceSensitivity.remainingWithoutLargest).toBe(best.floor);
+    }
+  });
   it('treats a cleared budget as zero immediately', () => {
     const result = buildDecision([job('a', ['SQL'])], profile, { now, budget: '' });
     expect(result.budget).toBe(0);
@@ -115,9 +159,9 @@ describe('apply or learn decisions', () => {
   it('normalizes persisted settings and discards unknown skills and fields', () => {
     expect(decisionSettings({ field: 'invalid', query: 'x'.repeat(150), budget: 9000,
       costs: { SQL: 0, Python: 9000, invalid: 1 } })).toEqual({
-      field: 'all', query: 'x'.repeat(120), basis: 'required', budget: 1000, costs: { SQL: 1, Python: 1000 }
+      field: 'all', query: 'x'.repeat(120), basis: 'required', goal: 'coverage', budget: 1000, costs: { SQL: 1, Python: 1000 }
     });
-    expect(decisionSettings(null)).toEqual({ field: 'all', query: '', basis: 'required', budget: 40, costs: {} });
+    expect(decisionSettings(null)).toEqual({ field: 'all', query: '', basis: 'required', goal: 'coverage', budget: 40, costs: {} });
   });
   it('separates current coverage, hypothetical coverage and uncertainty', () => {
     const result = buildDecision(jobs, profile, { now, budget: 25, costs: { SQL: 10, Python: 15 } });
