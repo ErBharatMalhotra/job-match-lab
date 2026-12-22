@@ -1,0 +1,19 @@
+{
+  "id": "045-live-release-verification",
+  "stage": "Ship / Test / Review / Document / Automate",
+  "task": "Verify the merged planner changes on the production site.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Shared desktop turn with record 044. No separate usage counted.",
+  "effortDecision": "Use deterministic production checks after the merge.",
+  "acceptance": "Confirm the new asset, live dashboard, privacy and deployed index.",
+  "capabilityFit": "GitHub checks verified the change before merge. Browser automation and index verification checked production afterward.",
+  "responseSummary": "PR 33 merged after both quality checks passed. The requested Codex bot review had no response at verification time. The new production asset was observed on 22 December at 06:45 UTC. Live smoke, judge walkthrough, synthetic resume privacy and index hash checks passed.",
+  "capabilities": ["GitHub Actions", "GitHub pull request", "Browser automation", "Shell"],
+  "artifacts": ["https://github.com/ErBharatMalhotra/job-match-lab/pull/33", "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50992915448", "https://job-match-lab.pages.dev/", "scripts/live-smoke.mjs", "scripts/judge-demo.mjs", "scripts/privacy-check.mjs"]
+}

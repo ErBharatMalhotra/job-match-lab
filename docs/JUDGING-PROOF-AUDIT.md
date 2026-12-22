@@ -79,6 +79,12 @@ The existing reports use their frozen fixtures and do not require network access
   the local snapshot at the time of the check.
 - The [judge walkthrough](JUDGE-WALKTHROUGH.md) ran on the preview and live site.
 
+After [PR 33](https://github.com/ErBharatMalhotra/job-match-lab/pull/33)
+merged with both quality checks passing, the new production asset was observed
+at 06:45 UTC on 22 December 2026. Live smoke, walkthrough, synthetic resume
+privacy and index hash checks passed. The requested Codex bot review had no
+response at the time of verification.
+
 ## Lifecycle and capability evidence
 
 | Stage | Evidence |
