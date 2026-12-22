@@ -6,8 +6,9 @@ to explore your own scope. The profile remains in browser storage.
 
 1. **0–20 seconds** — Show the profile, country and coverage basis. Explain
    that the dashboard uses recently observed listings and detected skill cues.
-2. **20–40 seconds** — Compare Apply now with Learn first. Open a listing
-   and point to its original source and the detected missing skills.
+2. **20–40 seconds** — Compare Apply now with Learn first. Expand Compare
+   planning strategies to inspect frequency and cheapest-first results and
+   source links for any differing listings.
 3. **40–65 seconds** — Change Learning hours and select Analyze budget
    trade-offs. Open Inspect changes to show gained and lost listings.
 4. **65–90 seconds** — Show the cheapest next step and its budget limit

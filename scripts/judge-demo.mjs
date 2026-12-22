@@ -26,6 +26,12 @@ try {
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
   await shot('01-decision');
+  const strategies = page.getByText('Compare planning strategies', { exact: true });
+  await strategies.click();
+  await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
+  await page.getByRole('heading', { name: 'Cheapest first' }).waitFor();
+  await shot('02-strategies');
+  await strategies.click();
   await page.getByLabel('Learning hours', { exact: true }).fill('80');
   await page.getByRole('button', { name: 'Analyze budget trade-offs' }).click();
   await page.getByRole('heading', { name: '10h budget' }).waitFor();

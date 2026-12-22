@@ -70,6 +70,12 @@ All-fields comparisons can mix unrelated roles.
 
 ## Verification
 
+Expand **Compare planning strategies** to compare the combination planner with
+frequency-first and cheapest-first choices using the same scope, budget and
+hour estimates. The comparison shows listings covered by only one strategy,
+with provider links. Greedy strategies rank all detected missing skills while
+the planner searches up to 16. Results can differ because of that limit.
+
 ~~~powershell
 npm test
 node scripts/evaluate-decisions.mjs --write

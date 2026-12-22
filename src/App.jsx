@@ -395,6 +395,22 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <ul>{result.contributions.map(c => <li key={c.skill}><b>{c.skill}</b> · {c.postingsLost} additional postings depend on it in this plan</li>)}</ul>
         <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
         : <p className="fine">{result.candidates.length ? 'No combination in the selected pool adds coverage within this budget.' : 'No missing skills detected in the comparable listings.'}</p>}
+      {!!result.counts.comparable && <details className="plan-explanation">
+        <summary>Compare planning strategies</summary>
+        <p className="fine">Each strategy uses the same scope, budget and skill-hour estimates. Counts show additional listings with detected cues covered.</p>
+        <p><b>Combination planner</b> · {result.newly.length} additional listings · {result.hours}h</p>
+        {Object.entries(result.strategyComparisons).map(([key, comparison]) => <div key={key}>
+          <h4>{key === 'frequency' ? 'Frequency first' : 'Cheapest first'}</h4>
+          <p>{comparison.covered} additional listings · {comparison.hours}h</p>
+          <p className="fine">Skills · {comparison.skills.join(', ') || 'None'}</p>
+          <p className="fine">Planner only · {comparison.plannerOnly.length} · Strategy only · {comparison.baselineOnly.length}</p>
+          {[['Planner only', comparison.plannerOnly], ['Strategy only', comparison.baselineOnly]].map(([label, rows]) =>
+            rows.length > 0 && <ul key={label}>{rows.slice(0, 3).map(job => <li key={job.id}>
+              {label} · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.title} · {job.company} ↗</a> · {job.source}
+            </li>)}</ul>)}
+        </div>)}
+        <p className="fine">The planner searches up to 16 candidates. Baselines rank all detected missing skills. Results describe this index.</p>
+      </details>}
       {result.nextStep && <div className="plan-explanation">
         <h3>Cheapest next step</h3>
         <p>Keep your plan and add <b>{result.nextStep.skills.join(' + ')}</b> to cover the detected {basis === 'required' ? 'requirements' : 'mentions'} for another posting.</p>

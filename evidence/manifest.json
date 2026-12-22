@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:46:23.790Z",
+  "generatedAt": "2026-12-22T07:29:38.798Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1695,22 +1695,20 @@
       "reviewedForPublic": true,
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": null,
+      "tokens": {
+        "input_tokens": 8438798,
+        "cached_input_tokens": 8343901,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30493,
+        "reasoning_output_tokens": 10637,
+        "total_tokens": 8469291
+      },
       "startedAt": "2026-12-22T06:29:42.195Z",
       "turnStartedAt": "2026-12-22T06:29:42.195Z",
-      "endedAt": null,
+      "endedAt": "2026-12-22T06:48:56.495Z",
       "prompt": null,
-      "telemetrySource": "Desktop turn_context and active turn_token_usage record",
-      "telemetryScope": "Active turn. Final usage is unavailable until completion. Partial usage is excluded from totals. CLI runs have separate records.",
-      "partialUsageObservedAt": "2026-12-22T06:41:25.620Z",
-      "partialTokens": {
-        "input_tokens": 4823798,
-        "cached_input_tokens": 4745287,
-        "cache_write_input_tokens": 0,
-        "output_tokens": 24122,
-        "reasoning_output_tokens": 8894,
-        "total_tokens": 4847920
-      },
+      "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID",
+      "telemetryScope": "Completed whole desktop turn. CLI runs have separate records.",
       "effortDecision": "Use bounded deterministic checks for the planner and compare read-only CLI reviews at three requested effort settings.",
       "acceptance": "Verify actionable findings with tests, compare frozen and fresh source samples, and check the live journey and evidence links.",
       "capabilityFit": "CLI reviews identified fractional budget issues. Browser checks exercised the preview and live dashboard. CI now checks both frozen transfer reports.",
@@ -1764,6 +1762,78 @@
         "scripts/privacy-check.mjs"
       ],
       "file": "sessions/045-live-release-verification.json"
+    },
+    {
+      "id": "046-broad-technical-review",
+      "stage": "Review / Test / Document",
+      "task": "Review the planner strategy comparison and held-out validation in a separate read-only Codex session.",
+      "reviewedForPublic": true,
+      "model": null,
+      "reasoningEffort": null,
+      "requestedModel": null,
+      "configuredEffort": "high",
+      "startedAt": "2026-12-22T07:20:39.2798520Z",
+      "endedAt": "2026-12-22T07:22:53.8138031Z",
+      "tokens": {
+        "input_tokens": 761887,
+        "cached_input_tokens": 703754,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4446,
+        "reasoning_output_tokens": 2086
+      },
+      "prompt": null,
+      "telemetrySource": "Private CLI plan, result and completed JSON event",
+      "telemetryScope": "One separate CLI invocation. Effective model and effort were not confirmed by the events.",
+      "effortDecision": "Use high effort for a correctness and provenance review of interacting planner and evaluation constraints.",
+      "acceptance": "Verify concrete findings with regression tests.",
+      "capabilityFit": "A fresh read-only Codex context traced the implementation and evaluation independently of the editing session.",
+      "responseSummary": "The review identified an empty-budget default, missing provider labels, inconsistent freshness filtering and limited verification of study exclusions. These were corrected. It also noted the documented difference between the planner's 16-skill pool and full-skill baselines.",
+      "capabilities": [
+        "Codex CLI",
+        "Shell",
+        "Regression tests"
+      ],
+      "artifacts": [
+        "docs/BROAD-VALIDATION.md",
+        "tests/broad-validation.test.js",
+        "tests/decision.test.js",
+        "scripts/lib/validation-provenance.mjs"
+      ],
+      "file": "sessions/046-broad-technical-review.json"
+    },
+    {
+      "id": "047-broad-validation",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Validate planning strategies on a broader held-out sample and expose source-linked comparisons in the app.",
+      "reviewedForPublic": true,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "startedAt": "2026-12-22T07:15:15.821Z",
+      "turnStartedAt": "2026-12-22T07:15:15.821Z",
+      "endedAt": null,
+      "tokens": null,
+      "prompt": null,
+      "telemetrySource": "Desktop turn_context",
+      "telemetryScope": "Active turn. Final usage remains unavailable until completion. CLI review usage is recorded separately.",
+      "effortDecision": "Use bounded collection and deterministic checks, with a separate high-effort review for the consequential calculations.",
+      "acceptance": "Compare both baselines on disjoint held-out data, verify review findings, and test the visible workflow.",
+      "capabilityFit": "Public feed documentation guided a bounded collection. Shell checks reproduced results and browser automation found an accessibility issue in the new comparison.",
+      "responseSummary": "Collected 540 records from two sources, retained 420 after index and prior-study exclusions. 170 distinct postings supported 342 overlapping scenarios. Against frequency first the planner was better in 15, tied in 299 and worse in 28. Against cheapest first it was better in 36, tied in 290 and worse in 16. Added source-linked strategy comparisons. 168 unit tests, build, browser and accessibility checks passed after fixes.",
+      "capabilities": [
+        "Web research",
+        "Repository editing",
+        "Shell",
+        "Browser automation",
+        "GitHub Actions"
+      ],
+      "artifacts": [
+        "docs/BROAD-VALIDATION.md",
+        "evidence/benchmarks/broad-validation.json",
+        "src/lib/decision.js",
+        "scripts/evaluate-broad-validation.mjs",
+        "docs/JUDGE-WALKTHROUGH.md"
+      ],
+      "file": "sessions/047-broad-validation.json"
     }
   ]
 }

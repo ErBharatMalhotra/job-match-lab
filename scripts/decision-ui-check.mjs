@@ -30,6 +30,9 @@ try {
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Compare apply and learn' }).click();
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  await page.getByText('Compare planning strategies', { exact: true }).click();
+  await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
+  await page.getByRole('heading', { name: 'Cheapest first' }).waitFor();
   assert.equal(await page.locator('.decision-list').nth(0).locator('article').count(), 1);
   await page.getByLabel('Learning hours', { exact: true }).fill('25');
   await page.getByLabel('SQL learning hours').fill('10');
@@ -66,5 +69,23 @@ try {
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const comparison = await browser.newPage();
+  await setReferenceTime(comparison);
+  await comparison.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Test profile', country: 'India', skills: [], bullets: [], isSample: false
+  })));
+  const comparisonJobs = [make('a', ['SQL', 'Python']), make('b', ['SQL', 'Python']),
+    make('c', ['SQL', 'Python']), make('d', ['Git']), make('e', ['Git'])];
+  await comparison.route('**/assets/jobs-*.json', route => route.fulfill({
+    json: { generatedAt: now, jobs: comparisonJobs, sourceStatus: [] }
+  }));
+  await comparison.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
+  await comparison.getByLabel('Learning hours', { exact: true }).fill('20');
+  await comparison.getByText('Compare planning strategies', { exact: true }).click();
+  const strategies = comparison.locator('details').filter({ hasText: 'Compare planning strategies' }).first();
+  assert.match(await strategies.innerText(), /Planner only.*Test/s);
+  assert.equal(await strategies.getByRole('link', { name: /Software Engineer d/ }).first().getAttribute('href'),
+    'https://example.com/jobs/d');
+  await comparison.close();
   console.log('Decision dashboard budget, filters, uncertainty, save, resume and mobile flows passed.');
 } finally { await browser.close(); }

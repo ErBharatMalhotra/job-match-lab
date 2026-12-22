@@ -18,6 +18,23 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('treats a cleared budget as zero immediately', () => {
+    const result = buildDecision([job('a', ['SQL'])], profile, { now, budget: '' });
+    expect(result.budget).toBe(0);
+    expect(result.newly).toHaveLength(0);
+    expect(decisionSettings({ budget: '' }).budget).toBe(0);
+  });
+  it('compares greedy strategies on the same budget and exposes differing listings', () => {
+    const rows = [job('a', ['SQL', 'Python']), job('b', ['SQL', 'Python']),
+      job('c', ['SQL', 'Python']), job('d', ['Git']), job('e', ['Git'])];
+    const result = buildDecision(rows, profile, { now, budget: 20 });
+    expect(result.selected).toEqual(['Git']);
+    expect(result.strategyComparisons.frequency).toMatchObject({ covered: 0, hours: 20,
+      plannerOnly: [{ id: 'd' }, { id: 'e' }], baselineOnly: [] });
+    expect(result.strategyComparisons.cheapest.covered).toBe(0);
+    const priced = buildDecision(rows, profile, { now, budget: 10, costs: { SQL: 50, Python: 50, Git: 10 } });
+    expect(priced.strategyComparisons.cheapest).toMatchObject({ skills: ['Git'], hours: 10, covered: 2 });
+  });
   it('compares fractional costs and budgets without a tolerance that changes the result', () => {
     const rows = [job('a', ['Docker']), job('b', ['SQL'])];
     const result = buildDecision(rows, profile, { now, budget: 2, costs: { Docker: 1.0000000005, SQL: 1 } });

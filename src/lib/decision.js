@@ -21,7 +21,7 @@ export function decisionSettings(value = {}) {
   return { field: JOB_FIELDS.includes(input.field) ? input.field : 'all',
     query: typeof input.query === 'string' ? input.query.slice(0, 120) : '',
     basis: input.basis === 'mentions' ? 'mentions' : 'required',
-    budget: bounded(input.budget ?? 40, 40, 0, 1000), costs };
+    budget: bounded(input.budget === '' ? 0 : input.budget ?? 40, 40, 0, 1000), costs };
 }
 
 export const CANDIDATE_LIMIT = 16;
@@ -76,7 +76,7 @@ function prepareDecision(jobs, profile, options) {
 
 function solveDecision(prepared, budget) {
   const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
-  const hours = unitHours(hourUnits(bounded(budget, 40, 0, 1000)));
+  const hours = unitHours(hourUnits(bounded(budget === '' ? 0 : budget, 40, 0, 1000)));
   const budgetUnits = hourUnits(hours);
   let best = { mask: 0, hours: 0, count: 0 };
   for (let mask = 1; mask < coverage.length; mask++) {
@@ -101,6 +101,31 @@ function solveDecision(prepared, budget) {
   // Keep the chosen skills fixed. Every additional posting requires its entire
   // remaining gap, so the cheapest nonempty gap is an exact next step.
   const chosen = new Set(selected.map(c => c.skill));
+  const frequency = new Map();
+  for (const gap of gapHours) for (const skill of gap.missing) {
+    frequency.set(skill, (frequency.get(skill) || 0) + 1);
+  }
+  const plannedIds = new Set(newly.map(job => job.id));
+  const compareStrategy = order => {
+    const ranked = [...frequency].sort(([a, fa], [b, fb]) => order === 'cheapest'
+      ? hourUnits(prepared.skillHours(a)) - hourUnits(prepared.skillHours(b)) || fb - fa || a.localeCompare(b)
+      : fb - fa || a.localeCompare(b));
+    const skills = [];
+    let units = 0;
+    for (const [skill] of ranked) {
+      const cost = hourUnits(prepared.skillHours(skill));
+      if (units + cost <= budgetUnits) { skills.push(skill); units += cost; }
+    }
+    const set = new Set(skills);
+    const covered = gapHours.filter(gap => gap.missing.every(skill => set.has(skill))).map(gap => gap.job);
+    const coveredIds = new Set(covered.map(job => job.id));
+    return { skills, hours: unitHours(units), covered: covered.length,
+      plannerOnly: newly.filter(job => !coveredIds.has(job.id)),
+      baselineOnly: covered.filter(job => !plannedIds.has(job.id)) };
+  };
+  const strategyComparisons = {
+    frequency: compareStrategy('frequency'), cheapest: compareStrategy('cheapest')
+  };
   let nextStep = null;
   for (const gap of gapHours) {
     const skills = gap.missing.filter(s => !chosen.has(s));
@@ -114,7 +139,7 @@ function solveDecision(prepared, budget) {
     }
   }
   return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
-    hours: unitHours(best.hours), budget: hours, contributions, optimality };
+    hours: unitHours(best.hours), budget: hours, contributions, optimality, strategyComparisons };
 }
 
 export function buildDecision(jobs, profile, options = {}) {

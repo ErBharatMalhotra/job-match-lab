@@ -75,6 +75,6 @@ const report = { snapshotAt: snapshot.snapshotAt, sources, summary,
 const content = JSON.stringify(report, null, 2) + '\n';
 const path = 'evidence/benchmarks/source-transfer.json';
 if (process.argv.includes('--check')) {
-  if (await readFile(path, 'utf8') !== content) throw new Error('Source transfer report is out of date');
+  if ((await readFile(path, 'utf8')).replace(/\r\n/g, '\n') !== content) throw new Error('Source transfer report is out of date');
 } else await writeFile(path, content);
 console.log(JSON.stringify(summary));

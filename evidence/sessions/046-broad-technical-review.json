@@ -1,0 +1,22 @@
+{
+  "id": "046-broad-technical-review",
+  "stage": "Review / Test / Document",
+  "task": "Review the planner strategy comparison and held-out validation in a separate read-only Codex session.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "requestedModel": null,
+  "configuredEffort": "high",
+  "startedAt": "2026-12-22T07:20:39.2798520Z",
+  "endedAt": "2026-12-22T07:22:53.8138031Z",
+  "tokens": {"input_tokens": 761887, "cached_input_tokens": 703754, "cache_write_input_tokens": 0, "output_tokens": 4446, "reasoning_output_tokens": 2086},
+  "prompt": null,
+  "telemetrySource": "Private CLI plan, result and completed JSON event",
+  "telemetryScope": "One separate CLI invocation. Effective model and effort were not confirmed by the events.",
+  "effortDecision": "Use high effort for a correctness and provenance review of interacting planner and evaluation constraints.",
+  "acceptance": "Verify concrete findings with regression tests.",
+  "capabilityFit": "A fresh read-only Codex context traced the implementation and evaluation independently of the editing session.",
+  "responseSummary": "The review identified an empty-budget default, missing provider labels, inconsistent freshness filtering and limited verification of study exclusions. These were corrected. It also noted the documented difference between the planner's 16-skill pool and full-skill baselines.",
+  "capabilities": ["Codex CLI", "Shell", "Regression tests"],
+  "artifacts": ["docs/BROAD-VALIDATION.md", "tests/broad-validation.test.js", "tests/decision.test.js", "scripts/lib/validation-provenance.mjs"]
+}

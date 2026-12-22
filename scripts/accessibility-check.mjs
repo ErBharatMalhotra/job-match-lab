@@ -40,6 +40,9 @@ try {
   await page.getByRole('button', { name: 'Apply or learn', exact: true }).click();
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
   await scan(page, 'Apply or learn');
+  await page.getByText('Compare planning strategies', { exact: true }).click();
+  await scan(page, 'Planning strategy comparison');
+  await page.getByText('Compare planning strategies', { exact: true }).click();
   await page.getByRole('button', { name: 'Compare scenarios' }).click();
   await page.getByRole('heading', { name: 'Scenario 1 results' }).waitFor();
   await scan(page, 'Opportunity scenarios');

@@ -7,6 +7,7 @@ explainable skill simulator, local resume editor and application tracker.
 
 [90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) ·
 [Judging proof audit](docs/JUDGING-PROOF-AUDIT.md) ·
+[Broad validation](docs/BROAD-VALIDATION.md) ·
 [Codex evidence](evidence/EVIDENCE_PACK.md)
 
 Explore [workspace tools](docs/WORKSPACE-TOOLS.md) for saved searches, application
