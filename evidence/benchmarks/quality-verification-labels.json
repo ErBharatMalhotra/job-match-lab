@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "matcherSha256": "fd7ea87185a1e9c35d6a9e91fb23c1379f5fb462e81d142de698b649c77233fe",
+  "snapshotSha256": [
+    "2d369b361c78f9234502355ba8a773305b935fd75e864dffe87227aaab6d7cb5"
+  ],
+  "scope": "Fresh assistant-labeled verification, selected cues only. Includes two negative examples. No independent human review.",
+  "policy": "Explicit qualifications required, advantages preferred, duties and alternatives mentioned, false skill matches missing.",
+  "cases": [
+    {
+      "id": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/revolution-medicines/jobs/manager-operations-u-s-government-and-public-affairs?utm_source=api",
+      "expected": {
+        "Project management": "required",
+        "Procurement": "required",
+        "Logistics": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "rationale": "Project management and procurement workflows are qualifications. Logistics and compliance occur in duties."
+    },
+    {
+      "id": "https://himalayas.app/companies/psi-cro/jobs/clinical-lead-project-manager-8930356915",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/psi-cro/jobs/clinical-lead-project-manager-8930356915?utm_source=api",
+      "expected": {
+        "Clinical research": "required",
+        "Project management": "required",
+        "Compliance": "mentioned"
+      },
+      "rationale": "Clinical research and project management experience are explicit. Compliance is a duty."
+    },
+    {
+      "id": "https://himalayas.app/companies/grant-street-group/jobs/client-solutions-analyst",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/grant-street-group/jobs/client-solutions-analyst?utm_source=api",
+      "expected": {
+        "Excel": "missing",
+        "Recruiting": "missing"
+      },
+      "rationale": "Excel is a verb and recruiting occurs in a fraud warning. Neither is a skill requirement."
+    },
+    {
+      "id": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support?utm_source=api",
+      "expected": {
+        "Customer support": "mentioned",
+        "Customer service": "mentioned",
+        "Zendesk": "mentioned"
+      },
+      "rationale": "Support and service are alternative backgrounds; Zendesk is one example platform."
+    },
+    {
+      "id": "https://himalayas.app/companies/valtech-us/jobs/lead-qa-engineer",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/valtech-us/jobs/lead-qa-engineer?utm_source=api",
+      "expected": {
+        "Agile": "required",
+        "Excel": "preferred"
+      },
+      "rationale": "Agile practice is essential. Excel is in the nice-to-have section."
+    },
+    {
+      "id": "https://himalayas.app/companies/j-s-held/jobs/senior-environmental-claims-consultant",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/j-s-held/jobs/senior-environmental-claims-consultant?utm_source=api",
+      "expected": {
+        "Project management": "mentioned"
+      },
+      "rationale": "The project management heading describes duties."
+    },
+    {
+      "id": "https://himalayas.app/companies/e4-health/jobs/professional-fee-auditor-educator",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/e4-health/jobs/professional-fee-auditor-educator?utm_source=api",
+      "expected": {
+        "Compliance": "mentioned",
+        "Medical coding": "required"
+      },
+      "rationale": "Compliance is a duty. An approved coding credential and coding experience are required."
+    },
+    {
+      "id": "https://himalayas.app/companies/momsmeals/jobs/nutrition-educator-bilingual-spanish-remote-222228699",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/momsmeals/jobs/nutrition-educator-bilingual-spanish-remote-222228699?utm_source=api",
+      "expected": {},
+      "rationale": "No selected canonical skill has an unambiguous qualification cue in the chosen text."
+    },
+    {
+      "id": "https://himalayas.app/companies/concentrix/jobs/sr-analyst-content-strategist-384605829",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/concentrix/jobs/sr-analyst-content-strategist-384605829?utm_source=api",
+      "expected": {
+        "Excel": "required"
+      },
+      "rationale": "Familiarity with Excel is in required skills."
+    },
+    {
+      "id": "https://himalayas.app/companies/virtual-internships/jobs/student-marketing-executive-fully-remote",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/virtual-internships/jobs/student-marketing-executive-fully-remote?utm_source=api",
+      "expected": {
+        "Social media": "required",
+        "Content writing": "mentioned"
+      },
+      "rationale": "Social media management is required. Copy and content production are duties."
+    },
+    {
+      "id": "https://himalayas.app/companies/johns-hopkins-university/jobs/sr-consent-form-specialist-for-priority-review-som-office-of-human-subjects-re",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/johns-hopkins-university/jobs/sr-consent-form-specialist-for-priority-review-som-office-of-human-subjects-re?utm_source=api",
+      "expected": {
+        "Clinical research": "preferred",
+        "Compliance": "required"
+      },
+      "rationale": "Clinical research certification is preferred. Regulatory compliance is listed among expected technical skills."
+    },
+    {
+      "id": "https://himalayas.app/companies/uoh-ups-inc-ohio/jobs/admin-assoc-ii-brokerage-tue-fri-9a-530p-sat-7a-330p-remote-local",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/uoh-ups-inc-ohio/jobs/admin-assoc-ii-brokerage-tue-fri-9a-530p-sat-7a-330p-remote-local?utm_source=api",
+      "expected": {
+        "Data entry": "required",
+        "Compliance": "mentioned",
+        "Logistics": "mentioned"
+      },
+      "rationale": "Data entry comfort is listed in qualifications. Compliance and logistics describe the role and employer."
+    }
+  ]
+}

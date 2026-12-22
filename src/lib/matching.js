@@ -31,6 +31,11 @@ const aliases = {
   'Spring': ['spring boot', 'spring framework'],
   'HTML': ['html', 'html5'],
   'CSS': ['css', 'css3'],
+  'Content writing': ['content writing', 'writing content', 'content writer'],
+  'Recruiting': ['recruiting', 'recruitment', 'recruiter'],
+  'Administration': ['administration', 'administrative', 'office support'],
+  'UX research': ['ux research', 'user research', 'user researcher'],
+  'Nursing': ['nursing', 'registered nurse'],
   'Go': ['golang', 'go programming', 'go language']
 };
 
@@ -64,13 +69,16 @@ export function classifySkillEvidence(description = '', title = '') {
   let section = null;
   let minimumSection = false;
   for (const line of String(description).split(/\n+/)) {
-    const heading = line.trim().replace(/^[*>;\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D]+/u, '')
+    const heading = line.trim().replace(/^[*>;\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D]+/u, '').replace(/^\d+[.)]\s*/, '')
       .replace(/[:\s]+$/, '').replace(/[’‘]/g, "'").toLowerCase();
     if (/^(requirements|required|required experience|required skills(?:\/abilities)?|required qualifications|education \/ required qualifications|minimum qualifications|minimum requirements|qualifications|about you|requisitos|requisitos esenciales|requisitos obrigatórios|requisitos essenciais|das bringst du mit|dein profil|who you are|role requirements \(must-have\)|what you need|must|must have|must-have qualifications|must have qualifications|must-haves|what (?:we are|we're) looking for(?: in you| in (?:a|an) .+)?|you're gonna crush it if|you're a perfect match if you have|what you'll bring|what you bring|what you will bring(?: as .+)?|skills and experience|you have these skills|we'd love to hear from you if you have)$/.test(heading)) {
       section = 'required'; minimumSection = /^minimum (?:requirements|qualifications)$/.test(heading); continue;
     }
     if (/^(preferred|preferred experience|preferred qualifications|preferred ksa(?:'s|s)?|strongly preferred qualifications|preferred but not mandatory|preferred skills|desirable skills, knowledge, and experience|nice to haves?|big advantage|advantage|bonus skills|bonus points|bonus points for|bonus points if you|strong plus|desired|additional skills we value|these skills are a bonus|requisitos valorables|diferenciais|bonus points \(preferred qualifications\))$/.test(heading)) {
       section = 'preferred'; minimumSection = false; continue;
+    }
+    if (/^(?:you must have|basic qualifications|candidate requirements|essential)$/.test(heading)) {
+      section = 'required'; minimumSection = false; continue;
     }
     if (/^(?:\w+ )?proficiency in$/.test(heading)) continue;
     if (section && /^(backend|frontend|back end|front end)$/.test(heading)) continue;
@@ -91,6 +99,8 @@ export function classifySkillEvidence(description = '', title = '') {
         const skillAliases = s => s === 'Go' ? [...aliases.Go, 'go'] : aliases[s] || [s.toLowerCase()];
         const names = skillAliases(skill).map(escapeRegex).join('|');
         const name = '(?<![a-z0-9])(?:' + names + ')(?![a-z0-9])';
+        // A provider or team containing a skill is not itself a skill requirement.
+        if (new RegExp(name + '\\s+(?:providers|vendors|stakeholders|departments|teams)\\b', 'i').test(clause)) continue;
         const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
         const matches = cue => new RegExp(name + after + '(?:' + cue + ')\\b|\\b(?:' + cue + ')\\s+(?:(?:experience|knowledge|skills?|proficiency)\\s+(?:in|with|of)\\s+)?' + name, 'i').test(clause);
         const noRequirement = new RegExp('\\bno\\s+' + name + after + '(?:required|needed)\\b', 'i').test(clause);
@@ -112,7 +122,8 @@ export function classifySkillEvidence(description = '', title = '') {
         const listAlternative = /\b(?:[a-z0-9+#./-]+\s*,\s*)+[a-z0-9+#./-]+\s*,?\s+or\s+[a-z0-9+#./-]+/gi;
         const inAlternative = [...clause.matchAll(listAlternative)].some(match =>
           new RegExp(name, 'i').test(match[0]));
-        if ((alternatives || (inAlternative && section !== 'preferred')) && !optional) continue;
+        const broadAlternatives = /,.*\bor\b/i.test(clause) || /\bor (?:equivalent|comparable|related)\b/i.test(clause);
+        if ((alternatives || (inAlternative && section !== 'preferred') || broadAlternatives) && !optional) continue;
         if (/\b(?:interest in learning|learn(?:ing)?)\s+/i.test(clause) && !labels.length) continue;
         // An unheaded qualification must directly connect the candidate's
         // experience or skills to this particular tool. Avoid promoting a
