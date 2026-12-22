@@ -214,6 +214,7 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .budget-option .button { margin-top: auto; }
 .budget-option .button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .plan-explanation { margin-top: 15px; }
+.plan-explanation a { text-decoration: underline; text-underline-offset: 2px; }
 .plan-explanation ul { padding-left: 20px; font-size: 13px; color: var(--ink); }
 
 .decision-page { max-width: 1160px; }
