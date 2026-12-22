@@ -61,4 +61,12 @@ describe('assessment practice', () => {
     expect(createPracticeAttempt('unknown','study',1000,fixed,'x')).toBeNull();
     expect(createPracticeAttempt('amazon','unknown',1000,fixed,'x')).toBeNull();
   });
+  it('preserves company path responses and lab drafts through pack actions', () => {
+    const original = { active:null, history:[], companyAnswers:{ 'persona:0:0':{ value:'draft' } }, labDrafts:{ test:'code' } };
+    let store = updatePractice(original, { type:'start', packId:'amazon', mode:'study' }, 1000, fixed, 'test');
+    store = updatePractice(store, { type:'navigate', index:1 }, 1001);
+    store = updatePractice(store, { type:'finish' }, 1002);
+    expect(store.companyAnswers).toEqual(original.companyAnswers);
+    expect(store.labDrafts).toEqual(original.labDrafts);
+  });
 });
