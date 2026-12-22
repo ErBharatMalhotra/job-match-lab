@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T09:29:26.257Z",
+  "generatedAt": "2026-12-22T04:46:31.151Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -1393,6 +1393,76 @@
         "https://job-match-lab.pages.dev/"
       ],
       "file": "sessions/035-visualizations-release-check.json"
+    },
+    {
+      "id": "036-release-readiness",
+      "stage": "Review / Test / Document / Automate",
+      "task": "Review the refreshed production index, source reliability and complete user journey.",
+      "reviewedForPublic": true,
+      "evidenceType": "Live index verification, source review and automated walkthrough",
+      "startedAt": "2026-12-22T04:38:46.473Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "requestedModel": null,
+      "configuredEffort": null,
+      "tokens": {
+        "input_tokens": 134807,
+        "cached_input_tokens": 132653,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 174,
+        "reasoning_output_tokens": 123,
+        "total_tokens": 134981
+      },
+      "telemetrySource": "Local Codex turn context and token_count event at 2026-12-22T04:40:28.002Z.",
+      "telemetryScope": "Last observed request at the time of review. This is not a total for the task.",
+      "prompt": null,
+      "effortDecision": "Inherited medium effort. Focused review on source availability and the production journey.",
+      "capabilityFit": "The job feed audit skill guided the read only snapshot check. Browser automation exercised synthetic profiles against production. Official provider documentation informed the source review.",
+      "responseSummary": "The production index hash matched the refreshed repository snapshot. The feed audit found 963 recent, 101 unavailable source and 1,235 omitted feed records. Ten sources succeeded and two returned HTTP 403. Fifteen automated journey steps passed across three synthetic profiles. The unit suite passed 159 tests and the production build passed. Updated release and judging notes. Human usability remains unmeasured.",
+      "capabilities": [
+        "Job feed audit skill",
+        "Shell",
+        "Browser automation",
+        "Web research",
+        "Repository editing"
+      ],
+      "artifacts": [
+        "docs/RELEASE-READINESS.md",
+        "evidence/benchmarks/persona-live-final.json",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50842334183"
+      ],
+      "file": "sessions/036-release-readiness.json"
+    },
+    {
+      "id": "037-submission-draft",
+      "stage": "Document / Review / Automate",
+      "task": "Prepare and inspect a private evidence PDF draft.",
+      "reviewedForPublic": true,
+      "evidenceType": "Private document rendering and inspection",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "prompt": null,
+      "telemetrySource": "Same turn as record 036. No separate usage recorded.",
+      "telemetryScope": "No additional token totals available.",
+      "effortDecision": "Inherited task settings. Reviewed document rendering and transcript coverage.",
+      "capabilityFit": "The PDF skill guided rendering and visual inspection. A local browser preserved Unicode in the optional conversation appendix.",
+      "responseSummary": "Improved transcript matching for timestamps within a task and added a private PDF renderer. The draft included 29 matched turns and 167 visible messages from the supplied local log. The conversation PDF rendered to 54 text pages under 1 MB before the final record was added. Sample pages were visually inspected. The private draft needs a final privacy and completeness review before upload.",
+      "capabilities": [
+        "PDF skill",
+        "Browser PDF rendering",
+        "Local transcript export",
+        "PDF text inspection"
+      ],
+      "artifacts": [
+        "scripts/render-submission-draft.mjs",
+        "scripts/export-private-transcript.py",
+        "docs/EVIDENCE.md"
+      ],
+      "file": "sessions/037-submission-draft.json"
     }
   ]
 }

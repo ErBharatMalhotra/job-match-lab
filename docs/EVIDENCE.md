@@ -63,3 +63,9 @@ visible user and assistant text and excludes tool outputs, images and internal
 reasoning. Basic redaction can miss sensitive information. Review the private
 JSON and PDF before uploading. The default PDF omits the appendix. Keep both
 drafts in the ignored private folder.
+
+For a Unicode preserving PDF with the available visible conversation, run
+`node scripts/render-submission-draft.mjs --include-private-transcript` after
+exporting the transcript. Omit the flag for the summary only version. The
+draft is written to `.evidence-private/`. Review it for personal information,
+missing turns and the 10 MB upload limit before submitting.
