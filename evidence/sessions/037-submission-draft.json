@@ -1,0 +1,20 @@
+{
+  "id": "037-submission-draft",
+  "stage": "Document / Review / Automate",
+  "task": "Prepare and inspect a private evidence PDF draft.",
+  "reviewedForPublic": true,
+  "evidenceType": "Private document rendering and inspection",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "prompt": null,
+  "telemetrySource": "Same turn as record 036. No separate usage recorded.",
+  "telemetryScope": "No additional token totals available.",
+  "effortDecision": "Inherited task settings. Reviewed document rendering and transcript coverage.",
+  "capabilityFit": "The PDF skill guided rendering and visual inspection. A local browser preserved Unicode in the optional conversation appendix.",
+  "responseSummary": "Improved transcript matching for timestamps within a task and added a private PDF renderer. The draft included 29 matched turns and 167 visible messages from the supplied local log. The conversation PDF rendered to 54 text pages under 1 MB before the final record was added. Sample pages were visually inspected. The private draft needs a final privacy and completeness review before upload.",
+  "capabilities": ["PDF skill", "Browser PDF rendering", "Local transcript export", "PDF text inspection"],
+  "artifacts": ["scripts/render-submission-draft.mjs", "scripts/export-private-transcript.py", "docs/EVIDENCE.md"]
+}

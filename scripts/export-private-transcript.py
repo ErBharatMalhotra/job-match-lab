@@ -3,6 +3,7 @@
 Usage: python scripts/export-private-transcript.py <local-session.jsonl>
 """
 import json
+from datetime import datetime
 from pathlib import Path
 import re
 import sys
@@ -17,6 +18,19 @@ selected = {}
 for record in records:
     if record.get("startedAt"):
         selected.setdefault(record["startedAt"], []).append(record["id"])
+
+def parse_time(value):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+def matching_starts(timestamp):
+    time = parse_time(timestamp)
+    if time is None:
+        return []
+    return [start for start in selected
+            if parse_time(start) is not None and abs(parse_time(start) - time) <= 1]
 
 
 def redact(text):
@@ -34,6 +48,7 @@ def redact(text):
 turns = []
 active = None
 seen = set()
+matched = set()
 for line in source.open(encoding="utf-8"):
     try:
         row = json.loads(line)
@@ -42,11 +57,14 @@ for line in source.open(encoding="utf-8"):
     payload = row.get("payload") or {}
     if row.get("type") == "event_msg" and payload.get("type") == "task_started":
         started = row.get("timestamp")
-        active = None
-        if started in selected:
-            active = {"startedAt": started, "milestones": selected[started], "messages": []}
-            turns.append(active)
+        active = {"startedAt": started, "milestones": [], "messages": []}
         seen = set()
+    if active:
+        matches = matching_starts(row.get("timestamp"))
+        for start in matches:
+            if start not in matched:
+                matched.add(start)
+                active["milestones"].extend(selected[start])
     if active and row.get("type") == "response_item" and payload.get("type") == "message":
         role = payload.get("role")
         if role not in ("user", "assistant") or (role == "assistant" and payload.get("phase") not in ("commentary", "final_answer")):
@@ -63,7 +81,12 @@ for line in source.open(encoding="utf-8"):
     if row.get("type") == "event_msg" and payload.get("type") == "task_complete":
         if active:
             active["completedAt"] = row.get("timestamp")
+            if active["milestones"]:
+                turns.append(active)
         active = None
+
+if active and active["milestones"]:
+    turns.append(active)
 
 if not turns:
     raise SystemExit("No recorded project turns matched this session.")
@@ -71,6 +94,7 @@ output = root / ".evidence-private/project-transcript.json"
 output.parent.mkdir(exist_ok=True)
 output.write_text(json.dumps({
     "warning": "Private draft. Review every message for sensitive information before sharing. Tool output, images and internal reasoning are excluded.",
+    "unmatchedMilestones": [m for start, ids in selected.items() if start not in matched for m in ids],
     "turns": turns
 }, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"Private draft created for {len(turns)} turns: {output}")
