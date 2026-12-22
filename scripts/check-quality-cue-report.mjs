@@ -2,7 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { summarizeCueResults } from './lib/quality-cue-metrics.mjs';
-const prefix = process.argv.includes('--followup') ? 'quality-followup' : 'quality-cue';
+const prefix = process.argv.includes('--verification') ? 'quality-verification' :
+  process.argv.includes('--confirmation') ? 'quality-confirmation' :
+  process.argv.includes('--followup') ? 'quality-followup' : 'quality-cue';
 const labelsBytes = await readFile('evidence/benchmarks/' + prefix + '-labels.json','utf8');
 const labels = JSON.parse(labelsBytes);
 const report = JSON.parse(await readFile('evidence/benchmarks/' + prefix + '-results.json','utf8'));

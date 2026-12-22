@@ -28,7 +28,7 @@ const report={scope:'Same frozen verification labels against the previous releas
   candidate:summarizeCueResults(results.map(r=>({...r,actual:r.candidate}))),
   improvements:results.filter(r=>r.baseline!==r.expected && r.candidate===r.expected).length,
   regressions:results.filter(r=>r.baseline===r.expected && r.candidate!==r.expected).length,results};
-const path='evidence/benchmarks/quality-verification-comparison.json';
+const path='evidence/benchmarks/quality-targeted-comparison.json';
 const content=JSON.stringify(report,null,2)+'\n';
 if (process.argv.includes('--check')) {
   if ((await readFile(path,'utf8')).replace(/\r\n/g,'\n')!==content) throw new Error('Comparison differs');

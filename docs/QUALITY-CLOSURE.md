@@ -104,4 +104,15 @@ and alternative-list changes, so it is now a development set. The revised
 matcher is frozen for one further verification pass. Query project manager,
 customer support specialist, data engineer, educator, marketing specialist
 and compliance analyst using the same selection and pacing rules. Label
-before scoring and report results without further tuning on this pass.
+before scoring. The first candidate scored 12/25 against 14/25 for the
+previous release on the verification labels. Two regressions involved
+alternative support backgrounds. That candidate was rejected.
+
+A narrower change handles common qualification headings and excludes
+"excel at" and recruiting-fraud warnings from skill extraction. It scored
+17/25 against the previous release's 14/25 on the same labels, with three
+improvements and zero regressions in this sample. Because the labels informed
+the fix, this is a development comparison. Fresh independent validation remains
+open. The [comparison](../evidence/benchmarks/quality-targeted-comparison.json)
+records individual outcomes. The rejected experiment is preserved in commit
+28ab4f1. Existing stored index cues change on a subsequent successful sync.

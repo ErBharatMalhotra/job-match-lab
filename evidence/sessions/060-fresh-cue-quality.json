@@ -1,0 +1,28 @@
+{
+  "id": "060-fresh-cue-quality",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Validate fresh qualification cues and select a safer matcher revision.",
+  "reviewedForPublic": true,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "startedAt": null,
+  "endedAt": null,
+  "prompt": null,
+  "telemetryScope": "Desktop settings and final usage unavailable for this milestone.",
+  "effortDecision": "Use frozen samples and compare revisions on identical labels. Reject a candidate that regresses.",
+  "capabilityFit": "Source research checked API terms. Shell collected paced samples, tests checked behavior and browser automation verified core flows.",
+  "responseSummary": "Collected two 12-posting samples. The first candidate scored 12/25 against 14/25 for the prior release on the second sample. A narrower fix scored 17/25 with three gains and zero regressions on those labels. The fix used the labels, so independent confirmation remains open. 182 unit tests, build, browser flows and privacy checks passed.",
+  "capabilities": [
+    "Source research",
+    "Repository editing",
+    "Shell",
+    "Unit tests",
+    "Browser automation"
+  ],
+  "artifacts": [
+    "docs/QUALITY-CLOSURE.md",
+    "evidence/benchmarks/quality-targeted-comparison.json",
+    "tests/quality-cues.test.js"
+  ]
+}

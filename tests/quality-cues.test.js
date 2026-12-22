@@ -29,18 +29,17 @@ describe('qualification section boundaries', () => {
     expect(classifySkillEvidence('Requisitos essenciais:\nExcel\nDiferenciais:\nCRM'))
       .toMatchObject({ Excel:'required', CRM:'preferred' });
   });
-  it('recognizes numbered qualification headings and common role wording', () => {
-    expect(classifySkillEvidence('4. Candidate Requirements\nAdministrative support experience\nBasic Qualifications\nExcel proficiency'))
-      .toMatchObject({ Administration:'required', Excel:'required' });
-    expect(classifySkillEvidence('You must have:\nGood research skills\nExperience writing content'))
-      .toMatchObject({ Research:'required', 'Content writing':'required' });
-    expect(classifySkillEvidence('Essential:\nExperience with recruitment\nActive registered nurse license'))
-      .toMatchObject({ Recruiting:'required', Nursing:'required' });
+  it('recognizes qualification headings with experience and qualifications', () => {
+    expect(classifySkillEvidence('Required Qualifications\nSQL experience\nNice to have qualifications\nExcel proficiency'))
+      .toMatchObject({ SQL:'required', Excel:'preferred' });
+    expect(classifySkillEvidence('Preferred Skills and Experience\nPython experience'))
+      .toMatchObject({ Python:'preferred' });
   });
-  it('does not require each item in a list of alternative backgrounds', () => {
-    expect(classifySkillEvidence('Qualifications\nExperience in supply chain planning, procurement, category management, or market analysis'))
-      .toMatchObject({ 'Supply chain':'mentioned', Procurement:'mentioned' });
-    expect(classifySkillEvidence('Qualifications\nAn established network of logistics providers'))
-      .toMatchObject({ Logistics:'mentioned' });
+  it('ignores common non-skill uses of Excel and recruiting', () => {
+    expect(classifySkillEvidence('Excel at explaining issues.\nRecruiting fraud warning'))
+      .not.toHaveProperty('Excel');
+    expect(classifySkillEvidence('Recruiting fraud warning')).not.toHaveProperty('Recruiting');
+    expect(classifySkillEvidence('Requirements\nExcel proficiency\nRecruiting experience'))
+      .toMatchObject({ Excel:'required', Recruiting:'required' });
   });
 });
