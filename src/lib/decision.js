@@ -93,6 +93,25 @@ function prepareDecision(jobs, profile, options) {
     totalMissingSkills: frequency.size, sourceCounts, unknownSource, assessable, goal, sourceCoverage };
 }
 
+function planScore(prepared, mask, hours) {
+  const count = prepared.coverage[mask];
+  let floor = count;
+  if (prepared.sourceCoverage) {
+    let largest = 0;
+    for (const byMask of prepared.sourceCoverage.values()) largest = Math.max(largest, byMask[mask]);
+    floor = count - largest;
+  }
+  return { mask, hours, count, floor };
+}
+
+function betterPlan(a, b, goal) {
+  if (!b) return true;
+  if (goal === 'resilient' && a.floor !== b.floor) return a.floor > b.floor;
+  if (a.count !== b.count) return a.count > b.count;
+  if (a.hours !== b.hours) return a.hours < b.hours;
+  return a.mask < b.mask;
+}
+
 function solveDecision(prepared, budget) {
   const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
   const hours = unitHours(hourUnits(bounded(budget === '' ? 0 : budget, 40, 0, 1000)));
@@ -103,16 +122,8 @@ function solveDecision(prepared, budget) {
     if (used > budgetUnits) continue;
     const count = coverage[mask];
     maxPoolCount = Math.max(maxPoolCount, count);
-    let floor = count;
-    if (prepared.sourceCoverage) {
-      let largest = 0;
-      for (const byMask of prepared.sourceCoverage.values()) largest = Math.max(largest, byMask[mask]);
-      floor = count - largest;
-    }
-    const better = prepared.goal === 'resilient'
-      ? floor > best.floor || (floor === best.floor && (count > best.count || (count === best.count && used < best.hours)))
-      : count > best.count || (count === best.count && used < best.hours);
-    if (better) best = { mask, hours: used, count, floor };
+    const plan = planScore(prepared, mask, used);
+    if (betterPlan(plan, best, prepared.goal)) best = plan;
   }
   const selected = candidates.filter((_, i) => best.mask & (1 << i));
   const newly = eligible.filter(gap => (gap.mask & best.mask) === gap.mask).map(gap => gap.job);
@@ -183,6 +194,70 @@ function solveDecision(prepared, budget) {
 
 export function buildDecision(jobs, profile, options = {}) {
   return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40);
+}
+
+// Vary one candidate's estimated hours on an integer grid. Each combination
+// containing it has a maximum affordable estimate. Sweep those thresholds
+// once to find the same winner the planner would choose at each grid point.
+export function buildSkillHourStability(jobs, profile, options = {}, skill) {
+  const prepared = prepareDecision(jobs, profile, options);
+  const position = prepared.positions.get(skill);
+  if (position === undefined) return null;
+  const bit = 1 << position;
+  const currentHours = prepared.skillHours(skill);
+  const currentUnits = hourUnits(currentHours);
+  const budget = unitHours(hourUnits(bounded(options.budget === '' ? 0 : options.budget ?? 40, 40, 0, 1000)));
+  const budgetUnits = hourUnits(budget);
+  const buckets = Array(1001).fill(null);
+  let baseline = planScore(prepared, 0, 0), excluded = baseline;
+  for (let mask = 1; mask < prepared.coverage.length; mask++) {
+    const hours = prepared.usedHours[mask];
+    const plan = planScore(prepared, mask, hours);
+    if (hours <= budgetUnits && betterPlan(plan, baseline, prepared.goal)) baseline = plan;
+    if (!(mask & bit)) {
+      if (hours <= budgetUnits && betterPlan(plan, excluded, prepared.goal)) excluded = plan;
+      continue;
+    }
+    const baseHours = hours - currentUnits;
+    const maxEstimate = Math.min(1000, Math.floor((budgetUnits - baseHours) / HOUR_UNITS));
+    if (maxEstimate < 1) continue;
+    const withoutEstimate = { ...plan, hours: baseHours };
+    if (betterPlan(withoutEstimate, buckets[maxEstimate], prepared.goal)) buckets[maxEstimate] = withoutEstimate;
+  }
+  const masks = Array(1001).fill(0);
+  let included = null;
+  for (let estimate = 1000; estimate >= 1; estimate--) {
+    if (buckets[estimate] && betterPlan(buckets[estimate], included, prepared.goal)) included = buckets[estimate];
+    const adjusted = included && { ...included, hours: included.hours + hourUnits(estimate) };
+    masks[estimate] = adjusted && betterPlan(adjusted, excluded, prepared.goal) ? adjusted.mask : excluded.mask;
+  }
+  const skillsFor = mask => prepared.candidates.filter((_, i) => mask & (1 << i)).map(c => c.skill);
+  const baselineIds = new Set(prepared.eligible.filter(g => (g.mask & baseline.mask) === g.mask).map(g => g.job.id));
+  const describe = mask => {
+    const covered = prepared.eligible.filter(g => (g.mask & mask) === g.mask).map(g => g.job);
+    const ids = new Set(covered.map(j => j.id));
+    const gained = covered.filter(j => !baselineIds.has(j.id));
+    const lost = prepared.eligible.filter(g => baselineIds.has(g.job.id) && !ids.has(g.job.id)).map(g => g.job);
+    const score = planScore(prepared, mask, 0);
+    return { skills: skillsFor(mask), covered: score.count, remaining: prepared.assessable ? score.count -
+      Math.max(0, ...[...prepared.sourceCounts.keys()].map(source =>
+        covered.filter(j => typeof j.source === 'string' && j.source.trim() === source).length)) : null,
+      gained: gained.length, lost: lost.length, gainedExamples: gained.slice(0, 5), lostExamples: lost.slice(0, 5) };
+  };
+  const ranges = [];
+  for (let estimate = 1; estimate <= 1000; estimate++) {
+    const last = ranges.at(-1);
+    if (last && last.mask === masks[estimate]) last.max = estimate;
+    else ranges.push({ min: estimate, max: estimate, mask: masks[estimate] });
+  }
+  let nearest = null;
+  for (const range of ranges) {
+    if (range.mask === baseline.mask) continue;
+    const estimate = Math.max(range.min, Math.min(range.max, Math.round(currentHours)));
+    if (nearest === null || Math.abs(estimate - currentHours) < Math.abs(nearest - currentHours)) nearest = estimate;
+  }
+  return { skill, currentHours, budget, goal: prepared.goal, baseline: describe(baseline.mask), nearestChange: nearest,
+    ranges: ranges.map(({ min, max, mask }) => ({ min, max, changed: mask !== baseline.mask, ...describe(mask) })) };
 }
 
 export function buildBudgetFrontier(jobs, profile, options = {}, budgets = []) {

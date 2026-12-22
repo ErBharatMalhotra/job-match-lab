@@ -96,6 +96,11 @@ try {
   await comparison.reload({ waitUntil: 'networkidle' });
   assert.equal(await comparison.getByLabel('Planning goal').inputValue(), 'resilient');
   await comparison.getByLabel('Planning goal').selectOption('coverage');
+  await comparison.getByText('Check skill-plan stability', { exact: true }).click();
+  await comparison.getByLabel('Skill to vary').selectOption('SQL');
+  await comparison.getByText(/Nearest whole-hour estimate with a different recommendation/).waitFor();
+  await comparison.getByRole('button', { name: 'Use 21h for SQL' }).click();
+  assert.equal(await comparison.getByLabel('SQL learning hours').inputValue(), '21');
   await comparison.close();
   console.log('Decision dashboard budget, filters, uncertainty, save, resume and mobile flows passed.');
 } finally { await browser.close(); }

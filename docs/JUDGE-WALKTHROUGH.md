@@ -10,8 +10,9 @@ to explore your own scope. The profile remains in browser storage.
    goal to keep coverage after one source is removed. Inspect Source sensitivity
    and provider counts when available. Explain the fallback if data is sparse.
    Expand Compare planning strategies to inspect baseline results and links.
-3. **40–65 seconds** — Change Learning hours and select Analyze budget
-   trade-offs. Open Inspect changes to show gained and lost listings.
+3. **40–65 seconds** — Open Check skill-plan stability and select a skill.
+   Show the nearest whole-hour estimate that changes the recommendation and
+   the gained or lost examples. Apply an estimate if relevant.
 4. **65–90 seconds** — Show the cheapest next step and its budget limit
    warning when relevant. Return to a listing and open Tailor resume.
    Use confirmed facts and save the application locally.

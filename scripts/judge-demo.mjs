@@ -31,6 +31,13 @@ try {
   await page.getByRole('heading', { name: 'Source sensitivity' }).scrollIntoViewIfNeeded();
   await shot('02-source-sensitivity');
   await page.getByLabel('Planning goal').selectOption('coverage');
+  const stability = page.getByText('Check skill-plan stability', { exact: true });
+  if (await stability.count()) {
+    await stability.click();
+    await page.getByLabel('Skill to vary').waitFor();
+    await shot('03-skill-stability');
+    await stability.click();
+  }
   const strategies = page.getByText('Compare planning strategies', { exact: true });
   await strategies.click();
   await page.getByRole('heading', { name: 'Frequency first' }).waitFor();

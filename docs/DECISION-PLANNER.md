@@ -63,6 +63,17 @@ is insufficient. Source sensitivity shows the observed provider counts.
 Provider labels can overlap through syndication. See the
 [source resilience study](SOURCE-RESILIENCE.md) for results and limitations.
 
+## Skill-plan stability
+
+Expand **Check skill-plan stability** and choose a candidate skill. The
+planner varies its estimated hours from 1 to 1,000 in whole-hour steps while
+keeping all other estimates, the budget and the goal fixed. It shows the
+nearest whole-hour estimate that changes the current recommendation, ranges
+with the same recommendation, and examples of gained and lost postings.
+Use the estimate button to apply a value explicitly. Fractional changes
+between grid points are not tested. The comparison uses the same 16-skill
+candidate pool as the main planner and measures detected cues.
+
 Analyze budget trade-offs to compare fixed budgets and the current budget.
 Each step reports gained and lost posting IDs, net coverage and net gain per
 ten additional budget hours. A larger budget can replace a skill combination,

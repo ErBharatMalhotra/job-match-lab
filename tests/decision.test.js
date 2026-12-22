@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDecision, buildBudgetFrontier, decisionSettings } from '../src/lib/decision.js';
+import { buildDecision, buildBudgetFrontier, buildSkillHourStability, decisionSettings } from '../src/lib/decision.js';
 import { SKILLS } from '../src/lib/matching.js';
 
 const now = Date.parse('2026-12-20T12:00:00Z');
@@ -18,6 +18,35 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('finds the first whole-hour change and lists gained and lost postings', () => {
+    const rows = [...Array.from({ length: 3 }, (_, i) => job('s' + i, ['SQL'])),
+      ...Array.from({ length: 2 }, (_, i) => job('p' + i, ['Python']))];
+    const result = buildSkillHourStability(rows, profile, { now, budget: 20 }, 'SQL');
+    expect(result.nearestChange).toBe(21);
+    expect(result.ranges.map(r => [r.min, r.max, r.skills, r.gained, r.lost])).toEqual([
+      [1, 20, ['SQL'], 0, 0], [21, 1000, ['Python'], 2, 3]
+    ]);
+    expect(result.ranges[1].lostExamples).toHaveLength(3);
+    expect(buildSkillHourStability(rows, profile, { now }, 'Git')).toBeNull();
+  });
+  it('matches the planner at every whole-hour estimate for both goals with fractional costs', () => {
+    const rows = [
+      job('a', ['SQL'], { source: 'A' }), job('b', ['SQL', 'Python'], { source: 'B' }),
+      job('c', ['Python'], { source: 'C' }), job('d', ['Git'], { source: 'B' }),
+      job('e', ['SQL', 'Git'], { source: 'C' })
+    ];
+    const costs = { SQL: 12.25, Python: 10.5, Git: 8.75 };
+    for (const goal of ['coverage', 'resilient']) {
+      const options = { now, budget: 22.5, costs, goal };
+      const stability = buildSkillHourStability(rows, profile, options, 'SQL');
+      for (let hours = 1; hours <= 1000; hours++) {
+        const plan = buildDecision(rows, profile, { ...options, costs: { ...costs, SQL: hours } });
+        const range = stability.ranges.find(r => hours >= r.min && hours <= r.max);
+        expect(range.skills).toEqual(plan.selected);
+        expect(range.covered).toBe(plan.newly.length);
+      }
+    }
+  });
   it('can retain coverage across providers and explains the coverage trade-off', () => {
     const rows = [
       ...Array.from({ length: 5 }, (_, i) => job('a' + i, ['SQL'], { source: 'A' })),
