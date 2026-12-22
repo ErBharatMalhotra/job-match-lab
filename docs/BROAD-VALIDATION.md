@@ -74,6 +74,14 @@ The review was performed by another model session, with no human adjudication.
 The requested effort was high. Effective settings were not confirmed by the
 CLI events. Findings were checked against the code and tests.
 
+## Release verification
+
+[PR 35](https://github.com/ErBharatMalhotra/job-match-lab/pull/35) merged
+after both quality checks passed. The new production asset was observed at
+07:32 UTC on 22 December 2026. The live walkthrough, smoke, privacy and index
+hash checks passed. The requested GitHub Codex bot review had no response at
+verification time. The separate CLI review is recorded above.
+
 Run `node scripts/evaluate-broad-validation.mjs --check` to reproduce the
 report from the frozen fixture. Recollection is a separate study. Preserve
 the previous fixture and report when starting one.
