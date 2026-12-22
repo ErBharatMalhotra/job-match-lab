@@ -30,6 +30,7 @@ try {
   await page.locator('input[type=file]').setInputFiles({ name: 'example.pdf', mimeType: 'application/pdf', buffer: pdf });
   await page.waitForFunction(() => document.querySelector('[role=status]')?.textContent !== 'Reading locally…');
   assert.match(await page.getByRole('status').textContent(), /Imported locally/);
+  await page.getByRole('button', { name: 'Apply imported profile' }).click();
   assert.match(await page.getByLabel('Confirmed experience, one bullet per line').inputValue(), /React dashboard/);
   await page.getByText('Review wording').first().click();
   await page.getByRole('button', { name: /Use suggestion:/ }).first().click();

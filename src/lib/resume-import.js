@@ -1,3 +1,5 @@
+import { pdfPageText } from './pdf-layout.js';
+
 export async function readResume(file) {
   if (!file) throw new Error('Choose a file first.');
   if (file.size > 10 * 1024 * 1024) throw new Error('Please use a file smaller than 10 MB.');
@@ -20,7 +22,7 @@ export async function readResume(file) {
       for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
         const page = await document.getPage(pageNumber);
         const content = await page.getTextContent();
-        pages.push(content.items.map(item => (item.str || '') + (item.hasEOL ? '\n' : ' ')).join(''));
+        pages.push(pdfPageText(content.items, page.getViewport({ scale: 1 }).width));
       }
       const text = pages.join('\n').trim();
       if (!text) throw new Error('This PDF has no selectable text. Paste the text instead.');
