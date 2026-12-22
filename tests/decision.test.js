@@ -18,6 +18,20 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('matches exhaustive extension costs across all budgets with overlapping gaps', () => {
+    const pool = ['SQL', 'Python', 'Git', 'Docker'];
+    const costs = { SQL: 2, Python: 3, Git: 4, Docker: 7 };
+    const subsets = pool.reduce((sets, s) => sets.concat(sets.map(a => [...a, s])), [[]]);
+    const rows = [['SQL','Git'], ['SQL','Docker'], ['Python'], ['Git','Docker','Python']];
+    for (let budget = 0; budget <= 16; budget++) {
+      const result = buildDecision(rows.map((skills,i) => job(String(i), skills)), profile, {now, budget, costs});
+      const covered = extra => rows.filter(row => row.every(s => result.selected.includes(s) || extra.includes(s))).length;
+      const possible = subsets.filter(extra => covered(extra) > covered([]));
+      const minimum = Math.min(...possible.map(extra => extra.reduce((h,s) => h + costs[s], 0)));
+      expect(result.nextStep?.cost ?? Infinity).toBe(minimum);
+      if (result.nextStep) expect(covered(result.nextStep.skills)).toBeGreaterThan(covered([]));
+    }
+  });
   it('reports a valid global coverage bound when the candidate pool omits affordable skills', () => {
     const skills = SKILLS.slice(0, 17);
     const rows = skills.flatMap((skill, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) => job(i + ':' + n, [skill])));
@@ -26,6 +40,15 @@ describe('apply or learn decisions', () => {
     expect(result.candidates).toHaveLength(16);
     expect(result.newly).toHaveLength(0);
     expect(result.optimality).toMatchObject({ lowerBound: 0, upperBound: 1, coverageProven: false });
+    expect(result.nextStep).toMatchObject({ skills: [skills[16]], cost: 1, extra: 0, outsidePool: true });
+  });
+  it('uses spare hours and only charges for remaining skills on supported postings', () => {
+    const sample = [job('one', ['SQL']), job('two', ['SQL','Python']), job('foreign', ['Git'], {location:'US'})];
+    const options = { now, budget: 6, costs: {SQL: 4, Python: 5, Git: 1} };
+    expect(buildDecision(sample, profile, options).nextStep).toMatchObject({
+      job: {id: 'two'}, skills: ['Python'], cost: 5, extra: 3
+    });
+    expect(buildDecision(sample, profile, {...options, budget: 9}).nextStep).toBeNull();
   });
   it('shows gained and lost listings when a larger budget changes the best plan', () => {
     const rows = [job('a', ['SQL']), job('b', ['SQL']), job('c', ['Python']),

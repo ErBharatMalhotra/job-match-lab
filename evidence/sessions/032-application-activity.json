@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Implemented workspace feature and browser verification",
   "startedAt": "2026-12-21T08:30:08.610Z",
-  "endedAt": null,
+  "endedAt": "2026-12-21T08:41:41.301Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 183396,
-    "cached_input_tokens": 183157,
+    "input_tokens": 10257399,
+    "cached_input_tokens": 9924773,
     "cache_write_input_tokens": 0,
-    "output_tokens": 313,
-    "reasoning_output_tokens": 19,
-    "total_tokens": 183709
+    "output_tokens": 24806,
+    "reasoning_output_tokens": 9872,
+    "total_tokens": 10282205
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL, matching turn context and token_count at 2026-12-21T08:34:16.465Z.",
-  "telemetryScope": "Last request usage only. Final turn usage and end time unavailable.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed local data retention and status transitions.",
   "capabilityFit": "Shell and unit tests checked state transitions. Browser automation exercised the full activity flow and accessibility.",
   "responseSummary": "Added per-application activity timelines, optional contact details, follow-up dates and a due filter. Existing entries receive history only after a new change. Notes can be removed. No background notifications or messages are sent. All 154 unit tests and the production build passed. Browser checks covered persistence, mobile layout, accessibility and absence of external requests using synthetic data.",
@@ -33,5 +33,6 @@
     "src/lib/application-activity.js",
     "scripts/application-activity-check.mjs",
     "docs/WORKSPACE-TOOLS.md"
-  ]
+  ],
+  "turnStartedAt": "2026-12-21T06:04:40.696Z"
 }

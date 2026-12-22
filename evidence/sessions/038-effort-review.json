@@ -1,0 +1,23 @@
+{
+  "id": "038-effort-review",
+  "stage": "Plan / Build / Test / Review / Document / Automate",
+  "task": "Reconcile recorded usage, review budget claims and verify a minimum-cost next step.",
+  "reviewedForPublic": true,
+  "evidenceType": "Local telemetry reconciliation, planner regression and browser review",
+  "startedAt": "2026-12-22T05:58:37.892Z",
+  "endedAt": null,
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "medium",
+  "requestedModel": null,
+  "configuredEffort": null,
+  "tokens": {"input_tokens":3692248,"cached_input_tokens":3672099,"cache_write_input_tokens":0,"output_tokens":5355,"reasoning_output_tokens":280,"total_tokens":3697603},
+  "telemetrySource": "Desktop turn context and token_usage_record at 2026-12-22T06:02:07.370Z",
+  "telemetryScope": "Partial active turn. Exclude from completed totals.",
+  "prompt": null,
+  "effortDecision": "Inherited medium. Commit 13c2856 sets out the verification plan. Use deterministic enumeration for bounded correctness checks, with deeper review if discrepancies persist.",
+  "acceptance": "Check shared counters, the omitted affordable skill case, minimum costs across budgets and the linked posting in Chromium.",
+  "capabilityFit": "Local log parsing recovered whole-turn counters. A separate exhaustive test checked the recommendation. Browser automation checked the visible result.",
+  "responseSummary": "Reconciled 29 completed turns. Added private pre-run rationale capture. Corrected the planner scope and showed the cheapest additional posting. All 161 tests, production build, ten snapshot scenarios and dashboard browser checks passed. Added repeated feed failure warnings. Two sources remain unavailable.",
+  "capabilities": ["Shell", "Repository editing", "Browser automation", "Telemetry review"],
+  "artifacts": ["docs/EFFORT.md", "scripts/reconcile-turns.py", "tests/decision.test.js", "scripts/decision-ui-check.mjs"]
+}

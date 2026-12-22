@@ -1,6 +1,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Stage,
   [Parameter(Mandatory = $true)][string]$Prompt,
+  [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Reason,
+  [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Acceptance,
   [string]$Model = "",
   [ValidateSet("", "low", "medium", "high", "xhigh")][string]$Effort = ""
 )
@@ -20,11 +22,16 @@ try {
   if ($Effort) { $arguments += @("-c", ("model_reasoning_effort='" + $Effort + "'")) }
   $arguments += $Prompt
   $started = (Get-Date).ToUniversalTime().ToString("o")
+  @{
+    startedAt = $started; stage = $Stage; requestedModel = $Model
+    configuredEffort = $Effort; rationale = $Reason; acceptance = $Acceptance
+  } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $folder "$id.plan.json")
   $Prompt | Set-Content -Encoding utf8 (Join-Path $folder "$id.prompt.txt")
   & codex @arguments | ForEach-Object { Write-Host $_; $_ } | Set-Content -Encoding utf8 (Join-Path $folder "$id.jsonl")
   $exitCode = $LASTEXITCODE
   $metadata = @{
     id = $id; stage = $Stage; prompt = $Prompt; requestedModel = $Model
+    rationale = $Reason; acceptance = $Acceptance
     configuredEffort = $Effort; startedAt = $started
     endedAt = (Get-Date).ToUniversalTime().ToString("o"); exitCode = $exitCode
   }

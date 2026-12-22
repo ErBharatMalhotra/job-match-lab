@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Developer-reviewed market comparison, implementation and browser checks",
   "startedAt": "2026-12-20T12:39:50.915Z",
-  "endedAt": null,
+  "endedAt": "2026-12-20T13:01:13.393Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 5069187,
-    "cached_input_tokens": 5003356,
+    "input_tokens": 8742325,
+    "cached_input_tokens": 8657978,
     "cache_write_input_tokens": 0,
-    "output_tokens": 22829,
-    "reasoning_output_tokens": 4920,
-    "total_tokens": 5092016
+    "output_tokens": 28775,
+    "reasoning_output_tokens": 6604,
+    "total_tokens": 8771100
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Verified persistence, privacy boundaries, calendar encoding and search deduplication with focused tests.",
   "capabilityFit": "Web research compared advertised features. Headed Playwright opened the live site and local builds for visual inspection. Shell, automated browser tests and CI checked the implementation.",
   "responseSummary": "Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured. PR #11 passed both CI runs and merged. The public alias initially served the previous bundle, so the verified build was published directly with Wrangler. The public alias then served the new bundle. Live browser suites passed, including a headed real-index smoke test of the kit, draft, pipeline and saved search without page errors.",
@@ -41,5 +41,6 @@
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50627499976",
     "https://job-match-lab.pages.dev/",
     "https://37c00283.job-match-lab.pages.dev"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T12:39:50.915Z"
 }

@@ -16,8 +16,8 @@
     "reasoning_output_tokens": 2460,
     "total_tokens": 2471081
   },
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-  "telemetryScope": "Whole completed Codex turn including tool interactions.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "prompt": null,
   "responseSummary": "Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.",
   "capabilities": [
@@ -36,5 +36,6 @@
     "tests/feed-audit.test.js",
     ".github/workflows/sync.yml",
     "https://github.com/ErBharatMalhotra/job-match-lab/pull/1"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T09:12:23.107Z"
 }

@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Live feed sync, automated tests and active-turn telemetry snapshot",
   "startedAt": "2026-12-20T11:16:27.385Z",
-  "endedAt": null,
+  "endedAt": "2026-12-20T11:37:22.970Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 11406188,
-    "cached_input_tokens": 11284261,
+    "input_tokens": 12700896,
+    "cached_input_tokens": 12554241,
     "cache_write_input_tokens": 0,
-    "output_tokens": 32477,
-    "reasoning_output_tokens": 10621,
-    "total_tokens": 11438665
+    "output_tokens": 36443,
+    "reasoning_output_tokens": 11664,
+    "total_tokens": 12737339
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.",
   "capabilityFit": "The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.",
   "responseSummary": "Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented. PR #5 passed both CI checks and was merged. The deployed site served the new index. Production UX, nine accessibility states and 15 synthetic persona tasks passed.",
@@ -39,5 +39,6 @@
     "evidence/benchmarks/accessibility-live.json",
     "https://github.com/ErBharatMalhotra/job-match-lab/pull/5",
     "https://job-match-lab.pages.dev/"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T11:16:27.385Z"
 }

@@ -17,8 +17,8 @@
     "total_tokens": 9217856
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Completed turn. Timing and usage taken from the final recorded session event.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.",
   "capabilityFit": "Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.",
   "responseSummary": "A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented. PR #4 merged after CI passed. The feed refresh succeeded with 219 indexed postings. Production browser walkthroughs, UX checks and automated accessibility checks passed.",
@@ -40,5 +40,6 @@
     "https://github.com/ErBharatMalhotra/job-match-lab/pull/4",
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50617560444",
     "https://job-match-lab.pages.dev/"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T10:57:30.700Z"
 }

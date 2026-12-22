@@ -108,6 +108,11 @@ their limitations.
 
 ## Decision dashboard
 
+Cheapest next step keeps the current plan fixed. It checks each comparable
+posting's remaining missing skills, including skills outside the 16 candidates,
+and shows the lowest estimated cost, spare budget and a source link. Ties use
+the first matching posting. Changing the existing plan may give a cheaper route.
+
 The [Apply now or learn first dashboard](DECISION-PLANNER.md) compares current
 coverage with a budgeted skill plan and links to the underlying listings.
 

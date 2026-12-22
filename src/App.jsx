@@ -394,7 +394,16 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       {result.selected.length ? <div className="plan-explanation"><h3>Recommended combination</h3>
         <ul>{result.contributions.map(c => <li key={c.skill}><b>{c.skill}</b> · {c.postingsLost} additional postings depend on it in this plan</li>)}</ul>
         <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
-        : <p className="fine">{result.candidates.length ? 'No combination adds coverage within this budget.' : 'No missing required cues found in this scope.'}</p>}
+        : <p className="fine">{result.candidates.length ? 'No combination in the selected pool adds coverage within this budget.' : 'No missing skills detected in the comparable listings.'}</p>}
+      {result.nextStep && <div className="plan-explanation">
+        <h3>Cheapest next step</h3>
+        <p>Keep your plan and add <b>{result.nextStep.skills.join(' + ')}</b> to cover the detected {basis === 'required' ? 'requirements' : 'mentions'} for another posting.</p>
+        <p className="fine">{Number(result.nextStep.cost.toFixed(6))} estimated hours of learning · {result.nextStep.extra
+          ? Number(result.nextStep.extra.toFixed(6)) + ' hours beyond your budget'
+          : 'Fits within your remaining budget'}{result.nextStep.outsidePool && ' · Includes skills outside the planner’s top 16'}</p>
+        <a href={safeUrl(result.nextStep.job.url)} target="_blank" rel="noreferrer">{result.nextStep.job.title} · {result.nextStep.job.company} ↗</a>
+        <p className="fine">Hypothetical only. This checks every comparable listing while keeping the current skill plan fixed.</p>
+      </div>}
     </section>
     <BudgetFrontier jobs={jobs} profile={profile} settings={settings} now={now}/>
     <div className="notice"><p>Of {result.counts.recent} recent listings in scope, {result.counts.restricted} have restricted location text, {result.counts.unknown} have unclear location text and {result.counts.noCues} location-supported listings lack {basis === 'required' ? 'detected required cues' : 'detected skill mentions'}. {result.counts.comparable} can be compared.</p>
@@ -465,7 +474,7 @@ function Simulator({ profile, jobs, now }) {
         const recommendation = alternatives.find(option => option.hoursAvailable === budget);
         setComparisons(alternatives); setPlan(recommendation); setAdded(recommendation.skills);
       }}>Find best combination <ArrowRight size={15}/></button>
-      {plan && <p className="fine" role="status">{plan.skills.length ? plan.skills.join(' + ') + ' · ' + plan.hours + ' estimated hours · ' + plan.unlocked + ' additional postings' : 'No combination improves coverage within this budget.'}</p>}
+      {plan && <p className="fine" role="status">{plan.skills.length ? plan.skills.join(' + ') + ' · ' + plan.hours + ' estimated hours · ' + plan.unlocked + ' additional postings' : 'No combination of the tested skills improves coverage within this budget.'}</p>}
       {comparisons && <div className="budget-comparison">
         <h3>Compare learning budgets</h3>
         <p className="fine">Each plan uses the same candidate skills and current posting sample. Select a plan to inspect its postings below.</p>

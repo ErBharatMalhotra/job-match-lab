@@ -5,13 +5,13 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Lifecycle coverage
 
 - **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 038-effort-review
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 038-effort-review
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 038-effort-review
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft, 038-effort-review
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 030-refresh-release-verification, 032-application-activity, 033-activity-release-check, 035-visualizations-release-check
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 034-career-visualizations, 036-release-readiness, 037-submission-draft
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -24,10 +24,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T07:23:35.444Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":15798124,"cached_input_tokens":15710493,"cache_write_input_tokens":0,"output_tokens":54951,"reasoning_output_tokens":12529,"total_tokens":15853075}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Shared build turn covering records 001–003. Count usage once for the turn.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Workspace inspection, File editing, Shell commands, Web documentation research, Browser smoke testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Inspected the empty workspace, initialized Git and React/Vite, implemented job feeds, browser-local profile and resume tools, skill simulation, tracking, tests and scheduled synchronization. Ran a browser smoke test and production build.
@@ -45,10 +46,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T07:23:35.444Z
 **Capability fit** Not recorded
-**Token usage** {"input_tokens":15798124,"cached_input_tokens":15710493,"cache_write_input_tokens":0,"output_tokens":54951,"reasoning_output_tokens":12529,"total_tokens":15853075}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Shared build turn covering records 001–003. Count usage once for the turn.
+**Token usage** Unavailable
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Shared turn. Usage counted under 001-initial-build.
 **Capabilities** File editing, Shell commands, Automated testing, Browser smoke testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added local per-job resume versions and reviewable wording suggestions, company-board remote filtering, a private CLI evidence capture script, and tests. Verified 24 unit tests, production build, PowerShell syntax and the browser smoke flow including PDF import and version saving.
@@ -66,10 +68,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T07:23:35.444Z
 **Capability fit** Not recorded
-**Token usage** {"input_tokens":15798124,"cached_input_tokens":15710493,"cache_write_input_tokens":0,"output_tokens":54951,"reasoning_output_tokens":12529,"total_tokens":15853075}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Shared build turn covering records 001–003. Count usage once for the turn.
+**Token usage** Unavailable
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Shared turn. Usage counted under 001-initial-build.
 **Capabilities** File editing, Shell commands, Unit testing, Synthetic benchmarking, Browser smoke testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a bounded skill-plan optimizer with editable learning costs. Production build passed, 27 unit tests passed, 21 synthetic benchmark checks passed, and browser smoke flows passed. Synthetic checks do not establish real-world accuracy.
@@ -87,10 +90,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T07:58:34.486Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":402152,"cached_input_tokens":389764,"cache_write_input_tokens":0,"output_tokens":3660,"reasoning_output_tokens":1137,"total_tokens":405812}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Workspace inspection, File editing, Shell commands, Unit testing, Regression evaluation
 **Chat text** Omitted from public evidence.
 **Response / outcome** Twelve hand-labeled cases from stored posting location strings exposed two failures for US Only and UK Only. Updated country alias handling and added regression cases. All 12 cases, 33 unit tests and the production build passed. The sample is small and not independently reviewed.
@@ -108,10 +112,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:00:59.136Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":2205657,"cached_input_tokens":2171814,"cache_write_input_tokens":0,"output_tokens":8975,"reasoning_output_tokens":3328,"total_tokens":2214632}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** File editing, Shell commands, Web documentation research, Unit testing, Browser smoke testing, GitHub CLI
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added heuristic required, preferred and optional skill cues with ambiguous contexts left as mentions. Synced 157 listings without storing full descriptions. Verified 35 unit tests, a production build and browser smoke flows. Created the public repository and verified the initial CI run succeeded. Cue accuracy has not been independently measured.
@@ -129,10 +134,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:10:11.792Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":3342627,"cached_input_tokens":3310269,"cache_write_input_tokens":0,"output_tokens":7185,"reasoning_output_tokens":3222,"total_tokens":3349812}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Shell commands, Cloudflare API, GitHub CLI, Browser smoke testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Created a Cloudflare Pages project connected to the GitHub repository with automatic production deployments on main. A subsequent push triggered a successful build. The public URL returned HTTP 200 and browser smoke tests passed against production. Build command is npm run build and output is dist.
@@ -150,10 +156,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:17:58.354Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":2379936,"cached_input_tokens":2365929,"cache_write_input_tokens":0,"output_tokens":7860,"reasoning_output_tokens":3157,"total_tokens":2387796}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Workspace inspection, Shell commands, File editing, Regression evaluation, Browser smoke testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Reviewed 11 labels across four selected postings. The previous classifier matched 7 and the revised classifier matched 11 on this development sample. Scoped inline cues to individual skills and avoided inferring requirements from examples or certification providers. The sample is small and assistant-labeled. All 38 unit tests, production build and browser smoke checks passed.
@@ -171,10 +178,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:23:30.906Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":5668785,"cached_input_tokens":5622235,"cache_write_input_tokens":0,"output_tokens":19788,"reasoning_output_tokens":7637,"total_tokens":5688573}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** File editing, Shell commands, Browser automation, Accessibility audit, Unit testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added mobile job details and back navigation, resume target draft preservation, application removal undo, storage warnings and index retry with cached results. Added dialog focus handling and improved contrast. Production-preview UX checks, seven axe states, browser smoke checks, 38 unit tests and the build passed. Automated scans do not establish full accessibility conformance.
@@ -192,10 +200,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:37:46.647Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":3954172,"cached_input_tokens":3936260,"cache_write_input_tokens":0,"output_tokens":7418,"reasoning_output_tokens":2341,"total_tokens":3961590}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** File editing, Shell commands, Unit testing, Synthetic benchmarking, Browser automation
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a coverage-basis selector. Required-cue mode excludes postings without detected requirements; all-mentions mode includes optional and unclear skills. The planner uses the same basis and reports exclusions. Passed 40 unit tests, 23 synthetic checks, production build, browser UX and accessibility scans.
@@ -213,10 +222,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T08:48:02.382Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":6761775,"cached_input_tokens":6729018,"cache_write_input_tokens":0,"output_tokens":20849,"reasoning_output_tokens":8766,"total_tokens":6782624}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** File editing, Shell commands, Live API synchronization, Unit testing, Browser automation, Accessibility audit
 **Chat text** Omitted from public evidence.
 **Response / outcome** Tracked first and last observations and source health. Retained omitted and unavailable records within bounded windows, hid unverified records by default, and excluded them from simulation. Added outage reporting and recovery tests. A live refresh fetched 157 records; Windows file replacement required a write fallback. All 47 unit tests, build, browser UX and smoke checks, and seven automated accessibility scans passed.
@@ -234,10 +244,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T09:06:13.558Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":230591,"cached_input_tokens":220767,"cache_write_input_tokens":0,"output_tokens":2691,"reasoning_output_tokens":643,"total_tokens":233282}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole Codex turn; usage includes tool interactions and may cover work beyond this milestone.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Workspace inspection, File editing, Shell commands, Evidence review
 **Chat text** Omitted from public evidence.
 **Response / outcome** Compared the provided form with AGENTS.md, evidence records, product specification and release setup. Corrected lifecycle labels to match the form. Confirmed 47 unit tests and the production build passed in the preceding verification. Model and usage telemetry remain unavailable in the reviewed records.
@@ -255,10 +266,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Not recorded
+**Turn start** 2026-12-20T09:12:23.107Z
 **Capability fit** Not recorded
 **Token usage** {"input_tokens":2463019,"cached_input_tokens":2433324,"cache_write_input_tokens":0,"output_tokens":8062,"reasoning_output_tokens":2460,"total_tokens":2471081}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole completed Codex turn including tool interactions.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Skill creation, File editing, Shell commands, GitHub CLI, Pull request workflow, GitHub Actions, Scheduled automation
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a read-only feed audit, two tests, a project skill and scheduled workflow checks. All 49 tests, build and local audit passed. PR #1 passed CI and was merged. Posted @codex review twice; no GitHub Codex review was observed before merge. Created a device-local daily challenge check with a stop date.
@@ -276,10 +288,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the session. No explicit setting change was recorded.
+**Turn start** 2026-12-20T09:33:10.075Z
 **Capability fit** Repository inspection and tests verified engineering claims. Web research checked competing products and informed the originality assessment.
 **Token usage** {"input_tokens":814574,"cached_input_tokens":797071,"cache_write_input_tokens":0,"output_tokens":5413,"reasoning_output_tokens":1755,"total_tokens":819987}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole completed Codex turn including tool interactions.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Workspace inspection, Web research, Shell commands, Automated testing, Live URL verification
 **Chat text** Omitted from public evidence.
 **Response / outcome** Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.
@@ -297,10 +310,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No model setting change was recorded. The work included an independent implementation review and bounded exhaustive checks.
+**Turn start** 2026-12-20T09:36:30.187Z
 **Capability fit** The job-feed-audit skill checked the stored snapshot. Shell tests and a recursive oracle checked optimization. Browser automation and axe checked the new UI. CI now runs the snapshot evaluation.
 **Token usage** {"input_tokens":4822395,"cached_input_tokens":4775753,"cache_write_input_tokens":0,"output_tokens":13066,"reasoning_output_tokens":3686,"total_tokens":4835461}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole completed Codex turn including tool interactions.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Project skill, File editing, Shell commands, Unit testing, Independent oracle evaluation, Browser automation, Accessibility checks, GitHub Actions configuration
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added budget comparisons and per-skill leave-one-out explanations. 52 unit tests, 18 snapshot plan comparisons, production build, browser UX and nine automated accessibility states passed. Snapshot profiles and learning costs are illustrative. PR #2 passed CI and was merged. The deployed JavaScript contains the new budget comparison UI. A GitHub Codex review was requested and no bot review was received before merge.
@@ -318,10 +332,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
+**Turn start** 2026-12-20T09:48:04.030Z
 **Capability fit** Web research verified award announcements. GitHub API inspection checked repository structure and documentation. Local inspection checked evidence fields and common secret patterns.
 **Token usage** {"input_tokens":4328708,"cached_input_tokens":4269545,"cache_write_input_tokens":0,"output_tokens":12391,"reasoning_output_tokens":4778,"total_tokens":4341099}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.
-**Telemetry scope** Whole completed Codex turn including tool interactions.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Web research, GitHub API inspection, Shell commands, File editing, Evidence review
 **Chat text** Omitted from public evidence.
 **Response / outcome** Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.
@@ -339,10 +354,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort observed in the inherited session. No explicit model setting change was recorded.
+**Turn start** 2026-12-20T10:14:21.852Z
 **Capability fit** Production browser automation checked the end-to-end flow; axe scanned desktop and mobile states; feed audit verified the current index.
 **Token usage** {"input_tokens":647534,"cached_input_tokens":436104,"cache_write_input_tokens":0,"output_tokens":2854,"reasoning_output_tokens":1483,"total_tokens":650388}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Completed turn. Usage from the last recorded token usage event.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Browser automation, Accessibility audit, Feed health skill, GitHub Actions inspection
 **Chat text** Omitted from public evidence.
 **Response / outcome** Against the production URL, browser UX checks passed. Axe found zero violations across nine selected states. The stored feed has 157 recent listings and four successful sources. Latest main CI passed.
@@ -360,10 +376,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. The task used deterministic replay and targeted tests; no model setting change was recorded.
+**Turn start** 2026-12-20T10:22:39.713Z
 **Capability fit** Shell and file tools collected and froze a private sample, replayed the matcher from Git history, ran tests and recorded reproducible results.
 **Token usage** {"input_tokens":7632536,"cached_input_tokens":7532384,"cache_write_input_tokens":0,"output_tokens":32860,"reasoning_output_tokens":11459,"total_tokens":7665396}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Completed turn. Usage from the last recorded token usage event.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Shell execution, Git history replay, Targeted regression tests, Browser automation, Accessibility audit, GitHub pull request and CI, Scheduled feed workflow dispatch
 **Chat text** Omitted from public evidence.
 **Response / outcome** On 25 postings, location checks improved from 17/25 to 25/25. Selected skill cues improved from 37/58 to 51/58 after documented label corrections. The revised sample needs independent validation. All 55 unit tests, build, UX and automated accessibility checks passed. PR #3 merged after CI passed. The feed refresh succeeded with 197 indexed postings and four healthy sources. Production UX and accessibility checks passed.
@@ -381,10 +398,11 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. Deterministic replay and focused tests checked the changes. No setting change was recorded.
+**Turn start** 2026-12-20T10:57:30.700Z
 **Capability fit** Official API documentation informed sampling. The job-feed-audit skill checked feed health. Git replay preserved the baseline and browser automation tested isolated workflows.
 **Token usage** {"input_tokens":9186607,"cached_input_tokens":9118201,"cache_write_input_tokens":0,"output_tokens":31249,"reasoning_output_tokens":13753,"total_tokens":9217856}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Completed turn. Timing and usage taken from the final recorded session event.
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Web research, Job feed audit skill, Shell and Git replay, Targeted tests, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** A separate Greenhouse sample contained 24 postings and 23 selected skill cues. Baseline scored 14/23 cues and 19/24 location labels after five documented corrections. Post-tuning regression scored 21/23 and 24/24 on the same sample. Three synthetic personas passed 15 browser tasks. No human study was conducted. A consent-based protocol is documented. PR #4 merged after CI passed. The feed refresh succeeded with 219 indexed postings. Production browser walkthroughs, UX checks and automated accessibility checks passed.
@@ -396,16 +414,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Expand remote job sources across disciplines and verify live fetches and user workflows.
 
 **Recorded start** 2026-12-20T11:16:27.385Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T11:37:22.970Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. Official documentation, bounded live requests and automated checks supported the implementation.
+**Turn start** 2026-12-20T11:16:27.385Z
 **Capability fit** The job feed audit skill guided source checks. Web research verified provider conditions. Shell and browser automation tested integration and field filters.
-**Token usage** {"input_tokens":11406188,"cached_input_tokens":11284261,"cache_write_input_tokens":0,"output_tokens":32477,"reasoning_output_tokens":10621,"total_tokens":11438665}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":12700896,"cached_input_tokens":12554241,"cache_write_input_tokens":0,"output_tokens":36443,"reasoning_output_tokens":11664,"total_tokens":12737339}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Web research, Job feed audit skill, Shell and Git, Live API integration, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added eight feeds across seven providers or regional variants to the existing four. All 12 feeds returned successfully in the live sync. The snapshot contains 1,185 indexed postings, including 1,059 recently observed. Field labels cover 16 named categories plus Other. 79 unit tests, production build, 18 learning-plan checks, 12 location reviews, 15 synthetic persona tasks, UX and nine automated accessibility states passed. Provider conditions and refresh bounds are documented. PR #5 passed both CI checks and was merged. The deployed site served the new index. Production UX, nine accessibility states and 15 synthetic persona tasks passed.
@@ -417,16 +436,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Audit field labels, duplicates, location evidence, resume skill cues and public listing links.
 
 **Recorded start** 2026-12-20T11:46:19.174Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T12:04:10.734Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Medium effort was inherited. Focused regressions and explicit uncertainty handling supported review of matching changes.
+**Turn start** 2026-12-20T11:46:19.174Z
 **Capability fit** The job-feed-audit skill guided snapshot review. Shell, Git replay, browser tests and bounded HTTP checks verified the implementation.
-**Token usage** {"input_tokens":6262323,"cached_input_tokens":6188512,"cache_write_input_tokens":0,"output_tokens":23872,"reasoning_output_tokens":9049,"total_tokens":6286195}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":9802489,"cached_input_tokens":9711846,"cache_write_input_tokens":0,"output_tokens":28433,"reasoning_output_tokens":10375,"total_tokens":9830922}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Shell and Git replay, Web documentation research, Live HTTP checks, Browser automation, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** Field sample improved from 40/50 to 50/50 after tuning on the same sample, with one exclusion. Selected skill cues improved from 21/23 to 22/23 on a reused external sample. Location exclusions take precedence. The snapshot has 157 India-supported text labels, 646 restricted and 256 unknown among recent records. Cross-source grouping preserves original links and IDs. The existing snapshot had zero groups after earlier deduplication. A 24-link sample returned 20 reachable and four inconclusive. Browser grouping, UX, accessibility, synthetic personas, build and dependency audit passed. Weekly link sampling is configured. CI exposed an outdated synthetic expectation for an explicit country exclusion. The benchmark was corrected and rerun successfully. PR #7 passed both CI checks and merged. The live site served the new build. Production UX, grouped listing and saved-alternate flows passed, along with all nine automated accessibility states.
@@ -438,16 +458,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Build and verify the Apply now or learn first dashboard and its transparent learning-budget planner.
 
 **Recorded start** 2026-12-20T12:17:11.904Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T12:36:59.939Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed optimization correctness against an independent subset oracle and checked browser state and accessibility.
+**Turn start** 2026-12-20T12:17:11.904Z
 **Capability fit** Shell and Git supported implementation and checks. Browser automation covered responsive flows and persistence. CI runs the decision benchmark and browser checks.
-**Token usage** {"input_tokens":9181362,"cached_input_tokens":9101137,"cache_write_input_tokens":0,"output_tokens":30591,"reasoning_output_tokens":9151,"total_tokens":9211953}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":9975594,"cached_input_tokens":9883532,"cache_write_input_tokens":0,"output_tokens":33797,"reasoning_output_tokens":9615,"total_tokens":10009391}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Shell and Git, Browser automation, Accessibility checks, Independent synthetic benchmark, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a budget-aware comparison of covered and newly covered postings using detected skills and supported location text. Required cues are the default, with an explicitly uncertain mentions mode. The planner searches combinations of up to eight frequent missing skills. 107 unit tests, 10 synthetic benchmark scenarios, production build, desktop/mobile decision flows, UX, grouping, accessibility, synthetic walkthroughs and dependency audit passed locally. Real hiring outcomes and human usability remain unmeasured. PR #9 passed both GitHub CI runs and merged. The public site served the new dashboard build. Live UX, grouped listing, synthetic decision flows, accessibility and synthetic walkthrough checks passed. A separate browser smoke test loaded the real index, changed coverage settings and verified persistence without page errors.
@@ -459,16 +480,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Research job-seeker tools and build local saved searches, application kits and pipeline filters.
 
 **Recorded start** 2026-12-20T12:39:50.915Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T13:01:13.393Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Verified persistence, privacy boundaries, calendar encoding and search deduplication with focused tests.
+**Turn start** 2026-12-20T12:39:50.915Z
 **Capability fit** Web research compared advertised features. Headed Playwright opened the live site and local builds for visual inspection. Shell, automated browser tests and CI checked the implementation.
-**Token usage** {"input_tokens":5069187,"cached_input_tokens":5003356,"cache_write_input_tokens":0,"output_tokens":22829,"reasoning_output_tokens":4920,"total_tokens":5092016}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":8742325,"cached_input_tokens":8657978,"cache_write_input_tokens":0,"output_tokens":28775,"reasoning_output_tokens":6604,"total_tokens":8771100}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Web research, Headed browser inspection, Browser automation, Shell and Git, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added per-role editable letters, interview prompts and notes, checklists, calendar export, local saved-search alerts and pipeline filters. Opening a kit saves the role locally. 114 unit tests, production build, 23 synthetic checks, 18 learning comparisons, 10 decision scenarios, desktop/mobile flows, 13 automated accessibility states and dependency audit passed. Browser connector initialization failed, so headed Playwright was used for visual inspection. Alerts require an open workspace and refreshed index. Human outcomes remain unmeasured. PR #11 passed both CI runs and merged. The public alias initially served the previous bundle, so the verified build was published directly with Wrangler. The public alias then served the new bundle. Live browser suites passed, including a headed real-index smoke test of the kit, draft, pipeline and saved search without page errors.
@@ -480,16 +502,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Strengthen the flagship planner with country, role and budget scenarios and self-reported skill evidence.
 
 **Recorded start** 2026-12-20T13:05:18.594Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T13:20:00.297Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed scenario scope, budget bounds, source cues, local persistence and explicit skill attestation.
+**Turn start** 2026-12-20T13:05:18.594Z
 **Capability fit** Shell and Git supported implementation. Headed browser inspection checked layout. Independent optimizer checks, snapshot invariants, browser automation and accessibility checks supported verification.
-**Token usage** {"input_tokens":4986416,"cached_input_tokens":4955944,"cache_write_input_tokens":0,"output_tokens":15151,"reasoning_output_tokens":4332,"total_tokens":5001567}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":8780723,"cached_input_tokens":8738524,"cache_write_input_tokens":0,"output_tokens":20184,"reasoning_output_tokens":5487,"total_tokens":8800907}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Shell and Git, Headed browser inspection, Browser automation, Independent optimizer checks, CI workflow
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added three editable role, country and budget scenarios with source-level inspection, uncertainty counts and comparisons to the first scenario. Added self-reported skill evidence with explicit confirmation and local storage. Hypothetical skills never enter the profile automatically. 117 unit tests, 8 snapshot scenario comparisons, 10 decision oracle cases, browser flows and 14 automated accessibility states passed. A strict browser selector was fixed after the new inputs introduced ambiguity. Manual assistive technology and human outcomes remain unmeasured. PR #13 passed both CI runs and merged. Wrangler published the build and the live alias served it. Headed live browser checks verified source links and country comparisons on the real index. Added keyboard-focus shortcuts to the scenario and evidence sections and reran unit, browser and accessibility checks.
@@ -501,16 +524,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Audit fresh skill cues, expand optimizer coverage and explain learning-budget trade-offs.
 
 **Recorded start** 2026-12-20T13:25:26.145Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T13:44:19.144Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed the coverage-bound argument, alternative skill cues and non-nested budget plans.
+**Turn start** 2026-12-20T13:25:26.145Z
 **Capability fit** The job-feed-audit skill guided stored feed checks. A paced public API sample supported fresh cue review. Shell, independent enumeration, headed browser inspection and CI verified the changes.
-**Token usage** {"input_tokens":13798887,"cached_input_tokens":13736453,"cache_write_input_tokens":0,"output_tokens":24666,"reasoning_output_tokens":10479,"total_tokens":13823553}
-**Telemetry source** Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.
-**Telemetry scope** Partial active-turn snapshot. End time and final usage are pending.
+**Token usage** {"input_tokens":16485335,"cached_input_tokens":16394355,"cache_write_input_tokens":0,"output_tokens":30202,"reasoning_output_tokens":11013,"total_tokens":16515537}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Public API collection, Shell and Git, Independent enumeration, Headed browser inspection, Browser automation, CI workflow, GitHub Actions sync, Cloudflare Pages deployment, Live Chrome smoke test
 **Chat text** Omitted from public evidence.
 **Response / outcome** Collected 12 unseen Himalayas postings in six paced requests and froze 29 selected cue labels before classification. Exact agreement changed from 12/29 to 26/29 after tuning on that sample. Older adjudicated regression changed from 51/58 to 52/58. The sample has no preferred or optional labels and no independent human review. The planner now enumerates up to 16 skills using subset sums and reports a global coverage bound for omitted skills. Budget analysis shows gained and lost listings and net gain per ten extra budget hours. Independent 17-skill enumeration checks the bound. 122 unit tests, 10 decision oracle cases, 8 scenario comparisons, 15 automated accessibility states, browser flows, build and dependency audit passed. PR #15 passed both CI runs and merged at 0047a1e. Fresh sync run 50632377009 succeeded and committed index 1e11148. The feed audit found 10 available and 2 failed sources, 965 recent postings and 101 source-unavailable postings. Wrangler deployed https://5196fc06.job-match-lab.pages.dev. A live Chrome smoke test on the production alias opened the budget analysis and inspected changes with no page errors. The initial deploy attempt used a mistyped account ID and failed before upload, then succeeded with the verified account ID.
@@ -522,16 +546,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Validate frozen skill cues on fresh external job postings.
 
 **Recorded start** 2026-12-20T13:45:06.771Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T13:52:18.429Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Preserved a frozen matcher and labels to avoid tuning on the holdout.
+**Turn start** 2026-12-20T13:45:06.706Z
 **Capability fit** Job feed audit skill guided source handling. Official Greenhouse documentation supported bounded public GET collection. Shell and Git captured reproducible artifacts, hashes and tests.
-**Token usage** {"input_tokens":86566,"cached_input_tokens":86220,"cache_write_input_tokens":0,"output_tokens":260,"reasoning_output_tokens":62,"total_tokens":86826}
-**Telemetry source** Local Codex session JSONL, matching user turn, turn_context and latest token_count at 13:49:29Z.
-**Telemetry scope** Partial active-turn snapshot. Final usage and end time unavailable.
+**Token usage** {"input_tokens":2155498,"cached_input_tokens":2097100,"cache_write_input_tokens":0,"output_tokens":12872,"reasoning_output_tokens":3938,"total_tokens":2168370}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Official documentation research, Public API collection, Shell and Git, Frozen holdout evaluation, Unit tests and production build
 **Chat text** Omitted from public evidence.
 **Response / outcome** Collected 13 remote-labelled postings from five Greenhouse boards after six requests, with one board returning 404. Froze 41 selected labels before classification. Agreement was 32/41. Required precision was 7/8 and recall 7/14 on selected cues. No independent human adjudication. Did not change the matcher after seeing results. 124 unit tests and production build passed.
@@ -543,16 +568,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Improve conservative qualification detection and inspect deployment and feed logs.
 
 **Recorded start** 2026-12-20T14:12:44.165Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-20T14:32:08.488Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed false required cues, alternatives, multiple evaluation sets and deployment health.
+**Turn start** 2026-12-20T14:12:44.017Z
 **Capability fit** Job feed audit guided source checks. Public Greenhouse requests supplied bounded samples. Shell, Git, tests, CI and browser automation supported validation and release checks.
-**Token usage** {"input_tokens":144264,"cached_input_tokens":141721,"cache_write_input_tokens":0,"output_tokens":335,"reasoning_output_tokens":216,"total_tokens":144599}
-**Telemetry source** Local Codex session JSONL, matching user turn and latest token_count at 14:22:17Z.
-**Telemetry scope** Partial active-turn snapshot. Final usage and end time unavailable.
+**Token usage** {"input_tokens":7500525,"cached_input_tokens":7431564,"cache_write_input_tokens":0,"output_tokens":27155,"reasoning_output_tokens":10379,"total_tokens":7527680}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Public API collection, Frozen comparison, Shell and Git, GitHub Actions log review, Wrangler deployment inspection, Browser automation
 **Chat text** Omitted from public evidence.
 **Response / outcome** Improved qualification headings, direct skill phrases, Go language lists and alternative scoping. The first candidate reduced confirmation agreement from 30/34 to 29/34. A guard restored 30/34. Prior holdout regression improved 32/41 to 37/41 and required recall 7/14 to 12/14. A further sample remained 29/36 for both versions. The guard followed review of results, so its replays are regression checks. No independent human labels. 131 tests and build passed. Production UX and browser smoke passed before release. GitHub sync logs showed Arbeitnow UK and RemoShift HTTP 403, with 10 other sources available. Cloudflare production deployments referenced commit 3ccf17e. Runtime log tailing applies to Functions, while this site serves a static build. PR #18 passed both CI checks and merged. Refresh run 50637325016 succeeded, producing index 0a72ffe. The latest audit reported 9 available sources and 3 failed. Arbeitnow UK and RemoShift returned HTTP 403, while RemoteCategory returned HTML instead of JSON. There were 862 recent postings and 201 retained from unavailable sources. Wrangler deployed https://ecb218b5.job-match-lab.pages.dev. The production alias served the same bundle. Both live browser smoke checks passed with HTTP 200 and no observed errors.
@@ -564,16 +590,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Strengthen per-listing decisions, source diagnostics and launch verification.
 
 **Recorded start** 2026-12-21T05:29:25.331Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-21T05:49:34.323Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed uncertainty handling and source failure behavior, then ran production browser checks.
+**Turn start** 2026-12-21T05:29:25.278Z
 **Capability fit** Job feed audit and accessibility skills guided checks. Shell, Git, browser automation and public Greenhouse requests verified implementation and bounded examples.
-**Token usage** {"input_tokens":53941,"cached_input_tokens":52719,"cache_write_input_tokens":0,"output_tokens":162,"reasoning_output_tokens":94,"total_tokens":54103}
-**Telemetry source** Local Codex session JSONL, matching user turn. Last observed token_count at 2026-12-21T05:43:08.296Z.
-**Telemetry scope** Token values are last request usage, not total turn usage. Active turn end time unavailable.
+**Token usage** {"input_tokens":10845071,"cached_input_tokens":10698110,"cache_write_input_tokens":0,"output_tokens":37650,"reasoning_output_tokens":11371,"total_tokens":10882721}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Accessibility skill, Shell and Git, Public API requests, Browser automation, Automated accessibility checks, GitHub Actions, Wrangler
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a source-linked decision guide, sanitized source diagnostics and a scheduled index health check. All 137 unit tests and production build passed. Browser keyboard, mobile, automated accessibility and synthetic resume privacy checks passed. Five newly fetched postings had 6 of 9 selected required cues detected and 0 of 1 selected alternatives falsely required. These are assistant labels and a small targeted sample. A sampled link check found 14 reachable, 0 confirmed missing and 4 inconclusive. Three feeds remained unavailable. No extra sync was made to respect the source request budget.
@@ -606,16 +633,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Improve qualification detection and recover overdue index refreshes safely.
 
 **Recorded start** 2026-12-21T05:50:14.337Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-21T06:04:28.337Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed classifier conflicts and the consequences of repeated source requests.
+**Turn start** 2026-12-21T05:50:14.229Z
 **Capability fit** Job feed audit skill guided outage checks. Shell and GitHub API inspected workflow history. Regression tests and bounded public Greenhouse sampling checked classifier changes.
-**Token usage** {"input_tokens":111139,"cached_input_tokens":110591,"cache_write_input_tokens":0,"output_tokens":306,"reasoning_output_tokens":36,"total_tokens":111445}
-**Telemetry source** Local Codex session JSONL, matching turn context and token_count at 2026-12-21T05:56:59.210Z.
-**Telemetry scope** Last request usage only. Final turn usage and end time unavailable.
+**Token usage** {"input_tokens":4738516,"cached_input_tokens":4686927,"cache_write_input_tokens":0,"output_tokens":21098,"reasoning_output_tokens":8506,"total_tokens":4759614}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Public API requests, Shell and Git, GitHub Actions, Regression testing
 **Chat text** Omitted from public evidence.
 **Response / outcome** Selected development required cues improved from 6/9 to 9/9 after tuning. A fresh selected follow-up stayed 3/3 required and 0/1 falsely required. Previous regression sets stayed 37/41, 30/34 and 29/36 after narrowing a false promotion. Labels are assistant-generated and small. Added a six-hour recovery watchdog and 20-hour refresh cooldown using Actions step history. API errors fail closed. Local read-only GitHub API checks correctly identified the active cooldown. 147 tests and production build passed. No additional full feed sync was made during cooldown.
@@ -669,16 +697,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Add local application activity, follow-up dates and contact details.
 
 **Recorded start** 2026-12-21T08:30:08.610Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-21T08:41:41.301Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed local data retention and status transitions.
+**Turn start** 2026-12-21T06:04:40.696Z
 **Capability fit** Shell and unit tests checked state transitions. Browser automation exercised the full activity flow and accessibility.
-**Token usage** {"input_tokens":183396,"cached_input_tokens":183157,"cache_write_input_tokens":0,"output_tokens":313,"reasoning_output_tokens":19,"total_tokens":183709}
-**Telemetry source** Local Codex session JSONL, matching turn context and token_count at 2026-12-21T08:34:16.465Z.
-**Telemetry scope** Last request usage only. Final turn usage and end time unavailable.
+**Token usage** {"input_tokens":10257399,"cached_input_tokens":9924773,"cache_write_input_tokens":0,"output_tokens":24806,"reasoning_output_tokens":9872,"total_tokens":10282205}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Shell and Git, Unit testing, Browser automation, Automated accessibility checks
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added per-application activity timelines, optional contact details, follow-up dates and a due filter. Existing entries receive history only after a new change. Notes can be removed. No background notifications or messages are sent. All 154 unit tests and the production build passed. Browser checks covered persistence, mobile layout, accessibility and absence of external requests using synthetic data.
@@ -711,16 +740,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Connect four interactive 3D career views to the existing workspace.
 
 **Recorded start** 2026-12-21T09:16:30.788Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-21T09:31:34.083Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Reviewed visual rendering, data semantics and accessibility with automated checks.
+**Turn start** 2026-12-21T09:16:30.709Z
 **Capability fit** Repository editing integrated local data. Shell and browser automation verified production output. Canvas screenshots exposed a clipped terrain view, which was adjusted before the final build.
-**Token usage** {"input_tokens":69331,"cached_input_tokens":68824,"cache_write_input_tokens":0,"output_tokens":81,"reasoning_output_tokens":29,"total_tokens":69412}
-**Telemetry source** Local Codex turn context and token_count event at 2026-12-21T09:24:20.584Z.
-**Telemetry scope** Last observed request usage only. This is not a total for the task.
+**Token usage** {"input_tokens":4908253,"cached_input_tokens":4813237,"cache_write_input_tokens":0,"output_tokens":25683,"reasoning_output_tokens":4218,"total_tokens":4933936}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Repository editing, Shell, Browser automation, Screenshot inspection, GitHub Actions
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a globe, terrain, skill graph and application board with accessible selectors and camera controls. All 159 unit tests passed, the production build passed, and the browser check passed on desktop and mobile with accessibility and network privacy checks. Added the browser check to CI.
@@ -753,16 +783,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Review the refreshed production index, source reliability and complete user journey.
 
 **Recorded start** 2026-12-22T04:38:46.473Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-22T04:49:22.664Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. Focused review on source availability and the production journey.
+**Turn start** 2026-12-22T04:38:46.379Z
 **Capability fit** The job feed audit skill guided the read only snapshot check. Browser automation exercised synthetic profiles against production. Official provider documentation informed the source review.
-**Token usage** {"input_tokens":134807,"cached_input_tokens":132653,"cache_write_input_tokens":0,"output_tokens":174,"reasoning_output_tokens":123,"total_tokens":134981}
-**Telemetry source** Local Codex turn context and token_count event at 2026-12-22T04:40:28.002Z.
-**Telemetry scope** Last observed request at the time of review. This is not a total for the task.
+**Token usage** {"input_tokens":7711909,"cached_input_tokens":7649895,"cache_write_input_tokens":0,"output_tokens":17563,"reasoning_output_tokens":6233,"total_tokens":7729472}
+**Telemetry source** Desktop turn_context, final token_usage_record and task_complete matched by turn ID.
+**Telemetry scope** Whole completed turn, including shared work. End is turn completion.
 **Capabilities** Job feed audit skill, Shell, Browser automation, Web research, Repository editing
 **Chat text** Omitted from public evidence.
 **Response / outcome** The production index hash matched the refreshed repository snapshot. The feed audit found 963 recent, 101 unavailable source and 1,235 omitted feed records. Ten sources succeeded and two returned HTTP 403. Fifteen automated journey steps passed across three synthetic profiles. The unit suite passed 159 tests and the production build passed. Updated release and judging notes. Human usability remains unmeasured.
@@ -790,9 +821,34 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Evidence type** Private document rendering and inspection
 **Artifacts** scripts/render-submission-draft.mjs, scripts/export-private-transcript.py, docs/EVIDENCE.md
 
+## 038-effort-review · Plan / Build / Test / Review / Document / Automate
+
+**Task** Reconcile recorded usage, review budget claims and verify a minimum-cost next step.
+
+**Recorded start** 2026-12-22T05:58:37.892Z
+**Recorded end** Unavailable
+**Model** gpt-6.3-astra
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Inherited medium. Commit 13c2856 sets out the verification plan. Use deterministic enumeration for bounded correctness checks, with deeper review if discrepancies persist.
+**Acceptance check** Check shared counters, the omitted affordable skill case, minimum costs across budgets and the linked posting in Chromium.
+**Capability fit** Local log parsing recovered whole-turn counters. A separate exhaustive test checked the recommendation. Browser automation checked the visible result.
+**Token usage** {"input_tokens":3692248,"cached_input_tokens":3672099,"cache_write_input_tokens":0,"output_tokens":5355,"reasoning_output_tokens":280,"total_tokens":3697603}
+**Telemetry source** Desktop turn context and token_usage_record at 2026-12-22T06:02:07.370Z
+**Telemetry scope** Partial active turn. Exclude from completed totals.
+**Capabilities** Shell, Repository editing, Browser automation, Telemetry review
+**Chat text** Omitted from public evidence.
+**Response / outcome** Reconciled 29 completed turns. Added private pre-run rationale capture. Corrected the planner scope and showed the cheapest additional posting. All 161 tests, production build, ten snapshot scenarios and dashboard browser checks passed. Added repeated feed failure warnings. Two sources remain unavailable.
+**Evidence type** Local telemetry reconciliation, planner regression and browser review
+**Artifacts** docs/EFFORT.md, scripts/reconcile-turns.py, tests/decision.test.js, scripts/decision-ui-check.mjs
+
 ## Recent commits
 
 ~~~text
+13c2856 Set effort policy and acceptance checks before planner review
+587e74e Merge pull request #29 from ErBharatMalhotra/codex/release-readiness
+6d539a8 Review production readiness and prepare private evidence drafts
 434c1f0 data: refresh remote job index
 3198119 Merge pull request #28 from ErBharatMalhotra/codex/visualizations-release-evidence
 44f3a3e Record production verification for career visualizations
@@ -802,7 +858,4 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 2f4eaf5 Record live activity verification and refresh test URL
 be04ef5 Merge pull request #25 from ErBharatMalhotra/codex/application-activity
 393412a Record application activity verification evidence
-41ad82f Add local application activity and follow-up tracking
-b33316e Merge pull request #24 from ErBharatMalhotra/codex/refresh-integrity-verification
-d2e5c56 Verify refreshed index integrity and production deployment
 ~~~

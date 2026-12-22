@@ -50,6 +50,10 @@ remain in effect. No extra external fetch is made by the watchdog itself.
 
 ## Refresh and deployment verification
 
+Two successive failed observations for a source produce a GitHub Actions
+warning with its last success and retained count. This uses stored statuses
+and adds no provider requests.
+
 After a refresh, the sync workflow checks that the generation time advanced,
 source observations are consistent, retained postings keep their last-seen
 time, IDs are unique and full descriptions are absent. It records counts in the

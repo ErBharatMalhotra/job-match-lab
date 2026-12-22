@@ -30,6 +30,8 @@ for (const s of sessions) {
     '**Requested model** ' + (s.requestedModel || 'Unspecified'),
     '**Configured effort** ' + (s.configuredEffort || 'Unspecified'),
     '**Effort decision** ' + (s.effortDecision || 'Not recorded'),
+    ...(s.acceptance ? ['**Acceptance check** ' + s.acceptance] : []),
+    ...(s.turnStartedAt ? ['**Turn start** ' + s.turnStartedAt] : []),
     '**Capability fit** ' + (s.capabilityFit || 'Not recorded'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
     '**Telemetry source** ' + (s.telemetrySource || 'Unavailable'),

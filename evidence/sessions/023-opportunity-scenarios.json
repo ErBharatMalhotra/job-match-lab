@@ -5,20 +5,20 @@
   "reviewedForPublic": true,
   "evidenceType": "Developer-reviewed implementation, snapshot checks and browser verification",
   "startedAt": "2026-12-20T13:05:18.594Z",
-  "endedAt": null,
+  "endedAt": "2026-12-20T13:20:00.297Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": {
-    "input_tokens": 4986416,
-    "cached_input_tokens": 4955944,
+    "input_tokens": 8780723,
+    "cached_input_tokens": 8738524,
     "cache_write_input_tokens": 0,
-    "output_tokens": 15151,
-    "reasoning_output_tokens": 4332,
-    "total_tokens": 5001567
+    "output_tokens": 20184,
+    "reasoning_output_tokens": 5487,
+    "total_tokens": 8800907
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started and latest turn_token_usage.",
-  "telemetryScope": "Partial active-turn snapshot. End time and final usage are pending.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Inherited medium effort. Reviewed scenario scope, budget bounds, source cues, local persistence and explicit skill attestation.",
   "capabilityFit": "Shell and Git supported implementation. Headed browser inspection checked layout. Independent optimizer checks, snapshot invariants, browser automation and accessibility checks supported verification.",
   "responseSummary": "Added three editable role, country and budget scenarios with source-level inspection, uncertainty counts and comparisons to the first scenario. Added self-reported skill evidence with explicit confirmation and local storage. Hypothetical skills never enter the profile automatically. 117 unit tests, 8 snapshot scenario comparisons, 10 decision oracle cases, browser flows and 14 automated accessibility states passed. A strict browser selector was fixed after the new inputs introduced ambiguity. Manual assistive technology and human outcomes remain unmeasured. PR #13 passed both CI runs and merged. Wrangler published the build and the live alias served it. Headed live browser checks verified source links and country comparisons on the real index. Added keyboard-focus shortcuts to the scenario and evidence sections and reran unit, browser and accessibility checks.",
@@ -40,5 +40,6 @@
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50629662520",
     "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/50629669394",
     "https://job-match-lab.pages.dev/#decision"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T13:05:18.594Z"
 }

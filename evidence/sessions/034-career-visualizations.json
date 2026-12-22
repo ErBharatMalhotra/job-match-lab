@@ -5,25 +5,37 @@
   "reviewedForPublic": true,
   "evidenceType": "Observed implementation, local tests and browser checks",
   "startedAt": "2026-12-21T09:16:30.788Z",
-  "endedAt": null,
+  "endedAt": "2026-12-21T09:31:34.083Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "requestedModel": null,
   "configuredEffort": null,
   "tokens": {
-    "input_tokens": 69331,
-    "cached_input_tokens": 68824,
+    "input_tokens": 4908253,
+    "cached_input_tokens": 4813237,
     "cache_write_input_tokens": 0,
-    "output_tokens": 81,
-    "reasoning_output_tokens": 29,
-    "total_tokens": 69412
+    "output_tokens": 25683,
+    "reasoning_output_tokens": 4218,
+    "total_tokens": 4933936
   },
-  "telemetrySource": "Local Codex turn context and token_count event at 2026-12-21T09:24:20.584Z.",
-  "telemetryScope": "Last observed request usage only. This is not a total for the task.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "prompt": null,
   "effortDecision": "Inherited medium effort. Reviewed visual rendering, data semantics and accessibility with automated checks.",
   "capabilityFit": "Repository editing integrated local data. Shell and browser automation verified production output. Canvas screenshots exposed a clipped terrain view, which was adjusted before the final build.",
   "responseSummary": "Added a globe, terrain, skill graph and application board with accessible selectors and camera controls. All 159 unit tests passed, the production build passed, and the browser check passed on desktop and mobile with accessibility and network privacy checks. Added the browser check to CI.",
-  "capabilities": ["Repository editing", "Shell", "Browser automation", "Screenshot inspection", "GitHub Actions"],
-  "artifacts": ["docs/CAREER-VISUALIZATIONS.md", "src/CareerVisualization.jsx", "src/lib/career-visual-renderer.js", "scripts/career-visualizations-check.mjs"]
+  "capabilities": [
+    "Repository editing",
+    "Shell",
+    "Browser automation",
+    "Screenshot inspection",
+    "GitHub Actions"
+  ],
+  "artifacts": [
+    "docs/CAREER-VISUALIZATIONS.md",
+    "src/CareerVisualization.jsx",
+    "src/lib/career-visual-renderer.js",
+    "scripts/career-visualizations-check.mjs"
+  ],
+  "turnStartedAt": "2026-12-21T09:16:30.709Z"
 }

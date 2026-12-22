@@ -63,9 +63,9 @@ function prepareDecision(jobs, profile, options) {
     const bit = mask & -mask;
     usedHours[mask] = usedHours[mask ^ bit] + candidates[31 - Math.clz32(bit)].hours;
   }
-  const gapHours = gaps.map(gap => ({ inPool: gap.missing.every(s => positions.has(s)),
+  const gapHours = gaps.map(gap => ({ ...gap, inPool: gap.missing.every(s => positions.has(s)),
     hours: gap.missing.reduce((sum, skill) => sum + skillHours(skill), 0) }));
-  return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills: frequency.size };
+  return { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, skillHours, totalMissingSkills: frequency.size };
 }
 
 function solveDecision(prepared, budget) {
@@ -91,7 +91,20 @@ function solveDecision(prepared, budget) {
   const upperBound = Math.min(affordable.length, best.count + omittedAffordable);
   const optimality = { candidateLimit: CANDIDATE_LIMIT, totalMissingSkills, omittedAffordable,
     upperBound, lowerBound: best.count, coverageProven: upperBound === best.count };
-  return { basis, counts, apply, newly, candidates, selected: selected.map(c => c.skill),
+  // Keep the chosen skills fixed. Every additional posting requires its entire
+  // remaining gap, so the cheapest nonempty gap is an exact next step.
+  const chosen = new Set(selected.map(c => c.skill));
+  let nextStep = null;
+  for (const gap of gapHours) {
+    const skills = gap.missing.filter(s => !chosen.has(s));
+    if (!skills.length) continue;
+    const cost = skills.reduce((sum, s) => sum + prepared.skillHours(s), 0);
+    if (!nextStep || cost < nextStep.cost) {
+      const extra = best.hours + cost - hours;
+      nextStep = { job: gap.job, skills, cost, extra: extra > 1e-9 ? extra : 0, outsidePool: !gap.inPool };
+    }
+  }
+  return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
     hours: best.hours, budget: hours, contributions, optimality };
 }
 

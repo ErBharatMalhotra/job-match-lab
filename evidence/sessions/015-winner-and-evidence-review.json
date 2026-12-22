@@ -17,11 +17,11 @@
     "total_tokens": 4341099
   },
   "prompt": null,
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-  "telemetryScope": "Whole completed Codex turn including tool interactions.",
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
   "effortDecision": "Medium effort observed in the inherited session. No explicit model setting change was recorded.",
   "capabilityFit": "Web research verified award announcements. GitHub API inspection checked repository structure and documentation. Local inspection checked evidence fields and common secret patterns.",
-  "responseSummary": "Compared AirBridge, Sentinel and D\u1ea5u from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.",
+  "responseSummary": "Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.",
   "capabilities": [
     "Web research",
     "GitHub API inspection",
@@ -35,5 +35,6 @@
     "scripts/export-private-transcript.py",
     "scripts/render-evidence.py",
     "https://developers.openai.com/blog/build-week-winners"
-  ]
+  ],
+  "turnStartedAt": "2026-12-20T09:48:04.030Z"
 }

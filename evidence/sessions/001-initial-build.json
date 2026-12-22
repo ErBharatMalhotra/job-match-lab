@@ -35,6 +35,7 @@
     "tests/matching.test.js",
     ".github/workflows/"
   ],
-  "telemetrySource": "Local Codex session JSONL: turn_context, task_started, task_complete and final turn_token_usage.",
-  "telemetryScope": "Shared build turn covering records 001–003. Count usage once for the turn."
+  "telemetrySource": "Desktop turn_context, final token_usage_record and task_complete matched by turn ID.",
+  "telemetryScope": "Whole completed turn, including shared work. End is turn completion.",
+  "turnStartedAt": "2026-12-20T07:23:35.444Z"
 }
