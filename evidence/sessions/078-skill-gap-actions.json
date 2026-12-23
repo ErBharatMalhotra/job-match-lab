@@ -1,0 +1,18 @@
+{
+  "id": "078-skill-gap-actions",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Explain partial skill gains and connect remaining gaps to relevant local practice.",
+  "reviewedForPublic": true,
+  "evidenceType": "Implementation, synthetic scenario evaluation and browser checks",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Exact turn boundaries and effective model, effort and token usage were unavailable in this working context.",
+  "effortDecision": "Inherited settings. Focused review covered ranking, hypothetical versus confirmed skills, scenario restoration and sample limitations.",
+  "capabilityFit": "Repository inspection guided integration with existing labs. Unit tests checked edge cases. A separate set calculation checked frozen scenarios. Browser automation checked the mobile workflow. CI reruns the checks.",
+  "capabilities": ["Repository guidance", "Shell", "Unit tests", "Offline evaluation", "Browser automation", "Production build", "CI workflow"],
+  "responseSummary": "Added partial posting explanations, ranked skill previews, matching lab and six self-review exercises. Preserved scenario settings on return. All 230 tests and the build passed. Browser checks passed for the new flow and existing practice-to-ATS flow. On 72 overlapping synthetic scenarios, 27 had partial gains across 11 distinct postings and 24 had linked practice. The sample does not establish learning outcomes.",
+  "artifacts": ["docs/SKILL-GAP-ACTIONS.md", "evidence/benchmarks/skill-gap-actions.json", "scripts/evaluate-skill-gap-actions.mjs", "scripts/skill-gap-actions-check.mjs"]
+}

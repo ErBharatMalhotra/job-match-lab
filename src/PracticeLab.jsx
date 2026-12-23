@@ -3,6 +3,8 @@ import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
 import CompanyPaths from './CompanyPaths.jsx';
 import ExecutableLab from './ExecutableLab.jsx';
+import GuidedPractice from './GuidedPractice.jsx';
+import { guidedTask } from './lib/guided-practice.js';
 import { practiceSkills, practiceRecommendations } from './lib/practice-impact.js';
 const QuestionBank = lazy(() => import('./QuestionBank.jsx'));
 
@@ -10,12 +12,12 @@ function remaining(deadline, time) {
   const seconds = Math.max(0, Math.ceil((deadline - time) / 1000));
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
-export default function PracticeLab({ store, setStore, storageWarning, onSimulate }) {
-  const [view, setView] = useState('catalog');
+export default function PracticeLab({ store, setStore, storageWarning, onSimulate, initialTaskId, onReturnPlanner }) {
+  const [view, setView] = useState(initialTaskId ? (guidedTask(initialTaskId) ? 'guided' : 'lab') : 'catalog');
   const [resultId, setResultId] = useState('latest');
   const [mode, setMode] = useState('study');
   const [confirm, setConfirm] = useState('');
-  const [labReturn, setLabReturn] = useState(null);
+  const [labReturn, setLabReturn] = useState(initialTaskId ? { fromPlanner:true, taskId:initialTaskId } : null);
   const [time, setTime] = useState(Date.now);
   const active = store.active;
   const send = action => setStore(old => updatePractice(old, action, Date.now()));
@@ -55,9 +57,11 @@ export default function PracticeLab({ store, setStore, storageWarning, onSimulat
       onLab={context => { setLabReturn(context); setView('lab'); }}/>}
     {view === 'bank' && <Suspense fallback={<p>Loading question bank…</p>}><QuestionBank store={store} setStore={setStore}
       onBack={() => setView('catalog')} onLab={taskId => { setLabReturn({ bank:true, taskId }); setView('lab'); }}/></Suspense>}
+    {view === 'guided' && <GuidedPractice id={labReturn?.taskId} store={store} setStore={setStore}
+      onBack={onReturnPlanner} onSimulate={onSimulate}/>}
     {view === 'lab' && <ExecutableLab store={store} setStore={setStore} onSimulate={onSimulate} initialLanguage={labReturn?.language}
-      initialTaskId={labReturn?.taskId} backLabel={labReturn?.bank ? 'Back to question bank' : undefined}
-      onBack={() => { if (labReturn?.fromResult) setView('result'); else if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
+      initialTaskId={labReturn?.taskId} backLabel={labReturn?.fromPlanner ? 'Back to skill simulator' : labReturn?.bank ? 'Back to question bank' : undefined}
+      onBack={() => { if (labReturn?.fromPlanner) onReturnPlanner?.(); else if (labReturn?.fromResult) setView('result'); else if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
     {view === 'catalog' && <>
       {!!practiceSkills(store.labEvidence).length && <section className="panel content-panel">
         <div className="eyebrow">PRACTICE TO JOBS</div><h2>Explore your practiced skills</h2>

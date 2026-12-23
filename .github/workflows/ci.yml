@@ -17,6 +17,7 @@ jobs:
       - run: npm test
       - run: node scripts/report-field-coverage.mjs --check
       - run: node scripts/evaluate-practice-validation.mjs --check
+      - run: node scripts/evaluate-skill-gap-actions.mjs --check
       - run: npm run check:functions
       - run: npm run benchmark
       - run: npm run evaluate:plans -- --check
@@ -55,6 +56,7 @@ jobs:
           node scripts/company-practice-check.mjs
           node scripts/bank-ats-check.mjs
           node scripts/practice-impact-check.mjs
+          node scripts/skill-gap-actions-check.mjs
           node scripts/quality-ui-check.mjs
           node scripts/decision-ui-check.mjs
           node scripts/scenario-ui-check.mjs

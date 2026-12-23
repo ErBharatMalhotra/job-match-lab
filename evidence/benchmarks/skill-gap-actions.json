@@ -1,0 +1,741 @@
+{
+  "collectedAt": "2026-12-23T05:25:46.773Z",
+  "fixtureSha256": "d266a643ab906fae93206661cfd5d5554d9e11a6beb07b3f28c21d17a1507c38",
+  "summary": {
+    "scenarios": 72,
+    "scenariosWithPartial": 27,
+    "distinctPartiallyImprovedPostings": 11,
+    "scenariosWithLinkedPractice": 24,
+    "linkedPracticeSkills": [
+      "CI/CD",
+      "CRM",
+      "Excel",
+      "Pandas",
+      "Python",
+      "Research"
+    ]
+  },
+  "scenarios": [
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "United States",
+      "basis": "required",
+      "partial": 2,
+      "complete": 1,
+      "suggestedSkills": 4,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 8,
+      "complete": 0,
+      "suggestedSkills": 16,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 3,
+      "complete": 0,
+      "suggestedSkills": 9,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "generalist",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "United States",
+      "basis": "required",
+      "partial": 2,
+      "complete": 1,
+      "suggestedSkills": 4,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 8,
+      "complete": 0,
+      "suggestedSkills": 15,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 3,
+      "complete": 0,
+      "suggestedSkills": 8,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "analyst",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 2,
+      "linkedPracticeSkills": 1
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "United States",
+      "basis": "required",
+      "partial": 1,
+      "complete": 2,
+      "suggestedSkills": 3,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 8,
+      "complete": 0,
+      "suggestedSkills": 14,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 2,
+      "linkedPracticeSkills": 1
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 3,
+      "complete": 0,
+      "suggestedSkills": 9,
+      "linkedPracticeSkills": 4
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 1,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 2,
+      "linkedPracticeSkills": 1
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "SQL",
+      "profile": "data engineer",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 5,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "United States",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 9,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 6,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "frontend",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 4,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "United States",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 9,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 5,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "web developer",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "India",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "India",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 4,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "United States",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "United States",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 7,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "United Kingdom",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "United Kingdom",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Canada",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Canada",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Germany",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Germany",
+      "basis": "mentions",
+      "partial": 1,
+      "complete": 0,
+      "suggestedSkills": 5,
+      "linkedPracticeSkills": 2
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Australia",
+      "basis": "required",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    },
+    {
+      "skill": "JavaScript",
+      "profile": "backend",
+      "country": "Australia",
+      "basis": "mentions",
+      "partial": 0,
+      "complete": 0,
+      "suggestedSkills": 0,
+      "linkedPracticeSkills": 0
+    }
+  ],
+  "limitations": "Synthetic profiles and hypothetical skills on one accepted source. Scenarios overlap. Geography and skill cues are heuristic. Partial coverage does not establish proficiency or hiring outcomes."
+}
