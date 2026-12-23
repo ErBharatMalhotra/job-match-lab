@@ -80,6 +80,10 @@ try {
   await cost.pressSequentially('15');
   assert.equal(await cost.inputValue(), '15', 'An out-of-pool estimate remains editable');
   assert.equal(await rare.getByText('Broader-search plan selected.', { exact: true }).count(), 0);
+  await rare.getByRole('button', { name: 'Applications', exact: true }).click();
+  await rare.getByRole('button', { name: 'Apply or learn', exact: true }).click();
+  assert.equal(await rare.getByLabel(skills[16] + ' learning hours').inputValue(), '15',
+    'An edited out-of-pool estimate remains available after navigation');
   await rare.close();
   const clock = Date.parse(now);
   const expiring = await setup('normal', { clock, jobs: [{ ...jobs[0], lastSeenAt: new Date(clock - 48 * 3600000 + 30000).toISOString() }] });

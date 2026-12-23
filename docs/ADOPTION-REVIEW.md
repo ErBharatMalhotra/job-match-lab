@@ -9,6 +9,8 @@ retained editable estimates and scope-bound notices.
 The dashboard validates selected skills and budget before applying a plan.
 Adoption changes the hypothetical dashboard for the session, leaving confirmed
 profile skills unchanged. The standard planner remains available.
+Edited estimates for missing skills remain available after navigation, including
+skills outside the standard candidate pool.
 
 The [metadata audit](../evidence/benchmarks/adoption-model-review.json) matches
 CLI usage to completed local turn records. Each model ran once. This comparison

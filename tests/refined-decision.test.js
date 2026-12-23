@@ -72,6 +72,7 @@ describe('broader planner search', () => {
       job(i + ':' + n, [s], i % 2 ? 'B' : 'A')));
     const costs = Object.fromEntries(skills.map((s, i) => [s, i < 16 ? 1000 : 1]));
     const options = { now, budget: 1, costs };
+    expect(buildDecision(rows, profile, options).missingSkills).toContain(skills[16]);
     const refined = refineDecision(rows, profile, options);
     const active = buildDecision(rows, profile, { ...options, selectedSkills: refined.selected });
     expect(active.customPlan).toBe(true);

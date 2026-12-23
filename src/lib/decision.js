@@ -218,7 +218,7 @@ function solveDecision(prepared, budget, override = null) {
       resilienceChange: remaining - sourceSensitivity.remainingWithoutLargest };
   }
   const visibleCandidates = useOverride ? [...candidates, ...selected.filter(c => !positions.has(c.skill))] : candidates;
-  return { basis, counts, apply, newly, candidates: visibleCandidates, nextStep, selected: [...chosen],
+  return { basis, counts, apply, newly, candidates: visibleCandidates, missingSkills: [...allSkills], nextStep, selected: [...chosen],
     hours: unitHours(selectedUnits), budget: hours, contributions, optimality, strategyComparisons, sourceSensitivity,
     customPlan: !!useOverride };
 }
