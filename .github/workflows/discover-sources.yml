@@ -1,0 +1,34 @@
+name: Discover employer boards
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: employer-board-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Discover public board links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/discover-boards.mjs --write
+      - name: Check a bounded set of public board endpoints
+        run: node scripts/check-board-leads.mjs --write
+      - name: Save review queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/discovered-boards.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: update employer board review queue"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

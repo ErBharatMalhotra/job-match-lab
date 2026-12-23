@@ -1,0 +1,18 @@
+{
+  "id": "084-daily-source-discovery",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Discover potential employer boards daily without automatically publishing unreviewed sources.",
+  "reviewedForPublic": true,
+  "evidenceType": "Local discovery scan, bounded endpoint checks, automated tests and build",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Effective model, effort, usage and exact turn boundaries were unavailable.",
+  "effortDecision": "Inherited settings. Focused review covered untrusted links, rate limits, provenance and permission boundaries.",
+  "capabilityFit": "Repository inspection established the existing feed policy. Public API research informed a bounded GitHub discovery workflow. Local execution and regression tests checked its behavior.",
+  "capabilities": ["Repository inspection", "Documentation research", "Code editing", "GitHub API discovery", "Public endpoint checks", "Vitest", "Vite build"],
+  "responseSummary": "The initial scan found 105 unreviewed candidates from four ATS providers. A subsequent rotating scan completed eight searches and read 18 distinct repositories without adding candidates. Twelve bounded endpoint checks produced 11 reachable responses and one other result. No candidate was enabled. All 239 tests and the production build passed.",
+  "artifacts": [".github/workflows/discover-sources.yml", "config/discovered-boards.json", "scripts/discover-boards.mjs", "scripts/check-board-leads.mjs", "tests/board-discovery.test.js", "docs/SOURCE-DISCOVERY.md"]
+}
