@@ -524,6 +524,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">{Number(result.nextStep.cost.toFixed(10))} estimated hours of learning · {result.nextStep.extra
           ? Number(result.nextStep.extra.toFixed(10)) + ' hours beyond your budget'
           : 'Fits within your remaining budget'}{result.nextStep.exceedsBudgetLimit && ' · Exceeds the 1,000-hour planner limit'}{result.nextStep.outsidePool && ' · Includes skills outside the planner’s top 16'}</p>
+        {result.nextStep.impact && <p className="fine">This addition covers {result.nextStep.impact.additional} more {result.nextStep.impact.additional === 1 ? 'listing' : 'listings'}. After removing the largest provider, {result.nextStep.impact.remainingWithoutLargest} listings remain covered ({result.nextStep.impact.resilienceChange >= 0 ? '+' : ''}{result.nextStep.impact.resilienceChange} compared with this plan).</p>}
         <a href={safeUrl(result.nextStep.job.url)} target="_blank" rel="noreferrer">{result.nextStep.job.title} · {result.nextStep.job.company} ↗</a>
         <p className="fine">Hypothetical only. This checks every comparable listing while keeping the current skill plan fixed.</p>
       </div>}

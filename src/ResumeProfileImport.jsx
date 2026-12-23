@@ -35,7 +35,7 @@ export default function ResumeProfileImport({ onApply }) {
       <input type="file" accept=".pdf,.docx,.txt" onChange={read} disabled={busy}/>
     </label>
     <p className="fine">Upload your resume or LinkedIn Save to PDF export. Files stay in this browser.</p>
-    {status && <p className="fine" role="status">{status}</p>}
+    <p className="fine" role="status" aria-atomic="true">{status}</p>
     {preview && <section className="import-review" aria-label="Review imported profile">
       <h3>Review imported profile</h3>
       <p className="fine">Detected fields will replace their current values. Unrecognized fields stay unchanged. Check suggested skills before applying.</p>

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T08:46:52.644Z",
+  "generatedAt": "2026-12-23T10:25:17.558Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3210,6 +3210,40 @@
         "scripts/render-submission-draft.mjs"
       ],
       "file": "sessions/092-judging-quality-review.json"
+    },
+    {
+      "id": "093-planner-accessibility-effort-review",
+      "stage": "Plan / Build / Test / Review / Document / Automate",
+      "task": "Strengthen planner explanations, accessibility and effort evidence.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-23T10:12:44.140Z",
+      "turnStartedAt": "2026-12-23T10:12:44.140Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Local project turn context observed during the active turn. Completed usage was unavailable at review time.",
+      "effortDecision": "Inherited medium for implementation. Focused read-only CLI runs compared low, medium and high on a fixed baseline.",
+      "acceptance": "Check source impact for a fixed-plan extension, persistent import status, planner edge cases and verified CLI usage.",
+      "capabilityFit": "CLI reviews surfaced specific edge cases. Regression tests verified the findings. Chromium checked the import status and keyboard behavior. Local telemetry verified the CLI settings and usage.",
+      "capabilities": [
+        "Codex CLI read-only reviews",
+        "Local telemetry reconciliation",
+        "Regression tests",
+        "Playwright",
+        "Chromium accessibility tree",
+        "Production build"
+      ],
+      "responseSummary": "The cheapest extension now reports its effect on coverage after the largest provider is removed. Import status stays mounted for assistive technology. Three planner edge cases were tested. A high-effort run that overlapped edits was excluded and repeated on the baseline. CI exposed a walkthrough selector that matched two status regions. The selector was scoped to the saved message and the local walkthrough passed. Human usability and speech testing remain unmeasured.",
+      "artifacts": [
+        "docs/REPEATED-EFFORT-REVIEW.md",
+        "evidence/benchmarks/repeated-effort-audit.json",
+        "scripts/reconcile-repeat-reviews.py",
+        "src/lib/decision.js",
+        "src/ResumeProfileImport.jsx",
+        "tests/decision.test.js"
+      ],
+      "file": "sessions/093-planner-accessibility-effort-review.json"
     }
   ]
 }
