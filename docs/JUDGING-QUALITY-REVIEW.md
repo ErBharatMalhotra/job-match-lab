@@ -10,7 +10,7 @@ judges may score differently. The previous 86-point estimate remains in
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
-| Model and reasoning-effort discipline | 17/20 | Three CLI review settings and the same model are now reconciled with completed local turn metadata. One run per setting limits comparison. No controlled model comparison was performed. |
+| Model and reasoning-effort discipline | 17/20 | Two review rounds reconcile low, medium and high settings. The rounds use different code revisions. No controlled model comparison was performed. |
 | Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. Full screen-reader speech testing remains open. |
 | Problem worth solving and originality | 8/10 | The linked, budgeted provider-sensitivity example is reproducible. Competitor overlap and human usefulness remain unresolved. |
 | **Total** | **90/100** | Estimate only, with no placement or score guarantee. |
@@ -23,6 +23,8 @@ judges may score differently. The previous 86-point estimate remains in
   round and records the excluded overlapping run and remaining limitations.
 - The planner now explains source impact for the cheapest fixed-plan extension.
   Import status remains mounted for assistive technology during updates.
+- [Quality pass](QUALITY-PASS-20261223.md) documents broader planner search,
+  data safeguards, measured performance and remaining validation limits.
 - [Keyboard checks](../evidence/benchmarks/keyboard-accessibility.json) cover
   dialog focus, disclosure, source links and mobile navigation using Chromium's
   accessibility tree. A CI failure exposed a focus restoration timing issue.

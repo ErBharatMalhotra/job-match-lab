@@ -37,8 +37,11 @@ export function mergeFeedSnapshots(previous, incoming, statuses, now = new Date(
   });
   const bySource = new Map(sourceStatus.map(s => [s.source.toLowerCase(), s]));
   const oldById = new Map(oldJobs.map(job => [job.id, job]));
-  const observedIds = new Set(incoming.map(job => job.id));
-  const fresh = incoming.map(job => {
+  // Partial responses from a failed or unrecognized source cannot establish
+  // a new observation or overwrite a previously retained record.
+  const confirmed = incoming.filter(job => bySource.get(sourceKeyFor(job))?.state === 'ok');
+  const observedIds = new Set(confirmed.map(job => job.id));
+  const fresh = confirmed.map(job => {
     const old = oldById.get(job.id);
     const key = sourceKeyFor(job);
     const seenAt = bySource.get(key)?.checkedAt || now;

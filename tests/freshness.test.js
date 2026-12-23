@@ -10,6 +10,15 @@ const job = (id, source = 'Himalayas', extra = {}) => ({
 const status = (source, state = 'ok') => ({ source, state, checkedAt: now });
 
 describe('feed observations', () => {
+  it('does not refresh records from failed or unrecognized sources', () => {
+    const old = job('a');
+    const partial = { ...old, title: 'Partial response' };
+    const result = mergeFeedSnapshots({ jobs: [old], sourceStatus: [] },
+      [partial, job('unknown', 'Unknown')], [status('Himalayas', 'failed')], now);
+    expect(result.jobs).toHaveLength(1);
+    expect(result.jobs[0]).toMatchObject({ title: old.title, feedState: 'source_unavailable',
+      lastSeenAt: old.lastCheckedAt });
+  });
   it('retains omitted postings without declaring them closed', () => {
     const previous = { jobs: [job('a')], sourceStatus: [status('Himalayas')] };
     const result = mergeFeedSnapshots(previous, [], [status('Himalayas')], now);

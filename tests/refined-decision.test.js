@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { buildDecision, refineDecision } from '../src/lib/decision.js';
+import { SKILLS } from '../src/lib/matching.js';
+
+const now = Date.parse('2026-12-23T00:00:00Z');
+const profile = { country: 'India', skills: [] };
+const job = (id, skills, source = 'A') => ({ id: String(id), skills, source, location: 'India',
+  feedState: 'seen', lastSeenAt: new Date(now).toISOString(),
+  skillEvidence: Object.fromEntries(skills.map(s => [s, 'required'])) });
+
+describe('broader planner search', () => {
+  it('finds an affordable skill omitted by the frequency pool', () => {
+    const skills = SKILLS.slice(0, 17);
+    const rows = skills.flatMap((s, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) => job(i + ':' + n, [s])));
+    const costs = Object.fromEntries(skills.map((s, i) => [s, i < 16 ? 1000 : 1]));
+    expect(buildDecision(rows, profile, { now, budget: 1, costs }).newly).toHaveLength(0);
+    const result = refineDecision(rows, profile, { now, budget: 1, costs });
+    expect(result.selected).toEqual([skills[16]]);
+    expect(result.newly).toHaveLength(1);
+    expect(result.complete).toBe(true);
+    expect(result.upperBound).toBe(1);
+  });
+
+  it('matches exhaustive subsets on small coverage and resilience fixtures', () => {
+    const skills = ['SQL', 'Python', 'Git', 'Docker', 'Excel'];
+    const costs = { SQL: 2, Python: 3, Git: 1, Docker: 4, Excel: 2 };
+    for (let seed = 1; seed <= 12; seed++) {
+      const rows = Array.from({ length: 9 }, (_, i) => job(i, skills.filter((_, j) =>
+        ((seed * 17 + i * 7 + j * 11) % (j + 3)) === 0), ['A', 'B', 'C'][i % 3]))
+        .filter(row => row.skills.length);
+      for (const goal of ['coverage', 'resilient']) for (const budget of [2, 5, 8]) {
+        let best = [0, 0, 0];
+        for (let mask = 0; mask < 32; mask++) {
+          const selected = skills.filter((_, i) => mask & (1 << i));
+          const hours = selected.reduce((sum, s) => sum + costs[s], 0);
+          if (hours > budget) continue;
+          const covered = rows.filter(row => row.skills.every(s => selected.includes(s)));
+          const floor = covered.length - Math.max(0, ...['A', 'B', 'C'].map(s => covered.filter(r => r.source === s).length));
+          const value = [goal === 'resilient' ? floor : covered.length, covered.length, -hours];
+          if (value[0] > best[0] || value[0] === best[0] && (value[1] > best[1] ||
+            value[1] === best[1] && value[2] > best[2])) best = value;
+        }
+        const result = refineDecision(rows, profile, { now, budget, costs, goal }, { nodes: 2000, branches: 32 });
+        expect(result.complete).toBe(true);
+        expect([goal === 'resilient' && result.goal === 'resilient' ? result.remainingWithoutLargest : result.newly.length,
+          result.newly.length, result.hours ? -result.hours : 0]).toEqual(best);
+      }
+    }
+  });
+
+  it('preserves the seed and reports limits when search is truncated', () => {
+    const rows = ['SQL', 'Python', 'Git', 'Docker'].map((s, i) => job(i, [s]));
+    const result = refineDecision(rows, profile, { now, budget: 20 }, { nodes: 1, branches: 1 });
+    expect(result.newly.length).toBeGreaterThanOrEqual(result.baselineCount);
+    expect(result.truncated).toBe(true);
+    expect(result.upperBound).toBeGreaterThanOrEqual(result.newly.length);
+  });
+});

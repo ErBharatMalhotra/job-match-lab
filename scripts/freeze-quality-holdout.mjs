@@ -4,11 +4,12 @@ import { assertDisjoint, digest, idKey, titleKey } from './lib/validation-proven
 
 // The input is the private, metadata-only result of freeze-broad-validation.
 // Remove overlaps with all previously published holdout fixtures as well.
-const [input] = process.argv.slice(2);
+const [input, outputPath] = process.argv.slice(2);
 if (!input?.startsWith('.evidence-private/')) throw new Error('Supply a private frozen input.');
 const fixture = JSON.parse(await readFile(input, 'utf8'));
 const files = ['broad-validation-fixture', 'practice-validation-fixture', 'resilience-holdout-fixture',
   'fresh-transfer-fixture', 'source-transfer-fixture'];
+if (outputPath) files.push('fresh-quality-fixture');
 const priorIds = new Set(fixture.exclusions.priorIds);
 const priorUrls = new Set(fixture.exclusions.priorUrls);
 const priorTitles = new Set(fixture.exclusions.priorTitles);
@@ -29,5 +30,5 @@ const exclusions = { ...fixture.exclusions, priorIds: [...priorIds].sort(),
 assertDisjoint(jobs, exclusions);
 const output = { ...fixture, jobs, exclusions, priorStudyAudit: { ...fixture.priorStudyAudit,
   additionalPublicFixtureHashes: hashes, additionalExcluded: fixture.jobs.length - jobs.length } };
-await writeFile('evidence/benchmarks/fresh-quality-fixture.json', JSON.stringify(output) + '\n', { flag: 'wx' });
+await writeFile(outputPath || 'evidence/benchmarks/fresh-quality-fixture.json', JSON.stringify(output) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ accepted: jobs.length, additionalExcluded: fixture.jobs.length - jobs.length }));
