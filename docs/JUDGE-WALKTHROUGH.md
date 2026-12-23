@@ -4,12 +4,12 @@ Open the [Apply now or learn first dashboard](https://job-match-lab.pages.dev/#d
 The initial profile is illustrative. Choose a country and confirmed skills
 to explore your own scope. The profile remains in browser storage.
 
-1. **0–20 seconds** — Show the profile, country and coverage basis. Explain
-   that the dashboard uses recently observed listings and detected skill cues.
-2. **20–40 seconds** — Compare Apply now with Learn first. Change Planning
-   goal to keep coverage after one source is removed. Inspect Source sensitivity
-   and provider counts when available. Explain the fallback if data is sparse.
-   Expand Compare planning strategies to inspect baseline results and links.
+1. **0–20 seconds** — Show the sample profile, country and coverage basis.
+   Explain that the dashboard uses recently observed listings and detected cues.
+2. **20–40 seconds** — In Why this plan changes coverage, inspect one listing,
+   its current cues, hypothetical additions and original source link. If no
+   examples appear, narrow the role or adjust the budget. Compare planning
+   strategies and inspect the source sensitivity when data supports it.
 3. **40–65 seconds** — Open Check skill-plan stability and select a skill.
    Show the nearest whole-hour estimate that changes the recommendation and
    the gained or lost examples. Apply an estimate if relevant.

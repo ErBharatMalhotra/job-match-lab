@@ -14,3 +14,5 @@ The estimate is a self-assessment. Judges determine the actual score.
 - [Source resilience](SOURCE-RESILIENCE.md) reports the source-loss study and its limits.
 - [Market review](ORIGINALITY-REVIEW.md) documents overlapping products.
 - [Release readiness](RELEASE-READINESS.md) records feed and workflow checks.
+- [Quality review](PLAN-EVIDENCE-QUALITY.md) covers the listing-level explanation and
+  reproducible checks, including their limits.

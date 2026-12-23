@@ -38,6 +38,11 @@ try {
   await page.getByLabel('SQL learning hours').fill('10');
   await page.getByLabel('Python learning hours').fill('15');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
+  const proof = page.getByRole('region', { name: 'Why this plan changes coverage' });
+  await proof.getByRole('heading', { name: 'Software Engineer b · Example b' }).waitFor();
+  const example = proof.locator('article').filter({ hasText: 'Software Engineer b' });
+  assert.match(await example.innerText(), /Hypothetical additions\s+SQL/);
+  assert.equal(await example.getByRole('link', { name: /Open original listing/ }).getAttribute('href'), 'https://example.com/jobs/b');
   await page.getByLabel('Coverage basis').selectOption('mentions');
   await page.getByRole('heading', { name: /Review now/ }).waitFor();
   await page.getByLabel('Coverage basis').selectOption('required');
@@ -47,6 +52,7 @@ try {
   assert.equal(await page.getByLabel('SQL learning hours').inputValue(), '10');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);
   await page.getByLabel('Learning hours', { exact: true }).fill('0');
+  await proof.getByText(/No additional listing can be explained/).waitFor();
   const step = page.getByRole('heading', { name: 'Cheapest next step' }).locator('..');
   assert.match(await step.innerText(), /10 hours beyond your budget/);
   assert.equal(await step.getByRole('link').getAttribute('href'), 'https://example.com/jobs/b');

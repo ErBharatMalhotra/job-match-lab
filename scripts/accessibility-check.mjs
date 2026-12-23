@@ -71,6 +71,24 @@ try {
   await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
   await page.locator('.job-row').first().click();
   await scan(page, 'Mobile job details');
+  const proofPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await setReferenceTime(proofPage);
+  const reference = process.env.TEST_REFERENCE_TIME || new Date().toISOString();
+  await proofPage.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Accessibility sample', country: 'India', skills: ['React'], bullets: [], isSample: true
+  })));
+  await proofPage.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
+    generatedAt: reference, sourceStatus: [], jobs: [{ id: 'proof', title: 'Example engineer',
+      company: 'Example company', source: 'Fixture', url: 'https://example.com/jobs/proof',
+      location: 'India', feedState: 'seen', lastSeenAt: reference, skills: ['React', 'SQL'],
+      skillEvidence: { React: 'required', SQL: 'required' } }]
+  } }));
+  await proofPage.goto(url.replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
+  const proof = proofPage.getByRole('region', { name: 'Why this plan changes coverage' });
+  await proof.getByRole('link', { name: /Open original listing/ }).waitFor();
+  await scan(proofPage, 'Mobile plan explanation with listing');
+  await proofPage.keyboard.press('Tab');
+  await proofPage.close();
   const report = { generatedAt: new Date().toISOString(), tool: 'axe-core',
     limitations: 'Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.',
     results };

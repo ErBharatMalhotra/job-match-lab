@@ -25,6 +25,13 @@ try {
   const response = await page.goto(url.replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  const proof = page.getByRole('region', { name: 'Why this plan changes coverage' });
+  await proof.waitFor();
+  const examples = await proof.locator('article').count();
+  if (examples) {
+    await proof.getByText('Hypothetical additions').first().waitFor();
+    await proof.getByRole('link', { name: /Open original listing/ }).first().waitFor();
+  } else await proof.getByText(/No additional listing can be explained/).waitFor();
   await shot('01-decision');
   await page.getByLabel('Planning goal').selectOption('resilient');
   await page.getByRole('heading', { name: 'Source sensitivity' }).waitFor();
