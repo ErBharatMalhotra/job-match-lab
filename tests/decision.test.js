@@ -18,6 +18,46 @@ const jobs = [
 ];
 
 describe('apply or learn decisions', () => {
+  it('uses stable mask order when coverage and hours tie', () => {
+    const rows = [job('a', ['Docker', 'Excel']), job('b', ['Docker', 'Excel']),
+      job('c', ['SQL']), job('d', ['SQL'])];
+    const result = buildDecision(rows, { country: 'India', skills: [] },
+      { now, budget: 2, costs: { Docker: 1, Excel: 1, SQL: 2 } });
+    expect(result.newly).toHaveLength(2);
+    expect(result.hours).toBe(2);
+    expect(result.selected).toEqual(['Docker', 'Excel']);
+  });
+  it('keeps the next step fixed while a larger budget can select a different plan', () => {
+    const rows = [...Array.from({ length: 2 }, (_, i) => job('s' + i, ['SQL'])),
+      ...Array.from({ length: 3 }, (_, i) => job('p' + i, ['Python']))];
+    const options = { now, costs: { SQL: 4, Python: 5 } };
+    const initial = buildDecision(rows, profile, { ...options, budget: 4 });
+    expect(initial.selected).toEqual(['SQL']);
+    expect(initial.nextStep).toMatchObject({ skills: ['Python'], extra: 5 });
+    expect(buildDecision(rows, profile, { ...options, budget: 5 }).selected).toEqual(['Python']);
+  });
+  it('limits minimum-hour tie breaks to the candidate pool', () => {
+    const skills = SKILLS.slice(0, 17).sort((a, b) => a.localeCompare(b));
+    const costs = Object.fromEntries(skills.map((skill, i) => [skill, i === 0 ? 2 : i === 16 ? 1 : 1000]));
+    const result = buildDecision(skills.map((skill, i) => job(String(i), [skill])), { country: 'India', skills: [] }, { now, budget: 2, costs });
+    expect(result.newly).toHaveLength(1);
+    expect(result.hours).toBe(2);
+    expect(costs[skills[16]]).toBe(1);
+    expect(result.candidates.some(c => c.skill === skills[16])).toBe(false);
+  });
+  it('explains when the cheapest extension adds coverage without improving source resilience', () => {
+    const rows = [
+      ...Array.from({ length: 5 }, (_, i) => job('a' + i, ['SQL'], { source: 'A' })),
+      ...Array.from({ length: 2 }, (_, i) => job('b' + i, ['SQL'], { source: 'B' })),
+      ...Array.from({ length: 2 }, (_, i) => job('c' + i, ['SQL'], { source: 'C' })),
+      job('extra', ['Python'], { source: 'A' })
+    ];
+    const result = buildDecision(rows, profile, { now, budget: 10, costs: { SQL: 10, Python: 1 }, goal: 'resilient' });
+    expect(result.selected).toEqual(['SQL']);
+    expect(result.nextStep).toMatchObject({ skills: ['Python'], impact: {
+      additional: 1, remainingWithoutLargest: 4, resilienceChange: 0
+    } });
+  });
   it('finds the first whole-hour change and lists gained and lost postings', () => {
     const rows = [...Array.from({ length: 3 }, (_, i) => job('s' + i, ['SQL'])),
       ...Array.from({ length: 2 }, (_, i) => job('p' + i, ['Python']))];

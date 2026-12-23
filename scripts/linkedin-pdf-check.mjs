@@ -26,10 +26,16 @@ try {
   });
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Resume studio', exact: true }).click();
+  const importStatus = page.locator('.resume-import-panel').getByRole('status');
+  await importStatus.waitFor({ state: 'attached' });
+  const statusNode = await importStatus.elementHandle();
+  assert.equal(await importStatus.getAttribute('aria-atomic'), 'true');
   await page.getByLabel('Import resume locally').setInputFiles({
     name: 'synthetic-linkedin-export.pdf', mimeType: 'application/pdf', buffer: pdf
   });
   await page.getByText(/Imported locally/).waitFor();
+  assert.match(await importStatus.innerText(), /Imported locally/);
+  assert.ok(await statusNode.evaluate(el => el.isConnected), 'Status region stays mounted during import');
   const review = page.getByRole('region', { name: 'Review imported profile' });
   assert.equal(await review.getByLabel('Detected name').inputValue(), 'Asha Sharma');
   assert.match(await review.getByLabel('Detected education').inputValue(), /Computer Science/);

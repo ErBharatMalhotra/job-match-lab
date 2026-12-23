@@ -188,6 +188,20 @@ function solveDecision(prepared, budget) {
         exceedsBudgetLimit: best.hours + costUnits > hourUnits(1000), outsidePool: !gap.inPool };
     }
   }
+  if (nextStep && prepared.assessable) {
+    const extended = new Set([...chosen, ...nextStep.skills]);
+    const counts = new Map([...prepared.sourceCounts.keys()].map(source => [source, 0]));
+    let covered = 0;
+    for (const gap of gapHours) {
+      if (!gap.missing.every(skill => extended.has(skill))) continue;
+      covered++;
+      const source = gap.job.source.trim();
+      counts.set(source, counts.get(source) + 1);
+    }
+    const remaining = covered - Math.max(...counts.values());
+    nextStep.impact = { additional: covered - newly.length, remainingWithoutLargest: remaining,
+      resilienceChange: remaining - sourceSensitivity.remainingWithoutLargest };
+  }
   return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
     hours: unitHours(best.hours), budget: hours, contributions, optimality, strategyComparisons, sourceSensitivity };
 }

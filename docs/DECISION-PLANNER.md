@@ -1,5 +1,12 @@
 # Apply now or learn first
 
+The cheapest next step keeps the selected skills fixed and checks all
+comparable postings for the lowest incremental learning cost. When provider
+data permits, its explanation also shows the change in coverage after removing
+the largest provider. A larger budget can select a different combination.
+Equal coverage and hours are resolved by candidate mask order, which can
+favor a combination with more skills.
+
 Open [the dashboard](https://job-match-lab.pages.dev/#decision) from the sidebar
 or the explorer's main button. Edit the local profile, choose a field or role,
 and set a learning budget. Skill-hour estimates and scope stay in this browser.

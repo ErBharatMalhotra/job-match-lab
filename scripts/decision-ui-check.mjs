@@ -10,7 +10,7 @@ const executablePath = process.env.CHROME_PATH || [
 const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
 const now = process.env.TEST_REFERENCE_TIME || new Date().toISOString();
 const make = (id, skills, location = 'India') => ({
-  id, title: 'Software Engineer ' + id, company: 'Example ' + id, source: 'Test',
+  id, title: 'Software Engineer ' + id, company: 'Example ' + id, source: ({ c: 'Provider B', d: 'Provider C' })[id] || 'Provider A',
   url: 'https://example.com/jobs/' + id, field: 'Technology', location,
   feedState: 'seen', lastSeenAt: now, skills,
   skillEvidence: Object.fromEntries(skills.map(skill => [skill, 'required']))
@@ -55,6 +55,8 @@ try {
   await proof.getByText(/No additional listing can be explained/).waitFor();
   const step = page.getByRole('heading', { name: 'Cheapest next step' }).locator('..');
   assert.match(await step.innerText(), /10 hours beyond your budget/);
+  assert.match(await step.innerText(), /covers 1 more listing/);
+  assert.match(await step.innerText(), /0 compared with this plan/);
   assert.equal(await step.getByRole('link').getAttribute('href'), 'https://example.com/jobs/b');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 0);
   await page.getByLabel('Role title', { exact: true }).fill('nurse');

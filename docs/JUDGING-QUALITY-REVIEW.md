@@ -19,6 +19,10 @@ judges may score differently. The previous 86-point estimate remains in
 
 - [CLI effort audit](../evidence/benchmarks/cli-effort-audit.json) reconciles
   observed model and effort with matching usage fields from local completed turns.
+- [Repeated effort review](REPEATED-EFFORT-REVIEW.md) adds a fixed-baseline
+  round and records the excluded overlapping run and remaining limitations.
+- The planner now explains source impact for the cheapest fixed-plan extension.
+  Import status remains mounted for assistive technology during updates.
 - [Keyboard checks](../evidence/benchmarks/keyboard-accessibility.json) cover
   dialog focus, disclosure, source links and mobile navigation using Chromium's
   accessibility tree. A CI failure exposed a focus restoration timing issue.
