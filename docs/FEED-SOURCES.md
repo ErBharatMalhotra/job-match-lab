@@ -69,3 +69,23 @@ that a scheduled workflow will run. Run
 local snapshot.
 
 See [platform coverage and source protection](PLATFORM-COVERAGE.md) for provider access, optional USAJOBS setup and request safeguards.
+
+## Field coverage and employer boards
+
+The [field matrix](../evidence/benchmarks/field-coverage.json) breaks down
+recent and retained postings by field and source. Run `npm run report:fields`
+to regenerate it from the stored index. Counts use the snapshot time and
+heuristic field labels. They do not estimate the whole market. Review `Other`
+and low-coverage fields before prioritizing new sources.
+
+The daily sync regenerates the matrix alongside the index. Company boards
+remain disabled until their intended reuse has been checked. To enable a board,
+record `reuseReview.evidenceUrl`, `reuseReview.checkedOn` (YYYY-MM-DD), and
+`reuseReview.scope` in `config/company-boards.json`, then set `enabled` to true.
+The sync validates the presence of this review. A reviewer must still establish
+that the source terms or permission cover the actual use. A public endpoint
+alone does not grant redistribution rights.
+
+Arbeitnow UK and RemoShift returned HTTP 403 in the 21 December snapshot.
+Keep their retained records labeled unavailable and respect existing cooldowns.
+Review provider access guidance before retrying or changing integration routes.

@@ -11,6 +11,7 @@
     "audit:feeds": "node scripts/audit-feeds.mjs",
     "report:companies": "node scripts/report-company-paths.mjs",
     "report:coverage": "node scripts/report-coverage.mjs",
+    "report:fields": "node scripts/report-field-coverage.mjs",
     "evidence": "node scripts/evidence.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "evaluate:plans": "node scripts/evaluate-learning-plans.mjs",

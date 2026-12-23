@@ -9,8 +9,11 @@ import { createFeedRequester, sourceBackoff, sourceRequestBudget } from '../src/
 import { fetchUsajobs, usajobsHeaders } from '../src/lib/usajobs-feed.js';
 import { refreshPolicy } from '../src/lib/refresh-policy.js';
 import { additionalSources } from './additional-sources.mjs';
+import { enabledBoards } from '../src/lib/board-registry.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const boardConfig = JSON.parse(await readFile(root + '/config/company-boards.json', 'utf8'));
+const boards = enabledBoards(boardConfig);
 const output = root + '/src/data/jobs.json';
 const results = [];
 const status = [];
@@ -108,8 +111,7 @@ else if (priorStatus.has('usajobs')) await run('USAJOBS', async () => {
   throw new Error('USAJOBS credentials unavailable');
 });
 
-const config = JSON.parse(await readFile(root + '/config/company-boards.json', 'utf8'));
-for (const board of config.boards.filter(b => b.enabled)) {
+for (const board of boards) {
   const slug = encodeURIComponent(board.slug);
   await run(board.provider + ':' + board.slug, async () => {
     if (board.provider === 'greenhouse') {
@@ -136,7 +138,7 @@ for (const board of config.boards.filter(b => b.enabled)) {
 // Older indexes predate per-board source keys.
 previous.jobs = previous.jobs.map(job => {
   if (job.sourceKey) return job;
-  const board = config.boards.find(b => b.provider.toLowerCase() === job.source.toLowerCase() && b.company === job.company);
+  const board = boardConfig.boards.find(b => b.provider.toLowerCase() === job.source.toLowerCase() && b.company === job.company);
   return { ...job, sourceKey: board ? (board.provider + ':' + board.slug).toLowerCase() : job.source.toLowerCase() };
 });
 const incoming = results.map(job => ({
