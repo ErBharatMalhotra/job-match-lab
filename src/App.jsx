@@ -96,12 +96,14 @@ function writeLocal(key, value) {
 }
 function useDialogFocus(ref, onClose, active = true) {
   const closeRef = useRef(onClose);
+  const returnFocusRef = useRef(null);
   closeRef.current = onClose;
   useEffect(() => {
     if (!active) return;
-    const previous = document.activeElement;
     const dialog = ref.current;
     if (!dialog) return;
+    if (!dialog.contains(document.activeElement)) returnFocusRef.current = document.activeElement;
+    const previous = returnFocusRef.current;
     const focusable = () => [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]')];
     (dialog.querySelector('input') || focusable()[0])?.focus();
     const handleKey = event => {
@@ -117,8 +119,9 @@ function useDialogFocus(ref, onClose, active = true) {
       document.removeEventListener('keydown', handleKey);
       requestAnimationFrame(() => {
         if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
-        if (previous?.isConnected && getComputedStyle(previous).visibility !== 'hidden') previous.focus();
+        if (previous?.isConnected && previous.getClientRects().length && getComputedStyle(previous).visibility !== 'hidden') previous.focus();
         else document.querySelector('.mobile-menu')?.focus();
+        if (returnFocusRef.current === previous) returnFocusRef.current = null;
       });
     };
   }, [ref, active]);

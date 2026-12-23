@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T08:42:07.686Z",
+  "generatedAt": "2026-12-23T08:46:52.644Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3197,11 +3197,12 @@
         "Reproducible planner report",
         "Private PDF rendering"
       ],
-      "responseSummary": "Recovered model and effort for three completed CLI reviews. Keyboard and accessibility tree checks passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.",
+      "responseSummary": "Recovered model and effort for three completed CLI reviews. CI exposed a focus restoration timing failure. The focus hook and test were updated, and five local keyboard runs passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.",
       "artifacts": [
         "docs/JUDGING-QUALITY-REVIEW.md",
         "docs/JUDGING-PROOF-AUDIT.md",
         "docs/ORIGINALITY-REVIEW.md",
+        "src/App.jsx",
         "scripts/reconcile-cli-reviews.py",
         "scripts/keyboard-accessibility-check.mjs",
         "scripts/explain-planner-tradeoff.mjs",

@@ -53,6 +53,7 @@ try {
   assert.ok(has(nodes, 'dialog', 'Edit your profile'));
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
+  await page.waitForFunction(el => el === document.activeElement, await edit.elementHandle());
   assert.ok(await edit.evaluate(el => el === document.activeElement));
   passed('Profile dialog opens by keyboard, traps focus and restores it on Escape');
 

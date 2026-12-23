@@ -1995,13 +1995,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Codex local telemetry, CLI usage reconciliation, Playwright keyboard checks, Chromium accessibility tree, Public documentation research, Reproducible planner report, Private PDF rendering
 **Chat text** Omitted from public evidence.
-**Response / outcome** Recovered model and effort for three completed CLI reviews. Keyboard and accessibility tree checks passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.
+**Response / outcome** Recovered model and effort for three completed CLI reviews. CI exposed a focus restoration timing failure. The focus hook and test were updated, and five local keyboard runs passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.
 **Evidence type** Local telemetry reconciliation, keyboard checks, market documentation review and private PDF drafts
-**Artifacts** docs/JUDGING-QUALITY-REVIEW.md, docs/JUDGING-PROOF-AUDIT.md, docs/ORIGINALITY-REVIEW.md, scripts/reconcile-cli-reviews.py, scripts/keyboard-accessibility-check.mjs, scripts/explain-planner-tradeoff.mjs, scripts/export-project-transcript.py, scripts/render-submission-draft.mjs
+**Artifacts** docs/JUDGING-QUALITY-REVIEW.md, docs/JUDGING-PROOF-AUDIT.md, docs/ORIGINALITY-REVIEW.md, src/App.jsx, scripts/reconcile-cli-reviews.py, scripts/keyboard-accessibility-check.mjs, scripts/explain-planner-tradeoff.mjs, scripts/export-project-transcript.py, scripts/render-submission-draft.mjs
 
 ## Recent commits
 
 ~~~text
+6e173f8 Verify effort telemetry and strengthen judging evidence
 54817ab Merge pull request #75 from ErBharatMalhotra/codex/fresh-quality-validation
 e996ee4 Record fresh holdout results and verify them in CI
 71d5e06 Merge pull request #74 from ErBharatMalhotra/codex/plan-proof-quality
@@ -2013,5 +2014,4 @@ dc900d6 Fix fresh holdout protocol before collection
 b51ac2e Redesign career workspace with focused responsive navigation
 94eefb3 Merge pull request #71 from ErBharatMalhotra/codex/startup-navigation-release
 3589e97 Record production startup navigation verification
-7252926 Merge pull request #70 from ErBharatMalhotra/codex/startup-search-links
 ~~~

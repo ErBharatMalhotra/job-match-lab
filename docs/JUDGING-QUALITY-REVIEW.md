@@ -21,8 +21,10 @@ judges may score differently. The previous 86-point estimate remains in
   observed model and effort with matching usage fields from local completed turns.
 - [Keyboard checks](../evidence/benchmarks/keyboard-accessibility.json) cover
   dialog focus, disclosure, source links and mobile navigation using Chromium's
-  accessibility tree. This is an automated keyboard check, with no speech or
-  human usability measurement.
+  accessibility tree. A CI failure exposed a focus restoration timing issue.
+  The dialog preserves its return target across effect re-runs and the test
+  waits for restoration. This is an automated keyboard check, with no speech
+  or human usability measurement.
 - [Originality review](ORIGINALITY-REVIEW.md) includes current public product
   descriptions and a reproducible selected in-sample trade-off.
 - [Fresh validation](FRESH-QUALITY-VALIDATION.md) includes losses and ties.
