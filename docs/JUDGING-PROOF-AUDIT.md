@@ -18,8 +18,12 @@ within the candidate pool.
 
 Three read-only Codex CLI runs used the same prompt and planner code, with
 the default model requested. Each setting was run once. The CLI reported
-usage, while the events did not confirm the effective model or effort.
-The private pre-run plans and raw logs remain outside Git.
+usage. The local turn contexts confirm gpt-6-luna and low, medium and high
+effort respectively. The matching usage fields agree with the CLI events.
+The private pre-run plans and raw logs remain outside Git. The
+[reconciliation report](../evidence/benchmarks/cli-effort-audit.json) records
+the observed settings. Run `python scripts/reconcile-cli-reviews.py` to check
+the local logs again. Those logs are required for this private verification.
 
 | Requested effort | Input | Cached input | Output | Reasoning output | Outcome |
 | --- | ---: | ---: | ---: | ---: | --- |

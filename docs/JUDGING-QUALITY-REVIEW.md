@@ -1,0 +1,40 @@
+# Judging quality review
+
+## Evidence-based estimate
+
+This is a subjective self-assessment against the supplied rubric. Official
+judges may score differently. The previous 86-point estimate remains in
+[the earlier audit](JUDGING-AUDIT-20261223.md).
+
+| Criterion | Estimate | Basis and remaining uncertainty |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
+| Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
+| Model and reasoning-effort discipline | 17/20 | Three CLI review settings and the same model are now reconciled with completed local turn metadata. One run per setting limits comparison. No controlled model comparison was performed. |
+| Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. Full screen-reader speech testing remains open. |
+| Problem worth solving and originality | 8/10 | The linked, budgeted provider-sensitivity example is reproducible. Competitor overlap and human usefulness remain unresolved. |
+| **Total** | **90/100** | Estimate only, with no placement or score guarantee. |
+
+## Verification
+
+- [CLI effort audit](../evidence/benchmarks/cli-effort-audit.json) reconciles
+  observed model and effort with matching usage fields from local completed turns.
+- [Keyboard checks](../evidence/benchmarks/keyboard-accessibility.json) cover
+  dialog focus, disclosure, source links and mobile navigation using Chromium's
+  accessibility tree. This is an automated keyboard check, with no speech or
+  human usability measurement.
+- [Originality review](ORIGINALITY-REVIEW.md) includes current public product
+  descriptions and a reproducible selected in-sample trade-off.
+- [Fresh validation](FRESH-QUALITY-VALIDATION.md) includes losses and ties.
+- The private PDF review draft is generated using
+  `node scripts/render-submission-draft.mjs --expanded-transcript` after
+  exporting the available transcript. Review it for privacy and the 10 MB limit
+  before upload. Unmatched turns and missing metadata remain explicit.
+
+## Open items
+
+Full screen-reader speech testing and a consent-based human walkthrough remain
+open. The synthetic and keyboard checks do not establish user satisfaction.
+The current model comparison cannot establish which model is best. The final
+submission needs a fresh evidence export and manual privacy review near the
+deadline.

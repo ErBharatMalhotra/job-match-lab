@@ -1,0 +1,44 @@
+{
+  "method": "Unique local thread match and exact CLI usage fields. No private IDs exported.",
+  "runs": [
+    {
+      "record": "041-low-proof-review",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "usage": {
+        "input_tokens": 91044,
+        "cached_input_tokens": 74308,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 772,
+        "reasoning_output_tokens": 322
+      },
+      "verified": true
+    },
+    {
+      "record": "042-medium-proof-review",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "usage": {
+        "input_tokens": 111777,
+        "cached_input_tokens": 96441,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 882,
+        "reasoning_output_tokens": 382
+      },
+      "verified": true
+    },
+    {
+      "record": "043-high-proof-review",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 140557,
+        "cached_input_tokens": 115586,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1065,
+        "reasoning_output_tokens": 569
+      },
+      "verified": true
+    }
+  ]
+}

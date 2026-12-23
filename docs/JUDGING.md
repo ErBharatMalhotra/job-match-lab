@@ -1,7 +1,8 @@
 # Challenge judging audit
 
-See the [23 December evidence audit](JUDGING-AUDIT-20261223.md) for the current
-criterion-by-criterion estimate, proof, limitations and submission priorities.
+See the [quality review](JUDGING-QUALITY-REVIEW.md) for the current
+criterion-by-criterion estimate, proof and limitations. The
+[23 December audit](JUDGING-AUDIT-20261223.md) preserves the earlier estimate.
 The estimate is a self-assessment. Judges determine the actual score.
 
 ## Evidence

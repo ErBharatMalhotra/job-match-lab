@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "Browser accessibility tree exposes the plan region, source link and budget label",
+      "status": "passed"
+    },
+    {
+      "name": "Profile dialog opens by keyboard, traps focus and restores it on Escape",
+      "status": "passed"
+    },
+    {
+      "name": "Strategy disclosure and original source link are keyboard operable",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile navigation works by keyboard",
+      "status": "passed"
+    }
+  ],
+  "limitation": "Chromium accessibility tree and keyboard interaction checks. No screen reader speech or human usability session was measured."
+}
