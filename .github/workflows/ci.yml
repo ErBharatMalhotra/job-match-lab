@@ -28,6 +28,7 @@ jobs:
       - run: node scripts/evaluate-source-transfer.mjs --check
       - run: node scripts/evaluate-fresh-transfer.mjs --check
       - run: node scripts/evaluate-broad-validation.mjs --check
+      - run: node scripts/evaluate-broad-validation.mjs --fresh-quality --check
       - run: node scripts/analyze-planner-losses.mjs --check
       - run: node scripts/check-quality-cue-report.mjs
       - run: node scripts/check-quality-cue-report.mjs --followup

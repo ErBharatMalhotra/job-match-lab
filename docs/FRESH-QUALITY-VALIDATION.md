@@ -30,3 +30,25 @@ node scripts/evaluate-broad-validation.mjs --fresh-quality --check
 
 The public check uses frozen derived metadata and requires no network access.
 Results remain a separate holdout from the earlier broad study.
+
+## Results on 23 December 2026
+
+The bounded collection made 15 requests and received 540 records. Both
+providers completed their planned pages. After index and prior-study exclusions,
+370 derived records remained. The additional published-fixture check removed 57.
+The [fixture](../evidence/benchmarks/fresh-quality-fixture.json) retains links,
+derived cues and exclusion hashes. Raw descriptions remain private.
+
+The [report](../evidence/benchmarks/fresh-quality.json) contains 720 overlapping
+scenarios. Of these, 234 had comparable gaps and 486 had insufficient data.
+The comparable scopes covered 146 distinct postings.
+
+| Baseline | Planner better | Tied | Planner worse |
+| --- | ---: | ---: | ---: |
+| Frequency first | 12 | 206 | 16 |
+| Cheapest first | 13 | 208 | 13 |
+
+The results do not establish a general advantage. Source-specific counts are
+in the report. This is a fresh posting sample with synthetic profiles and
+assistant-extracted cues, without independent human labels. No planner changes
+were made in response to these results.

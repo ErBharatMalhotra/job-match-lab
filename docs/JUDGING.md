@@ -16,3 +16,5 @@ The estimate is a self-assessment. Judges determine the actual score.
 - [Release readiness](RELEASE-READINESS.md) records feed and workflow checks.
 - [Quality review](PLAN-EVIDENCE-QUALITY.md) covers the listing-level explanation and
   reproducible checks, including their limits.
+- [Fresh validation](FRESH-QUALITY-VALIDATION.md) reports a separate bounded
+  posting sample, including baseline losses and insufficient scenarios.

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T08:21:41.670Z",
+  "generatedAt": "2026-12-23T08:26:33.606Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3138,6 +3138,39 @@
         "docs/JUDGE-WALKTHROUGH.md"
       ],
       "file": "sessions/090-plan-explanation-quality.json"
+    },
+    {
+      "id": "091-fresh-quality-and-release",
+      "stage": "Plan / Test / Review / Ship / Automate / Document",
+      "task": "Run a separately frozen posting holdout and verify the plan explanation in production.",
+      "reviewedForPublic": true,
+      "evidenceType": "Frozen protocol, bounded public feed collection, reproducible evaluation and production checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Exact desktop turn boundaries, effective settings and usage were unavailable.",
+      "effortDecision": "Inherited settings. Reuse the fixed evaluator and independently implemented checks; do not tune on the fresh holdout.",
+      "acceptance": "Preserve prior results, exclude prior-study overlap, report losses and insufficient cases, and verify the production release.",
+      "capabilityFit": "A protocol commit preceded collection. Bounded public API requests supplied fresh postings. Frozen metadata and exclusion hashes make the evaluation reproducible. Wrangler and Playwright verified the merged release.",
+      "capabilities": [
+        "Git history",
+        "Bounded public API collection",
+        "Reproducible evaluation",
+        "GitHub Actions",
+        "Cloudflare Wrangler",
+        "Playwright"
+      ],
+      "responseSummary": "PR 74 merged after both quality checks passed. Cloudflare reported production commit 71d5e06. Live smoke, index hash and judge walkthrough passed. The new holdout retained 370 records; 234 of 720 overlapping scenarios were comparable. Against frequency first the planner won 12, tied 206 and lost 16. No human validation or superiority claim follows.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/74",
+        "https://job-match-lab.pages.dev/",
+        "docs/FRESH-QUALITY-VALIDATION.md",
+        "evidence/benchmarks/fresh-quality.json",
+        "scripts/freeze-quality-holdout.mjs"
+      ],
+      "file": "sessions/091-fresh-quality-and-release.json"
     }
   ]
 }
