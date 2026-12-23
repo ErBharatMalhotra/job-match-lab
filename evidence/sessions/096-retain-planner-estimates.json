@@ -4,16 +4,27 @@
   "task": "Keep edited estimates for skills outside the standard planner pool available after navigation.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
+  "turnStartedAt": "2026-12-23T11:43:02.223Z",
+  "endedAt": "2026-12-23T12:13:00.669Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Implementation turn metadata was not recorded in this entry.",
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "A bounded state-display correction was checked with a targeted browser regression and the full unit suite.",
   "acceptance": "An edited out-of-pool estimate remains editable after leaving and returning to the dashboard.",
   "capabilityFit": "The planner supplies in-scope missing skills so the interface can retain only relevant edited estimates. Browser automation exercises navigation and input persistence.",
-  "capabilities": ["Repository guidance", "Unit tests", "Playwright", "Production build"],
+  "capabilities": [
+    "Repository guidance",
+    "Unit tests",
+    "Playwright",
+    "Production build"
+  ],
   "responseSummary": "Retained relevant edited skill estimates across dashboard navigation. All 259 unit tests, the production build and the planner browser check passed.",
-  "artifacts": ["src/App.jsx", "src/lib/decision.js", "tests/refined-decision.test.js", "scripts/refinement-ui-check.mjs"]
+  "artifacts": [
+    "src/App.jsx",
+    "src/lib/decision.js",
+    "tests/refined-decision.test.js",
+    "scripts/refinement-ui-check.mjs"
+  ],
+  "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review."
 }

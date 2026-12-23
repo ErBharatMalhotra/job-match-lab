@@ -4,16 +4,41 @@
   "task": "Improve planner search, data safeguards, validation, performance and accessibility.",
   "reviewedForPublic": true,
   "startedAt": "2026-12-23T11:15:36.115Z",
-  "turnStartedAt": "2026-12-23T11:15:36.115Z",
-  "endedAt": null,
+  "turnStartedAt": "2026-12-23T11:15:35.978Z",
+  "endedAt": "2026-12-23T11:31:23.169Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Local project turn context observed while the turn was active. Completed usage was unavailable at review time.",
+  "tokens": {
+    "input_tokens": 16946304,
+    "cached_input_tokens": 16884246,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 22471,
+    "reasoning_output_tokens": 7965,
+    "total_tokens": 16968775
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited medium for implementation and bounded validation. Deterministic tests check the search against exhaustive small cases.",
   "acceptance": "Check rare-skill coverage, conservative data handling, worker recovery, keyboard interaction and held-out outcomes.",
   "capabilityFit": "Unit tests check optimizer correctness and feed failure handling. Browser automation checks the worker, keyboard and accessibility tree. A bounded collection tests transfer on a separate sample.",
-  "capabilities": ["Repository guidance", "Exhaustive test oracle", "Playwright", "Axe accessibility scan", "Browser worker", "Bounded feed collection", "CI"],
+  "capabilities": [
+    "Repository guidance",
+    "Exhaustive test oracle",
+    "Playwright",
+    "Axe accessibility scan",
+    "Browser worker",
+    "Bounded feed collection",
+    "CI"
+  ],
   "responseSummary": "Added an optional broader search with bounded worker execution and recovery. Explicit negations stay out of required cues. Failed sources cannot refresh observations. The separate holdout had six comparable scopes, all tied, and 18 insufficient scopes. Screen-reader speech and human usability remain unverified.",
-  "artifacts": ["docs/QUALITY-PASS-20261223.md", "src/lib/decision.js", "src/RefinedPlan.jsx", "src/workers/refine-worker.js", "src/lib/matching.js", "src/lib/freshness.js", "tests/refined-decision.test.js", "evidence/benchmarks/refinement-holdout-results.json"]
+  "artifacts": [
+    "docs/QUALITY-PASS-20261223.md",
+    "src/lib/decision.js",
+    "src/RefinedPlan.jsx",
+    "src/workers/refine-worker.js",
+    "src/lib/matching.js",
+    "src/lib/freshness.js",
+    "tests/refined-decision.test.js",
+    "evidence/benchmarks/refinement-holdout-results.json"
+  ],
+  "telemetryScope": "Whole completed turn, including shared work."
 }

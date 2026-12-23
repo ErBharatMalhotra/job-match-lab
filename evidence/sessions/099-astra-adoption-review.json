@@ -1,0 +1,27 @@
+{
+  "id": "099-astra-adoption-review",
+  "stage": "Review / Test",
+  "task": "Read-only review of the same planner adoption integration.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-23T11:47:38.927Z",
+  "endedAt": "2026-12-23T11:48:29.815Z",
+  "model": "gpt-6.3-astra",
+  "requestedModel": "gpt-6.3-astra",
+  "reasoningEffort": "medium",
+  "configuredEffort": "medium",
+  "tokens": {
+    "input_tokens": 167021,
+    "cached_input_tokens": 141855,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1005,
+    "reasoning_output_tokens": 27
+  },
+  "telemetrySource": "CLI completed usage matched to local turn_context and token_usage_record.",
+  "telemetryScope": "One completed read-only CLI turn. Separate from the desktop implementation turn.",
+  "effortDecision": "Medium effort on the same code and review prompt as the first model.",
+  "acceptance": "Identify concrete defects and suggest reproducible tests without editing files.",
+  "capabilityFit": "The second model provided an additional review of scope invalidation and editable estimates.",
+  "capabilities": ["Codex CLI", "Read-only code review", "Local telemetry reconciliation"],
+  "responseSummary": "Identified stale results, disappearing out-of-pool estimate inputs and a stale adoption notice. Regression checks cover the fixes. A single run per model limits comparison.",
+  "artifacts": ["docs/ADOPTION-REVIEW.md", "evidence/benchmarks/adoption-model-review.json", "scripts/refinement-ui-check.mjs"]
+}

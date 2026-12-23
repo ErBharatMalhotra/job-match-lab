@@ -1,0 +1,20 @@
+{
+  "id": "100-telemetry-and-submission-audit",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Reconcile completed planner work and expose separate CLI reviews in the submission draft.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "turnStartedAt": "2026-12-23T12:13:00.736Z",
+  "endedAt": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "Active desktop turn context observed locally. Completed usage is pending.",
+  "telemetryScope": "Active turn snapshot. Do not count as completed usage.",
+  "effortDecision": "Inherited medium effort for evidence reconciliation. Compare observed settings and counters with the completed local logs.",
+  "acceptance": "Count shared turns once and keep separately executed CLI reviews out of desktop totals.",
+  "capabilityFit": "Local log reconciliation verifies completed metadata. PDF text inspection checks review fields. Redaction tests cover common credentials and internal context.",
+  "capabilities": ["Local telemetry reconciliation", "Evidence generation", "PDF rendering", "PDF text inspection", "Redaction tests", "Unit tests", "Production build"],
+  "responseSummary": "Reconciled four earlier milestones across two completed desktop turns and added separate records for two CLI reviews. The private summary PDF included model and usage fields. A project-context candidate was rendered privately. Redaction tests passed. The active turn has no final usage yet.",
+  "artifacts": ["scripts/check-turn-telemetry.py", "scripts/reconcile-adoption-reviews.py", "scripts/render-submission-draft.mjs", "scripts/evidence_redaction.py", "docs/EVIDENCE.md"]
+}

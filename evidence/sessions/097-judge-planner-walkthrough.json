@@ -4,16 +4,26 @@
   "task": "Make the judge walkthrough demonstrate reversible planner adoption.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
+  "turnStartedAt": "2026-12-23T11:43:02.223Z",
+  "endedAt": "2026-12-23T12:13:00.669Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Implementation turn metadata is unavailable in this record.",
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "A bounded walkthrough update uses the existing browser automation and indexed sample.",
   "acceptance": "The demonstration selects a broader plan, restores the standard plan and verifies the action becomes available again.",
   "capabilityFit": "Playwright checks the full interaction on the production preview. The walkthrough explains the session and data limits for judges.",
-  "capabilities": ["Repository guidance", "Playwright", "Documentation", "CI"],
+  "capabilities": [
+    "Repository guidance",
+    "Playwright",
+    "Documentation",
+    "CI"
+  ],
   "responseSummary": "Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.",
-  "artifacts": ["scripts/judge-demo.mjs", "docs/JUDGE-WALKTHROUGH.md", "docs/JUDGING-QUALITY-REVIEW.md"]
+  "artifacts": [
+    "scripts/judge-demo.mjs",
+    "docs/JUDGE-WALKTHROUGH.md",
+    "docs/JUDGING-QUALITY-REVIEW.md"
+  ],
+  "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review."
 }
