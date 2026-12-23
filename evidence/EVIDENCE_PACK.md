@@ -2199,13 +2199,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Repository guidance, Unit tests, Headless Playwright, Axe accessibility scan, CI
 **Chat text** Omitted from public evidence.
-**Response / outcome** Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Screen-reader speech and human usability were not tested.
+**Response / outcome** Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Headless browser checks covered restored applications, resume versions and active practice. Screen-reader speech and human usability were not tested.
 **Evidence type** Unspecified
 **Artifacts** src/WorkspaceBackup.jsx, src/lib/workspace-backup.js, tests/workspace-backup.test.js, scripts/workspace-backup-check.mjs, docs/WORKSPACE-BACKUP.md
 
 ## Recent commits
 
 ~~~text
+76234e7 Add private workspace backup with validated restore
 f130a83 Merge pull request #82 from ErBharatMalhotra/codex/reconcile-planner-telemetry
 8c94090 Reconcile shared turn usage and protect private evidence drafts
 2d2e053 Merge pull request #81 from ErBharatMalhotra/codex/judge-planner-walkthrough
@@ -2217,5 +2218,4 @@ ce54ffb Merge pull request #79 from ErBharatMalhotra/codex/planner-adoption-revi
 320fc88 Merge pull request #78 from ErBharatMalhotra/codex/quality-pass-20261223
 2ed544b Broaden planner search with bounded worker and quality validation
 a716cd6 Merge pull request #77 from ErBharatMalhotra/codex/planner-accessibility-proof
-c12f36b Scope walkthrough status checks after persistent announcements
 ~~~

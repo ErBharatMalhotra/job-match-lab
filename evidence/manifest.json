@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T12:57:20.060Z",
+  "generatedAt": "2026-12-23T12:58:28.339Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3523,7 +3523,7 @@
         "Axe accessibility scan",
         "CI"
       ],
-      "responseSummary": "Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Screen-reader speech and human usability were not tested.",
+      "responseSummary": "Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Headless browser checks covered restored applications, resume versions and active practice. Screen-reader speech and human usability were not tested.",
       "artifacts": [
         "src/WorkspaceBackup.jsx",
         "src/lib/workspace-backup.js",

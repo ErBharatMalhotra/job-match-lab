@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import axe from 'axe-core';
+import { createApplication } from '../src/lib/application-activity.js';
+import { createPracticeAttempt } from '../src/lib/practice-engine.js';
 
 const executablePath = process.env.CHROME_PATH || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -29,6 +31,12 @@ try {
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{') });
   await dialog.getByRole('status').filter({ hasText: 'valid JSON' }).waitFor();
   backup.data['jml-profile'].name = 'Restored Example';
+  backup.data['jml-profile'].bullets = ['Built a reporting dashboard.'];
+  const job = { id: 'example-restored', title: 'Example restored role', company: 'Example',
+    url: 'https://example.com/job', location: 'India', source: 'Example', skills: ['SQL'] };
+  backup.data['jml-saved'][job.id] = createApplication(job, 1000);
+  backup.data['jml-versions'].general = { sourceBullets: ['Built a reporting dashboard.'], selected: [0], overrides: {} };
+  backup.data['jml-assessments'].active = createPracticeAttempt('shl', 'study', 1000, () => 0.5, 'example-attempt');
   const file = { name: 'workspace.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) };
   await input.setInputFiles(file);
   await dialog.getByText(/Backup contains/).waitFor();
@@ -40,5 +48,11 @@ try {
   await reloaded;
   await page.getByRole('button', { name: /Restored Example/ }).waitFor();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')).name), 'Restored Example');
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByText('Example restored role', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Resume studio', exact: true }).click();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-versions')).general.selected[0]), 0);
+  await page.getByRole('button', { name: 'Assessment practice', exact: true }).click();
+  await page.getByText('Practice in progress', { exact: true }).waitFor();
   console.log('Private backup download, validation, preview, cancellation and restore passed.');
 } finally { await browser.close(); }
