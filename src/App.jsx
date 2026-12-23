@@ -16,6 +16,8 @@ import { suggestWording } from './lib/resume.js';
 import ResumeProfileImport from './ResumeProfileImport.jsx';
 import PracticeLab from './PracticeLab.jsx';
 import AtsChecker from './AtsChecker.jsx';
+import SkillGapActions from './SkillGapActions.jsx';
+import { skillGapAction } from './lib/skill-gap-action.js';
 import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
@@ -27,6 +29,7 @@ import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange
 import './styles.css';
 
 const CareerVisualization = React.lazy(() => import('./CareerVisualization.jsx'));
+const EMPTY_SKILLS = [];
 
 function VisualViews({ views, ...props }) {
   const [active, setActive] = useState(null);
@@ -543,12 +546,13 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   </div>;
 }
 
-function Simulator({ profile, jobs, now, initialSkills, onAts }) {
+function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
+  const initialSkills = initialScenario?.skills || EMPTY_SKILLS;
   const [added, setAdded] = useState(() => initialSkills.filter(skill => SKILLS.includes(skill) && !profile.skills.includes(skill)));
-  const [mode, setMode] = useState('required');
-  const [field, setField] = useState('all');
-  const [budget, setBudget] = useState(40);
-  const [costs, setCosts] = useState({});
+  const [mode, setMode] = useState(initialScenario?.mode || 'required');
+  const [field, setField] = useState(initialScenario?.field || 'all');
+  const [budget, setBudget] = useState(initialScenario?.budget ?? 40);
+  const [costs, setCosts] = useState(initialScenario?.costs || {});
   const [plan, setPlan] = useState(null);
   const [comparisons, setComparisons] = useState(null);
   const clearPlan = () => { setPlan(null); setComparisons(null); };
@@ -560,6 +564,7 @@ function Simulator({ profile, jobs, now, initialSkills, onAts }) {
   }, [profile, jobs, sampleKey, initialSkills]);
   const candidates = useMemo(() => candidateSkills(recentJobs, profile.skills, profile.country, 8, mode), [recentJobs, profile, mode]);
   const result = useMemo(() => simulate(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);
+  const actions = useMemo(() => skillGapAction(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);
   const toggle = skill => { setAdded(a => a.includes(skill) ? a.filter(x => x !== skill) : [...a, skill]); clearPlan(); };
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
@@ -614,6 +619,8 @@ function Simulator({ profile, jobs, now, initialSkills, onAts }) {
         </div>}
       </div>}
     </section>
+    <SkillGapActions action={actions} skills={added} onPreview={toggle}
+      onPractice={taskId => onPractice(taskId, { skills:added, mode, field, budget, costs })}/>
     <section className="panel content-panel unlocked"><h2>Newly covered postings</h2>
       {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div className="grow"><b>{j.title}</b><span>{j.company} · {j.location}</span><span>Compared skills: {simulationSkills(j, mode).join(', ')}</span></div><button className="button secondary" onClick={() => onAts(j.id)}>Review in ATS</button><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">{added.length ? 'No additional postings are covered in this scenario.' : 'Select hypothetical skills to see newly covered postings.'}</p>}
     </section>
@@ -848,10 +855,12 @@ export default function App({ initialAccount = null }) {
   const [resumeJob, setResumeJob] = useState('');
   const [atsSeed, setAtsSeed] = useState('');
   const [atsTarget, setAtsTarget] = useState('');
-  const [practiceSeed, setPracticeSeed] = useState([]);
+  const [practiceSeed, setPracticeSeed] = useState(null);
+  const [plannerContext, setPlannerContext] = useState(null);
+  useEffect(() => { if (page !== 'practice') setPlannerContext(null); }, [page]);
   useEffect(() => { if (page !== 'ats' && atsSeed) setAtsSeed(''); }, [page, atsSeed]);
   useEffect(() => { if (page !== 'ats' && atsTarget) setAtsTarget(''); }, [page, atsTarget]);
-  useEffect(() => { if (page !== 'simulator' && practiceSeed.length) setPracticeSeed([]); }, [page, practiceSeed]);
+  useEffect(() => { if (page !== 'simulator' && practiceSeed) setPracticeSeed(null); }, [page, practiceSeed]);
   const [modal, setModal] = useState(false);
   const [menu, setMenu] = useState(false);
   const sidebarRef = useRef(null);
@@ -965,8 +974,9 @@ export default function App({ initialAccount = null }) {
         settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
         scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
-      {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now} initialSkills={practiceSeed}
-        onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}/>}
+      {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now} initialScenario={practiceSeed}
+        onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}
+        onPractice={(taskId, scenario) => { setPlannerContext({ taskId, scenario }); navigate('practice'); }}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
         update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
@@ -989,7 +999,8 @@ export default function App({ initialAccount = null }) {
             onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
         </section>}</>}
       {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}
-        onSimulate={skills => { setPracticeSeed(skills); navigate('simulator'); }}/>}
+        initialTaskId={plannerContext?.taskId} onReturnPlanner={() => { setPracticeSeed(plannerContext?.scenario || null); navigate('simulator'); }}
+        onSimulate={skills => { const scenario = plannerContext?.scenario; setPracticeSeed({ ...scenario, skills:[...new Set([...(scenario?.skills || []), ...skills])] }); navigate('simulator'); }}/>}
       {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsTarget || (atsSeed ? resumeJob : '')} initialResume={atsSeed}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} onAts={text => { setAtsSeed(text); navigate('ats'); }} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}

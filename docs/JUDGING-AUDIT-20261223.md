@@ -23,6 +23,16 @@ two distinct postings. The ATS weight calculation agreed on those two postings.
 This checks implementation behavior. It does not establish that a real person
 learned a skill, obtained an interview or preferred the product.
 
+## Partial progress follow-up
+
+The [skill gap actions](SKILL-GAP-ACTIONS.md) explain partial coverage and link
+matching practice while preserving the scenario. On the same frozen sample,
+27 of 72 overlapping synthetic scenarios improved partially across 11 distinct
+postings. 24 scenarios had a linked practice skill. These are implementation
+checks, with no independent participant study or measured learning outcome.
+The additional workflow strengthens the demonstration. The estimate remains
+86/100 until stronger evidence supports a change.
+
 ## Release and next priorities
 
 - [PR 58](https://github.com/ErBharatMalhotra/job-match-lab/pull/58),

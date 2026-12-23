@@ -178,3 +178,6 @@ The [source register](COMPANY-PATHS.md) records published examples and gaps.
 Regenerate it with npm run report:companies after reviewing source changes.
 
 The [question bank and ATS checker](QUESTION-BANK-ATS.md) extend practice with 1,450 parameterized exercises and local resume coverage review.
+
+The [skill gap actions](SKILL-GAP-ACTIONS.md) show partial progress, ranked
+next skills and matching practice while keeping scenario skills hypothetical.

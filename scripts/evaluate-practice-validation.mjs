@@ -84,7 +84,7 @@ for (const definition of tasks) for (const [profileName, baseSkills] of definiti
 assert.equal(JSON.stringify(fixture.jobs), original, 'Validation must not mutate postings');
 assert.deepEqual(practiceRecommendations([{ topic:'Algorithms', correctAnswer:true }]), []);
 const report = {
-  collectedAt:fixture.collectedAt, fixtureSha256:createHash('sha256').update(bytes).digest('hex'),
+  collectedAt:fixture.collectedAt, fixtureSha256:createHash('sha256').update(bytes.toString().replace(/\r\n/g, '\n')).digest('hex'),
   indexSha256:fixture.indexSha256, collection:fixture.sources, postings:fixture.jobs.length,
   summary:{ scenarios:scenarios.length, scenariosWithNewCoverage:scenarios.filter(s => s.newlyCovered).length,
     scenariosWithoutEligibleData:scenarios.filter(s => !s.eligible).length,
