@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:36:52.077Z",
+  "generatedAt": "2026-12-23T06:36:05.866Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -42,16 +42,6 @@
       "lastSuccessAt": "2026-12-22T14:36:46.032Z"
     },
     {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "requests": 1,
-      "error": "HTTP 403",
-      "checkedAt": "2026-12-22T14:36:46.114Z",
-      "consecutiveFailures": 1,
-      "retryAt": "2026-12-22T15:36:46.114Z",
-      "lastSuccessAt": "2026-12-20T11:23:48.803Z"
-    },
-    {
       "source": "We Work Remotely",
       "state": "ok",
       "records": 100,
@@ -66,16 +56,6 @@
       "requests": 3,
       "checkedAt": "2026-12-22T14:36:49.912Z",
       "lastSuccessAt": "2026-12-22T14:36:49.912Z"
-    },
-    {
-      "source": "RemoShift",
-      "state": "failed",
-      "requests": 1,
-      "error": "HTTP 403",
-      "checkedAt": "2026-12-22T14:36:50.236Z",
-      "consecutiveFailures": 1,
-      "retryAt": "2026-12-22T15:36:50.236Z",
-      "lastSuccessAt": "2026-12-20T11:23:55.715Z"
     },
     {
       "source": "Remote First Jobs",
@@ -94,17 +74,59 @@
       "lastSuccessAt": "2026-12-22T14:36:51.571Z"
     },
     {
+      "source": "Arbeitnow UK",
+      "state": "ok",
+      "records": 2,
+      "requests": 2,
+      "checkedAt": "2026-12-23T06:36:00.611Z",
+      "lastSuccessAt": "2026-12-23T06:36:00.611Z"
+    },
+    {
+      "source": "RemoShift",
+      "state": "ok",
+      "records": 100,
+      "requests": 4,
+      "checkedAt": "2026-12-23T06:36:04.425Z",
+      "lastSuccessAt": "2026-12-23T06:36:04.425Z"
+    },
+    {
       "source": "RemoteCategory",
-      "state": "failed",
-      "requests": 1,
-      "error": "Expected JSON but received HTML",
-      "checkedAt": "2026-12-22T14:36:52.066Z",
-      "consecutiveFailures": 1,
-      "retryAt": "2026-12-22T15:36:52.066Z",
-      "lastSuccessAt": "2026-12-21T16:09:22.690Z"
+      "state": "ok",
+      "records": 100,
+      "requests": 2,
+      "checkedAt": "2026-12-23T06:36:05.866Z",
+      "lastSuccessAt": "2026-12-23T06:36:05.866Z"
     }
   ],
   "jobs": [
+    {
+      "id": "arbeitnow uk:ai-research-engineer-agentic-reinforcement-learning-100-remote-worldwide-united-kindom-200582",
+      "source": "Arbeitnow UK",
+      "title": "AI Research Engineer (Agentic Reinforcement Learning) - 100% Remote Worldwide",
+      "company": "Tether Operations Limited",
+      "location": "Remote job",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/tether-operations-limited/ai-research-engineer-agentic-reinforcement-learning-100-remote-worldwide-united-kindom-200582",
+      "publishedAt": "2026-12-22T21:31:33.000Z",
+      "type": "Experienced, fulltime permanent",
+      "remote": true,
+      "field": "Engineering & Manufacturing",
+      "category": "Engineering Remote",
+      "skills": [
+        "PyTorch",
+        "Research"
+      ],
+      "skillEvidence": {
+        "PyTorch": "mentioned",
+        "Research": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "77781d254d2376b2e938601709a6fa4906ba98272c8e5d308cb0f269774eebf8",
+      "firstSeenAt": "2026-12-23T06:36:00.611Z",
+      "lastSeenAt": "2026-12-23T06:36:00.611Z",
+      "lastCheckedAt": "2026-12-23T06:36:00.611Z",
+      "feedState": "seen",
+      "changes": []
+    },
     {
       "id": "himalayas:https://himalayas.app/companies/blue-water-thinking/jobs/insurance-verification-specialist",
       "source": "Himalayas",
@@ -162,6 +184,32 @@
       "firstSeenAt": "2026-12-22T14:36:42.486Z",
       "lastSeenAt": "2026-12-22T14:36:42.486Z",
       "lastCheckedAt": "2026-12-22T14:36:42.486Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:uk-ebay-vinted-sellers-wanted-for-a-paid-research-project-london-333819",
+      "source": "Arbeitnow UK",
+      "title": "UK eBay & Vinted sellers wanted for a paid research project!",
+      "company": "Global App Testing",
+      "location": "London",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/global-app-testing/uk-ebay-vinted-sellers-wanted-for-a-paid-research-project-london-333819",
+      "publishedAt": "2026-12-22T14:30:36.000Z",
+      "type": "Self-employed contractor (freelancer), freelance, entry",
+      "remote": true,
+      "field": "Design & Creative",
+      "category": "Remote Media Screen and Web Design",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "7dbfd30f86273da89ef60d1467337ad2d81c516656e4ac6e917a9029236456a9",
+      "firstSeenAt": "2026-12-23T06:36:00.611Z",
+      "lastSeenAt": "2026-12-23T06:36:00.611Z",
+      "lastCheckedAt": "2026-12-23T06:36:00.611Z",
       "feedState": "seen",
       "changes": []
     },
@@ -11050,6 +11098,236 @@
       "firstSeenAt": "2026-12-22T14:36:46.867Z",
       "lastSeenAt": "2026-12-22T14:36:46.867Z",
       "lastCheckedAt": "2026-12-22T14:36:46.867Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:215f0a21cbc6214e",
+      "source": "RemoShift",
+      "title": "Account Director GSI, (Kyndryl)",
+      "company": "purestorage",
+      "location": "Remote",
+      "url": "https://remoshift.com/job/account-director-gsi-kyndryl-215f0a21",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:31793df98598b7ee",
+      "source": "RemoShift",
+      "title": "SEO Analytics & AI Engineer (m/w/d) // remote möglich",
+      "company": "E. Breuninger GmbH & Co.",
+      "location": "Remote, de",
+      "url": "https://remoshift.com/job/seo-analytics-ai-engineer-m-w-d-remote-m-glich-31793df9",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Marketing & Content",
+      "category": "",
+      "skills": [
+        "SEO"
+      ],
+      "skillEvidence": {
+        "SEO": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:9694564b04413295",
+      "source": "RemoShift",
+      "title": "Account Executive, National Security (UK)",
+      "company": "purestorage",
+      "location": "Remote",
+      "url": "https://remoshift.com/job/account-executive-national-security-uk-9694564b",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:edc2d3a6dbed3858",
+      "source": "RemoShift",
+      "title": "Advisory | Accounting | Audit | Tax | Payroll",
+      "company": "ITC WORLDWIDE",
+      "location": "Ukraine",
+      "url": "https://remoshift.com/job/advisory-accounting-audit-tax-payroll-edc2d3a6",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Finance & Accounting",
+      "category": "",
+      "skills": [
+        "Accounting",
+        "Payroll"
+      ],
+      "skillEvidence": {
+        "Accounting": "mentioned",
+        "Payroll": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:35bfd8a538b12db9",
+      "source": "RemoShift",
+      "title": "Advisory | Accounting | Audit | Tax | Payroll",
+      "company": "ITC WORLDWIDE",
+      "location": "Belgium",
+      "url": "https://remoshift.com/job/advisory-accounting-audit-tax-payroll-35bfd8a5",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Finance & Accounting",
+      "category": "",
+      "skills": [
+        "Accounting",
+        "Payroll"
+      ],
+      "skillEvidence": {
+        "Accounting": "mentioned",
+        "Payroll": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:afterquery/research-physicist-theoretical-computational-or-mathematical",
+      "source": "RemoteCategory",
+      "title": "Research Physicist (Theoretical, Computational or Mathematical)",
+      "company": "AfterQuery",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/afterquery/research-physicist-theoretical-computational-or-mathematical",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "Science",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "mentioned"
+      },
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:micro1/lead-solutions-architect",
+      "source": "RemoteCategory",
+      "title": "Lead Solutions Architect",
+      "company": "micro1",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/micro1/lead-solutions-architect",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "General",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:micro1/family-physician",
+      "source": "RemoteCategory",
+      "title": "Family Physician",
+      "company": "micro1",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/micro1/family-physician",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Healthcare",
+      "category": "General",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:micro1/professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based",
+      "source": "RemoteCategory",
+      "title": "Professional Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
+      "company": "micro1",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/micro1/professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Design & Creative",
+      "category": "General",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:micro1/venture-capital-attorney",
+      "source": "RemoteCategory",
+      "title": "Venture Capital Attorney",
+      "company": "micro1",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/micro1/venture-capital-attorney",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Legal & Compliance",
+      "category": "General",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
       "feedState": "seen",
       "changes": []
     },
@@ -22762,6 +23040,48 @@
       "firstSeenAt": "2026-12-22T14:36:44.640Z",
       "lastSeenAt": "2026-12-22T14:36:44.640Z",
       "lastCheckedAt": "2026-12-22T14:36:44.640Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:a9a2c88cac4e08a3",
+      "source": "RemoShift",
+      "title": "Career Advisor - $24.00-$25.00 per hour / Not Remote",
+      "company": "Equus",
+      "location": "Staten Island, us",
+      "url": "https://remoshift.com/job/career-advisor-24-00-25-00-per-hour-not-remote-a9a2c88c",
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:1dc9bd59d158c4b2",
+      "source": "RemoShift",
+      "title": "(Fluent English & Spanish) Marketplace Operations Specialist (global, remote)",
+      "company": "SupportYourApp",
+      "location": "Cancún, Quintana Roo, Mexico",
+      "url": "https://remoshift.com/job/fluent-english-spanish-marketplace-operations-specialist-glo-1dc9bd59",
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Operations & Administration",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
       "feedState": "seen",
       "changes": []
     },
@@ -48197,9 +48517,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -48218,9 +48538,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -48239,9 +48559,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -48260,9 +48580,30 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:f736514d20e0052d",
+      "source": "RemoShift",
+      "title": "Account Manager, EMEA Channel - ShareGate",
+      "company": "Workleap",
+      "location": "UK",
+      "url": "https://remoshift.com/job/account-manager-emea-channel-sharegate-f736514d",
+      "publishedAt": "2026-12-20T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -60298,7 +60639,7 @@
       "firstSeenAt": "2026-12-20T11:23:48.803Z",
       "lastSeenAt": "2026-12-20T11:23:48.803Z",
       "lastCheckedAt": "2026-12-20T11:23:48.803Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -60327,7 +60668,7 @@
       "firstSeenAt": "2026-12-20T11:23:48.803Z",
       "lastSeenAt": "2026-12-20T11:23:48.803Z",
       "lastCheckedAt": "2026-12-20T11:23:48.803Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -66249,9 +66590,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66270,9 +66611,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66291,9 +66632,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66312,9 +66653,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66333,9 +66674,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66354,9 +66695,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66375,9 +66716,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66396,9 +66737,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66417,9 +66758,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66438,9 +66779,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66459,9 +66800,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66480,9 +66821,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66501,9 +66842,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66522,9 +66863,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66543,9 +66884,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66564,9 +66905,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66585,9 +66926,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66606,9 +66947,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66627,9 +66968,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -66648,9 +66989,51 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:c9a4b0dea7b9266f",
+      "source": "RemoShift",
+      "title": "Adversary Emulation Manager",
+      "company": "Chainguard",
+      "location": "USA",
+      "url": "https://remoshift.com/job/adversary-emulation-manager-c9a4b0de",
+      "publishedAt": "2026-12-19T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:54569aad51d36820",
+      "source": "RemoShift",
+      "title": "Application Security Engineer",
+      "company": "Dropbox",
+      "location": "Mexico",
+      "url": "https://remoshift.com/job/application-security-engineer-54569aad",
+      "publishedAt": "2026-12-19T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Technology",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74817,9 +75200,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74838,9 +75221,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74863,9 +75246,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74884,9 +75267,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74905,9 +75288,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74926,9 +75309,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74947,9 +75330,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74968,9 +75351,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -74989,9 +75372,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -75010,9 +75393,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -75031,9 +75414,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -75047,13 +75430,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -75067,6 +75451,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Java"
       ],
@@ -75075,9 +75460,34 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:055dde6215c2ab31",
+      "source": "RemoShift",
+      "title": "AI Research Engineer (Model Compression & Quantization)",
+      "company": "Tether Operations Limited",
+      "location": "Remote job",
+      "url": "https://remoshift.com/job/ai-research-engineer-model-compression-quantization-055dde62",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Engineering & Manufacturing",
+      "category": "",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84066,9 +84476,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84087,9 +84497,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84108,9 +84518,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84129,9 +84539,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84150,9 +84560,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84171,9 +84581,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84192,9 +84602,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84213,9 +84623,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84234,9 +84644,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84255,9 +84665,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84276,9 +84686,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84297,9 +84707,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84318,9 +84728,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84339,9 +84749,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84360,9 +84770,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84381,9 +84791,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84402,9 +84812,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -84418,13 +84828,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87154,9 +87565,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87175,9 +87586,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87196,9 +87607,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87217,9 +87628,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87238,9 +87649,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87259,9 +87670,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87280,9 +87691,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87301,9 +87712,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87322,9 +87733,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87343,9 +87754,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87364,9 +87775,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87385,9 +87796,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87410,9 +87821,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87426,6 +87837,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "AWS"
       ],
@@ -87434,9 +87846,51 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:06153c78cee76c3d",
+      "source": "RemoShift",
+      "title": "Account Executive Enterprise",
+      "company": "Livestorm",
+      "location": "Remote job",
+      "url": "https://remoshift.com/job/account-executive-enterprise-06153c78",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:3bdf0d64ced101fb",
+      "source": "RemoShift",
+      "title": "Affiliate Manager (Remote - UAE)",
+      "company": "EverAI",
+      "location": "UAE",
+      "url": "https://remoshift.com/job/affiliate-manager-remote-uae-3bdf0d64",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87934,9 +88388,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87955,9 +88409,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87976,9 +88430,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -87997,9 +88451,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88018,9 +88472,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88039,9 +88493,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88060,9 +88514,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88081,9 +88535,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88102,9 +88556,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88123,9 +88577,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88144,9 +88598,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88165,9 +88619,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88186,9 +88640,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88207,9 +88661,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88223,13 +88677,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Design & Creative",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88294,13 +88749,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88314,13 +88770,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Marketing & Content",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88334,13 +88791,35 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:8b977285df510cf3",
+      "source": "RemoShift",
+      "title": "Associate Project Manager-Retail Bank Renovations",
+      "company": "Turner & Townsend",
+      "location": "Remote, us",
+      "url": "https://remoshift.com/job/associate-project-manager-retail-bank-renovations-8b977285",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Product & Project",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88683,9 +89162,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88708,9 +89187,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88729,9 +89208,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88750,9 +89229,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88771,9 +89250,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88792,9 +89271,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88813,9 +89292,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88834,9 +89313,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88855,9 +89334,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88876,9 +89355,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88897,9 +89376,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88918,9 +89397,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88939,9 +89418,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88960,9 +89439,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -88981,9 +89460,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -89002,9 +89481,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-21T16:09:22.690Z",
-      "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:05.866Z",
+      "lastCheckedAt": "2026-12-23T06:36:05.866Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -89025,7 +89504,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-21T16:09:22.690Z",
       "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -89046,7 +89525,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-21T16:09:22.690Z",
       "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -89067,7 +89546,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-21T16:09:22.690Z",
       "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -89900,7 +90379,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-21T16:09:22.690Z",
       "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -89925,7 +90404,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-21T16:09:22.690Z",
       "lastCheckedAt": "2026-12-21T16:09:22.690Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -89939,13 +90418,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90131,13 +90611,35 @@
       "type": "Not specified",
       "remote": true,
       "field": "Operations & Administration",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:313865db00ad2a55",
+      "source": "RemoShift",
+      "title": "AMI Faculty & Field Manager",
+      "company": "AbbVie",
+      "location": "Remote, us",
+      "url": "https://remoshift.com/job/ami-faculty-field-manager-313865db",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90493,13 +90995,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90513,6 +91016,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -90521,9 +91025,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90537,13 +91041,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90557,6 +91062,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "TypeScript",
         "React",
@@ -90569,9 +91075,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90585,6 +91091,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -90593,9 +91100,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90609,6 +91116,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -90617,9 +91125,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90633,6 +91141,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -90641,9 +91150,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90657,6 +91166,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -90665,9 +91175,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90681,6 +91191,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "SQL"
       ],
@@ -90689,9 +91200,30 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:5394ad76a5cbdf78",
+      "source": "RemoShift",
+      "title": "Channel Manager",
+      "company": "AireSpring",
+      "location": "Remote, us",
+      "url": "https://remoshift.com/job/channel-manager-5394ad76",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90925,13 +91457,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90945,6 +91478,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [
         "Excel",
         "Data entry"
@@ -90955,9 +91489,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90971,13 +91505,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -90991,13 +91526,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91011,13 +91547,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91169,6 +91706,27 @@
       ]
     },
     {
+      "id": "remoshift:07de8936604af0b7",
+      "source": "RemoShift",
+      "title": "(C1 English and B2 Chinese) Product Support Consultant (Water Solutions, global)",
+      "company": "SupportYourApp",
+      "location": "Federal Territory of Kuala Lumpur, Malaysia",
+      "url": "https://remoshift.com/job/c1-english-and-b2-chinese-product-support-consultant-water-s-07de8936",
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Other",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
       "id": "himalayas:https://himalayas.app/companies/unison-group/jobs/software-engineer-lifeasia",
       "source": "Himalayas",
       "title": "Software Engineer (LifeAsia)",
@@ -91297,13 +91855,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91317,13 +91876,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91505,13 +92065,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91525,6 +92086,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Customer Support",
+      "category": "",
       "skills": [
         "Customer support"
       ],
@@ -91533,9 +92095,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91549,6 +92111,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [
         "Sales"
       ],
@@ -91557,9 +92120,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91633,13 +92196,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91653,6 +92217,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Salesforce"
       ],
@@ -91661,9 +92226,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91677,13 +92242,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91729,13 +92295,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Design & Creative",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91749,6 +92316,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Science & Research",
+      "category": "",
       "skills": [
         "Research"
       ],
@@ -91757,9 +92325,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91773,13 +92341,39 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:512c8799d0904f9a",
+      "source": "RemoShift",
+      "title": "(fluent English & Polish) Customer Support Consultant (remote)",
+      "company": "SupportYourApp",
+      "location": "Rivne, Rivne Oblast, Ukraine",
+      "url": "https://remoshift.com/job/fluent-english-polish-customer-support-consultant-remote-512c8799",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Customer Support",
+      "category": "",
+      "skills": [
+        "Customer support"
+      ],
+      "skillEvidence": {
+        "Customer support": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91959,6 +92553,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Operations & Administration",
+      "category": "",
       "skills": [
         "Administration"
       ],
@@ -91967,9 +92562,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -91983,6 +92578,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Java",
         "AWS",
@@ -91995,9 +92591,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92011,13 +92607,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92031,13 +92628,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92114,13 +92712,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92134,13 +92733,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92210,13 +92810,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Science & Research",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92263,13 +92864,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92293,7 +92895,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92301,12 +92903,13 @@
       "source": "RemoShift",
       "title": "(health, sport), Senior Software Developer Java, JR999, JR1005, JR1006",
       "company": "Eleks",
-      "location": "remote Lviv",
+      "location": "remote Krakow",
       "url": "https://remoshift.com/job/health-sport-senior-software-developer-java-jr999-jr1005-jr1-57bbadbb",
       "publishedAt": "2026-11-24T00:00:00.000Z",
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Java"
       ],
@@ -92315,10 +92918,21 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
-      "changes": []
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": [
+        {
+          "detectedAt": "2026-12-23T06:36:04.425Z",
+          "addedSkills": [],
+          "removedSkills": [],
+          "locationChanged": true,
+          "descriptionChanged": false,
+          "titleChanged": false,
+          "previousLocation": "remote Lviv",
+          "currentLocation": "remote Krakow"
+        }
+      ]
     },
     {
       "id": "remoshift:b7dae4fbbce2e707",
@@ -92331,13 +92945,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92351,13 +92966,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92371,13 +92987,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92391,13 +93008,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92461,7 +93079,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92481,7 +93099,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92501,7 +93119,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92521,7 +93139,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92541,7 +93159,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92561,7 +93179,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92581,7 +93199,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92601,7 +93219,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92615,13 +93233,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92641,7 +93260,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -92655,13 +93274,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92681,7 +93301,32 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
+      "changes": []
+    },
+    {
+      "id": "remoshift:6905c274eb46d65f",
+      "source": "RemoShift",
+      "title": "508 Compliance Specialist",
+      "company": "Oddball",
+      "location": "USA",
+      "url": "https://remoshift.com/job/508-compliance-specialist-6905c274",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Legal & Compliance",
+      "category": "",
+      "skills": [
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Compliance": "mentioned"
+      },
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92695,13 +93340,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Product & Project",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92715,13 +93361,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Education",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92735,13 +93382,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92755,13 +93403,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92775,13 +93424,35 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:c5fdf7babc707a59",
+      "source": "RemoShift",
+      "title": "Android Engineer (APAC Remote)",
+      "company": "Binance",
+      "location": "APAC",
+      "url": "https://remoshift.com/job/android-engineer-apac-remote-c5fdf7ba",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Engineering & Manufacturing",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92885,13 +93556,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Operations & Administration",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92931,6 +93603,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Customer Support",
+      "category": "",
       "skills": [
         "Zendesk"
       ],
@@ -92939,9 +93612,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92955,13 +93628,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92975,13 +93649,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -92995,13 +93670,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93015,6 +93691,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Marketing & Content",
+      "category": "",
       "skills": [
         "Social media"
       ],
@@ -93023,9 +93700,30 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remoshift:81a02aef9fa310e7",
+      "source": "RemoShift",
+      "title": "Account Executive",
+      "company": "Zscaler",
+      "location": "Australia",
+      "url": "https://remoshift.com/job/account-executive-81a02aef",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remoshift",
+      "firstSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93039,13 +93737,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93059,13 +93758,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93119,6 +93819,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Customer Support",
+      "category": "",
       "skills": [
         "Customer support"
       ],
@@ -93127,9 +93828,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93143,13 +93844,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93163,13 +93865,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93183,13 +93886,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Marketing & Content",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93203,13 +93907,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Finance & Accounting",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93223,6 +93928,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "React",
         "Vue",
@@ -93235,9 +93941,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93251,6 +93957,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Customer Support",
+      "category": "",
       "skills": [
         "Customer support"
       ],
@@ -93259,9 +93966,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93275,13 +93982,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93301,7 +94009,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93325,7 +94033,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93379,7 +94087,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93419,13 +94127,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93439,6 +94148,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Technology",
+      "category": "",
       "skills": [
         "Python",
         "Azure"
@@ -93449,9 +94159,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93465,13 +94175,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Engineering & Manufacturing",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93491,7 +94202,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93587,13 +94298,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Science & Research",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93681,7 +94393,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93701,7 +94413,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93721,7 +94433,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93843,13 +94555,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Sales & Business Development",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93873,7 +94586,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -93887,6 +94600,7 @@
       "type": "Not specified",
       "remote": true,
       "field": "Logistics & Supply Chain",
+      "category": "",
       "skills": [
         "Procurement"
       ],
@@ -93895,9 +94609,9 @@
       },
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93963,13 +94677,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -93983,13 +94698,14 @@
       "type": "Not specified",
       "remote": true,
       "field": "Other",
+      "category": "",
       "skills": [],
       "skillEvidence": {},
       "sourceKey": "remoshift",
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastSeenAt": "2026-12-20T11:23:55.715Z",
-      "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2026-12-23T06:36:04.425Z",
+      "lastCheckedAt": "2026-12-23T06:36:04.425Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -94009,7 +94725,7 @@
       "firstSeenAt": "2026-12-20T11:23:55.715Z",
       "lastSeenAt": "2026-12-20T11:23:55.715Z",
       "lastCheckedAt": "2026-12-20T11:23:55.715Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -94275,5 +94991,6 @@
       "changes": []
     }
   ],
-  "lastFeedAttemptAt": "2026-12-22T14:36:23.056Z"
+  "lastFeedAttemptAt": "2026-12-22T14:36:23.056Z",
+  "lastPartialRepairAt": "2026-12-23T06:36:05.866Z"
 }

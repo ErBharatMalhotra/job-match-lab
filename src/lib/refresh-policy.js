@@ -1,3 +1,4 @@
+import { fullSyncTime } from './targeted-feed-recovery.js';
 export const HOUR = 60 * 60 * 1000;
 export const MIN_REFRESH_INTERVAL = 20 * HOUR;
 export const RECOVERY_AGE = 22 * HOUR;
@@ -21,7 +22,7 @@ export function refreshPolicy({ mode, snapshot, lastAttemptAt = null, active = f
   if (attempted !== null && now - attempted < MIN_REFRESH_INTERVAL)
     return { allow: false, reason: 'Refresh cooldown is active' };
   if (mode === 'primary') return { allow: true, reason: 'Cooldown clear' };
-  const generated = validTime(snapshot?.generatedAt, now);
+  const generated = validTime(fullSyncTime(snapshot), now);
   const healthy = Array.isArray(snapshot?.sourceStatus) && snapshot.sourceStatus.some(s => s.state === 'ok');
   if (generated !== null && healthy && now - generated < RECOVERY_AGE)
     return { allow: false, reason: 'Index is within the recovery window' };

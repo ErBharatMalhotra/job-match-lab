@@ -54,6 +54,14 @@ beforeEach(() => {
       return Response.json({ id_token: token });
     }
     if (url.includes('googleapis.com/oauth2/v3/certs')) return Response.json({ keys: [jwk] });
+    if (url === 'https://www.linkedin.com/oauth/v2/accessToken') {
+      expect(options.body.get('redirect_uri')).toBe(origin + '/api/auth/linkedin/callback');
+      const token = await new SignJWT({ nonce, name:'LinkedIn user' }).setProtectedHeader({ alg:'RS256', kid:'test' })
+        .setIssuer('https://www.linkedin.com/oauth').setAudience('linkedin-client').setSubject('linkedin-sub')
+        .setIssuedAt().setExpirationTime('5m').sign(pair.privateKey);
+      return Response.json({ id_token:token });
+    }
+    if (url.includes('linkedin.com/oauth/openid/jwks')) return Response.json({ keys:[jwk] });
     throw new Error('Unexpected request');
   });
 });
@@ -86,6 +94,15 @@ async function githubLogin(id) {
 }
 
 describe('private accounts', () => {
+  it('completes a signed LinkedIn OIDC callback and rejects replay', async () => {
+    const flow = await begin('linkedin');
+    expect(flow.target.searchParams.get('scope')).toBe('openid profile');
+    const result = await finish('linkedin', flow);
+    const session = getCookie(result, 'session');
+    expect(session).toBeTruthy();
+    expect((await (await call('/api/account', { cookie:session })).json()).user.name).toBe('LinkedIn user');
+    expect(getCookie(await finish('linkedin', flow), 'session')).toBeUndefined();
+  });
   it('fails closed when configuration is missing or the origin is wrong', async () => {
     const r = await handleAccountRequest(new Request(origin + '/api/auth/google/start'), {});
     expect(r.status).toBe(503);
