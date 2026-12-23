@@ -22,11 +22,14 @@ async function api(path) {
 }
 // Always inspect the newest results and rotate through five older pages.
 const rotatingPage = 2 + Math.floor(Date.now() / 86400000) % 5;
-const searchesToRun = queries.flatMap(host => [1, rotatingPage].map(page => ({ host, page })));
-for (const [index, { host, page }] of searchesToRun.entries()) {
+const searchesToRun = [
+  ...queries.flatMap(host => [1, rotatingPage].map(page => ({ host, page }))),
+  ...queries.map(host => ({ host, page:1, startup:true }))
+];
+for (const [index, { host, page, startup }] of searchesToRun.entries()) {
   if (index) await new Promise(resolve => setTimeout(resolve, 2200));
   try {
-    const url = new URLSearchParams({ q:'"' + host + '" in:readme is:public archived:false',
+    const url = new URLSearchParams({ q:'"' + host + '"' + (startup ? ' "Y Combinator"' : '') + ' in:readme is:public archived:false',
       sort:'updated', order:'desc', per_page:'4', page:String(page) });
     const data = await api('/search/repositories?' + url);
     if (!Array.isArray(data.items)) throw new Error('Invalid search response');

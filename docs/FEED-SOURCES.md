@@ -4,6 +4,14 @@ Daily discovery of potential employer boards is described in
 [Source discovery](SOURCE-DISCOVERY.md). Discovered boards require a separate
 reuse review before they can enter the job index.
 
+Wellfound and Y Combinator are available as external navigation links in the
+explorer. Their jobs are excluded from the index and simulator. Wellfound's
+[terms](https://wellfound.com/terms) restrict copying and redistribution.
+Y Combinator's [terms](https://www.ycombinator.com/legal) restrict scraping and
+data extraction without authorization. No authorized free jobs API was verified
+during this review. The discovery workflow searches independent public GitHub
+READMEs for employer board leads, including YC-related mentions.
+
 The daily sync collects remote postings across disciplines. A provider may have
 limited coverage in a particular field or country. A remote label does not
 establish eligibility. The explorer exposes the original listing and source

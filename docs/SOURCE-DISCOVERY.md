@@ -8,7 +8,9 @@ workflows can be disabled after 60 days of inactivity in public repositories.
 
 The action searches public GitHub repository READMEs for Greenhouse, Lever,
 Ashby and SmartRecruiters board links. It checks the newest search results and
-rotates through older result pages. Searches and README reads are bounded.
+rotates through older result pages. Additional GitHub searches look for
+READMEs mentioning Y Combinator alongside each board host. A mention does not
+establish YC affiliation. Searches and README reads are bounded.
 Only HTTPS links on the supported hostnames with valid board identifiers are
 accepted. The action never executes repository code.
 
