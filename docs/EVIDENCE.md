@@ -49,6 +49,13 @@ The original milestone start remains available alongside the turn start.
 Cached inputs are already included in inputs. Reasoning tokens are part of
 outputs. Never add either subset to total usage.
 
+To verify selected reconciled milestones against a private desktop log, use
+`python scripts/check-turn-telemetry.py --log <private-log> --assign ID=TURN_START`
+for each record in the same invocation. The first sorted ID owns shared usage.
+Use `--write` only after matching the milestones to the completed turn.
+The separate adoption reviews can be checked with
+`python scripts/reconcile-adoption-reviews.py --check`.
+
 Local Codex session JSONL can contain turn settings, completion timestamps and
 usage records. Reviewed milestone records may include these observed values.
 Usage is per whole turn and can cover several milestones. Count a shared turn
@@ -101,5 +108,8 @@ The candidate is written only to `.evidence-private/`. Directory matches can
 include unrelated conversations. Review every message for relevance, names,
 credentials and other personal details before sharing. Redaction is incomplete.
 Active turns lack completed usage. Tool outputs, images and internal reasoning
-are excluded. The generated PDF must be reviewed for the 10 MB limit. This
+are excluded. Internal goal context is also excluded. First-pass redaction
+covers common credential formats, authorization codes and private keys.
+Run `python -m unittest discover -s tests -p "test_evidence_redaction.py"`
+to check these cases. The generated PDF must be reviewed for the 10 MB limit. This
 candidate is not automatically a submission-ready file.

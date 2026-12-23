@@ -4,16 +4,39 @@
   "task": "Integrate reviewed broader-search plans into the decision dashboard and address review findings.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Implementation turn metadata is not recorded here. Separate completed CLI review metadata is reconciled in the linked benchmark.",
+  "turnStartedAt": "2026-12-23T11:43:02.223Z",
+  "endedAt": "2026-12-23T12:13:00.669Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 16468535,
+    "cached_input_tokens": 16333447,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 32801,
+    "reasoning_output_tokens": 9880,
+    "total_tokens": 16501336
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Two read-only reviews used medium effort on the same integration. Implementation used deterministic tests and browser checks to verify findings.",
   "acceptance": "Allow explicit adoption within budget, preserve confirmed skills, invalidate stale results, and retain editable estimates.",
   "capabilityFit": "Read-only model reviews located concrete state defects. Unit tests check data invalidation and budget validation. Browser automation checks navigation, expiry, input editing and recovery.",
-  "capabilities": ["Repository guidance", "Codex CLI review", "Local telemetry reconciliation", "Unit tests", "Playwright", "Axe accessibility scan", "Production build"],
+  "capabilities": [
+    "Repository guidance",
+    "Codex CLI review",
+    "Local telemetry reconciliation",
+    "Unit tests",
+    "Playwright",
+    "Axe accessibility scan",
+    "Production build"
+  ],
   "responseSummary": "Added explicit session-only plan adoption and standard-plan restoration. Fixed stale results, disappearing estimates and stale notices identified by reviews. 259 unit tests, production build and planner browser flows passed. Human usability remains unverified.",
-  "artifacts": ["docs/ADOPTION-REVIEW.md", "evidence/benchmarks/adoption-model-review.json", "src/lib/decision.js", "src/RefinedPlan.jsx", "tests/refined-decision.test.js", "scripts/refinement-ui-check.mjs"]
+  "artifacts": [
+    "docs/ADOPTION-REVIEW.md",
+    "evidence/benchmarks/adoption-model-review.json",
+    "src/lib/decision.js",
+    "src/RefinedPlan.jsx",
+    "tests/refined-decision.test.js",
+    "scripts/refinement-ui-check.mjs"
+  ],
+  "telemetryScope": "Whole completed turn, including shared work."
 }

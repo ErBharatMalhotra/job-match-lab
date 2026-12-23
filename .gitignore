@@ -8,6 +8,8 @@ coverage/
 .DS_Store
 test-results/
 playwright-report/
+__pycache__/
+*.pyc
 
 # Local Cloudflare state and development secrets
 .wrangler/

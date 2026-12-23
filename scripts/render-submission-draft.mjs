@@ -29,16 +29,17 @@ for (const stage of stages) {
   html += '<tr><td>' + escape(stage) + '</td><td>' + count + '</td></tr>';
 }
 html += '</tbody></table><p>Records can cover several stages. Full IDs and details appear in the milestone section.</p>';
-const completed = records.filter(r => r.turnStartedAt && r.tokens);
+const cliReviews = records.filter(r => r.telemetrySource?.includes('CLI completed usage matched'));
+const completed = records.filter(r => r.turnStartedAt && r.tokens && !cliReviews.includes(r));
 const turnIds = new Set(completed.map(r => r.turnStartedAt));
 if (turnIds.size !== completed.length) throw new Error('Duplicate completed turn usage. Reconcile evidence first.');
-const cliReviews = records.filter(r => r.telemetrySource?.includes('CLI completed usage matched'));
 const usage = Object.fromEntries(['input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens']
   .map(key => [key, completed.reduce((sum, r) => sum + (Number.isSafeInteger(r.tokens[key]) ? r.tokens[key] : 0), 0)]));
 html += '<h2>Model and effort</h2>' +
   detail('Completed desktop turns counted once', turnIds.size) +
   detail('Desktop usage for those turns', JSON.stringify(usage)) +
   detail('Separately reconciled CLI reviews', cliReviews.map(r => r.id + ' · ' + r.model + ' · ' + r.reasoningEffort).join(', ') || 'None') +
+  '<p>CLI token counters and timestamps are listed in their milestone records below.</p>' +
   '<p>Cached inputs are included in inputs. Reasoning tokens are included in outputs. Shared milestones reference the first usage record. Partial snapshots are separate.</p>' +
   '<p>CLI reviews are separate from the desktop totals. Recorded settings describe the observed turn context. Missing metadata remains unavailable.</p>';
 html += '<h2 class="new-page">Milestone records</h2>';

@@ -4,14 +4,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## Lifecycle coverage
 
-- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 040-usefulness-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 053-judging-audit, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 092-judging-quality-review, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
-- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 050-source-resilience-holdout, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
-- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 064-google-login-release, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
-- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough
+- **Understand** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 015-winner-and-evidence-review, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 040-usefulness-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 053-judging-audit, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 092-judging-quality-review, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit
+- **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 050-source-resilience-holdout, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit
+- **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 064-google-login-release, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit
+- **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 098-luna-adoption-review, 099-astra-adoption-review, 100-telemetry-and-submission-audit
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 098-luna-adoption-review, 099-astra-adoption-review, 100-telemetry-and-submission-audit
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit
 - **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 030-refresh-release-verification, 032-application-activity, 033-activity-release-check, 035-visualizations-release-check, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 051-source-resilience-browser-check, 052-source-resilience-release, 055-skill-stability-release, 059-quality-release, 061-fresh-cue-release, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 076-release-verification, 085-source-discovery-release, 087-startup-navigation-release, 089-design-release-verification, 091-fresh-quality-and-release, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates
-- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 052-source-resilience-release, 055-skill-stability-release, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 097-judge-planner-walkthrough
+- **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 052-source-resilience-release, 055-skill-stability-release, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
 
@@ -2027,18 +2027,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Improve planner search, data safeguards, validation, performance and accessibility.
 
 **Recorded start** 2026-12-23T11:15:36.115Z
-**Recorded end** Unavailable
+**Recorded end** 2026-12-23T11:31:23.169Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium for implementation and bounded validation. Deterministic tests check the search against exhaustive small cases.
 **Acceptance check** Check rare-skill coverage, conservative data handling, worker recovery, keyboard interaction and held-out outcomes.
-**Turn start** 2026-12-23T11:15:36.115Z
+**Turn start** 2026-12-23T11:15:35.978Z
 **Capability fit** Unit tests check optimizer correctness and feed failure handling. Browser automation checks the worker, keyboard and accessibility tree. A bounded collection tests transfer on a separate sample.
-**Token usage** Unavailable
-**Telemetry source** Local project turn context observed while the turn was active. Completed usage was unavailable at review time.
-**Telemetry scope** Unspecified
+**Token usage** {"input_tokens":16946304,"cached_input_tokens":16884246,"cache_write_input_tokens":0,"output_tokens":22471,"reasoning_output_tokens":7965,"total_tokens":16968775}
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Repository guidance, Exhaustive test oracle, Playwright, Axe accessibility scan, Browser worker, Bounded feed collection, CI
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added an optional broader search with bounded worker execution and recovery. Explicit negations stay out of required cues. Failed sources cannot refresh observations. The separate holdout had six comparable scopes, all tied, and 18 insufficient scopes. Screen-reader speech and human usability remain unverified.
@@ -2050,17 +2050,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Integrate reviewed broader-search plans into the decision dashboard and address review findings.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Recorded end** 2026-12-23T12:13:00.669Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Two read-only reviews used medium effort on the same integration. Implementation used deterministic tests and browser checks to verify findings.
 **Acceptance check** Allow explicit adoption within budget, preserve confirmed skills, invalidate stale results, and retain editable estimates.
+**Turn start** 2026-12-23T11:43:02.223Z
 **Capability fit** Read-only model reviews located concrete state defects. Unit tests check data invalidation and budget validation. Browser automation checks navigation, expiry, input editing and recovery.
-**Token usage** Unavailable
-**Telemetry source** Implementation turn metadata is not recorded here. Separate completed CLI review metadata is reconciled in the linked benchmark.
-**Telemetry scope** Unspecified
+**Token usage** {"input_tokens":16468535,"cached_input_tokens":16333447,"cache_write_input_tokens":0,"output_tokens":32801,"reasoning_output_tokens":9880,"total_tokens":16501336}
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Repository guidance, Codex CLI review, Local telemetry reconciliation, Unit tests, Playwright, Axe accessibility scan, Production build
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added explicit session-only plan adoption and standard-plan restoration. Fixed stale results, disappearing estimates and stale notices identified by reviews. 259 unit tests, production build and planner browser flows passed. Human usability remains unverified.
@@ -2072,17 +2073,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Keep edited estimates for skills outside the standard planner pool available after navigation.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Recorded end** 2026-12-23T12:13:00.669Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** A bounded state-display correction was checked with a targeted browser regression and the full unit suite.
 **Acceptance check** An edited out-of-pool estimate remains editable after leaving and returning to the dashboard.
+**Turn start** 2026-12-23T11:43:02.223Z
 **Capability fit** The planner supplies in-scope missing skills so the interface can retain only relevant edited estimates. Browser automation exercises navigation and input persistence.
 **Token usage** Unavailable
-**Telemetry source** Implementation turn metadata was not recorded in this entry.
-**Telemetry scope** Unspecified
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Shared completed turn. Usage counted under 095-planner-adoption-review.
 **Capabilities** Repository guidance, Unit tests, Playwright, Production build
 **Chat text** Omitted from public evidence.
 **Response / outcome** Retained relevant edited skill estimates across dashboard navigation. All 259 unit tests, the production build and the planner browser check passed.
@@ -2094,26 +2096,96 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Make the judge walkthrough demonstrate reversible planner adoption.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Recorded end** 2026-12-23T12:13:00.669Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** A bounded walkthrough update uses the existing browser automation and indexed sample.
 **Acceptance check** The demonstration selects a broader plan, restores the standard plan and verifies the action becomes available again.
+**Turn start** 2026-12-23T11:43:02.223Z
 **Capability fit** Playwright checks the full interaction on the production preview. The walkthrough explains the session and data limits for judges.
 **Token usage** Unavailable
-**Telemetry source** Implementation turn metadata is unavailable in this record.
-**Telemetry scope** Unspecified
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Shared completed turn. Usage counted under 095-planner-adoption-review.
 **Capabilities** Repository guidance, Playwright, Documentation, CI
 **Chat text** Omitted from public evidence.
 **Response / outcome** Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.
 **Evidence type** Unspecified
 **Artifacts** scripts/judge-demo.mjs, docs/JUDGE-WALKTHROUGH.md, docs/JUDGING-QUALITY-REVIEW.md
 
+## 098-luna-adoption-review · Review / Test
+
+**Task** Read-only review of planner adoption, budget enforcement and stale scope.
+
+**Recorded start** 2026-12-23T11:46:50.781Z
+**Recorded end** 2026-12-23T11:47:35.732Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** gpt-6-luna
+**Configured effort** medium
+**Effort decision** Medium effort for a bounded review of interacting planner and navigation state.
+**Acceptance check** Identify concrete defects and suggest reproducible tests without editing files.
+**Capability fit** A read-only CLI review checked the same integration as the second model.
+**Token usage** {"input_tokens":208500,"cached_input_tokens":172174,"cache_write_input_tokens":0,"output_tokens":1335,"reasoning_output_tokens":730}
+**Telemetry source** CLI completed usage matched to local turn_context and token_usage_record.
+**Telemetry scope** One completed read-only CLI turn. Separate from the desktop implementation turn.
+**Capabilities** Codex CLI, Read-only code review, Local telemetry reconciliation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Identified stale broader-search results after planning data changed. The implementation added data invalidation and a browser expiry regression.
+**Evidence type** Unspecified
+**Artifacts** docs/ADOPTION-REVIEW.md, evidence/benchmarks/adoption-model-review.json, scripts/reconcile-adoption-reviews.py
+
+## 099-astra-adoption-review · Review / Test
+
+**Task** Read-only review of the same planner adoption integration.
+
+**Recorded start** 2026-12-23T11:47:38.927Z
+**Recorded end** 2026-12-23T11:48:29.815Z
+**Model** gpt-6.3-astra
+**Reasoning effort** medium
+**Requested model** gpt-6.3-astra
+**Configured effort** medium
+**Effort decision** Medium effort on the same code and review prompt as the first model.
+**Acceptance check** Identify concrete defects and suggest reproducible tests without editing files.
+**Capability fit** The second model provided an additional review of scope invalidation and editable estimates.
+**Token usage** {"input_tokens":167021,"cached_input_tokens":141855,"cache_write_input_tokens":0,"output_tokens":1005,"reasoning_output_tokens":27}
+**Telemetry source** CLI completed usage matched to local turn_context and token_usage_record.
+**Telemetry scope** One completed read-only CLI turn. Separate from the desktop implementation turn.
+**Capabilities** Codex CLI, Read-only code review, Local telemetry reconciliation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Identified stale results, disappearing out-of-pool estimate inputs and a stale adoption notice. Regression checks cover the fixes. A single run per model limits comparison.
+**Evidence type** Unspecified
+**Artifacts** docs/ADOPTION-REVIEW.md, evidence/benchmarks/adoption-model-review.json, scripts/refinement-ui-check.mjs
+
+## 100-telemetry-and-submission-audit · Understand / Plan / Build / Test / Review / Document / Automate
+
+**Task** Reconcile completed planner work and expose separate CLI reviews in the submission draft.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Inherited medium effort for evidence reconciliation. Compare observed settings and counters with the completed local logs.
+**Acceptance check** Count shared turns once and keep separately executed CLI reviews out of desktop totals.
+**Turn start** 2026-12-23T12:13:00.736Z
+**Capability fit** Local log reconciliation verifies completed metadata. PDF text inspection checks review fields. Redaction tests cover common credentials and internal context.
+**Token usage** Unavailable
+**Telemetry source** Active desktop turn context observed locally. Completed usage is pending.
+**Telemetry scope** Active turn snapshot. Do not count as completed usage.
+**Capabilities** Local telemetry reconciliation, Evidence generation, PDF rendering, PDF text inspection, Redaction tests, Unit tests, Production build
+**Chat text** Omitted from public evidence.
+**Response / outcome** Reconciled four earlier milestones across two completed desktop turns and added separate records for two CLI reviews. The private summary PDF included model and usage fields. A project-context candidate was rendered privately. Redaction tests passed. The active turn has no final usage yet.
+**Evidence type** Unspecified
+**Artifacts** scripts/check-turn-telemetry.py, scripts/reconcile-adoption-reviews.py, scripts/render-submission-draft.mjs, scripts/evidence_redaction.py, docs/EVIDENCE.md
+
 ## Recent commits
 
 ~~~text
+2d2e053 Merge pull request #81 from ErBharatMalhotra/codex/judge-planner-walkthrough
+1f6ec38 Demonstrate reversible planner adoption in judge walkthrough
 2bde6e1 Merge pull request #80 from ErBharatMalhotra/codex/retain-planner-estimates
 6aaffba Retain edited planner estimates across navigation
 ce54ffb Merge pull request #79 from ErBharatMalhotra/codex/planner-adoption-review
@@ -2124,6 +2196,4 @@ a716cd6 Merge pull request #77 from ErBharatMalhotra/codex/planner-accessibility
 c12f36b Scope walkthrough status checks after persistent announcements
 ee7b8a2 Explain next-step source impact and verify repeated effort reviews
 71cd8a4 Merge pull request #76 from ErBharatMalhotra/codex/judging-quality-review
-6a779ed Preserve dialog return focus and await restoration in keyboard checks
-6e173f8 Verify effort telemetry and strengthen judging evidence
 ~~~

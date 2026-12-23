@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T12:06:11.195Z",
+  "generatedAt": "2026-12-23T12:19:56.172Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3251,12 +3251,19 @@
       "task": "Improve planner search, data safeguards, validation, performance and accessibility.",
       "reviewedForPublic": true,
       "startedAt": "2026-12-23T11:15:36.115Z",
-      "turnStartedAt": "2026-12-23T11:15:36.115Z",
-      "endedAt": null,
+      "turnStartedAt": "2026-12-23T11:15:35.978Z",
+      "endedAt": "2026-12-23T11:31:23.169Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "Local project turn context observed while the turn was active. Completed usage was unavailable at review time.",
+      "tokens": {
+        "input_tokens": 16946304,
+        "cached_input_tokens": 16884246,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22471,
+        "reasoning_output_tokens": 7965,
+        "total_tokens": 16968775
+      },
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Inherited medium for implementation and bounded validation. Deterministic tests check the search against exhaustive small cases.",
       "acceptance": "Check rare-skill coverage, conservative data handling, worker recovery, keyboard interaction and held-out outcomes.",
       "capabilityFit": "Unit tests check optimizer correctness and feed failure handling. Browser automation checks the worker, keyboard and accessibility tree. A bounded collection tests transfer on a separate sample.",
@@ -3280,6 +3287,7 @@
         "tests/refined-decision.test.js",
         "evidence/benchmarks/refinement-holdout-results.json"
       ],
+      "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/094-quality-pass.json"
     },
     {
@@ -3288,12 +3296,19 @@
       "task": "Integrate reviewed broader-search plans into the decision dashboard and address review findings.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Implementation turn metadata is not recorded here. Separate completed CLI review metadata is reconciled in the linked benchmark.",
+      "turnStartedAt": "2026-12-23T11:43:02.223Z",
+      "endedAt": "2026-12-23T12:13:00.669Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 16468535,
+        "cached_input_tokens": 16333447,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32801,
+        "reasoning_output_tokens": 9880,
+        "total_tokens": 16501336
+      },
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Two read-only reviews used medium effort on the same integration. Implementation used deterministic tests and browser checks to verify findings.",
       "acceptance": "Allow explicit adoption within budget, preserve confirmed skills, invalidate stale results, and retain editable estimates.",
       "capabilityFit": "Read-only model reviews located concrete state defects. Unit tests check data invalidation and budget validation. Browser automation checks navigation, expiry, input editing and recovery.",
@@ -3315,6 +3330,7 @@
         "tests/refined-decision.test.js",
         "scripts/refinement-ui-check.mjs"
       ],
+      "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/095-planner-adoption-review.json"
     },
     {
@@ -3323,12 +3339,12 @@
       "task": "Keep edited estimates for skills outside the standard planner pool available after navigation.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
+      "turnStartedAt": "2026-12-23T11:43:02.223Z",
+      "endedAt": "2026-12-23T12:13:00.669Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Implementation turn metadata was not recorded in this entry.",
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "A bounded state-display correction was checked with a targeted browser regression and the full unit suite.",
       "acceptance": "An edited out-of-pool estimate remains editable after leaving and returning to the dashboard.",
       "capabilityFit": "The planner supplies in-scope missing skills so the interface can retain only relevant edited estimates. Browser automation exercises navigation and input persistence.",
@@ -3345,6 +3361,7 @@
         "tests/refined-decision.test.js",
         "scripts/refinement-ui-check.mjs"
       ],
+      "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review.",
       "file": "sessions/096-retain-planner-estimates.json"
     },
     {
@@ -3353,12 +3370,12 @@
       "task": "Make the judge walkthrough demonstrate reversible planner adoption.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
-      "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
+      "turnStartedAt": "2026-12-23T11:43:02.223Z",
+      "endedAt": "2026-12-23T12:13:00.669Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Implementation turn metadata is unavailable in this record.",
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "A bounded walkthrough update uses the existing browser automation and indexed sample.",
       "acceptance": "The demonstration selects a broader plan, restores the standard plan and verifies the action becomes available again.",
       "capabilityFit": "Playwright checks the full interaction on the production preview. The walkthrough explains the session and data limits for judges.",
@@ -3374,7 +3391,115 @@
         "docs/JUDGE-WALKTHROUGH.md",
         "docs/JUDGING-QUALITY-REVIEW.md"
       ],
+      "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review.",
       "file": "sessions/097-judge-planner-walkthrough.json"
+    },
+    {
+      "id": "098-luna-adoption-review",
+      "stage": "Review / Test",
+      "task": "Read-only review of planner adoption, budget enforcement and stale scope.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-23T11:46:50.781Z",
+      "endedAt": "2026-12-23T11:47:35.732Z",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "configuredEffort": "medium",
+      "tokens": {
+        "input_tokens": 208500,
+        "cached_input_tokens": 172174,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1335,
+        "reasoning_output_tokens": 730
+      },
+      "telemetrySource": "CLI completed usage matched to local turn_context and token_usage_record.",
+      "telemetryScope": "One completed read-only CLI turn. Separate from the desktop implementation turn.",
+      "effortDecision": "Medium effort for a bounded review of interacting planner and navigation state.",
+      "acceptance": "Identify concrete defects and suggest reproducible tests without editing files.",
+      "capabilityFit": "A read-only CLI review checked the same integration as the second model.",
+      "capabilities": [
+        "Codex CLI",
+        "Read-only code review",
+        "Local telemetry reconciliation"
+      ],
+      "responseSummary": "Identified stale broader-search results after planning data changed. The implementation added data invalidation and a browser expiry regression.",
+      "artifacts": [
+        "docs/ADOPTION-REVIEW.md",
+        "evidence/benchmarks/adoption-model-review.json",
+        "scripts/reconcile-adoption-reviews.py"
+      ],
+      "file": "sessions/098-luna-adoption-review.json"
+    },
+    {
+      "id": "099-astra-adoption-review",
+      "stage": "Review / Test",
+      "task": "Read-only review of the same planner adoption integration.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-23T11:47:38.927Z",
+      "endedAt": "2026-12-23T11:48:29.815Z",
+      "model": "gpt-6.3-astra",
+      "requestedModel": "gpt-6.3-astra",
+      "reasoningEffort": "medium",
+      "configuredEffort": "medium",
+      "tokens": {
+        "input_tokens": 167021,
+        "cached_input_tokens": 141855,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1005,
+        "reasoning_output_tokens": 27
+      },
+      "telemetrySource": "CLI completed usage matched to local turn_context and token_usage_record.",
+      "telemetryScope": "One completed read-only CLI turn. Separate from the desktop implementation turn.",
+      "effortDecision": "Medium effort on the same code and review prompt as the first model.",
+      "acceptance": "Identify concrete defects and suggest reproducible tests without editing files.",
+      "capabilityFit": "The second model provided an additional review of scope invalidation and editable estimates.",
+      "capabilities": [
+        "Codex CLI",
+        "Read-only code review",
+        "Local telemetry reconciliation"
+      ],
+      "responseSummary": "Identified stale results, disappearing out-of-pool estimate inputs and a stale adoption notice. Regression checks cover the fixes. A single run per model limits comparison.",
+      "artifacts": [
+        "docs/ADOPTION-REVIEW.md",
+        "evidence/benchmarks/adoption-model-review.json",
+        "scripts/refinement-ui-check.mjs"
+      ],
+      "file": "sessions/099-astra-adoption-review.json"
+    },
+    {
+      "id": "100-telemetry-and-submission-audit",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Reconcile completed planner work and expose separate CLI reviews in the submission draft.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "turnStartedAt": "2026-12-23T12:13:00.736Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Active desktop turn context observed locally. Completed usage is pending.",
+      "telemetryScope": "Active turn snapshot. Do not count as completed usage.",
+      "effortDecision": "Inherited medium effort for evidence reconciliation. Compare observed settings and counters with the completed local logs.",
+      "acceptance": "Count shared turns once and keep separately executed CLI reviews out of desktop totals.",
+      "capabilityFit": "Local log reconciliation verifies completed metadata. PDF text inspection checks review fields. Redaction tests cover common credentials and internal context.",
+      "capabilities": [
+        "Local telemetry reconciliation",
+        "Evidence generation",
+        "PDF rendering",
+        "PDF text inspection",
+        "Redaction tests",
+        "Unit tests",
+        "Production build"
+      ],
+      "responseSummary": "Reconciled four earlier milestones across two completed desktop turns and added separate records for two CLI reviews. The private summary PDF included model and usage fields. A project-context candidate was rendered privately. Redaction tests passed. The active turn has no final usage yet.",
+      "artifacts": [
+        "scripts/check-turn-telemetry.py",
+        "scripts/reconcile-adoption-reviews.py",
+        "scripts/render-submission-draft.mjs",
+        "scripts/evidence_redaction.py",
+        "docs/EVIDENCE.md"
+      ],
+      "file": "sessions/100-telemetry-and-submission-audit.json"
     }
   ]
 }
