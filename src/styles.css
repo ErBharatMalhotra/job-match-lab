@@ -83,6 +83,13 @@ nav { display: grid; gap: 5px; }
 .search-box { display: flex; gap: 9px; align-items: center; border: 1px solid #dce2ec; border-radius: 9px; padding: 0 11px; color: #79859b; background: #fafbfe; }
 .search-box input { border: 0; background: transparent; width: 100%; min-width: 0; padding: 11px 0; color: var(--ink); outline: none; }
 .search-box:focus-within { border-color: #8178e1; }
+.external-boards { margin-top: 12px; border-top: 1px solid var(--line, #dce2ec); padding-top: 10px; }
+.external-boards summary { cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 650; }
+.external-board-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.external-board-links a { border: 1px solid #dce2ec; border-radius: 8px; padding: 8px 10px; color: var(--ink); text-decoration: none; }
+.external-board-links a:hover { border-color: #8178e1; }
+.external-board-links a span { display: flex; align-items: center; gap: 3px; font-weight: 650; }
+.external-board-links a small { display: block; color: var(--muted); font-size: 11px; }
 .filter-line { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 select, .form-grid input, .field-label input, textarea { border: 1px solid #dce2ec; border-radius: 8px; background: #fff; color: var(--ink); padding: 8px 10px; }
 select { font-size: 12px; cursor: pointer; }

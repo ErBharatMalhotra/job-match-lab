@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:26:52.397Z",
+  "generatedAt": "2026-12-23T07:35:51.764Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2972,6 +2972,40 @@
         "scripts/verify-live-index.mjs"
       ],
       "file": "sessions/085-source-discovery-release.json"
+    },
+    {
+      "id": "086-startup-board-navigation",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Add startup board navigation and broaden independent employer-board discovery.",
+      "reviewedForPublic": true,
+      "evidenceType": "Official terms review, local discovery scan, browser UX checks and build",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Effective model, effort, usage and exact turn boundaries were unavailable.",
+      "effortDecision": "Inherited settings. Focused review covered provider restrictions and clear separation of external navigation from indexed jobs.",
+      "capabilityFit": "Official terms informed the access boundary. GitHub API discovery tested independent board leads. Playwright verified the new links in the explorer.",
+      "capabilities": [
+        "Official documentation research",
+        "Repository inspection",
+        "Code editing",
+        "GitHub API discovery",
+        "Vitest",
+        "Playwright",
+        "Vite build"
+      ],
+      "responseSummary": "Added external Wellfound and Y Combinator job links and targeted independent GitHub searches. Twelve searches read 28 repositories and found five new unreviewed board leads, bringing the queue to 111. No affiliation or reuse permission was inferred. All 240 tests, production build, feed audit and browser UX checks passed.",
+      "artifacts": [
+        "https://wellfound.com/terms",
+        "https://www.ycombinator.com/legal",
+        "src/lib/external-job-boards.js",
+        "scripts/discover-boards.mjs",
+        "scripts/ux-check.mjs",
+        "docs/SOURCE-DISCOVERY.md"
+      ],
+      "file": "sessions/086-startup-board-navigation.json"
     }
   ]
 }

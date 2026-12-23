@@ -22,6 +22,7 @@ import { skillGapAction } from './lib/skill-gap-action.js';
 import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
+import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
 import { groupListings } from './lib/listings.js';
 import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
 import { buildDecision, decisionSettings } from './lib/decision.js';
@@ -383,6 +384,15 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
           const added = onSaveSearch(criteria, jobs.filter(j => matchesSearch(j, criteria, now)));
           setSearchNotice(added ? 'Search saved. New matches appear in Saved searches when the index updates.' : 'This search is already saved.');
         }}><Bell size={14}/> Save search</button><span role="status" className="fine">{searchNotice}</span></div>
+        <details className="external-boards">
+          <summary>Explore startup job boards externally</summary>
+          <p className="fine">These sites open separately. Their jobs are not included in your results or skill simulation. Sign-in may be required.</p>
+          <div className="external-board-links">{EXTERNAL_STARTUP_BOARDS.map(board =>
+            <a key={board.name} href={board.url} target="_blank" rel="noopener noreferrer">
+              <span>{board.name} <ArrowUpRight size={14} aria-hidden="true"/></span>
+              <small>{board.description} · Opens in new tab</small>
+            </a>)}</div>
+        </details>
       </div>
       <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} onSelect={() => selectJob(job.id)}/>)}
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
