@@ -61,7 +61,7 @@ try {
         await page.getByText('Review wording').first().click();
         await page.getByLabel('Edit resume bullet').first().fill('Built and tested a sample software feature.');
         await page.getByRole('button', { name: 'Save tailored version' }).click();
-        await page.getByRole('status').waitFor();
+        await page.getByRole('status').filter({ hasText: 'Version saved in this browser.' }).waitFor();
       });
       await step('Update and reload application status', async () => {
         await page.getByRole('button', { name: 'Applications', exact: true }).click();

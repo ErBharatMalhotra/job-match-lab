@@ -2018,13 +2018,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Codex CLI read-only reviews, Local telemetry reconciliation, Regression tests, Playwright, Chromium accessibility tree, Production build
 **Chat text** Omitted from public evidence.
-**Response / outcome** The cheapest extension now reports its effect on coverage after the largest provider is removed. Import status stays mounted for assistive technology. Three planner edge cases were tested. A high-effort run that overlapped edits was excluded and repeated on the baseline. Human usability and speech testing remain unmeasured.
+**Response / outcome** The cheapest extension now reports its effect on coverage after the largest provider is removed. Import status stays mounted for assistive technology. Three planner edge cases were tested. A high-effort run that overlapped edits was excluded and repeated on the baseline. CI exposed a walkthrough selector that matched two status regions. The selector was scoped to the saved message and the local walkthrough passed. Human usability and speech testing remain unmeasured.
 **Evidence type** Unspecified
 **Artifacts** docs/REPEATED-EFFORT-REVIEW.md, evidence/benchmarks/repeated-effort-audit.json, scripts/reconcile-repeat-reviews.py, src/lib/decision.js, src/ResumeProfileImport.jsx, tests/decision.test.js
 
 ## Recent commits
 
 ~~~text
+ee7b8a2 Explain next-step source impact and verify repeated effort reviews
 6a779ed Preserve dialog return focus and await restoration in keyboard checks
 6e173f8 Verify effort telemetry and strengthen judging evidence
 54817ab Merge pull request #75 from ErBharatMalhotra/codex/fresh-quality-validation
@@ -2036,5 +2037,4 @@ dc900d6 Fix fresh holdout protocol before collection
 25da367 Record production design verification
 39fbbb0 Merge pull request #72 from ErBharatMalhotra/codex/workspace-design-refresh
 b51ac2e Redesign career workspace with focused responsive navigation
-94eefb3 Merge pull request #71 from ErBharatMalhotra/codex/startup-navigation-release
 ~~~
