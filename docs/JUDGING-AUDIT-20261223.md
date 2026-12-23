@@ -32,6 +32,9 @@ postings. 24 scenarios had a linked practice skill. These are implementation
 checks, with no independent participant study or measured learning outcome.
 The additional workflow strengthens the demonstration. The estimate remains
 86/100 until stronger evidence supports a change.
+PR 62 passed both CI runs and its production deployment was active. The
+production index hash matched and the guided workflow passed on the live site
+after an initial browser timeout. The cause of that timeout remains unconfirmed.
 
 ## Release and next priorities
 
