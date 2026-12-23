@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:35:51.764Z",
+  "generatedAt": "2026-12-23T07:40:41.139Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3006,6 +3006,34 @@
         "docs/SOURCE-DISCOVERY.md"
       ],
       "file": "sessions/086-startup-board-navigation.json"
+    },
+    {
+      "id": "087-startup-navigation-release",
+      "stage": "Test / Review / Ship",
+      "task": "Verify startup navigation on the production site.",
+      "reviewedForPublic": true,
+      "evidenceType": "GitHub checks, Cloudflare deployment and production browser checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Effective model, effort, usage and exact turn boundaries were unavailable.",
+      "effortDecision": "Inherited settings. Focused verification investigated the first live browser timeout.",
+      "capabilityFit": "GitHub checks verified the merge. Wrangler confirmed the active production deployment. Asset inspection and a browser retry confirmed the new navigation.",
+      "capabilities": [
+        "GitHub CLI",
+        "Cloudflare Wrangler",
+        "Production asset inspection",
+        "Playwright"
+      ],
+      "responseSummary": "PR 70 merged after both checks passed. Cloudflare reported commit 7252926 active. The first production browser check timed out waiting for the new links. Both production URLs then served the new asset, and the full browser check passed on retry.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/70",
+        "https://job-match-lab.pages.dev/",
+        "scripts/ux-check.mjs"
+      ],
+      "file": "sessions/087-startup-navigation-release.json"
     }
   ]
 }
