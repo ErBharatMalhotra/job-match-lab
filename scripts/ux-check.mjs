@@ -74,6 +74,11 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  await page.getByLabel('Field filter').selectOption('Healthcare');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  assert.equal(await page.getByLabel('Field filter').inputValue(), 'all');
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
   await page.locator('.job-row').first().click();
   await page.getByRole('button', { name: 'Back to results' }).waitFor();
   assert.equal(await page.locator('.results').isVisible(), false);

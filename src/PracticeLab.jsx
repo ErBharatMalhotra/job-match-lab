@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { BookOpen, Building2, Code2 } from 'lucide-react';
 import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
 import CompanyPaths from './CompanyPaths.jsx';
@@ -50,7 +51,7 @@ export default function PracticeLab({ store, setStore, storageWarning, onSimulat
   return <div className="subpage practice-lab">
     <div className="page-intro"><div className="eyebrow">CAREER PREPARATION</div><h1>Assessment practice</h1>
       <p>Practice original questions, review explanations and track your progress locally.</p></div>
-    <p className="notice">Independent multiple-choice practice. Company names describe the preparation focus. These packs are not official assessments or predictions of hiring results. Coding exercises are reasoning questions without a code runner.</p>
+    <p className="notice practice-disclaimer">Independent multiple-choice practice. Company names describe the preparation focus. These packs are not official assessments or predictions of hiring results. Coding exercises are reasoning questions without a code runner.</p>
     {storageWarning && <p className="notice">Browser storage is unavailable. Progress may be lost when you leave.</p>}
     {view === 'paths' && <CompanyPaths store={store} setStore={setStore} onBack={() => { setLabReturn(null); setView('catalog'); }}
       initialPath={labReturn?.pathId} initialStage={labReturn?.stageIndex}
@@ -68,20 +69,25 @@ export default function PracticeLab({ store, setStore, storageWarning, onSimulat
         <p>These skills appeared in exercises that passed local checks. Explore hypothetical job coverage without changing your profile.</p>
         {practiceSkills(store.labEvidence).map(skill => <button key={skill} className="button secondary" onClick={() => onSimulate([skill])}>Simulate {skill}</button>)}
       </section>}
-      <section className="panel content-panel">
+      <div className="practice-entry-grid">
+      <section className="panel content-panel practice-entry">
+        <span className="practice-entry-icon"><BookOpen size={20} aria-hidden="true"/></span>
         <h2>Question bank · 1,450 exercises</h2>
         <p>Browse aptitude, reasoning, English, work scenarios, preferences, company cases and runnable coding and SQL variants.</p>
-        <button className="button primary" onClick={() => { setLabReturn(null); setView('bank'); }}>Explore question bank</button>
+        <button className="button secondary" onClick={() => { setLabReturn(null); setView('bank'); }}>Explore question bank</button>
       </section>
-      <section className="panel content-panel">
+      <section className="panel content-panel practice-entry">
+        <span className="practice-entry-icon"><Building2 size={20} aria-hidden="true"/></span>
         <h2>Company practice paths</h2>
         <p>Explore 50 role-focused paths with writing, reasoning, work scenarios and role exercises.</p>
-        <button className="button primary" onClick={() => { setLabReturn(null); setView('paths'); }}>Explore company paths</button>
+        <button className="button secondary" onClick={() => { setLabReturn(null); setView('paths'); }}>Explore company paths</button>
       </section>
-      <section className="panel content-panel">
+      <section className="panel content-panel practice-entry">
+        <span className="practice-entry-icon"><Code2 size={20} aria-hidden="true"/></span>
         <h2>Code & SQL lab</h2><p>Run JavaScript and SQLite exercises against local test cases.</p>
-        <button className="button primary" onClick={() => { setLabReturn(null); setView('lab'); }}>Open code & SQL lab</button>
+        <button className="button secondary" onClick={() => { setLabReturn(null); setView('lab'); }}>Open code & SQL lab</button>
       </section>
+      </div>
       {active && <section className="panel content-panel practice-active"><h2>Practice in progress</h2>
         <p>{getPracticePack(active.packId)?.title} · {active.mode === 'timed' ? 'Timed' : 'Study'}</p>
         <div className="detail-actions"><button className="button primary" onClick={() => setView('session')}>Resume practice</button>

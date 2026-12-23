@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, Layers3, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Sparkles, Target, X } from 'lucide-react';
+import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
@@ -29,13 +29,14 @@ import { buildDecision, decisionSettings } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
 import './styles.css';
+import './workspace-design.css';
 
 const CareerVisualization = React.lazy(() => import('./CareerVisualization.jsx'));
 const EMPTY_SKILLS = [];
 
 function VisualViews({ views, ...props }) {
   const [active, setActive] = useState(null);
-  return <div className="career-viz-launcher">
+  return <div className={'career-viz-launcher' + (active ? ' is-open' : '')}>
     <div className="viz-launch-buttons">{views.map(([type, label]) =>
       <button key={type} className="button secondary" aria-expanded={active === type}
         onClick={() => setActive(old => old === type ? null : type)}><Box size={15}/> {label}</button>)}</div>
@@ -79,7 +80,7 @@ function observedDate(job) {
   const date = new Date(job.lastSeenAt || job.lastCheckedAt);
   return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
 }
-const colors = ['#6558c7', '#176e78', '#a34e38', '#3f69ba', '#72518a', '#347663'];
+const colors = ['#326b60', '#41677e', '#77553e', '#516476', '#566a4d', '#655771'];
 
 function readLocal(key, fallback) {
   try {
@@ -133,39 +134,10 @@ function CompanyMark({ name, large = false }) {
 function Pill({ children, tone = 'neutral' }) {
   return <span className={'pill ' + tone}>{children}</span>;
 }
-function OrbitGraphic() {
-  return <svg className="orbit-graphic" viewBox="0 0 390 210" aria-hidden="true">
-    <defs>
-      <linearGradient id="orbitLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9daaff" stopOpacity=".65"/><stop offset="1" stopColor="#85e4c7" stopOpacity=".85"/></linearGradient>
-      <radialGradient id="orbitGlow"><stop stopColor="#7388ff" stopOpacity=".42"/><stop offset="1" stopColor="#7388ff" stopOpacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="200" cy="106" rx="170" ry="102" fill="url(#orbitGlow)"/>
-    <g fill="none" stroke="url(#orbitLine)" strokeWidth="1.1">
-      <ellipse cx="198" cy="108" rx="145" ry="53" transform="rotate(-19 198 108)"/>
-      <ellipse cx="198" cy="108" rx="113" ry="41" transform="rotate(-19 198 108)"/>
-      <ellipse cx="198" cy="108" rx="79" ry="29" transform="rotate(-19 198 108)"/>
-      <path d="M83 137 L198 108 L286 57 M198 108 L301 142" strokeDasharray="3 5"/>
-    </g>
-    <circle cx="198" cy="108" r="15" fill="#a5f4d2"/><circle cx="198" cy="108" r="6" fill="#172b4d"/>
-    <g fill="#a5f4d2"><circle cx="84" cy="137" r="5"/><circle cx="286" cy="57" r="5"/><circle cx="301" cy="142" r="4"/></g>
-    <g fontFamily="system-ui" fontSize="10" fontWeight="650">
-      <g transform="translate(44 145)"><rect width="66" height="23" rx="11" fill="#354783" stroke="#7486d8"/><text x="33" y="15" textAnchor="middle" fill="#e3e7ff">React</text></g>
-      <g transform="translate(266 29)"><rect width="76" height="23" rx="11" fill="#354783" stroke="#7486d8"/><text x="38" y="15" textAnchor="middle" fill="#e3e7ff">Python</text></g>
-      <g transform="translate(290 150)"><rect width="68" height="23" rx="11" fill="#214e55" stroke="#70bcae"/><text x="34" y="15" textAnchor="middle" fill="#b9ffe2">SQL</text></g>
-    </g>
+function WorkspaceMark() {
+  return <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+    <path d="M7 9h13l-3 5H7zM7 17h18l-3 5H7z" fill="currentColor"/>
   </svg>;
-}
-function Hero({ onExplore }) {
-  return <section className="hero">
-    <div className="hero-grid"/>
-    <div className="hero-copy">
-      <div className="eyebrow light"><span className="spark-dot"/> CAREER WORKSPACE</div>
-      <h1>Your next role, mapped.</h1>
-      <p>Discover remote jobs and explore how your skills change the opportunities you can pursue.</p>
-      <button className="hero-button" onClick={onExplore}>Compare apply and learn <ArrowRight size={16}/></button>
-    </div>
-    <OrbitGraphic/>
-  </section>;
 }
 function ProfileModal({ profile, onClose, onSave }) {
   const [draft, setDraft] = useState(profile);
@@ -273,7 +245,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now }) {
       <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span><span>{jobField(job)}</span></span>
       {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
-    <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skills</small></span>
+    <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
   </button>;
 }
 function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, onEdit }) {
@@ -286,10 +258,10 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill><Pill>{jobField(job)}</Pill></div>
-    <OpportunityReview job={job} profile={profile} now={now} onEdit={onEdit}/>
     <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
     <button className="button secondary kit-open" onClick={onKit}><ClipboardList size={15}/> Open application kit</button>
     <p className="fine">Opening a kit saves the role to Applications in this browser.</p>
+    <OpportunityReview job={job} profile={profile} now={now} onEdit={onEdit}/>
     {SOURCE_URLS[job.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(job.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[job.source]} target="_blank" rel="noreferrer">{job.source}</a></p>}
     {job.source === 'USAJOBS' && <p className="fine">Independent workspace. Not operated or endorsed by OPM or USAJOBS.
       {' '}Verify eligibility and application instructions on the official announcement.</p>}
@@ -334,6 +306,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const [searchNotice, setSearchNotice] = useState('');
   useEffect(() => { setSearchNotice(''); }, [query, locationFilter, source, field]);
   const [includeUnverified, setIncludeUnverified] = useState(false);
+  const [mobileFilters, setMobileFilters] = useState(false);
   const [limit, setLimit] = useState(15);
   const [mobileDetail, setMobileDetail] = useState(false);
   const detailRef = useRef(null);
@@ -361,29 +334,39 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const sources = [...new Set([...jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]),
     ...(preset?.source && preset.source !== 'all' ? [preset.source] : [])])].sort();
   return <>
-    <Hero onExplore={() => setPage('decision')}/>
-    <div className="stats">
-      <div className="stat"><span className="stat-icon violet"><BriefcaseBusiness size={19}/></span><div><strong>{recentCount}</strong><span>Recently observed</span></div></div>
-      <div className="stat"><span className="stat-icon teal"><Globe2 size={19}/></span><div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length}</strong><span>Location supported</span></div></div>
-      <div className="stat"><span className="stat-icon orange"><Bookmark size={19}/></span><div><strong>{Object.keys(saved).length}</strong><span>Saved applications</span></div></div>
+    <section className="explorer-intro">
+      <div><h1>Explore remote jobs</h1><p>Search indexed roles, review skill evidence and plan your next application.</p></div>
+      <button className="button secondary compare-link" onClick={() => setPage('decision')}>Compare apply and learn <ArrowRight size={16}/></button>
+    </section>
+    <div className="index-summary" aria-label="Job index summary">
+      <div><strong>{recentCount.toLocaleString()}</strong><span>Recently observed</span></div>
+      <div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length.toLocaleString()}</strong><span>Location supported · {profile.country}</span></div>
+      <div><strong>{sources.length}</strong><span>Sources</span></div>
+      <div><strong>{Object.keys(saved).length}</strong><span>Saved</span></div>
+      {profile.isSample && <button className="text-button summary-profile" onClick={onEdit}>Using sample profile · Edit</button>}
     </div>
-    <div className="workspace-heading"><div><div className="eyebrow">DISCOVER</div><h2>Explore remote jobs</h2></div><Pill tone="purple"><Layers3 size={13}/> {sources.length} sources</Pill></div>
+    <div className="view-tools"><span>Views</span>
     <VisualViews views={[['globe', 'Job globe · 3D']]} jobs={worldJobs} now={now}
       onCountry={country => { setLocationFilter(country); setLimit(15); }}/>
     <VisualViews views={[['terrain', 'Career terrain · 3D']]} jobs={filtered} now={now}
       onField={value => { setField(value); setLimit(15); }}/>
+    </div>
     <div className={'explore-grid ' + (mobileDetail ? 'mobile-detail-open' : '')}><div className="results" ref={resultsRef}>
-      <div className="filters panel">
-        <div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search title, company or skill" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
-        <div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option>{countries.map(country => <option key={country} value={country}>{country} supported</option>)}</select>
+      <div className={'filters panel' + (mobileFilters ? ' filters-open' : '')}>
+        <div className="search-controls"><div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search jobs" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
+          <button className="button secondary mobile-filter-toggle" aria-expanded={mobileFilters} aria-controls="explorer-filters" onClick={() => setMobileFilters(v => !v)}><Settings2 size={15}/> Filters</button></div>
+        <div id="explorer-filters" className="filter-options"><div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option>{countries.map(country => <option key={country} value={country}>{country} supported</option>)}</select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
         <select aria-label="Field filter" value={field} onChange={e => { setField(e.target.value); setLimit(15); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select>
-        <span className="result-count">{filtered.length} results</span></div>
-        <label className="freshness-filter"><input type="checkbox" checked={includeUnverified} onChange={e => { setIncludeUnverified(e.target.checked); setLimit(15); }}/> Include older or unverified listings</label>
+        </div>
+        <div className="filter-actions"><label className="freshness-filter"><input type="checkbox" checked={includeUnverified} onChange={e => { setIncludeUnverified(e.target.checked); setLimit(15); }}/> Include older or unverified listings</label>
         <div className="search-save"><button className="text-button" disabled={loading} onClick={() => {
           const added = onSaveSearch(criteria, jobs.filter(j => matchesSearch(j, criteria, now)));
           setSearchNotice(added ? 'Search saved. New matches appear in Saved searches when the index updates.' : 'This search is already saved.');
-        }}><Bell size={14}/> Save search</button><span role="status" className="fine">{searchNotice}</span></div>
+        }}><Bell size={14}/> Save search</button><span role="status" className="fine">{searchNotice}</span></div></div>
+        {(query || locationFilter !== 'all' || source !== 'all' || field !== 'all' || includeUnverified) && <button className="text-button" onClick={() => {
+          setQuery(''); setLocationFilter('all'); setSource('all'); setField('all'); setIncludeUnverified(false); setLimit(15);
+        }}>Clear filters</button>}
         <details className="external-boards">
           <summary>Explore startup job boards externally</summary>
           <p className="fine">These sites open separately. Their jobs are not included in your results or skill simulation. Sign-in may be required.</p>
@@ -392,8 +375,9 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
               <span>{board.name} <ArrowUpRight size={14} aria-hidden="true"/></span>
               <small>{board.description} · Opens in new tab</small>
             </a>)}</div>
-        </details>
+        </details></div>
       </div>
+      <div className="results-heading"><h2>Job listings</h2><span className="result-count">{filtered.length.toLocaleString()} results</span></div>
       <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} onSelect={() => selectJob(job.id)}/>)}
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
@@ -955,9 +939,11 @@ export default function App({ initialAccount = null }) {
       e.preventDefault(); document.getElementById('main-content')?.focus();
     }}>Skip to main content</a>
     <aside ref={sidebarRef} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar ' + (menu ? 'open' : '')}>
-      <div className="brand"><span className="brand-mark"><Layers3 size={23}/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
-      <div className="nav-label">WORKSPACE</div>
-      <nav aria-label="Workspace">{pages.map(([id, label, Icon]) => <button key={id} aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={19}/><span>{label}</span>{page === id && <i/>}</button>)}</nav>
+      <div className="brand"><span className="brand-mark"><WorkspaceMark/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
+      <nav aria-label="Workspace">{pages.map(([id, label, Icon], index) => <React.Fragment key={id}>
+        {(index === 0 || index === 4) && <div className="nav-label">{index === 0 ? 'Explore' : 'Application tools'}</div>}
+        <button aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={18}/><span>{label}</span></button>
+      </React.Fragment>)}</nav>
       <div className="sidebar-bottom"><button className="account-entry" onClick={() => { setAccountOpen(true); setMenu(false); }}><Settings2 size={16}/> {account?.user ? 'Account settings' : 'Sign in / Account'}</button>
         <div className="local-indicator"><span/> {account?.user ? 'Private account workspace' : 'Local workspace'}</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
     </aside>
