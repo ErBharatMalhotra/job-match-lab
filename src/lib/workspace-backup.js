@@ -1,0 +1,134 @@
+import { APPLICATION_STATUSES } from './application-activity.js';
+
+export const BACKUP_KEYS = [
+  'jml-profile', 'jml-saved', 'jml-versions', 'jml-decision', 'jml-kits',
+  'jml-kit-target', 'jml-searches', 'jml-scenarios', 'jml-assessments'
+];
+export const MAX_BACKUP_BYTES = 4 * 1024 * 1024;
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const strings = value => Array.isArray(value) && value.every(v => typeof v === 'string');
+const optionalStrings = (value, keys) => keys.every(key => value[key] === undefined || typeof value[key] === 'string');
+const webUrl = value => {
+  try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
+};
+const safeJob = job => object(job) && ['id', 'title', 'company', 'url'].every(key => typeof job[key] === 'string' && !!job[key])
+  && webUrl(job.url) && optionalStrings(job, ['location', 'source', 'field', 'category', 'feedState', 'lastSeenAt', 'lastCheckedAt'])
+  && (job.skills === undefined || strings(job.skills))
+  && (job.skillEvidence === undefined || object(job.skillEvidence) && Object.values(job.skillEvidence).every(v => typeof v === 'string'))
+  && (job.changes === undefined || Array.isArray(job.changes) && job.changes.every(c =>
+    object(c) && strings(c.addedSkills) && strings(c.removedSkills) && typeof c.detectedAt === 'string'))
+  && (job.alternates === undefined || Array.isArray(job.alternates) && job.alternates.every(a =>
+    object(a) && typeof a.id === 'string' && typeof a.source === 'string' && webUrl(a.url)));
+const integers = value => Array.isArray(value) && value.every(Number.isSafeInteger);
+const validAttempt = a => object(a) && typeof a.id === 'string' && typeof a.packId === 'string' &&
+  ['study', 'timed'].includes(a.mode) && object(a.answers) && Number.isSafeInteger(a.index) &&
+  Array.isArray(a.questions) && a.index >= 0 && a.index < a.questions.length && a.questions.every(q =>
+    object(q) && typeof q.id === 'string' && typeof q.prompt === 'string' && strings(q.options) &&
+    Number.isSafeInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length);
+const validBank = s => object(s) && typeof s.id === 'string' && object(s.answers) &&
+  Number.isSafeInteger(s.index) && Array.isArray(s.items) && s.index >= 0 && s.index < s.items.length &&
+  s.items.every(item => object(item) && typeof item.id === 'string' && integers(item.order));
+
+// Reject dangerous keys and excessive nesting before passing imported data to React.
+function safeTree(value, depth = 0, budget = { nodes: 0 }) {
+  if (++budget.nodes > 100000 || depth > 24) return false;
+  if (value === null || typeof value === 'boolean') return true;
+  if (typeof value === 'string') return value.length <= 200000;
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (Array.isArray(value)) return value.length <= 10000 && value.every(v => safeTree(v, depth + 1, budget));
+  if (!object(value)) return false;
+  const entries = Object.entries(value);
+  return entries.length <= 10000 && entries.every(([key, item]) =>
+    !['__proto__', 'prototype', 'constructor'].includes(key) && safeTree(item, depth + 1, budget));
+}
+
+function validWorkspace(data) {
+  if (!object(data) || Object.keys(data).length !== BACKUP_KEYS.length ||
+      !BACKUP_KEYS.every(key => Object.hasOwn(data, key) && object(data[key])) || !safeTree(data)) return false;
+  const p = data['jml-profile'], saved = data['jml-saved'], versions = data['jml-versions'];
+  const target = data['jml-kit-target'], searches = data['jml-searches'], practice = data['jml-assessments'];
+  if (!optionalStrings(p, ['name', 'country', 'headline', 'contact', 'education', 'field']) ||
+      typeof p.name !== 'string' || typeof p.country !== 'string' || !strings(p.skills) || !strings(p.bullets) ||
+      (p.isSample !== undefined && typeof p.isSample !== 'boolean') ||
+      (p.skillProofs !== undefined && (!object(p.skillProofs) || !Object.values(p.skillProofs).every(proof =>
+        object(proof) && typeof proof.note === 'string' && typeof proof.recordedAt === 'string')))) return false;
+  if (!Object.entries(saved).every(([id, entry]) => object(entry) && APPLICATION_STATUSES.includes(entry.status) &&
+      safeJob(entry.job) && entry.job.id === id && (entry.activity === undefined || Array.isArray(entry.activity) && entry.activity.every(a =>
+        object(a) && optionalStrings(a, ['id', 'type', 'text', 'at'])) ) &&
+      (entry.contact === undefined || object(entry.contact) && optionalStrings(entry.contact, ['name', 'email'])) &&
+      (entry.followUp === undefined || object(entry.followUp) && optionalStrings(entry.followUp, ['date', 'action'])))) return false;
+  if (!Object.values(versions).every(v => object(v) && strings(v.sourceBullets) &&
+      (v.selected === null || Array.isArray(v.selected) && v.selected.every(Number.isSafeInteger)) &&
+      object(v.overrides) && Object.values(v.overrides).every(s => typeof s === 'string'))) return false;
+  if (!Object.values(data['jml-kits']).every(k => object(k) && ['letters', 'notes', 'completed'].every(key =>
+      object(k[key]) && Object.values(k[key]).every(v => key === 'completed' ? typeof v === 'boolean' : typeof v === 'string')) &&
+      typeof k.date === 'string' && (typeof k.minutes === 'number' || typeof k.minutes === 'string'))) return false;
+  if (target.job !== null && !safeJob(target.job)) return false;
+  if (!Array.isArray(searches.items) || !searches.items.every(s => object(s) && typeof s.id === 'string' &&
+      object(s.criteria) && optionalStrings(s.criteria, ['query', 'country', 'source', 'field']) &&
+      (s.seen === undefined || strings(s.seen)))) return false;
+  const scenarios = data['jml-scenarios'];
+  if (['drafts', 'runs'].some(key => scenarios[key] != null && (!Array.isArray(scenarios[key]) ||
+      scenarios[key].length !== 3 || !scenarios[key].every(object)))) return false;
+  if (practice.history !== undefined && (!Array.isArray(practice.history) || !practice.history.every(validAttempt))) return false;
+  if (practice.active != null && !validAttempt(practice.active)) return false;
+  if (practice.bankSession != null && !validBank(practice.bankSession)) return false;
+  if (practice.bankHistory !== undefined && (!Array.isArray(practice.bankHistory) || !practice.bankHistory.every(validBank))) return false;
+  for (const key of ['guidedDrafts', 'labDrafts', 'companyAnswers']) {
+    if (practice[key] !== undefined && !object(practice[key])) return false;
+  }
+  if (!Object.values(practice.guidedDrafts || {}).every(d => object(d) && typeof d.text === 'string' && integers(d.reviewed))) return false;
+  if (!Object.values(practice.labDrafts || {}).every(v => typeof v === 'string')) return false;
+  if (!Object.values(practice.companyAnswers || {}).every(a => object(a) &&
+      (typeof a.value === 'string' || Number.isSafeInteger(a.value)) && typeof a.reviewed === 'boolean' && integers(a.checks))) return false;
+  if (practice.labEvidence !== undefined && (!Array.isArray(practice.labEvidence) || !practice.labEvidence.every(object))) return false;
+  return true;
+}
+
+export function createWorkspaceBackup(workspace, now = new Date().toISOString()) {
+  const data = Object.fromEntries(BACKUP_KEYS.map(key => [key, workspace[key]]));
+  if (!validWorkspace(data)) throw new Error('This workspace contains data that cannot be backed up safely.');
+  const text = JSON.stringify({ format: 'job-match-lab-workspace', version: 1, createdAt: now, data }, null, 2);
+  if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES) throw new Error('Workspace backup exceeds 4 MB.');
+  return text;
+}
+
+export function parseWorkspaceBackup(text) {
+  if (typeof text !== 'string' || new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES)
+    throw new Error('Backup exceeds 4 MB.');
+  let value;
+  try { value = JSON.parse(text); } catch { throw new Error('Choose a valid JSON backup file.'); }
+  if (!object(value) || value.format !== 'job-match-lab-workspace' || value.version !== 1 ||
+      typeof value.createdAt !== 'string' || !Number.isFinite(Date.parse(value.createdAt)) || !validWorkspace(value.data))
+    throw new Error('This backup has an unsupported version or invalid workspace data.');
+  return value;
+}
+
+// Restore only the current workspace namespace. Roll back if storage rejects a write.
+export function restoreWorkspaceBackup(backup, storage, keyFor) {
+  const validated = parseWorkspaceBackup(JSON.stringify(backup));
+  const keys = BACKUP_KEYS.map(key => keyFor(key));
+  if (new Set(keys).size !== keys.length) throw new Error('Invalid workspace storage scope.');
+  const previous = keys.map(key => storage.getItem(key));
+  let written = 0;
+  try {
+    keys.forEach((key, i) => { storage.setItem(key, JSON.stringify(validated.data[BACKUP_KEYS[i]])); written++; });
+  } catch {
+    let restored = true;
+    keys.slice(0, written).forEach(key => {
+      try { storage.removeItem(key); } catch { restored = false; }
+    });
+    keys.slice(0, written).forEach((key, i) => {
+      try { if (previous[i] !== null) storage.setItem(key, previous[i]); }
+      catch { restored = false; }
+    });
+    throw new Error(restored ? 'Storage is full or unavailable. Your previous workspace was restored.'
+      : 'Storage failed during recovery. Keep your backup and check browser storage before continuing.');
+  }
+}
+
+export function backupSummary(backup) {
+  const data = backup.data;
+  return { applications: Object.keys(data['jml-saved']).length, resumeVersions: Object.keys(data['jml-versions']).length,
+    savedSearches: data['jml-searches'].items.length, practiceSessions: data['jml-assessments'].history?.length || 0 };
+}
