@@ -1,0 +1,18 @@
+{
+  "id": "085-source-discovery-release",
+  "stage": "Test / Review / Ship / Automate",
+  "task": "Verify the daily discovery workflow on the default branch.",
+  "reviewedForPublic": true,
+  "evidenceType": "GitHub CI and workflow run logs, production index hash",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Effective model, effort, usage and exact turn boundaries were unavailable.",
+  "effortDecision": "Inherited settings. Reviewed actual Actions output and the production index hash.",
+  "capabilityFit": "GitHub CLI verified both PR checks, merged the change and triggered the workflow. Logs confirmed discovery, endpoint checks and a queue commit.",
+  "capabilities": ["GitHub CLI", "Actions log review", "Production index verification"],
+  "responseSummary": "PR 68 passed both checks and merged. The manual Actions run completed eight searches, read 19 repositories, added one candidate and checked 12 endpoints, 11 reachable. The queue reached 106 candidates. The live app index matched the committed hash with 2897 postings.",
+  "artifacts": ["https://github.com/ErBharatMalhotra/job-match-lab/pull/68", "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51275585976", "scripts/verify-live-index.mjs"]
+}
