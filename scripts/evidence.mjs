@@ -4,10 +4,13 @@ import { execFileSync } from 'node:child_process';
 const folder = new URL('../evidence/sessions/', import.meta.url);
 const files = (await readdir(folder)).filter(name => name.endsWith('.json')).sort();
 const sessions = [];
+const ids = new Set();
 const lifecycle = ['Understand', 'Plan', 'Build', 'Test', 'Review', 'Document', 'Ship', 'Automate'];
 for (const file of files) {
   const record = JSON.parse(await readFile(new URL(file, folder), 'utf8'));
   if (!record.id || !record.stage || !record.task) throw new Error('Invalid evidence record: ' + file);
+  if (ids.has(record.id)) throw new Error('Duplicate evidence ID: ' + record.id);
+  ids.add(record.id);
   if (record.stage.split(' / ').some(stage => !lifecycle.includes(stage))) throw new Error('Unknown lifecycle stage: ' + file);
   if (record.reviewedForPublic !== true) throw new Error('Review for public release first: ' + file);
   if (record.prompt || record.rawTranscript) throw new Error('Remove raw chat content before publishing: ' + file);

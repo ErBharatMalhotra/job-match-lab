@@ -118,6 +118,12 @@ the first matching posting. Changing the existing plan may give a cheaper route.
 
 The [Apply now or learn first dashboard](DECISION-PLANNER.md) compares current
 coverage with a budgeted skill plan and links to the underlying listings.
+Its plan explanation shows up to three newly covered listings, the cues already
+covered and the hypothetical additions, with links to the original sources.
+Examples prioritize listings with some existing cue coverage, then fewer missing
+cues and more existing cues. Each example has a distinct missing-skill set.
+Listing ID breaks ties. The profile remains unchanged until the user explicitly
+edits it.
 
 The [external skill holdout](SKILL-HOLDOUT.md) reports selected-cue agreement and limitations on fresh Greenhouse postings.
 

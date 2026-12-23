@@ -5,6 +5,7 @@ import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
+import PlanEvidence from './PlanEvidence.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
 import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
 import { fullSyncTime } from './lib/targeted-feed-recovery.js';
@@ -468,6 +469,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <div className="decision-stat"><strong>+{result.newly.length}</strong><span>With selected skills</span></div>
       <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
     </div>
+    <PlanEvidence jobs={result.newly} profile={profile} selected={result.selected} basis={basis}/>
     <section className="panel content-panel">
       <h2>Learning plan</h2>
       <p className="muted">The planner checks every combination of up to 16 frequent missing skills. Adjust the estimated hours to match your situation.</p>

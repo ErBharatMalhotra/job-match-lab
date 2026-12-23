@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:54:20.699Z",
+  "generatedAt": "2026-12-23T08:21:18.722Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
@@ -25,37 +25,37 @@
     },
     {
       "page": "Apply or learn",
-      "passedRules": 29,
+      "passedRules": 31,
       "violations": []
     },
     {
       "page": "Source sensitivity",
-      "passedRules": 29,
+      "passedRules": 31,
       "violations": []
     },
     {
       "page": "Skill plan stability",
-      "passedRules": 29,
+      "passedRules": 31,
       "violations": []
     },
     {
       "page": "Planning strategy comparison",
-      "passedRules": 30,
+      "passedRules": 32,
       "violations": []
     },
     {
       "page": "Opportunity scenarios",
-      "passedRules": 29,
+      "passedRules": 31,
       "violations": []
     },
     {
       "page": "Budget trade-offs",
-      "passedRules": 29,
+      "passedRules": 31,
       "violations": []
     },
     {
       "page": "Mobile apply or learn",
-      "passedRules": 28,
+      "passedRules": 31,
       "violations": []
     },
     {
@@ -91,6 +91,11 @@
     {
       "page": "Mobile job details",
       "passedRules": 19,
+      "violations": []
+    },
+    {
+      "page": "Mobile plan explanation with listing",
+      "passedRules": 31,
       "violations": []
     }
   ]
