@@ -38,3 +38,16 @@ rules or verify experience.
 For context on parsing limitations, see [Lever's parsing guide](https://help.lever.co/s/article/Understanding-Resume-Parsing)
 and [Greenhouse's parsing guidance](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse).
 The implementation uses independent rules.
+
+## Practice to job impact
+
+After passing all local checks in the JavaScript or SQL lab, use **Simulate in
+jobs** to open a hypothetical skill scenario. The simulator shows newly covered
+postings for the profile's country and selected cue basis. Open **Review in ATS**
+on a posting to carry its target into the local resume checker. Load a profile
+draft or import a resume to analyze it.
+
+The browser retains up to 20 distinct passing task summaries without code.
+The practice catalog can reopen a scenario from this history. Passing visible
+checks does not certify proficiency, employment experience or hiring readiness.
+The flow never adds a skill to the confirmed profile or resume automatically.

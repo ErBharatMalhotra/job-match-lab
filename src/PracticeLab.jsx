@@ -3,13 +3,14 @@ import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
 import CompanyPaths from './CompanyPaths.jsx';
 import ExecutableLab from './ExecutableLab.jsx';
+import { practiceSkills } from './lib/practice-impact.js';
 const QuestionBank = lazy(() => import('./QuestionBank.jsx'));
 
 function remaining(deadline, time) {
   const seconds = Math.max(0, Math.ceil((deadline - time) / 1000));
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
-export default function PracticeLab({ store, setStore, storageWarning }) {
+export default function PracticeLab({ store, setStore, storageWarning, onSimulate }) {
   const [view, setView] = useState('catalog');
   const [resultId, setResultId] = useState('latest');
   const [mode, setMode] = useState('study');
@@ -54,10 +55,15 @@ export default function PracticeLab({ store, setStore, storageWarning }) {
       onLab={context => { setLabReturn(context); setView('lab'); }}/>}
     {view === 'bank' && <Suspense fallback={<p>Loading question bank…</p>}><QuestionBank store={store} setStore={setStore}
       onBack={() => setView('catalog')} onLab={taskId => { setLabReturn({ bank:true, taskId }); setView('lab'); }}/></Suspense>}
-    {view === 'lab' && <ExecutableLab store={store} setStore={setStore} initialLanguage={labReturn?.language}
+    {view === 'lab' && <ExecutableLab store={store} setStore={setStore} onSimulate={onSimulate} initialLanguage={labReturn?.language}
       initialTaskId={labReturn?.taskId} backLabel={labReturn?.bank ? 'Back to question bank' : undefined}
       onBack={() => { if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
     {view === 'catalog' && <>
+      {!!practiceSkills(store.labEvidence).length && <section className="panel content-panel">
+        <div className="eyebrow">PRACTICE TO JOBS</div><h2>Explore your practiced skills</h2>
+        <p>These skills appeared in exercises that passed local checks. Explore hypothetical job coverage without changing your profile.</p>
+        {practiceSkills(store.labEvidence).map(skill => <button key={skill} className="button secondary" onClick={() => onSimulate([skill])}>Simulate {skill}</button>)}
+      </section>}
       <section className="panel content-panel">
         <h2>Question bank · 1,450 exercises</h2>
         <p>Browse aptitude, reasoning, English, work scenarios, preferences, company cases and runnable coding and SQL variants.</p>
