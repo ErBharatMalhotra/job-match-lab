@@ -1,73 +1,73 @@
 {
-  "generatedAt": "2026-12-23T06:36:05.866Z",
-  "totalIndexed": 2897,
+  "generatedAt": "2026-12-23T14:19:47.211Z",
+  "totalIndexed": 3582,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
     "Himalayas": {
       "state": "ok",
       "fetched": 340,
-      "indexed": 964,
-      "recent": 278
+      "indexed": 1206,
+      "recent": 254
     },
     "Jobicy": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 381,
+      "indexed": 481,
       "recent": 100
     },
     "Remotive": {
       "state": "ok",
-      "fetched": 13,
+      "fetched": 12,
       "indexed": 14,
-      "recent": 13
+      "recent": 12
     },
     "Remote OK": {
       "state": "ok",
-      "fetched": 99,
-      "indexed": 144,
-      "recent": 99
+      "fetched": 100,
+      "indexed": 173,
+      "recent": 100
     },
     "Arbeitnow": {
       "state": "ok",
-      "fetched": 38,
-      "indexed": 110,
-      "recent": 38
+      "fetched": 52,
+      "indexed": 150,
+      "recent": 49
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 4,
+      "recent": 0
     },
     "We Work Remotely": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 138,
+      "indexed": 163,
       "recent": 99
     },
     "RemoteJobs.org": {
       "state": "ok",
       "fetched": 150,
-      "indexed": 547,
+      "indexed": 696,
       "recent": 150
+    },
+    "RemoShift": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 120,
+      "recent": 0
     },
     "Remote First Jobs": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 349,
+      "indexed": 449,
       "recent": 100
     },
     "Dev Global Jobs": {
       "state": "ok",
-      "fetched": 9,
+      "fetched": 1,
       "indexed": 21,
-      "recent": 9
-    },
-    "Arbeitnow UK": {
-      "state": "ok",
-      "fetched": 2,
-      "indexed": 4,
-      "recent": 2
-    },
-    "RemoShift": {
-      "state": "ok",
-      "fetched": 100,
-      "indexed": 120,
-      "recent": 100
+      "recent": 1
     },
     "RemoteCategory": {
       "state": "ok",
@@ -78,72 +78,72 @@
   },
   "fields": {
     "Technology": {
-      "total": 532,
-      "recent": 195
+      "total": 630,
+      "recent": 144
     },
     "Design & Creative": {
-      "total": 79,
-      "recent": 31
-    },
-    "Marketing & Content": {
-      "total": 188,
-      "recent": 53
-    },
-    "Sales & Business Development": {
-      "total": 405,
-      "recent": 146
-    },
-    "Customer Support": {
-      "total": 122,
-      "recent": 44
-    },
-    "Finance & Accounting": {
-      "total": 161,
-      "recent": 68
-    },
-    "People & HR": {
-      "total": 86,
-      "recent": 45
-    },
-    "Operations & Administration": {
-      "total": 97,
+      "total": 94,
       "recent": 29
     },
-    "Product & Project": {
-      "total": 116,
-      "recent": 41
+    "Marketing & Content": {
+      "total": 228,
+      "recent": 61
     },
-    "Healthcare": {
-      "total": 106,
+    "Sales & Business Development": {
+      "total": 500,
+      "recent": 123
+    },
+    "Customer Support": {
+      "total": 158,
+      "recent": 46
+    },
+    "Finance & Accounting": {
+      "total": 207,
+      "recent": 62
+    },
+    "People & HR": {
+      "total": 109,
+      "recent": 35
+    },
+    "Operations & Administration": {
+      "total": 128,
+      "recent": 34
+    },
+    "Product & Project": {
+      "total": 151,
       "recent": 47
     },
+    "Healthcare": {
+      "total": 144,
+      "recent": 45
+    },
     "Education": {
-      "total": 42,
-      "recent": 25
+      "total": 48,
+      "recent": 15
     },
     "Legal & Compliance": {
-      "total": 84,
-      "recent": 38
+      "total": 112,
+      "recent": 40
     },
     "Engineering & Manufacturing": {
-      "total": 245,
-      "recent": 101
+      "total": 288,
+      "recent": 64
     },
     "Logistics & Supply Chain": {
-      "total": 20,
-      "recent": 8
+      "total": 26,
+      "recent": 7
     },
     "Science & Research": {
-      "total": 35,
-      "recent": 14
+      "total": 41,
+      "recent": 12
     },
     "Languages & Translation": {
-      "total": 21,
-      "recent": 2
+      "total": 24,
+      "recent": 3
     },
     "Other": {
-      "total": 558,
-      "recent": 201
+      "total": 694,
+      "recent": 198
     }
   }
 }
