@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T06:39:09.534Z",
+  "generatedAt": "2026-12-23T06:45:43.596Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2882,6 +2882,35 @@
         "scripts/linkedin-pdf-check.mjs"
       ],
       "file": "sessions/082-feed-recovery-auth-check.json"
+    },
+    {
+      "id": "083-feed-recovery-release",
+      "stage": "Review / Document",
+      "task": "Verify the production index after targeted feed recovery.",
+      "reviewedForPublic": true,
+      "evidenceType": "GitHub CI, Cloudflare deployment and live index hash",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Effective model usage and exact turn boundaries were unavailable.",
+      "effortDecision": "Inherited settings. Focused review covered CI failures and production hash propagation.",
+      "capabilityFit": "GitHub logs identified a stale coverage report after index reordering. Regeneration fixed CI. Wrangler and the live hash check verified deployment.",
+      "capabilities": [
+        "GitHub CLI",
+        "CI log review",
+        "Report regeneration",
+        "Cloudflare Wrangler",
+        "Live index verification"
+      ],
+      "responseSummary": "PR 66 merged at 448e797 after both CI runs passed. Cloudflare reported the production deployment active. The first live hash check returned the old snapshot. The bounded retry later matched the committed 2897-posting index. Provider availability can change on future syncs.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/66",
+        "scripts/verify-live-index.mjs",
+        "evidence/benchmarks/feed-coverage.json"
+      ],
+      "file": "sessions/083-feed-recovery-release.json"
     }
   ]
 }
