@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T04:56:35.233Z",
+  "generatedAt": "2026-12-23T05:01:05.413Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2671,6 +2671,37 @@
         "docs/QUESTION-BANK-ATS.md"
       ],
       "file": "sessions/075-practice-job-impact.json"
+    },
+    {
+      "id": "076-release-verification",
+      "stage": "Review / Document / Ship",
+      "task": "Release field coverage and practice-to-job workflow changes and verify the Cloudflare production site.",
+      "reviewedForPublic": true,
+      "evidenceType": "Observed GitHub merge, Cloudflare deployment listing and production checks",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Exact turn boundaries, model settings and usage were not exposed in the working context.",
+      "effortDecision": "Inherited settings. Reviewed generated-file conflicts and verified the production asset and index after merging.",
+      "capabilityFit": "Git and GitHub checks supported conflict resolution and release. Wrangler showed the production deployment. Browser automation checked the deployed workflow using a synthetic posting; the live index hash was verified separately.",
+      "capabilities": [
+        "Git and GitHub",
+        "GitHub Actions",
+        "Wrangler",
+        "Production index verification",
+        "Browser automation"
+      ],
+      "responseSummary": "PRs 58 and 59 merged after successful checks. Cloudflare listed production commit 1d12e72 as active. The live index matched SHA-256 edf0c2e2d4644a021e443eaa8cfe7eee39a6129a67fda0093bf0b72e77dee35a with 2,869 records. The deployed assessment-to-ATS browser test passed with a synthetic posting. These checks do not measure human outcomes.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/58",
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/59",
+        "https://job-match-lab.pages.dev/#practice",
+        "scripts/verify-live-index.mjs",
+        "scripts/practice-impact-check.mjs"
+      ],
+      "file": "sessions/076-release-verification.json"
     }
   ]
 }
