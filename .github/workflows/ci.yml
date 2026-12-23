@@ -68,6 +68,7 @@ jobs:
           node scripts/scenario-ui-check.mjs
           node scripts/career-visualizations-check.mjs
           node scripts/workspace-tools-check.mjs
+          node scripts/workspace-backup-check.mjs
           node scripts/application-activity-check.mjs
           node scripts/opportunity-review-ui-check.mjs
           node scripts/judge-demo.mjs

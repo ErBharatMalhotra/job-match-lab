@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
+import WorkspaceBackup from './WorkspaceBackup.jsx';
+import { restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
@@ -165,7 +167,7 @@ function ProfileModal({ profile, onClose, onSave }) {
   </div>;
 }
 const accountProviders = [['google', 'Google'], ['github', 'GitHub'], ['linkedin', 'LinkedIn']];
-function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit, initialNotice }) {
+function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit, initialNotice, workspace }) {
   const ref = useRef(null);
   const [notice, setNotice] = useState(initialNotice || '');
   const [busy, setBusy] = useState(false);
@@ -235,6 +237,10 @@ function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit
           ? <a className="button secondary" key={id} href={'/api/auth/' + id + '/start'}>Continue with {label}</a>
           : <button className="button secondary" key={id} disabled>{label} · setup pending</button>)}</div>
       </>}
+      <WorkspaceBackup workspace={workspace} onRestore={backup => {
+        restoreWorkspaceBackup(backup, localStorage, workspaceKey);
+        window.location.reload();
+      }}/>
       {notice && <p className="fine" role="status">{notice}</p>}
     </section>
   </div>;
@@ -1038,6 +1044,9 @@ export default function App({ initialAccount = null }) {
     </main>
     {modal && <ProfileModal profile={profile} onClose={() => setModal(false)} onSave={p => { setProfile(p); setModal(false); }}/>}
     {accountOpen && <AccountModal account={account} profile={profile} setProfile={setProfile} onAccount={setAccount}
+      workspace={{ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions, 'jml-decision': decisionPlan,
+        'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
+        'jml-scenarios': scenarios, 'jml-assessments': practiceStore }}
       onEdit={() => { setAccountOpen(false); setModal(true); }}
       initialNotice={authNotice} onClose={() => setAccountOpen(false)}/>}
   </div>;

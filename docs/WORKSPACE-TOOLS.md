@@ -36,7 +36,8 @@ capabilities, and plans and availability can change.
 
 1. Add a per-application activity timeline, follow-up due dates and contact
    records with clear deletion controls.
-2. Add an explicit private export and restore flow for browser data.
+2. [Private workspace backup and restore](WORKSPACE-BACKUP.md) now supports
+   a reviewed local JSON download and replacement of the current workspace.
 3. Explore opt-in notifications with a delivery service and consent controls.
    Background delivery has infrastructure and privacy costs.
 4. Evaluate a narrowly permissioned browser extension for user-reviewed
