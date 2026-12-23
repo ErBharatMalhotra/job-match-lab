@@ -87,3 +87,19 @@ node scripts/render-submission-draft.mjs --expanded-transcript
 
 The expanded draft is separate from the earlier draft. It can still omit
 unmatched turns and requires a privacy review before upload.
+
+## Project-directory transcript candidate
+
+To recover additional visible turns with the project working directory, run
+
+~~~powershell
+python scripts/export-project-transcript.py --include-active
+node scripts/render-submission-draft.mjs --project-context-transcript
+~~~
+
+The candidate is written only to `.evidence-private/`. Directory matches can
+include unrelated conversations. Review every message for relevance, names,
+credentials and other personal details before sharing. Redaction is incomplete.
+Active turns lack completed usage. Tool outputs, images and internal reasoning
+are excluded. The generated PDF must be reviewed for the 10 MB limit. This
+candidate is not automatically a submission-ready file.

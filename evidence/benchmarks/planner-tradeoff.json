@@ -1,0 +1,200 @@
+{
+  "snapshotAt": "2026-12-21T16:09:22.710Z",
+  "profile": {
+    "field": "Technology",
+    "country": "Australia",
+    "skills": [
+      "JavaScript",
+      "React",
+      "Git"
+    ]
+  },
+  "basis": "mentions",
+  "budget": 40,
+  "costs": {
+    "JavaScript": 15,
+    "TypeScript": 20,
+    "React": 30,
+    "Next.js": 15,
+    "Vue": 20,
+    "Angular": 30,
+    "Node.js": 15,
+    "Python": 20,
+    "Java": 30,
+    "Go": 15,
+    "Rust": 20,
+    "C++": 30,
+    "C#": 15,
+    "SQL": 20,
+    "PostgreSQL": 30,
+    "MongoDB": 15,
+    "Redis": 20,
+    "Docker": 30,
+    "Kubernetes": 15,
+    "AWS": 20,
+    "Azure": 30,
+    "GCP": 15,
+    "Terraform": 20,
+    "Git": 30,
+    "HTML": 15,
+    "CSS": 20,
+    "GraphQL": 30,
+    "REST": 15,
+    "Django": 20,
+    "FastAPI": 30,
+    "Spring": 15,
+    "Linux": 20,
+    "CI/CD": 30,
+    "Figma": 15,
+    "Selenium": 20,
+    "Playwright": 30,
+    "PyTorch": 15,
+    "TensorFlow": 20,
+    "Pandas": 30,
+    "Excel": 15,
+    "Salesforce": 20,
+    "CRM": 30,
+    "Accounting": 15,
+    "Bookkeeping": 20,
+    "Financial reporting": 30,
+    "Financial analysis": 15,
+    "Payroll": 20,
+    "Sales": 30,
+    "Lead generation": 15,
+    "Negotiation": 20,
+    "Digital marketing": 30,
+    "SEO": 15,
+    "Copywriting": 20,
+    "Content writing": 30,
+    "Social media": 15,
+    "Google Analytics": 20,
+    "Customer service": 30,
+    "Customer support": 15,
+    "Zendesk": 20,
+    "Ticketing": 30,
+    "Project management": 15,
+    "Product management": 20,
+    "Agile": 30,
+    "Recruiting": 15,
+    "HR management": 20,
+    "Data entry": 30,
+    "Administration": 15,
+    "Procurement": 20,
+    "Supply chain": 30,
+    "Logistics": 15,
+    "Graphic design": 20,
+    "Illustration": 30,
+    "Video editing": 15,
+    "UX research": 20,
+    "Teaching": 30,
+    "Curriculum development": 15,
+    "Instructional design": 20,
+    "Patient care": 30,
+    "Nursing": 15,
+    "Clinical research": 20,
+    "Medical coding": 30,
+    "Legal research": 15,
+    "Compliance": 20,
+    "Translation": 30,
+    "Localization": 15,
+    "Research": 20,
+    "Statistics": 30,
+    "Quality assurance": 15
+  },
+  "plans": {
+    "coverage": {
+      "selected": [
+        "Research",
+        "SEO"
+      ],
+      "hours": 35,
+      "additional": 2,
+      "remainingWithoutLargest": 0,
+      "providers": [
+        {
+          "source": "We Work Remotely",
+          "gaps": 12,
+          "covered": 2
+        },
+        {
+          "source": "Himalayas",
+          "gaps": 1,
+          "covered": 0
+        },
+        {
+          "source": "Remotive",
+          "gaps": 1,
+          "covered": 0
+        }
+      ],
+      "examples": [
+        {
+          "id": "we work remotely:https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect",
+          "title": "Senior Independent AI Engineer / Architect",
+          "source": "We Work Remotely",
+          "url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+          "hypotheticalGaps": [
+            "Research"
+          ]
+        },
+        {
+          "id": "we work remotely:https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3",
+          "title": "Senior Shopify Developer (Remote + Flexible)",
+          "source": "We Work Remotely",
+          "url": "https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+          "hypotheticalGaps": [
+            "SEO"
+          ]
+        }
+      ]
+    },
+    "resilient": {
+      "selected": [
+        "Compliance",
+        "Research"
+      ],
+      "hours": 40,
+      "additional": 2,
+      "remainingWithoutLargest": 1,
+      "providers": [
+        {
+          "source": "Himalayas",
+          "gaps": 1,
+          "covered": 1
+        },
+        {
+          "source": "We Work Remotely",
+          "gaps": 12,
+          "covered": 1
+        },
+        {
+          "source": "Remotive",
+          "gaps": 1,
+          "covered": 0
+        }
+      ],
+      "examples": [
+        {
+          "id": "himalayas:https://himalayas.app/companies/concentrix/jobs/ccaas-support-engineer-5940139688",
+          "title": "CCaaS Support Engineer",
+          "source": "Himalayas",
+          "url": "https://himalayas.app/companies/concentrix/jobs/ccaas-support-engineer-5940139688?utm_source=api",
+          "hypotheticalGaps": [
+            "Compliance",
+            "Research"
+          ]
+        },
+        {
+          "id": "we work remotely:https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect",
+          "title": "Senior Independent AI Engineer / Architect",
+          "source": "We Work Remotely",
+          "url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+          "hypotheticalGaps": [
+            "Research"
+          ]
+        }
+      ]
+    }
+  },
+  "limitation": "Selected after inspection as an in-sample illustration. Mentions can be optional. Provider labels may share listings. This is not a competitor benchmark or a hiring forecast."
+}

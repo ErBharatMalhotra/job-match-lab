@@ -5,6 +5,10 @@ import { chromium } from '@playwright/test';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
+const contextTranscript = process.argv.includes('--project-context-transcript');
+if ([includeTranscript, expandedTranscript, contextTranscript].filter(Boolean).length > 1) {
+  throw new Error('Choose one transcript appendix.');
+}
 const manifest = JSON.parse(await readFile('evidence/manifest.json', 'utf8'));
 const records = manifest.sessions || [];
 if (!records.length || records.some(s => !s.reviewedForPublic || s.prompt || s.rawTranscript)) {
@@ -19,16 +23,25 @@ const stages = ['Understand', 'Plan', 'Build', 'Test', 'Review', 'Document', 'Sh
 let html = '<h1>Job Match Lab</h1><h2>Codex Evidence Pack</h2>' +
   detail('Generated', manifest.generatedAt) +
   '<p>Reviewed milestone summaries. Usage may describe a single request or a shared turn. Unavailable values are marked.</p>' +
-  '<h2>Lifecycle coverage</h2>';
+  '<h2>Lifecycle coverage</h2><table><thead><tr><th>Stage</th><th>Reviewed records</th></tr></thead><tbody>';
 for (const stage of stages) {
-  html += detail(stage, records.filter(s => s.stage.split(' / ').includes(stage)).map(s => s.id.split('-')[0]).join(', ') || 'No record');
+  const count = records.filter(s => s.stage.split(' / ').includes(stage)).length;
+  html += '<tr><td>' + escape(stage) + '</td><td>' + count + '</td></tr>';
 }
+html += '</tbody></table><p>Records can cover several stages. Full IDs and details appear in the milestone section.</p>';
 const completed = records.filter(r => r.turnStartedAt && r.tokens);
+const turnIds = new Set(completed.map(r => r.turnStartedAt));
+if (turnIds.size !== completed.length) throw new Error('Duplicate completed turn usage. Reconcile evidence first.');
+const cliReviews = records.filter(r => r.telemetrySource?.includes('CLI completed usage matched'));
+const usage = Object.fromEntries(['input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens']
+  .map(key => [key, completed.reduce((sum, r) => sum + (Number.isSafeInteger(r.tokens[key]) ? r.tokens[key] : 0), 0)]));
 html += '<h2>Model and effort</h2>' +
-  detail('Completed turns counted once', completed.length) +
+  detail('Completed desktop turns counted once', turnIds.size) +
+  detail('Desktop usage for those turns', JSON.stringify(usage)) +
+  detail('Separately reconciled CLI reviews', cliReviews.map(r => r.id + ' · ' + r.model + ' · ' + r.reasoningEffort).join(', ') || 'None') +
   '<p>Cached inputs are included in inputs. Reasoning tokens are included in outputs. Shared milestones reference the first usage record. Partial snapshots are separate.</p>' +
-  '<p>The planner review used the inherited desktop setting for interpretation. An exhaustive calculation independently checked the recommended hours and coverage on small scenarios.</p>';
-html += '<h2>Milestone records</h2>';
+  '<p>CLI reviews are separate from the desktop totals. Recorded settings describe the observed turn context. Missing metadata remains unavailable.</p>';
+html += '<h2 class="new-page">Milestone records</h2>';
 for (const record of records) {
   html += '<section><h3>' + escape(record.id + ' | ' + record.stage) + '</h3>';
   if (record.turnStartedAt) html += detail('Turn start', record.turnStartedAt);
@@ -44,15 +57,21 @@ for (const record of records) {
   html += detail('Capabilities', (record.capabilities || []).join(', '));
   html += detail('Artifacts', (record.artifacts || []).join(', ')) + '</section>';
 }
-if (includeTranscript || expandedTranscript) {
-  const transcript = JSON.parse(await readFile('.evidence-private/project-transcript' + (expandedTranscript ? '-expanded' : '') + '.json', 'utf8'));
+if (includeTranscript || expandedTranscript || contextTranscript) {
+  const transcriptPath = contextTranscript ? '.evidence-private/project-context-transcript-review.json' :
+    '.evidence-private/project-transcript' + (expandedTranscript ? '-expanded' : '') + '.json';
+  const transcript = JSON.parse(await readFile(transcriptPath, 'utf8'));
   html += '<article><h2>Available conversation appendix</h2><p>' + escape(transcript.warning) +
     '</p><p>This appendix contains available visible messages from matched project turns. Tool output, images and internal reasoning are excluded.</p>';
   if (transcript.unmatchedMilestones?.length) {
     html += detail('Milestones without a matching turn in the supplied log', transcript.unmatchedMilestones.join(', '));
   }
   for (const turn of transcript.turns) {
-    html += '<h3>' + escape(turn.milestones.join(', ')) + '</h3>' + detail('Started', turn.startedAt);
+    html += '<h3>' + escape(turn.milestones?.join(', ') || 'Project conversation') + '</h3>' + detail('Started', turn.startedAt);
+    if (contextTranscript) {
+      html += detail('Completed', turn.endedAt) + detail('Observed model', turn.model) +
+        detail('Observed effort', turn.effort) + detail('Usage', format(turn.usage));
+    }
     for (const message of turn.messages) {
       html += '<h4>' + escape(message.role + ' | ' + (message.timestamp || 'Unavailable')) +
         '</h4><div class="message">' + escape(message.text) + '</div>';
@@ -66,6 +85,7 @@ const document = '<!doctype html><html><head><meta charset="utf-8"><style>' +
   'h3{font-size:12pt;color:#265a78;border-bottom:1px solid #b9cddd;padding-bottom:4pt;margin:12pt 0 5pt}' +
   'h4{font-size:9pt;color:#365e78;margin:8pt 0 2pt}h2,h3,h4{break-after:avoid}' +
   'p{margin:3pt 0;overflow-wrap:anywhere}b{color:#294763}section{margin-bottom:9pt}' +
+  'table{border-collapse:collapse;width:100%;margin:8pt 0}th,td{padding:4pt 7pt;text-align:left;border-bottom:1px solid #d4e0ea}th{background:#eaf1f7;color:#245781}.new-page{break-before:page}' +
   'article{break-before:page}.message{white-space:pre-wrap;overflow-wrap:anywhere;orphans:3;widows:3}' +
   '</style></head><body>' + html + '</body></html>';
 const executablePath = process.env.CHROME_PATH || [
@@ -78,7 +98,7 @@ try {
   await page.setContent(document);
   await page.evaluate(() => window.document.fonts.ready);
   await mkdir('.evidence-private', { recursive: true });
-  const path = '.evidence-private/Codex-Evidence-Pack-' + (expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
+  const path = '.evidence-private/Codex-Evidence-Pack-' + (contextTranscript ? 'project-context' : expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
   await page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="font:9px Arial;color:#526079;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>Job Match Lab | Codex Evidence Pack</span><span class="pageNumber"></span></div>' });
