@@ -1,8 +1,8 @@
 {
   "lastScan": {
-    "at": "2026-12-23T07:20:48.043Z",
+    "at": "2026-12-23T07:25:32.965Z",
     "searches": 8,
-    "repositoriesRead": 18,
+    "repositoriesRead": 19,
     "issues": []
   },
   "candidates": [
@@ -12,7 +12,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/aevius",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -27,7 +27,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/Antares",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -42,7 +42,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/apex-technology-inc",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -57,10 +57,14 @@
       "boardUrl": "https://jobs.ashbyhq.com/base-power",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:38.380Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "ashby",
@@ -68,10 +72,14 @@
       "boardUrl": "https://jobs.ashbyhq.com/basecamp-research",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:39.506Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "ashby",
@@ -79,10 +87,14 @@
       "boardUrl": "https://jobs.ashbyhq.com/centerfield",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:40.800Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "ashby",
@@ -90,7 +102,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/cobot",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -101,7 +113,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/goaly",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -112,7 +124,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/handshake",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -123,7 +135,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/heron-power",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -134,7 +146,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/hoyoverse",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -145,7 +157,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/hud",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -156,7 +168,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/hudson-pacific-properties",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -167,7 +179,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/hypercubic",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -178,7 +190,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/kira",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -189,7 +201,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/notion",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -200,7 +212,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/openai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api"
       ]
@@ -211,7 +223,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/parspec",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -222,7 +234,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/philolabs",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -233,7 +245,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/ramp",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -244,7 +256,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/redwoodresearch",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -255,7 +267,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/scout-ai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -266,7 +278,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/shield",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -277,7 +289,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/skydio",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -288,7 +300,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/vital-lyfe",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -299,7 +311,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/warp-sciences",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -310,7 +322,7 @@
       "boardUrl": "https://jobs.ashbyhq.com/worldmechanics",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -321,7 +333,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/accuweather",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -336,7 +348,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/ambiqmicroinc",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -351,7 +363,7 @@
       "boardUrl": "https://boards.greenhouse.io/andurilindustries",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -366,10 +378,14 @@
       "boardUrl": "https://job-boards.greenhouse.io/anthropic",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:33.385Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "greenhouse",
@@ -377,10 +393,14 @@
       "boardUrl": "https://job-boards.greenhouse.io/braze",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:34.525Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "greenhouse",
@@ -388,10 +408,14 @@
       "boardUrl": "https://job-boards.greenhouse.io/clevelandguardiansbops",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:35.750Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "greenhouse",
@@ -399,7 +423,7 @@
       "boardUrl": "https://boards.greenhouse.io/cloudflare",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -410,7 +434,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/cylndrstudios",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -421,7 +445,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/doordashusa",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -432,7 +456,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/drwuniversityjobs",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -443,7 +467,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/echo",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -454,7 +478,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/elementbiosciences",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -465,7 +489,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/eulerity",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -476,7 +500,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/example",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/eliza-research/autogtm"
       ]
@@ -487,7 +511,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/farmcreditbankoftexas",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -498,7 +522,7 @@
       "boardUrl": "https://boards.greenhouse.io/figma",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -509,7 +533,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/figureai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -520,7 +544,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/fiveringsllc",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -531,7 +555,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/forwardnetworks",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -542,7 +566,7 @@
       "boardUrl": "https://boards.greenhouse.io/geniussports",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -553,7 +577,7 @@
       "boardUrl": "https://boards.greenhouse.io/gitlab",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/Ghazi-AO/company-jobs-api-examples"
       ]
@@ -564,7 +588,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/icapitalnetwork",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -575,7 +599,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/janestreet",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -586,7 +610,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/kodiak",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -597,7 +621,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/legendcareers",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -608,7 +632,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/lucidmotors",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -619,7 +643,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/pacificfusion",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -630,7 +654,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/phoenixcontact",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -641,7 +665,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/planetlabs",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -652,7 +676,7 @@
       "boardUrl": "https://boards.greenhouse.io/robinhood",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -663,7 +687,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/samsungresearchamericainternship",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -674,7 +698,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/samsungsemiconductor",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -685,7 +709,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/scaleai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -696,7 +720,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/schonfeld",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -707,7 +731,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/sevenresearch",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -718,7 +742,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/sharkninjaoperatingllc",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -729,7 +753,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/smartsheetjobads",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -740,7 +764,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/tactilemedical",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -751,7 +775,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/tanium",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -762,7 +786,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/tapestryenergy",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -773,7 +797,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/terrapowerllc",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -784,7 +808,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/thenewyorktimes",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -795,7 +819,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/trace3",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -806,7 +830,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/virtu",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -817,7 +841,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/waymo",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -828,7 +852,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/xai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -839,7 +863,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/xometry",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -850,7 +874,7 @@
       "boardUrl": "https://job-boards.greenhouse.io/xpengmotors",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -861,7 +885,7 @@
       "boardUrl": "https://jobs.lever.co/acme",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/ovirs/job_scout"
       ],
@@ -876,7 +900,7 @@
       "boardUrl": "https://jobs.lever.co/brightmachines",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -887,11 +911,26 @@
     },
     {
       "provider": "lever",
+      "slug": "company",
+      "boardUrl": "https://jobs.lever.co/company",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:25:32.965Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
+      "repositories": [
+        "https://github.com/YashShah1432/Job-Copilot"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:35.789Z",
+        "state": "http_404"
+      }
+    },
+    {
+      "provider": "lever",
       "slug": "emersoncollective",
       "boardUrl": "https://jobs.lever.co/emersoncollective",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -906,10 +945,14 @@
       "boardUrl": "https://jobs.lever.co/esrtreit",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:36.971Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "lever",
@@ -917,10 +960,14 @@
       "boardUrl": "https://jobs.lever.co/humble-robotics",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:38.287Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "lever",
@@ -928,7 +975,7 @@
       "boardUrl": "https://jobs.lever.co/matchgroup",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -939,7 +986,7 @@
       "boardUrl": "https://jobs.lever.co/newwesterncorporate",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -950,7 +997,7 @@
       "boardUrl": "https://jobs.lever.co/questanalytics",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -961,7 +1008,7 @@
       "boardUrl": "https://jobs.lever.co/somecompany",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/dushyanttvaishnaw-cell/JobWatcher"
       ]
@@ -972,7 +1019,7 @@
       "boardUrl": "https://jobs.lever.co/spineandsportsmed",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -983,7 +1030,7 @@
       "boardUrl": "https://jobs.lever.co/tahoebio-ai",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -994,7 +1041,7 @@
       "boardUrl": "https://jobs.lever.co/tri",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1005,7 +1052,7 @@
       "boardUrl": "https://jobs.lever.co/until",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1016,7 +1063,7 @@
       "boardUrl": "https://jobs.lever.co/virginiagreen",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1027,7 +1074,7 @@
       "boardUrl": "https://jobs.lever.co/woven-by-toyota",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1038,7 +1085,7 @@
       "boardUrl": "https://jobs.lever.co/xcimer",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1049,7 +1096,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/AbbVie",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -1064,7 +1111,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/ApexCleanEnergy",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -1079,7 +1126,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/BoschGroup",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ],
@@ -1094,10 +1141,14 @@
       "boardUrl": "https://jobs.smartrecruiters.com/CapTechConsulting",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:41.070Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "smartrecruiters",
@@ -1105,10 +1156,14 @@
       "boardUrl": "https://jobs.smartrecruiters.com/Eurofins",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:42.215Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "smartrecruiters",
@@ -1116,10 +1171,14 @@
       "boardUrl": "https://jobs.smartrecruiters.com/HenryFordHealth1",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
-      ]
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:43.322Z",
+        "state": "reachable"
+      }
     },
     {
       "provider": "smartrecruiters",
@@ -1127,7 +1186,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/Intuitive",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1138,7 +1197,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/KelvionHoldingGmbH",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1149,7 +1208,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/LinkedIn3",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1160,7 +1219,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/llnl",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1171,7 +1230,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/RedBull",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1182,7 +1241,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/RenesasElectronics",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1193,7 +1252,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/TheWonderfulCompany",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
@@ -1204,7 +1263,7 @@
       "boardUrl": "https://jobs.smartrecruiters.com/WesternDigital",
       "status": "needs_review",
       "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:20:48.043Z",
+      "lastSeenAt": "2026-12-23T07:25:32.965Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
