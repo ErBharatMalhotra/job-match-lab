@@ -27,7 +27,7 @@ import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
 import { groupListings } from './lib/listings.js';
 import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
-import { buildDecision, decisionSettings } from './lib/decision.js';
+import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
 import './styles.css';
@@ -420,7 +420,7 @@ function DecisionJobs({ title, description, jobs, skills, profile, now, onEdit, 
   </section>;
 }
 
-function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, scenarios, setScenarios, loading, loadError, onSave, onResume, onEdit, onExplore }) {
+function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, scenarios, setScenarios, adopted, setAdopted, loading, loadError, onSave, onResume, onEdit, onExplore }) {
   const { field, query, budget, costs, basis, goal } = settings;
   const update = (key, value) => setSettings(old => ({ ...old, [key]: typeof value === 'function' ? value(old[key]) : value }));
   const setField = value => update('field', value);
@@ -428,8 +428,20 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   const setBudget = value => update('budget', value);
   const setCosts = value => update('costs', value);
   const [notice, setNotice] = useState('');
-  const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, goal, now }),
-    [jobs, profile, field, query, budget, costs, basis, goal, now]);
+  const scope = JSON.stringify([field, query, budget, costs, basis, goal, profile.country, profile.skills]);
+  const baseScope = JSON.stringify([field, query, basis, goal, profile.country, profile.skills]);
+  const dataKey = useMemo(() => planningDataKey(jobs, now), [jobs, now]);
+  const [extraSkills, setExtraSkills] = useState([]);
+  useEffect(() => { setExtraSkills([]); }, [baseScope, dataKey]);
+  useEffect(() => { setNotice(''); }, [scope, dataKey]);
+  useEffect(() => {
+    if (adopted && (adopted.scope !== scope || adopted.dataKey !== dataKey)) setAdopted(null);
+  }, [scope, dataKey, adopted, setAdopted]);
+  const activeSkills = adopted?.scope === scope && adopted.dataKey === dataKey ? adopted.skills : undefined;
+  const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, goal, now, selectedSkills: activeSkills }),
+    [jobs, profile, field, query, budget, costs, basis, goal, now, activeSkills]);
+  const editableCandidates = [...result.candidates, ...[...new Set([...extraSkills, ...(activeSkills || [])])]
+    .filter(skill => !result.candidates.some(c => c.skill === skill)).map(skill => ({ skill }))];
   const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
   const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };
   const jumpTo = id => {
@@ -445,7 +457,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <p>Compare your current skills with recent remote listings and plan your learning time.</p></div>
     <section className="panel content-panel decision-controls" aria-label="Decision settings">
       <div className="section-heading"><h2>Your scope</h2><div className="decision-actions">
-        <button className="button secondary" onClick={() => { setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>
+        <button className="button secondary" onClick={() => { setAdopted(null); setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>
         <button className="button secondary" onClick={onEdit}>Edit profile</button>
       </div></div>
       {profile.isSample && <p className="notice">You are viewing a sample profile. Edit and confirm your own skills for useful results.</p>}
@@ -476,7 +488,10 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
     <PlanEvidence jobs={result.newly} profile={profile} selected={result.selected} basis={basis}/>
     <section className="panel content-panel">
       <h2>Learning plan</h2>
-      <p className="muted">The planner checks every combination of up to 16 frequent missing skills. Adjust the estimated hours to match your situation.</p>
+      <p className="muted">{result.customPlan
+        ? 'Your selected broader-search plan is active for this scope during this session. Adjusting the scope or estimates resets it.'
+        : 'The standard planner checks every combination of up to 16 frequent missing skills.'} Adjust the estimated hours to match your situation.</p>
+      {result.customPlan && <button className="button secondary" onClick={() => { setAdopted(null); setNotice('Standard plan restored.'); }}>Restore standard plan</button>}
       <p className="fine">Skills without an edited estimate use 20 hours, including skills outside the candidate pool.</p>
       <p className="fine">{result.optimality.coverageProven
         ? 'Maximum detected coverage is proven across affordable skill combinations.'
@@ -492,7 +507,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         </> : <p className="fine">Sensitivity cannot be assessed with fewer than two known providers or with unknown provider data.</p>}
         <p className="fine">Counts use the primary provider for each listing. Providers may share listings. This measures sensitivity in the current index.</p>
       </div>
-      {!!result.candidates.length && <div className="cost-grid">{result.candidates.map(candidate =>
+      {!!editableCandidates.length && <div className="cost-grid">{editableCandidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"
           value={costs[candidate.skill] ?? 20} onChange={e => setCosts(old => ({ ...old, [candidate.skill]: e.target.value === '' ? '' : Math.max(1, Math.min(1000, Number(e.target.value))) }))}
           onBlur={() => setCosts(old => ({ ...old, [candidate.skill]: old[candidate.skill] === '' ? 20 : old[candidate.skill] }))}/></span></label>)}</div>}
@@ -500,7 +515,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <ul>{result.contributions.map(c => <li key={c.skill}><b>{c.skill}</b> · {c.postingsLost} additional postings depend on it in this plan</li>)}</ul>
         <p className="fine">Counts can overlap across skills. Hours are your estimates.</p></div>
         : <p className="fine">{result.candidates.length ? 'No combination in the selected pool adds coverage within this budget.' : 'No missing skills detected in the comparable listings.'}</p>}
-      {!!result.candidates.length && <SkillPlanStability jobs={jobs} profile={profile} settings={settings} now={now}
+      {!result.customPlan && !!result.candidates.length && <SkillPlanStability jobs={jobs} profile={profile} settings={settings} now={now}
         candidates={result.candidates} selected={result.selected}
         onApply={(skill, hours) => setCosts(old => ({ ...old, [skill]: hours }))}/>}
       {!!result.counts.comparable && <details className="plan-explanation">
@@ -517,7 +532,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
               {label} · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.title} · {job.company} ↗</a> · {job.source}
             </li>)}</ul>)}
         </div>)}
-        <p className="fine">The planner searches up to 16 candidates. Baselines rank all detected missing skills. Results describe this index.</p>
+        <p className="fine">The standard planner searches up to 16 candidates. The active plan and baselines are compared on this index.</p>
       </details>}
       {result.nextStep && <div className="plan-explanation">
         <h3>Cheapest next step</h3>
@@ -530,8 +545,10 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">Hypothetical only. This checks every comparable listing while keeping the current skill plan fixed.</p>
       </div>}
     </section>
-    <RefinedPlan key={JSON.stringify([settings, profile.country, profile.skills, now])}
-      jobs={jobs} profile={profile} settings={settings} now={now}/>
+    <RefinedPlan key={scope} jobs={jobs} profile={profile} settings={settings} now={now} dataKey={dataKey}
+      active={result.customPlan ? result.selected : null} onUse={skills => {
+        setExtraSkills(skills); setAdopted({ scope, dataKey, skills }); setNotice('Broader-search plan selected.');
+      }}/>
     <BudgetFrontier jobs={jobs} profile={profile} settings={settings} now={now}/>
     <div className="notice"><p>Of {result.counts.recent} recent listings in scope, {result.counts.restricted} have restricted location text, {result.counts.unknown} have unclear location text and {result.counts.noCues} location-supported listings lack {basis === 'required' ? 'detected required cues' : 'detected skill mentions'}. {result.counts.comparable} can be compared.</p>
       {basis === 'required' && result.counts.noCues > 0 && <button className="text-button" onClick={() => update('basis', 'mentions')}>Compare all detected mentions</button>}
@@ -846,6 +863,8 @@ export default function App({ initialAccount = null }) {
     ? { name: account.user.name, country: 'India', skills: [], bullets: [], isSample: !account.profile,
       ...(account.profile || {}) } : initialProfile));
   const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
+  const [adoptedPlan, setAdoptedPlan] = useState(null);
+  useEffect(() => { setAdoptedPlan(null); }, [account?.user?.id]);
   const [scenarios, setScenarios] = useState(() => readLocal('jml-scenarios', {}));
   const [saved, setSaved] = useState(() => readLocal('jml-saved', {}));
   const [versions, setVersions] = useState(() => readLocal('jml-versions', {}));
@@ -979,6 +998,7 @@ export default function App({ initialAccount = null }) {
         onRemove={id => setSearchStore(old => ({ items: (old.items || []).filter(s => s.id !== id) }))}/>}
       {page === 'decision' && <Decision profile={profile} setProfile={setProfile} jobs={displayJobs} saved={saved} now={now}
         settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
+        adopted={adoptedPlan} setAdopted={setAdoptedPlan}
         scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
       {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now} initialScenario={practiceSeed}

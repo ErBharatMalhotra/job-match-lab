@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:25:57.667Z",
+  "generatedAt": "2026-12-23T11:54:01.756Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3281,6 +3281,41 @@
         "evidence/benchmarks/refinement-holdout-results.json"
       ],
       "file": "sessions/094-quality-pass.json"
+    },
+    {
+      "id": "095-planner-adoption-review",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Integrate reviewed broader-search plans into the decision dashboard and address review findings.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "turnStartedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Implementation turn metadata is not recorded here. Separate completed CLI review metadata is reconciled in the linked benchmark.",
+      "effortDecision": "Two read-only reviews used medium effort on the same integration. Implementation used deterministic tests and browser checks to verify findings.",
+      "acceptance": "Allow explicit adoption within budget, preserve confirmed skills, invalidate stale results, and retain editable estimates.",
+      "capabilityFit": "Read-only model reviews located concrete state defects. Unit tests check data invalidation and budget validation. Browser automation checks navigation, expiry, input editing and recovery.",
+      "capabilities": [
+        "Repository guidance",
+        "Codex CLI review",
+        "Local telemetry reconciliation",
+        "Unit tests",
+        "Playwright",
+        "Axe accessibility scan",
+        "Production build"
+      ],
+      "responseSummary": "Added explicit session-only plan adoption and standard-plan restoration. Fixed stale results, disappearing estimates and stale notices identified by reviews. 259 unit tests, production build and planner browser flows passed. Human usability remains unverified.",
+      "artifacts": [
+        "docs/ADOPTION-REVIEW.md",
+        "evidence/benchmarks/adoption-model-review.json",
+        "src/lib/decision.js",
+        "src/RefinedPlan.jsx",
+        "tests/refined-decision.test.js",
+        "scripts/refinement-ui-check.mjs"
+      ],
+      "file": "sessions/095-planner-adoption-review.json"
     }
   ]
 }

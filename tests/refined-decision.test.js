@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDecision, refineDecision } from '../src/lib/decision.js';
+import { buildDecision, refineDecision, planningDataKey } from '../src/lib/decision.js';
 import { SKILLS } from '../src/lib/matching.js';
 
 const now = Date.parse('2026-12-23T00:00:00Z');
@@ -9,6 +9,16 @@ const job = (id, skills, source = 'A') => ({ id: String(id), skills, source, loc
   skillEvidence: Object.fromEntries(skills.map(s => [s, 'required'])) });
 
 describe('broader planner search', () => {
+  it('invalidates reviewed plans when planning data changes or a posting expires', () => {
+    const rows = [job(1, ['SQL'])];
+    const key = planningDataKey(rows, now);
+    expect(planningDataKey(rows, now + 60000)).toBe(key);
+    expect(planningDataKey(rows, now + 48 * 60 * 60 * 1000 + 1)).not.toBe(key);
+    for (const change of [{ location: 'US' }, { source: 'B' }, { category: 'Finance' },
+      { skillEvidence: { SQL: 'mentioned' } }, { feedState: 'source_unavailable' }]) {
+      expect(planningDataKey([{ ...rows[0], ...change }], now)).not.toBe(key);
+    }
+  });
   it('finds an affordable skill omitted by the frequency pool', () => {
     const skills = SKILLS.slice(0, 17);
     const rows = skills.flatMap((s, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) => job(i + ':' + n, [s])));
@@ -54,5 +64,25 @@ describe('broader planner search', () => {
     expect(result.newly.length).toBeGreaterThanOrEqual(result.baselineCount);
     expect(result.truncated).toBe(true);
     expect(result.upperBound).toBeGreaterThanOrEqual(result.newly.length);
+  });
+
+  it('applies a broader selection to evidence, costs and next steps without changing the profile', () => {
+    const skills = SKILLS.slice(0, 17);
+    const rows = skills.flatMap((s, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) =>
+      job(i + ':' + n, [s], i % 2 ? 'B' : 'A')));
+    const costs = Object.fromEntries(skills.map((s, i) => [s, i < 16 ? 1000 : 1]));
+    const options = { now, budget: 1, costs };
+    const refined = refineDecision(rows, profile, options);
+    const active = buildDecision(rows, profile, { ...options, selectedSkills: refined.selected });
+    expect(active.customPlan).toBe(true);
+    expect(active.selected).toEqual([skills[16]]);
+    expect(active.newly).toHaveLength(1);
+    expect(active.hours).toBe(1);
+    expect(active.candidates.some(c => c.skill === skills[16])).toBe(true);
+    expect(active.contributions).toEqual([{ skill: skills[16], postingsLost: 1 }]);
+    expect(active.nextStep.extra).toBe(1000);
+    expect(profile.skills).toEqual([]);
+    expect(buildDecision(rows, profile, { ...options, selectedSkills: [skills[0]] }).customPlan).toBe(false);
+    expect(buildDecision(rows, profile, { ...options, selectedSkills: ['Unknown'] }).customPlan).toBe(false);
   });
 });
