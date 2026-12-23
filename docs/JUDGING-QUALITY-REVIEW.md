@@ -21,6 +21,11 @@ judges may score differently. The previous 86-point estimate remains in
   observed model and effort with matching usage fields from local completed turns.
 - [Repeated effort review](REPEATED-EFFORT-REVIEW.md) adds a fixed-baseline
   round and records the excluded overlapping run and remaining limitations.
+- [Planner adoption review](ADOPTION-REVIEW.md) compares two observed models
+  at medium effort on the same code. Both found stale results. The findings
+  were addressed with regression checks. One run per model limits conclusions.
+- The [judge walkthrough](JUDGE-WALKTHROUGH.md) now checks explicit adoption
+  and restoration of a broader plan on the indexed sample.
 - The planner now explains source impact for the cheapest fixed-plan extension.
   Import status remains mounted for assistive technology during updates.
 - [Quality pass](QUALITY-PASS-20261223.md) documents broader planner search,
