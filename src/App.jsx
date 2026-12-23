@@ -543,8 +543,8 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   </div>;
 }
 
-function Simulator({ profile, jobs, now }) {
-  const [added, setAdded] = useState([]);
+function Simulator({ profile, jobs, now, initialSkills, onAts }) {
+  const [added, setAdded] = useState(() => initialSkills.filter(skill => SKILLS.includes(skill) && !profile.skills.includes(skill)));
   const [mode, setMode] = useState('required');
   const [field, setField] = useState('all');
   const [budget, setBudget] = useState(40);
@@ -556,14 +556,15 @@ function Simulator({ profile, jobs, now }) {
     (field === 'all' || jobField(job) === field)), [jobs, now, field]);
   const sampleKey = useMemo(() => recentJobs.map(job => job.id).join('|'), [recentJobs]);
   useEffect(() => {
-    setPlan(null); setComparisons(null); setAdded([]);
-  }, [profile, jobs, sampleKey]);
+    setPlan(null); setComparisons(null); setAdded(initialSkills.filter(skill => SKILLS.includes(skill) && !profile.skills.includes(skill)));
+  }, [profile, jobs, sampleKey, initialSkills]);
   const candidates = useMemo(() => candidateSkills(recentJobs, profile.skills, profile.country, 8, mode), [recentJobs, profile, mode]);
   const result = useMemo(() => simulate(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);
   const toggle = skill => { setAdded(a => a.includes(skill) ? a.filter(x => x !== skill) : [...a, skill]); clearPlan(); };
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
     <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
+    {!!initialSkills.length && <p className="notice">Practice suggested {initialSkills.join(', ')} for this scenario. Skills remain hypothetical until you confirm your own profile.</p>}
     <VisualViews views={[['galaxy', 'Skill galaxy · 3D']]} jobs={recentJobs} now={now}
       profile={profile} added={added} mode={mode} onSkill={toggle}/>
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
@@ -614,7 +615,7 @@ function Simulator({ profile, jobs, now }) {
       </div>}
     </section>
     <section className="panel content-panel unlocked"><h2>Newly covered postings</h2>
-      {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div className="grow"><b>{j.title}</b><span>{j.company} · {j.location}</span><span>Compared skills: {simulationSkills(j, mode).join(', ')}</span></div><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">{added.length ? 'No additional postings are covered in this scenario.' : 'Select hypothetical skills to see newly covered postings.'}</p>}
+      {result.unlocked.length ? result.unlocked.map(j => <div className="mini-job" key={j.id}><CompanyMark name={j.company}/><div className="grow"><b>{j.title}</b><span>{j.company} · {j.location}</span><span>Compared skills: {simulationSkills(j, mode).join(', ')}</span></div><button className="button secondary" onClick={() => onAts(j.id)}>Review in ATS</button><a href={safeUrl(j.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + j.title}><ArrowUpRight size={17}/></a></div>) : <p className="muted">{added.length ? 'No additional postings are covered in this scenario.' : 'Select hypothetical skills to see newly covered postings.'}</p>}
     </section>
   </div>;
 }
@@ -846,7 +847,11 @@ export default function App({ initialAccount = null }) {
   const [selected, setSelected] = useState(null);
   const [resumeJob, setResumeJob] = useState('');
   const [atsSeed, setAtsSeed] = useState('');
+  const [atsTarget, setAtsTarget] = useState('');
+  const [practiceSeed, setPracticeSeed] = useState([]);
   useEffect(() => { if (page !== 'ats' && atsSeed) setAtsSeed(''); }, [page, atsSeed]);
+  useEffect(() => { if (page !== 'ats' && atsTarget) setAtsTarget(''); }, [page, atsTarget]);
+  useEffect(() => { if (page !== 'simulator' && practiceSeed.length) setPracticeSeed([]); }, [page, practiceSeed]);
   const [modal, setModal] = useState(false);
   const [menu, setMenu] = useState(false);
   const sidebarRef = useRef(null);
@@ -960,7 +965,8 @@ export default function App({ initialAccount = null }) {
         settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
         scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
-      {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now}/>}
+      {page === 'simulator' && <Simulator profile={profile} jobs={displayJobs} now={now} initialSkills={practiceSeed}
+        onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
         update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
@@ -982,8 +988,9 @@ export default function App({ initialAccount = null }) {
           <ApplicationActivity key={kitTarget.job.id} entry={saved[kitTarget.job.id]} today={localDay(now)}
             onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
         </section>}</>}
-      {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}/>}
-      {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsSeed ? resumeJob : ''} initialResume={atsSeed}/>}
+      {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}
+        onSimulate={skills => { setPracticeSeed(skills); navigate('simulator'); }}/>}
+      {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsTarget || (atsSeed ? resumeJob : '')} initialResume={atsSeed}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} onAts={text => { setAtsSeed(text); navigate('ats'); }} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private workspace</span></footer>

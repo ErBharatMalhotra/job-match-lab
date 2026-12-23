@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T14:40:47.755Z",
+  "generatedAt": "2026-12-23T04:56:35.233Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2638,6 +2638,39 @@
         ".github/workflows/sync.yml"
       ],
       "file": "sessions/074-field-coverage-board-review.json"
+    },
+    {
+      "id": "075-practice-job-impact",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Connect passing local JavaScript and SQL practice checks to hypothetical job simulation and targeted ATS review.",
+      "reviewedForPublic": true,
+      "evidenceType": "Developer-reviewed implementation and synthetic browser workflow",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Exact turn boundaries, model and usage were not exposed in the working context.",
+      "effortDecision": "Inherited settings. Focused review covered the boundary between local practice results and confirmed professional skills.",
+      "capabilityFit": "Repository inspection identified existing lab, simulator and ATS interfaces. Unit tests checked pass handling; browser automation exercised the connected workflow with a synthetic posting. CI repeats the browser check.",
+      "capabilities": [
+        "Repository inspection",
+        "File editing",
+        "Unit tests",
+        "Browser automation",
+        "Production build",
+        "CI workflow"
+      ],
+      "responseSummary": "Selected missed assessment topics now link to related hands-on exercises. Passing local lab checks can open a hypothetical skill scenario and a targeted ATS review. The browser retains up to 20 task summaries without code. Browser checks covered assessment recommendations, SQL and JavaScript, unchanged profile skills and target handoff. 222 unit tests and the production build passed. A pre-existing refresh-policy reason precedence conflict was corrected after the stored index made its test fail. Practice does not certify proficiency or modify the resume.",
+      "artifacts": [
+        "src/lib/practice-impact.js",
+        "src/ExecutableLab.jsx",
+        "src/App.jsx",
+        "tests/practice-impact.test.js",
+        "scripts/practice-impact-check.mjs",
+        "docs/QUESTION-BANK-ATS.md"
+      ],
+      "file": "sessions/075-practice-job-impact.json"
     }
   ]
 }

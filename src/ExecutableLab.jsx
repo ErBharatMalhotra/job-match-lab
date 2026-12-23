@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EXECUTABLE_TASKS } from './lib/executable-practice.js';
+import { practiceImpact, savePracticeImpact } from './lib/practice-impact.js';
 
-export default function ExecutableLab({ store, setStore, onBack, initialLanguage, initialTaskId, backLabel }) {
+export default function ExecutableLab({ store, setStore, onBack, onSimulate, initialLanguage, initialTaskId, backLabel }) {
   const [id, setId] = useState((EXECUTABLE_TASKS.find(task => task.id === initialTaskId) || EXECUTABLE_TASKS.find(task => task.language === initialLanguage) || EXECUTABLE_TASKS[0]).id);
   const [result, setResult] = useState(null);
   const [running, setRunning] = useState(false);
   const [ready, setReady] = useState(false);
-  const frame = useRef(null), pending = useRef(null), worker = useRef(null), timer = useRef(null);
+  const frame = useRef(null), pending = useRef(null), pendingTask = useRef(null), worker = useRef(null), timer = useRef(null);
   const task = EXECUTABLE_TASKS.find(item => item.id === id);
   const code = store.labDrafts?.[id] ?? task.starter;
   const stop = () => {
@@ -16,7 +17,9 @@ export default function ExecutableLab({ store, setStore, onBack, initialLanguage
   useEffect(() => {
     const receive = event => {
       if (event.source !== frame.current?.contentWindow || event.data?.type !== 'practice-result' || event.data.id !== pending.current) return;
+      const impact = practiceImpact(pendingTask.current, event.data);
       stop(); setRunning(false); setResult(event.data);
+      if (impact) setStore(old => savePracticeImpact(old, impact));
     };
     window.addEventListener('message', receive);
     return () => { window.removeEventListener('message', receive); stop(); };
@@ -25,9 +28,12 @@ export default function ExecutableLab({ store, setStore, onBack, initialLanguage
     stop(); setResult(null); setRunning(true);
     const request = crypto.randomUUID();
     pending.current = request;
+    pendingTask.current = id;
     const complete = data => {
       if (pending.current !== request) return;
       stop(); setRunning(false); setResult(data);
+      const impact = practiceImpact(id, data);
+      if (impact) setStore(old => savePracticeImpact(old, impact));
     };
     timer.current = setTimeout(() => complete({ error:'The runner timed out. Check for an infinite loop or complex query.' }), 10000);
     try {
@@ -77,6 +83,10 @@ export default function ExecutableLab({ store, setStore, onBack, initialLanguage
           <b>{result.results.filter(item => item.passed).length} / {result.results.length} checks passed</b>
           {result.results.map((item, index) => <p key={index}>Case {index + 1} · {item.passed ? 'Passed' : 'Review'}{item.actual !== undefined ? ' · Output ' + item.actual : ''}</p>)}
         </> : <p>Unexpected runner response.</p>}
+      </div>}
+      {onSimulate && practiceImpact(id, result) && <div className="detail-actions">
+        <button className="button primary" onClick={() => onSimulate([task.language])}>Simulate {task.language} in jobs</button>
+        <p className="fine">Passing these local checks shows practice progress only. Your profile stays unchanged.</p>
       </div>}
     </section>
   </>;
