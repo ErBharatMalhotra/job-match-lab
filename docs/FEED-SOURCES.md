@@ -1,5 +1,9 @@
 # Feed sources and coverage
 
+Daily discovery of potential employer boards is described in
+[Source discovery](SOURCE-DISCOVERY.md). Discovered boards require a separate
+reuse review before they can enter the job index.
+
 The daily sync collects remote postings across disciplines. A provider may have
 limited coverage in a particular field or country. A remote label does not
 establish eligibility. The explorer exposes the original listing and source
