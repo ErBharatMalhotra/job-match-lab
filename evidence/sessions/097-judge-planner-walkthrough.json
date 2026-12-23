@@ -1,0 +1,19 @@
+{
+  "id": "097-judge-planner-walkthrough",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Make the judge walkthrough demonstrate reversible planner adoption.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "turnStartedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Implementation turn metadata is unavailable in this record.",
+  "effortDecision": "A bounded walkthrough update uses the existing browser automation and indexed sample.",
+  "acceptance": "The demonstration selects a broader plan, restores the standard plan and verifies the action becomes available again.",
+  "capabilityFit": "Playwright checks the full interaction on the production preview. The walkthrough explains the session and data limits for judges.",
+  "capabilities": ["Repository guidance", "Playwright", "Documentation", "CI"],
+  "responseSummary": "Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.",
+  "artifacts": ["scripts/judge-demo.mjs", "docs/JUDGE-WALKTHROUGH.md", "docs/JUDGING-QUALITY-REVIEW.md"]
+}

@@ -58,5 +58,15 @@ try {
   await page.getByText('Inspect changes').first().click();
   assert.equal(await page.locator('.frontier-row details[open]').count(), 1);
   await shot('03-sources');
-  console.log('Judge walkthrough passed: sample profile, source sensitivity, budget comparison and source inspection.');
+  const broader = page.getByRole('region', { name: 'Search beyond the top 16 skills' });
+  await broader.getByRole('button', { name: 'Run broader search' }).click();
+  const usePlan = broader.getByRole('button', { name: 'Use this plan in the dashboard' });
+  await usePlan.waitFor({ timeout: 20000 });
+  await shot('04-broader-search');
+  await usePlan.click();
+  await page.getByRole('button', { name: 'Restore standard plan' }).waitFor();
+  await shot('05-selected-plan');
+  await page.getByRole('button', { name: 'Restore standard plan' }).click();
+  await broader.getByRole('button', { name: 'Use this plan in the dashboard' }).waitFor();
+  console.log('Judge walkthrough passed: source sensitivity, budget comparison, source inspection and reversible plan adoption.');
 } finally { await browser.close(); }

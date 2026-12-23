@@ -20,6 +20,12 @@ to explore your own scope. The profile remains in browser storage.
 Counts vary with the indexed postings and selected profile. Skill coverage
 cannot establish work authorization, vacancy status or hiring probability.
 
+For an optional deeper demonstration, run **Search beyond the top 16 skills**,
+inspect the search limits and select **Use this plan in the dashboard**.
+Show **Restore standard plan** and explain that the selection is hypothetical
+and session-only. Changing the scope, estimates or planning data resets it.
+The [adoption review](ADOPTION-REVIEW.md) records the defects found and fixes.
+
 For a repeatable browser walkthrough, start `npm run preview` after
 `npm run build`, then run
 
