@@ -11,8 +11,11 @@ standard plan intact.
 
 An untruncated search covers all useful minimum-cost combinations. When
 truncated, the interface reports a coverage upper bound and avoids claiming
-optimality. The broader result is a separate comparison that users can inspect.
-It does not automatically change the main plan or profile.
+optimality. Users can inspect the broader result and explicitly select it for
+the dashboard during the current session. Restoring the standard plan, changing
+scope or estimates, or changes to planning data invalidate the selection.
+Confirmed profile skills remain unchanged. The budget comparison continues to
+use the standard planner.
 
 Tests compare small cases with exhaustive subsets and exercise a rare skill
 outside the top 16. Run `npm test` and
@@ -63,6 +66,7 @@ Reproduce with `node scripts/benchmark-planner-performance.mjs` and
 `node scripts/benchmark-browser-planner.mjs` against a preview.
 
 The browser check exercises keyboard activation, status output, source links,
-resetting stale results, cancellation and worker failure. Axe checks the
+resetting stale results on expiry, out-of-pool cost editing, adoption, restoring,
+cancellation and worker failure. Axe checks the
 new region. Screen-reader speech and independent human usability remain
 unverified.

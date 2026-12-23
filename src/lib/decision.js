@@ -27,6 +27,13 @@ export function decisionSettings(value = {}) {
 
 export const CANDIDATE_LIMIT = 16;
 
+// Invalidate a reviewed plan when planning inputs change or a posting crosses
+// the freshness boundary. Clock ticks alone leave the key unchanged.
+export function planningDataKey(jobs, now) {
+  return JSON.stringify(jobs.map(job => [job.id, job.title, job.company, job.url,
+    job.field, job.category, job.location, job.source, job.skills, job.skillEvidence, postingFreshness(job, now)]));
+}
+
 // Prepare the same candidate pool for every budget in a comparison.
 function prepareDecision(jobs, profile, options) {
   const { field = 'all', query = '', costs = {}, now = Date.now() } = options;
@@ -112,7 +119,7 @@ function betterPlan(a, b, goal) {
   return a.mask < b.mask;
 }
 
-function solveDecision(prepared, budget) {
+function solveDecision(prepared, budget, override = null) {
   const { basis, counts, apply, candidates, positions, eligible, coverage, usedHours, gapHours, totalMissingSkills } = prepared;
   const hours = unitHours(hourUnits(bounded(budget === '' ? 0 : budget, 40, 0, 1000)));
   const budgetUnits = hourUnits(hours);
@@ -125,11 +132,19 @@ function solveDecision(prepared, budget) {
     const plan = planScore(prepared, mask, used);
     if (betterPlan(plan, best, prepared.goal)) best = plan;
   }
-  const selected = candidates.filter((_, i) => best.mask & (1 << i));
-  const newly = eligible.filter(gap => (gap.mask & best.mask) === gap.mask).map(gap => gap.job);
+  const standard = candidates.filter((_, i) => best.mask & (1 << i));
+  const allSkills = new Set(gapHours.flatMap(gap => gap.missing));
+  const requested = Array.isArray(override) ? [...new Set(override)] : null;
+  const requestedUnits = requested?.reduce((sum, skill) => sum + hourUnits(prepared.skillHours(skill)), 0);
+  const useOverride = requested && requested.every(skill => allSkills.has(skill)) && requestedUnits <= budgetUnits;
+  const selected = useOverride ? requested.map(skill => ({ skill, hours: prepared.skillHours(skill),
+    count: gapHours.filter(gap => gap.missing.includes(skill)).length })) : standard;
+  const selectedUnits = useOverride ? requestedUnits : best.hours;
+  const chosen = new Set(selected.map(c => c.skill));
+  const newly = gapHours.filter(gap => gap.missing.every(skill => chosen.has(skill))).map(gap => gap.job);
   const contributions = selected.map(candidate => {
-    const without = best.mask & ~(1 << positions.get(candidate.skill));
-    return { skill: candidate.skill, postingsLost: best.count - eligible.filter(gap => (gap.mask & without) === gap.mask).length };
+    return { skill: candidate.skill, postingsLost: gapHours.filter(gap =>
+      gap.missing.includes(candidate.skill) && gap.missing.every(skill => chosen.has(skill))).length };
   });
   const affordable = gapHours.filter(gap => gap.units <= budgetUnits);
   const omittedAffordable = affordable.filter(gap => !gap.inPool).length;
@@ -137,10 +152,9 @@ function solveDecision(prepared, budget) {
   // postings that require an omitted skill. This is a coverage bound.
   const upperBound = Math.min(affordable.length, maxPoolCount + omittedAffordable);
   const optimality = { candidateLimit: CANDIDATE_LIMIT, totalMissingSkills, omittedAffordable,
-    upperBound, lowerBound: best.count, coverageProven: upperBound === best.count };
+    upperBound, lowerBound: newly.length, coverageProven: upperBound === newly.length };
   // Keep the chosen skills fixed. Every additional posting requires its entire
   // remaining gap, so the cheapest nonempty gap is an exact next step.
-  const chosen = new Set(selected.map(c => c.skill));
   const bySource = new Map([...prepared.sourceCounts].map(([source, gaps]) => [source, { source, gaps, covered: 0 }]));
   for (const job of newly) {
     const source = typeof job.source === 'string' ? job.source.trim() : '';
@@ -183,9 +197,10 @@ function solveDecision(prepared, budget) {
     const costUnits = skills.reduce((sum, s) => sum + hourUnits(prepared.skillHours(s)), 0);
     const cost = unitHours(costUnits);
     if (!nextStep || costUnits < hourUnits(nextStep.cost)) {
-      const extra = Math.max(0, best.hours + costUnits - budgetUnits);
+      const extra = Math.max(0, selectedUnits + costUnits - budgetUnits);
       nextStep = { job: gap.job, skills, cost, extra: unitHours(extra),
-        exceedsBudgetLimit: best.hours + costUnits > hourUnits(1000), outsidePool: !gap.inPool };
+        exceedsBudgetLimit: selectedUnits + costUnits > hourUnits(1000),
+        outsidePool: skills.some(skill => !positions.has(skill)) };
     }
   }
   if (nextStep && prepared.assessable) {
@@ -202,12 +217,14 @@ function solveDecision(prepared, budget) {
     nextStep.impact = { additional: covered - newly.length, remainingWithoutLargest: remaining,
       resilienceChange: remaining - sourceSensitivity.remainingWithoutLargest };
   }
-  return { basis, counts, apply, newly, candidates, nextStep, selected: [...chosen],
-    hours: unitHours(best.hours), budget: hours, contributions, optimality, strategyComparisons, sourceSensitivity };
+  const visibleCandidates = useOverride ? [...candidates, ...selected.filter(c => !positions.has(c.skill))] : candidates;
+  return { basis, counts, apply, newly, candidates: visibleCandidates, nextStep, selected: [...chosen],
+    hours: unitHours(selectedUnits), budget: hours, contributions, optimality, strategyComparisons, sourceSensitivity,
+    customPlan: !!useOverride };
 }
 
 export function buildDecision(jobs, profile, options = {}) {
-  return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40);
+  return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40, options.selectedSkills);
 }
 
 // Search unions of posting gaps across all skills. Every minimum-cost useful

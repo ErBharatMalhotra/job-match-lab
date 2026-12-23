@@ -1,0 +1,27 @@
+{
+  "method": "CLI usage matched to unique completed local turn contexts.",
+  "runs": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "usage": {
+        "input_tokens": 208500,
+        "cached_input_tokens": 172174,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1335,
+        "reasoning_output_tokens": 730
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "usage": {
+        "input_tokens": 167021,
+        "cached_input_tokens": 141855,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1005,
+        "reasoning_output_tokens": 27
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@ export default function BudgetFrontier({ jobs, profile, settings, now }) {
   [open, jobs, profile, field, query, basis, costs, goal, now, budget]);
   return <section className="panel content-panel frontier-panel">
     <h2>Learning budget trade-offs</h2>
-    <p className="muted">Compare fixed budgets with your current budget and twice that amount. Each plan uses the same candidate pool.</p>
+    <p className="muted">Compare standard plans at fixed budgets, your current budget and twice that amount. Each uses the same candidate pool.</p>
     <button className="button secondary" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? 'Hide budget analysis' : 'Analyze budget trade-offs'}</button>
     {open && <>
       <p className="fine">Changes compare each plan with the preceding budget. Plans can replace skills, so individual listings may be lost even when total coverage rises.</p>
