@@ -1,0 +1,18 @@
+{
+  "id": "080-visual-navigation-review",
+  "stage": "Test / Review / Build / Document",
+  "task": "Inspect the live workspace visually and fix source-health navigation and scenario messaging.",
+  "reviewedForPublic": true,
+  "evidenceType": "Built-in browser visual inspection and local regression testing",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Effective model, effort, token usage and exact turn boundaries were unavailable.",
+  "effortDecision": "Inherited settings. Focused review covered navigation, local state and visual feedback.",
+  "capabilityFit": "The built-in browser exposed a persistent source-health panel during navigation. Shell edits and a mobile browser regression check verified the fix.",
+  "capabilities": ["Built-in browser", "Visual inspection", "Repository editing", "Unit tests", "Production build", "Browser regression"],
+  "responseSummary": "Visually inspected the explorer, source health, decision dashboard, simulator, guided practice, applications, kit, resume, ATS, question bank, saved searches, 3D globe and account/profile dialogs. Tested local draft, ATS comparison and temporary saved application; removed the test application. Source health now closes on navigation and has a close control. Returning to a scenario no longer labels manually selected skills as practice suggestions. All 230 tests, build and mobile regression passed. Provider sign-in and real resume import were not exercised in this visual review.",
+  "artifacts": ["src/App.jsx", "scripts/skill-gap-actions-check.mjs"]
+}

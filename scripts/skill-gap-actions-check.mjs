@@ -19,6 +19,14 @@ try {
     skillEvidence:{ SQL:'required', Python:'required', Excel:'required' }, lastSeenAt:now, feedState:'seen', field:'Technology'
   }] } }));
   await page.goto(base + '#simulator', { waitUntil:'networkidle' });
+  await page.getByRole('button', { name:/Source health/ }).click();
+  await page.getByRole('heading', { name:'Source health' }).waitFor();
+  await page.getByRole('button', { name:'Open menu' }).click();
+  await page.getByRole('button', { name:'Apply or learn', exact:true }).click();
+  await page.getByRole('heading', { name:'Apply now or learn first' }).waitFor();
+  assert.equal(await page.getByRole('heading', { name:'Source health' }).count(), 0);
+  await page.getByRole('button', { name:'Open menu' }).click();
+  await page.getByRole('button', { name:'Skill simulator', exact:true }).click();
   await page.getByLabel('Job field').selectOption('Technology');
   await page.getByLabel('Coverage basis').selectOption('mentions');
   await page.getByLabel('Available hours').fill('65');

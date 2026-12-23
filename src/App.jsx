@@ -569,7 +569,7 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
   const max = Math.max(result.after.length, result.before.length, 1);
   return <div className="subpage">
     <div className="page-intro"><div className="eyebrow">WHAT-IF WORKSPACE</div><h1>Skill simulator</h1><p>See how adding skills changes coverage across location-supported postings.</p></div>
-    {!!initialSkills.length && <p className="notice">Practice suggested {initialSkills.join(', ')} for this scenario. Skills remain hypothetical until you confirm your own profile.</p>}
+    {!!initialScenario?.suggestedSkills?.length && <p className="notice">Practice suggested {initialScenario.suggestedSkills.join(', ')} for this scenario. Skills remain hypothetical until you confirm your own profile.</p>}
     <VisualViews views={[['galaxy', 'Skill galaxy · 3D']]} jobs={recentJobs} now={now}
       profile={profile} added={added} mode={mode} onSkill={toggle}/>
     <div className="sim-grid"><section className="panel content-panel"><div className="section-heading"><h2>Explore a scenario</h2><FlaskConical size={19}/></div>
@@ -834,7 +834,7 @@ export default function App({ initialAccount = null }) {
   }, [reload]);
   const [page, setPage] = useState(pageFromHash);
   useEffect(() => {
-    const onHashChange = () => { setPage(pageFromHash()); setMenu(false); window.scrollTo(0, 0); };
+    const onHashChange = () => { setPage(pageFromHash()); setMenu(false); setHealth(false); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -913,7 +913,7 @@ export default function App({ initialAccount = null }) {
     changeSaved(old => old[job.id] ? old : { ...old, [job.id]: createApplication(job) });
   };
   const navigate = p => {
-    setPage(p); setMenu(false);
+    setPage(p); setMenu(false); setHealth(false);
     if (window.location.hash !== '#' + p) window.location.hash = p;
     window.scrollTo(0, 0);
   };
@@ -955,7 +955,8 @@ export default function App({ initialAccount = null }) {
       <header className="topbar"><div className="crumb"><button className="mobile-menu" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><Menu size={20}/></button><LayoutDashboard size={16}/><span>Workspace</span><span className="slash">/</span><b>{title}</b></div>
       <button className="sync-label" onClick={() => setHealth(!health)} aria-expanded={health} aria-label={syncLabel + ' · Source health'}><span className={'sync-dot ' + (sourceFailed || indexState !== 'current' ? 'warning' : '')}/> <span className="sync-text">{syncLabel}</span><CircleHelp size={15}/></button></header>
       <div className="main-content">
-      {health && <section className="panel content-panel source-health"><h2>Source health</h2>
+      {health && <section className="panel content-panel source-health"><div className="section-heading"><h2>Source health</h2>
+        <button className="button secondary" onClick={() => setHealth(false)}>Close source health</button></div>
         <p className="muted">Feed checks can fail or omit listings. A missing listing is not proof that a role has closed.</p>
         <p className="fine">Index status · {indexState}. Recent listings were observed within 48 hours. Retained listings are excluded from default comparisons.</p>
         {healthRows.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {s.checkedAt ? new Date(s.checkedAt).toLocaleString() : 'unknown'}</span><span>Last successful check {s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : 'unknown'}</span>
@@ -1000,7 +1001,8 @@ export default function App({ initialAccount = null }) {
         </section>}</>}
       {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}
         initialTaskId={plannerContext?.taskId} onReturnPlanner={() => { setPracticeSeed(plannerContext?.scenario || null); navigate('simulator'); }}
-        onSimulate={skills => { const scenario = plannerContext?.scenario; setPracticeSeed({ ...scenario, skills:[...new Set([...(scenario?.skills || []), ...skills])] }); navigate('simulator'); }}/>}
+        onSimulate={skills => { const scenario = plannerContext?.scenario; setPracticeSeed({ ...scenario, suggestedSkills:skills,
+          skills:[...new Set([...(scenario?.skills || []), ...skills])] }); navigate('simulator'); }}/>}
       {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsTarget || (atsSeed ? resumeJob : '')} initialResume={atsSeed}/>}
       {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} onAts={text => { setAtsSeed(text); navigate('ats'); }} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
