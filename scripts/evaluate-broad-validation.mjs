@@ -6,7 +6,9 @@ import { greedyBaseline, coveredIds, validationGaps } from '../src/lib/validatio
 import { assertDisjoint } from './lib/validation-provenance.mjs';
 
 const train = JSON.parse(await readFile('evidence/benchmarks/source-transfer-fixture.json', 'utf8'));
-const fresh = JSON.parse(await readFile('evidence/benchmarks/broad-validation-fixture.json', 'utf8'));
+const qualityPass = process.argv.includes('--fresh-quality');
+const fresh = JSON.parse(await readFile(qualityPass ? 'evidence/benchmarks/fresh-quality-fixture.json' :
+  'evidence/benchmarks/broad-validation-fixture.json', 'utf8'));
 const ids = new Set(train.jobs.map(job => String(job.id)));
 if (fresh.jobs.some(job => ids.has(job.id))) throw new Error('Training and test IDs overlap');
 assertDisjoint(fresh.jobs, fresh.exclusions);
@@ -81,7 +83,7 @@ const report = { trainingSnapshotAt: train.snapshotAt, collectedAt: fresh.collec
   limitation: 'Overlapping synthetic scenarios on heuristic cues and illustrative costs. Counts do not measure user outcomes. Geography is text evidence only.',
   results };
 const content = JSON.stringify(report, null, 2) + '\n';
-const path = 'evidence/benchmarks/broad-validation.json';
+const path = qualityPass ? 'evidence/benchmarks/fresh-quality.json' : 'evidence/benchmarks/broad-validation.json';
 if (process.argv.includes('--check')) {
   if ((await readFile(path, 'utf8')).replace(/\r\n/g, '\n') !== content) throw new Error('Broad validation report is out of date');
 } else await writeFile(path, content);
