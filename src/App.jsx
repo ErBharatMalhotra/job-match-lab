@@ -440,7 +440,8 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   const activeSkills = adopted?.scope === scope && adopted.dataKey === dataKey ? adopted.skills : undefined;
   const result = useMemo(() => buildDecision(jobs, profile, { field, query, budget, costs, basis, goal, now, selectedSkills: activeSkills }),
     [jobs, profile, field, query, budget, costs, basis, goal, now, activeSkills]);
-  const editableCandidates = [...result.candidates, ...[...new Set([...extraSkills, ...(activeSkills || [])])]
+  const editedSkills = result.missingSkills.filter(skill => Object.hasOwn(costs, skill));
+  const editableCandidates = [...result.candidates, ...[...new Set([...extraSkills, ...(activeSkills || []), ...editedSkills])]
     .filter(skill => !result.candidates.some(c => c.skill === skill)).map(skill => ({ skill }))];
   const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
   const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };

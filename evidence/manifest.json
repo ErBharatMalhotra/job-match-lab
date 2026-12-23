@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:54:01.756Z",
+  "generatedAt": "2026-12-23T12:01:18.360Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3316,6 +3316,36 @@
         "scripts/refinement-ui-check.mjs"
       ],
       "file": "sessions/095-planner-adoption-review.json"
+    },
+    {
+      "id": "096-retain-planner-estimates",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
+      "task": "Keep edited estimates for skills outside the standard planner pool available after navigation.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "turnStartedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Implementation turn metadata was not recorded in this entry.",
+      "effortDecision": "A bounded state-display correction was checked with a targeted browser regression and the full unit suite.",
+      "acceptance": "An edited out-of-pool estimate remains editable after leaving and returning to the dashboard.",
+      "capabilityFit": "The planner supplies in-scope missing skills so the interface can retain only relevant edited estimates. Browser automation exercises navigation and input persistence.",
+      "capabilities": [
+        "Repository guidance",
+        "Unit tests",
+        "Playwright",
+        "Production build"
+      ],
+      "responseSummary": "Retained relevant edited skill estimates across dashboard navigation. All 259 unit tests, the production build and the planner browser check passed.",
+      "artifacts": [
+        "src/App.jsx",
+        "src/lib/decision.js",
+        "tests/refined-decision.test.js",
+        "scripts/refinement-ui-check.mjs"
+      ],
+      "file": "sessions/096-retain-planner-estimates.json"
     }
   ]
 }
