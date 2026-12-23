@@ -15,10 +15,10 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173', { waitUntil: 'networkidle' });
-  await page.getByRole('heading', { name: 'Your next role, mapped.' }).waitFor();
+  await page.getByRole('heading', { name: 'Explore remote jobs' }).waitFor();
   await mkdir('.evidence-private', { recursive: true });
   await page.screenshot({ path: '.evidence-private/home.png', fullPage: false });
-  await page.getByPlaceholder('Search title, company or skill').fill('React');
+  await page.getByLabel('Search title, company or skill').fill('React');
   assert.ok(await page.locator('.job-row').count() > 0, 'React search should return jobs');
   await page.getByRole('button', { name: 'Save application' }).click();
   await page.getByRole('button', { name: 'Tailor resume' }).click();

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:40:41.139Z",
+  "generatedAt": "2026-12-23T07:57:03.049Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3034,6 +3034,41 @@
         "scripts/ux-check.mjs"
       ],
       "file": "sessions/087-startup-navigation-release.json"
+    },
+    {
+      "id": "088-workspace-design-refresh",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Refresh the career workspace with a focused, responsive interface.",
+      "reviewedForPublic": true,
+      "evidenceType": "Design review, local browser screenshots, automated checks and build",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Effective model, effort, usage and exact turn boundaries were unavailable.",
+      "effortDecision": "Inherited settings. Focused review covered layout, mobile navigation, accessibility and existing workflows.",
+      "capabilityFit": "Frontend Design guidance informed the visual system. Browser screenshots informed a second pass on mobile filters and practice navigation. Playwright and axe checked rendered interactions.",
+      "capabilities": [
+        "Design guidance research",
+        "Repository inspection",
+        "Code editing",
+        "Screenshot review",
+        "Playwright",
+        "axe-core",
+        "Vitest",
+        "Vite build"
+      ],
+      "responseSummary": "Replaced the decorative hero with a compact explorer, introduced a shared teal and neutral design system, grouped practice entry points, and added mobile filter controls and reset. All 240 tests, build, browser UX and smoke checks passed. Axe reported no violations across 17 selected states. Manual assistive technology testing remains unverified.",
+      "artifacts": [
+        "docs/WORKSPACE-DESIGN.md",
+        "src/workspace-design.css",
+        "src/App.jsx",
+        "src/PracticeLab.jsx",
+        "evidence/benchmarks/accessibility.json",
+        "scripts/ux-check.mjs"
+      ],
+      "file": "sessions/088-workspace-design-refresh.json"
     }
   ]
 }
