@@ -1,6 +1,6 @@
 # Challenge judging audit
 
-See the [22 December evidence audit](JUDGING-AUDIT-20261222.md) for the current
+See the [23 December evidence audit](JUDGING-AUDIT-20261223.md) for the current
 criterion-by-criterion estimate, proof, limitations and submission priorities.
 The estimate is a self-assessment. Judges determine the actual score.
 

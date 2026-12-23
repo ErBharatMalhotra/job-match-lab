@@ -1,0 +1,1969 @@
+{
+  "startedAt": "2026-12-23T05:25:28.665Z",
+  "collectedAt": "2026-12-23T05:25:46.773Z",
+  "requests": 6,
+  "sources": [
+    {
+      "source": "Himalayas",
+      "pages": 5,
+      "received": 100,
+      "excluded": 4,
+      "accepted": 96,
+      "error": null
+    },
+    {
+      "source": "Jobicy",
+      "pages": 1,
+      "received": 100,
+      "excluded": 100,
+      "accepted": 0,
+      "error": null
+    }
+  ],
+  "indexSha256": "1ded24fdacfd866ab60aa0304d4c2ac8bd467ca73f2bbbb208c3214d39737d79",
+  "exclusion": "Current index IDs, URLs and company/title pairs, plus prior public study IDs, URLs, pairs and titles. Related roles may remain.",
+  "jobs": [
+    {
+      "id": "himalayas:https://himalayas.app/companies/flagstar-bank/jobs/credit-products-specialist-ii-sba-lending",
+      "source": "Himalayas",
+      "title": "Credit Products Specialist II - SBA Lending",
+      "company": "Flagstar Bank",
+      "url": "https://himalayas.app/companies/flagstar-bank/jobs/credit-products-specialist-ii-sba-lending?utm_source=api",
+      "location": "United States",
+      "field": "Finance & Accounting",
+      "skills": [
+        "CRM",
+        "Accounting",
+        "Financial analysis",
+        "Sales",
+        "Negotiation",
+        "Project management",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Accounting": "mentioned",
+        "Financial analysis": "mentioned",
+        "Sales": "mentioned",
+        "Negotiation": "preferred",
+        "Project management": "mentioned",
+        "Compliance": "required"
+      },
+      "publishedAt": "2026-12-23T03:03:02.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/founding-gtm",
+      "source": "Himalayas",
+      "title": "Founding GTM",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/founding-gtm?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Sales": "required"
+      },
+      "publishedAt": "2026-12-23T03:02:36.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/danfoss/jobs/field-service-engineer-remote-us-city-state-country-city-state-country-city",
+      "source": "Himalayas",
+      "title": "Field Service Engineer - Remote US (City-State-Country, City-State-Country, City",
+      "company": "Danfoss",
+      "url": "https://himalayas.app/companies/danfoss/jobs/field-service-engineer-remote-us-city-state-country-city-state-country-city?utm_source=api",
+      "location": "United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T03:01:52.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/conduent/jobs/remote-technical-customer-service-specialist",
+      "source": "Himalayas",
+      "title": "Remote Technical Customer Service Specialist",
+      "company": "Conduent",
+      "url": "https://himalayas.app/companies/conduent/jobs/remote-technical-customer-service-specialist?utm_source=api",
+      "location": "United States",
+      "field": "Customer Support",
+      "skills": [
+        "REST",
+        "Customer service"
+      ],
+      "skillEvidence": {
+        "REST": "mentioned",
+        "Customer service": "mentioned"
+      },
+      "publishedAt": "2026-12-23T03:01:50.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/member-of-technical-staff-agents",
+      "source": "Himalayas",
+      "title": "Member of Technical Staff, Agents",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/member-of-technical-staff-agents?utm_source=api",
+      "location": "United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "TypeScript",
+        "React",
+        "Python",
+        "SQL",
+        "Django"
+      ],
+      "skillEvidence": {
+        "TypeScript": "required",
+        "React": "required",
+        "Python": "required",
+        "SQL": "required",
+        "Django": "required"
+      },
+      "publishedAt": "2026-12-23T03:01:21.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/blp-digital-ag/jobs/strategic-project-manager-erp-automation-479279498",
+      "source": "Himalayas",
+      "title": "Strategic Project Manager (ERP automation)",
+      "company": "BLP Digital AG",
+      "url": "https://himalayas.app/companies/blp-digital-ag/jobs/strategic-project-manager-erp-automation-479279498?utm_source=api",
+      "location": "Germany",
+      "field": "Product & Project",
+      "skills": [
+        "Project management",
+        "Procurement",
+        "Supply chain"
+      ],
+      "skillEvidence": {
+        "Project management": "mentioned",
+        "Procurement": "mentioned",
+        "Supply chain": "preferred"
+      },
+      "publishedAt": "2026-12-23T02:59:27.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/abbott/jobs/district-manager-pharmacy-5644688287",
+      "source": "Himalayas",
+      "title": "District Manager - Pharmacy",
+      "company": "Abbott",
+      "url": "https://himalayas.app/companies/abbott/jobs/district-manager-pharmacy-5644688287?utm_source=api",
+      "location": "China",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:59:11.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/usa-today/jobs/optimization-strategist",
+      "source": "Himalayas",
+      "title": "Optimization Strategist",
+      "company": "USA TODAY",
+      "url": "https://himalayas.app/companies/usa-today/jobs/optimization-strategist?utm_source=api",
+      "location": "United States",
+      "field": "Marketing & Content",
+      "skills": [
+        "Excel",
+        "Sales",
+        "Digital marketing",
+        "SEO",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Sales": "mentioned",
+        "Digital marketing": "mentioned",
+        "SEO": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:59:10.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/energyhub/jobs/senior-manager-product-design",
+      "source": "Himalayas",
+      "title": "Senior Manager, Product Design",
+      "company": "EnergyHub",
+      "url": "https://himalayas.app/companies/energyhub/jobs/senior-manager-product-design?utm_source=api",
+      "location": "United States",
+      "field": "Design & Creative",
+      "skills": [
+        "Figma",
+        "Recruiting",
+        "Administration",
+        "Compliance",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "mentioned",
+        "Recruiting": "preferred",
+        "Administration": "mentioned",
+        "Compliance": "preferred",
+        "Research": "required"
+      },
+      "publishedAt": "2026-12-23T02:58:09.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/chainlink-labs/jobs/assistant-general-counsel-corporate-commercial",
+      "source": "Himalayas",
+      "title": "Assistant General Counsel, Corporate & Commercial",
+      "company": "Chainlink Labs",
+      "url": "https://himalayas.app/companies/chainlink-labs/jobs/assistant-general-counsel-corporate-commercial?utm_source=api",
+      "location": "United States",
+      "field": "Legal & Compliance",
+      "skills": [
+        "Negotiation",
+        "Recruiting",
+        "Administration",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Negotiation": "mentioned",
+        "Recruiting": "required",
+        "Administration": "mentioned",
+        "Compliance": "required"
+      },
+      "publishedAt": "2026-12-23T02:57:27.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/charter/jobs/senior-business-architect-digital-health",
+      "source": "Himalayas",
+      "title": "Senior Business Architect – Digital Health",
+      "company": "Charter",
+      "url": "https://himalayas.app/companies/charter/jobs/senior-business-architect-digital-health?utm_source=api",
+      "location": "Canada",
+      "field": "Healthcare",
+      "skills": [
+        "Project management",
+        "Agile",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Project management": "required",
+        "Agile": "required",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:57:27.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/middleby-uk/jobs/retail-opportunities-with-aga-rangemaster",
+      "source": "Himalayas",
+      "title": "Retail Opportunities with AGA Rangemaster",
+      "company": "Middleby UK",
+      "url": "https://himalayas.app/companies/middleby-uk/jobs/retail-opportunities-with-aga-rangemaster?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Sales & Business Development",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:57:14.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/middleby-uk/jobs/head-office-opportunities-with-aga-rangemaster",
+      "source": "Himalayas",
+      "title": "Head Office Opportunities with AGA Rangemaster",
+      "company": "Middleby UK",
+      "url": "https://himalayas.app/companies/middleby-uk/jobs/head-office-opportunities-with-aga-rangemaster?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Other",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:57:14.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/middleby-uk/jobs/engineering-opportunities-with-aga-rangemaster",
+      "source": "Himalayas",
+      "title": "Engineering Opportunities with AGA Rangemaster",
+      "company": "Middleby UK",
+      "url": "https://himalayas.app/companies/middleby-uk/jobs/engineering-opportunities-with-aga-rangemaster?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Engineering & Manufacturing",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:57:14.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/middleby-uk/jobs/manufacturing-opportunities-with-aga-rangemaster",
+      "source": "Himalayas",
+      "title": "Manufacturing Opportunities with AGA Rangemaster",
+      "company": "Middleby UK",
+      "url": "https://himalayas.app/companies/middleby-uk/jobs/manufacturing-opportunities-with-aga-rangemaster?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Engineering & Manufacturing",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:57:13.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/middleby-uk/jobs/distribution-opportunities-with-aga-rangemaster",
+      "source": "Himalayas",
+      "title": "Distribution Opportunities with AGA Rangemaster",
+      "company": "Middleby UK",
+      "url": "https://himalayas.app/companies/middleby-uk/jobs/distribution-opportunities-with-aga-rangemaster?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Sales & Business Development",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:57:13.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/baufest/jobs/senior-net-developer",
+      "source": "Himalayas",
+      "title": "Senior .Net Developer",
+      "company": "Baufest",
+      "url": "https://himalayas.app/companies/baufest/jobs/senior-net-developer?utm_source=api",
+      "location": "Argentina",
+      "field": "Technology",
+      "skills": [
+        "C#",
+        "SQL",
+        "MongoDB",
+        "Kubernetes",
+        "REST"
+      ],
+      "skillEvidence": {
+        "C#": "mentioned",
+        "SQL": "mentioned",
+        "MongoDB": "mentioned",
+        "Kubernetes": "mentioned",
+        "REST": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:57:12.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/baufest/jobs/fullstack-tech-lead-python-javascript-typescript",
+      "source": "Himalayas",
+      "title": "FullStack Tech Lead (Python + JavaScript/TypeScript)",
+      "company": "Baufest",
+      "url": "https://himalayas.app/companies/baufest/jobs/fullstack-tech-lead-python-javascript-typescript?utm_source=api",
+      "location": "Mexico",
+      "field": "Technology",
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Python",
+        "Azure",
+        "GCP",
+        "FastAPI",
+        "CI/CD",
+        "Salesforce",
+        "SEO"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "TypeScript": "mentioned",
+        "React": "mentioned",
+        "Next.js": "mentioned",
+        "Python": "mentioned",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "FastAPI": "mentioned",
+        "CI/CD": "mentioned",
+        "Salesforce": "mentioned",
+        "SEO": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:57:11.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/pontoon-solutions/jobs/engagement-coordinator-us-hours-msp-operations",
+      "source": "Himalayas",
+      "title": "Engagement Coordinator - US Hours (MSP Operations)",
+      "company": "Pontoon Solutions",
+      "url": "https://himalayas.app/companies/pontoon-solutions/jobs/engagement-coordinator-us-hours-msp-operations?utm_source=api",
+      "location": "Philippines",
+      "field": "Operations & Administration",
+      "skills": [
+        "Excel",
+        "Customer service",
+        "Customer support",
+        "Data entry"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Customer service": "mentioned",
+        "Customer support": "mentioned",
+        "Data entry": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:57:11.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/boosta/jobs/product-designer-logos",
+      "source": "Himalayas",
+      "title": "Product Designer | Logos",
+      "company": "Boosta",
+      "url": "https://himalayas.app/companies/boosta/jobs/product-designer-logos?utm_source=api",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+      "field": "Design & Creative",
+      "skills": [
+        "Figma",
+        "Product management",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "mentioned",
+        "Product management": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:57:10.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/vcluster-labs/jobs/director-oem-storage-and-isv",
+      "source": "Himalayas",
+      "title": "Director, OEM, Storage and ISV",
+      "company": "vCluster Labs",
+      "url": "https://himalayas.app/companies/vcluster-labs/jobs/director-oem-storage-and-isv?utm_source=api",
+      "location": "United States",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Kubernetes",
+        "REST",
+        "Salesforce",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Kubernetes": "preferred",
+        "REST": "mentioned",
+        "Salesforce": "preferred",
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:56:16.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/hire-hangar/jobs/workflow-implementation-engineer-169210817",
+      "source": "Himalayas",
+      "title": "Workflow Implementation Engineer",
+      "company": "Hire Hangar",
+      "url": "https://himalayas.app/companies/hire-hangar/jobs/workflow-implementation-engineer-169210817?utm_source=api",
+      "location": "Argentina, Bolivia, Chile, Colombia, Dominican Republic, Haiti, Honduras, Mexico, Panama, Paraguay, Peru, South Africa",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "Python",
+        "SQL",
+        "Digital marketing",
+        "SEO"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Digital marketing": "preferred",
+        "SEO": "preferred"
+      },
+      "publishedAt": "2026-12-23T02:55:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/club-z-tutoring/jobs/engineering-hydraulics-private-tutor",
+      "source": "Himalayas",
+      "title": "Engineering Hydraulics Private Tutor",
+      "company": "Club Z! Tutoring",
+      "url": "https://himalayas.app/companies/club-z-tutoring/jobs/engineering-hydraulics-private-tutor?utm_source=api",
+      "location": "United States",
+      "field": "Education",
+      "skills": [
+        "Teaching"
+      ],
+      "skillEvidence": {
+        "Teaching": "required"
+      },
+      "publishedAt": "2026-12-23T02:55:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/kpmg-australia/jobs/in-kdn-krc-belgium-senior-non-fs-blr-824048230",
+      "source": "Himalayas",
+      "title": "IN|KDN KRC|Belgium |Senior – Non FS – BLR",
+      "company": "KPMG Australia",
+      "url": "https://himalayas.app/companies/kpmg-australia/jobs/in-kdn-krc-belgium-senior-non-fs-blr-824048230?utm_source=api",
+      "location": "Belgium",
+      "field": "Other",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:53:47.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/arista-networks/jobs/salesforce-support-engineer-techno-functional",
+      "source": "Himalayas",
+      "title": "Salesforce Support Engineer (Techno Functional)",
+      "company": "Arista Networks",
+      "url": "https://himalayas.app/companies/arista-networks/jobs/salesforce-support-engineer-techno-functional?utm_source=api",
+      "location": "India",
+      "field": "Technology",
+      "skills": [
+        "JavaScript",
+        "REST",
+        "Excel",
+        "Salesforce",
+        "CRM",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "REST": "mentioned",
+        "Excel": "mentioned",
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:52:04.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/5c-company-llc/jobs/quality-analyst",
+      "source": "Himalayas",
+      "title": "Quality Analyst",
+      "company": "5C Company LLC",
+      "url": "https://himalayas.app/companies/5c-company-llc/jobs/quality-analyst?utm_source=api",
+      "location": "Brazil",
+      "field": "Other",
+      "skills": [
+        "Customer service",
+        "Agile",
+        "Administration",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Customer service": "required",
+        "Agile": "mentioned",
+        "Administration": "required",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:52:04.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/founding-gtm-lead-7893478638",
+      "source": "Himalayas",
+      "title": "Founding GTM Lead",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/founding-gtm-lead-7893478638?utm_source=api",
+      "location": "Poland, Serbia",
+      "field": "Marketing & Content",
+      "skills": [
+        "Sales",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:51:18.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/general-dynamics-information-technology/jobs/cyber-systems-integration-engineer-senior-principal",
+      "source": "Himalayas",
+      "title": "Cyber Systems Integration Engineer Senior Principal",
+      "company": "General Dynamics Information Technology",
+      "url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/cyber-systems-integration-engineer-senior-principal?utm_source=api",
+      "location": "United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "AWS",
+        "Azure",
+        "REST",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "REST": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:50:59.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/voyant-photonics/jobs/photonics-layout-engineer-onsite-hybrid-8994296460",
+      "source": "Himalayas",
+      "title": "Photonics Layout Engineer (Onsite/Hybrid)",
+      "company": "Voyant Photonics",
+      "url": "https://himalayas.app/companies/voyant-photonics/jobs/photonics-layout-engineer-onsite-hybrid-8994296460?utm_source=api",
+      "location": "United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "Python"
+      ],
+      "skillEvidence": {
+        "Python": "required"
+      },
+      "publishedAt": "2026-12-23T02:50:37.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/energyhub/jobs/director-product-management",
+      "source": "Himalayas",
+      "title": "Director, Product Management",
+      "company": "EnergyHub",
+      "url": "https://himalayas.app/companies/energyhub/jobs/director-product-management?utm_source=api",
+      "location": "United States",
+      "field": "Product & Project",
+      "skills": [
+        "Salesforce",
+        "CRM",
+        "Product management",
+        "Recruiting",
+        "Compliance",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Product management": "required",
+        "Recruiting": "preferred",
+        "Compliance": "preferred",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:50:28.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/guidehouse/jobs/financial-improvement-audit-remediation-senior-consultant-navy-aa",
+      "source": "Himalayas",
+      "title": "Financial Improvement & Audit Remediation Senior Consultant (Navy AA)",
+      "company": "Guidehouse",
+      "url": "https://himalayas.app/companies/guidehouse/jobs/financial-improvement-audit-remediation-senior-consultant-navy-aa?utm_source=api",
+      "location": "United States",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Accounting",
+        "Financial reporting",
+        "Project management",
+        "Agile",
+        "Recruiting",
+        "Administration"
+      ],
+      "skillEvidence": {
+        "Accounting": "mentioned",
+        "Financial reporting": "mentioned",
+        "Project management": "mentioned",
+        "Agile": "mentioned",
+        "Recruiting": "mentioned",
+        "Administration": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:48:39.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/bjak/jobs/talent-acquisition-specialist-5366388181",
+      "source": "Himalayas",
+      "title": "Talent Acquisition Specialist",
+      "company": "Bjak",
+      "url": "https://himalayas.app/companies/bjak/jobs/talent-acquisition-specialist-5366388181?utm_source=api",
+      "location": "Malaysia",
+      "field": "People & HR",
+      "skills": [
+        "Recruiting",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Recruiting": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:48:04.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/teva-pharmaceuticals/jobs/director-clinical-scientist",
+      "source": "Himalayas",
+      "title": "Director, Clinical Scientist",
+      "company": "Teva Pharmaceuticals",
+      "url": "https://himalayas.app/companies/teva-pharmaceuticals/jobs/director-clinical-scientist?utm_source=api",
+      "location": "United States",
+      "field": "Healthcare",
+      "skills": [
+        "Patient care",
+        "Nursing",
+        "Clinical research",
+        "Research",
+        "Statistics"
+      ],
+      "skillEvidence": {
+        "Patient care": "mentioned",
+        "Nursing": "mentioned",
+        "Clinical research": "mentioned",
+        "Research": "mentioned",
+        "Statistics": "required"
+      },
+      "publishedAt": "2026-12-23T02:46:59.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/labcorp/jobs/solutions-manager-hr-technology-workday-talent-management",
+      "source": "Himalayas",
+      "title": "Solutions Manager, HR Technology (Workday Talent Management)",
+      "company": "Labcorp",
+      "url": "https://himalayas.app/companies/labcorp/jobs/solutions-manager-hr-technology-workday-talent-management?utm_source=api",
+      "location": "United States",
+      "field": "People & HR",
+      "skills": [
+        "Agile",
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Agile": "mentioned",
+        "Recruiting": "required",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:46:38.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/gran/jobs/analista-de-cx-senior-com-foco-em-crm-e-dados-clt-remoto",
+      "source": "Himalayas",
+      "title": "Analista de CX Sênior com foco em CRM e Dados (CLT) | Remoto",
+      "company": "GRAN",
+      "url": "https://himalayas.app/companies/gran/jobs/analista-de-cx-senior-com-foco-em-crm-e-dados-clt-remoto?utm_source=api",
+      "location": "Brazil",
+      "field": "Marketing & Content",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Salesforce",
+        "CRM"
+      ],
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "Excel": "mentioned",
+        "Salesforce": "mentioned",
+        "CRM": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:46:14.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/machine-learning-engineer",
+      "source": "Himalayas",
+      "title": "Machine Learning Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/machine-learning-engineer?utm_source=api",
+      "location": "United States",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "AWS",
+        "PyTorch",
+        "Pandas"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "required",
+        "PostgreSQL": "required",
+        "AWS": "mentioned",
+        "PyTorch": "mentioned",
+        "Pandas": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:45:49.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/commercial-litigation-paralegal-2777912512",
+      "source": "Himalayas",
+      "title": "Commercial Litigation Paralegal",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/commercial-litigation-paralegal-2777912512?utm_source=api",
+      "location": "United States",
+      "field": "Legal & Compliance",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:45:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/maropost/jobs/finance-manager-india",
+      "source": "Himalayas",
+      "title": "Finance Manager - India",
+      "company": "Maropost",
+      "url": "https://himalayas.app/companies/maropost/jobs/finance-manager-india?utm_source=api",
+      "location": "India",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Excel",
+        "Accounting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Accounting": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:45:35.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/cloud-software-group/jobs/sr-principal-deal-desk-lead",
+      "source": "Himalayas",
+      "title": "Sr. Principal Deal Desk Lead",
+      "company": "Cloud Software Group",
+      "url": "https://himalayas.app/companies/cloud-software-group/jobs/sr-principal-deal-desk-lead?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Salesforce",
+        "CRM",
+        "Sales",
+        "Administration",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Salesforce": "mentioned",
+        "CRM": "preferred",
+        "Sales": "preferred",
+        "Administration": "preferred",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:45:33.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/ourritual/jobs/couples-therapist-1616619609",
+      "source": "Himalayas",
+      "title": "Couples Therapist",
+      "company": "OurRitual",
+      "url": "https://himalayas.app/companies/ourritual/jobs/couples-therapist-1616619609?utm_source=api",
+      "location": "Australia",
+      "field": "Healthcare",
+      "skills": [
+        "Agile",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Agile": "required",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:45:06.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/polarise/jobs/business-development-representative-cloud-products-m-w-d",
+      "source": "Himalayas",
+      "title": "Business Development Representative – Cloud Products (m/w/d)",
+      "company": "Polarise",
+      "url": "https://himalayas.app/companies/polarise/jobs/business-development-representative-cloud-products-m-w-d?utm_source=api",
+      "location": "Germany",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:44:25.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/aedifion-gmbh/jobs/senior-salesforce-developer-f-m-d",
+      "source": "Himalayas",
+      "title": "Senior Salesforce Developer (f/m/d)",
+      "company": "aedifion GmbH",
+      "url": "https://himalayas.app/companies/aedifion-gmbh/jobs/senior-salesforce-developer-f-m-d?utm_source=api",
+      "location": "Germany",
+      "field": "Technology",
+      "skills": [
+        "JavaScript",
+        "Git",
+        "REST",
+        "CI/CD",
+        "Salesforce",
+        "CRM",
+        "Accounting",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Git": "mentioned",
+        "REST": "mentioned",
+        "CI/CD": "mentioned",
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Accounting": "mentioned",
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:43:04.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/openlane/jobs/director-marketplace-growth-strategy",
+      "source": "Himalayas",
+      "title": "Director, Marketplace Growth Strategy",
+      "company": "OPENLANE",
+      "url": "https://himalayas.app/companies/openlane/jobs/director-marketplace-growth-strategy?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "SQL",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:42:32.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/madison-logic-inc/jobs/renewals-manager",
+      "source": "Himalayas",
+      "title": "Renewals Manager",
+      "company": "Madison Logic, Inc.",
+      "url": "https://himalayas.app/companies/madison-logic-inc/jobs/renewals-manager?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Salesforce",
+        "CRM",
+        "Sales",
+        "Negotiation",
+        "Procurement"
+      ],
+      "skillEvidence": {
+        "Salesforce": "preferred",
+        "CRM": "required",
+        "Sales": "required",
+        "Negotiation": "required",
+        "Procurement": "required"
+      },
+      "publishedAt": "2026-12-23T02:42:22.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/supportninja/jobs/customer-service-representative-6202000800",
+      "source": "Himalayas",
+      "title": "Customer Service Representative",
+      "company": "SupportNinja",
+      "url": "https://himalayas.app/companies/supportninja/jobs/customer-service-representative-6202000800?utm_source=api",
+      "location": "United States",
+      "field": "Customer Support",
+      "skills": [
+        "CRM",
+        "Customer service"
+      ],
+      "skillEvidence": {
+        "CRM": "preferred",
+        "Customer service": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:42:12.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/network-management-consultant-work-from-home-7756852819",
+      "source": "Himalayas",
+      "title": "Network Management Consultant - Work From Home",
+      "company": "Health Care Service Corporation",
+      "url": "https://himalayas.app/companies/health-care-service-corporation/jobs/network-management-consultant-work-from-home-7756852819?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Excel"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:38:44.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/crowdstrike/jobs/associate-analyst-falcon-complete-remote-gbr",
+      "source": "Himalayas",
+      "title": "Associate Analyst, Falcon Complete (Remote, GBR)",
+      "company": "Crowdstrike",
+      "url": "https://himalayas.app/companies/crowdstrike/jobs/associate-analyst-falcon-complete-remote-gbr?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "Linux",
+        "Administration"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Linux": "mentioned",
+        "Administration": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:37:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/astellas-pharma/jobs/senior-talent-acquisition-partner",
+      "source": "Himalayas",
+      "title": "Senior Talent Acquisition Partner",
+      "company": "Astellas Pharma",
+      "url": "https://himalayas.app/companies/astellas-pharma/jobs/senior-talent-acquisition-partner?utm_source=api",
+      "location": "United States",
+      "field": "People & HR",
+      "skills": [
+        "REST",
+        "Negotiation",
+        "Recruiting",
+        "Administration",
+        "Research"
+      ],
+      "skillEvidence": {
+        "REST": "required",
+        "Negotiation": "mentioned",
+        "Recruiting": "required",
+        "Administration": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:34:54.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/ebay-inc/jobs/tech-solutions-specialist",
+      "source": "Himalayas",
+      "title": "Tech Solutions Specialist",
+      "company": "eBay Inc.",
+      "url": "https://himalayas.app/companies/ebay-inc/jobs/tech-solutions-specialist?utm_source=api",
+      "location": "Germany",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "Java",
+        "REST",
+        "Salesforce",
+        "CRM",
+        "Sales",
+        "Ticketing",
+        "Project management"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "REST": "mentioned",
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Sales": "required",
+        "Ticketing": "mentioned",
+        "Project management": "required"
+      },
+      "publishedAt": "2026-12-23T02:34:32.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/airzone/jobs/tecnico-commerciale-utente-finale",
+      "source": "Himalayas",
+      "title": "Tecnico-Commerciale Utente Finale",
+      "company": "Airzone",
+      "url": "https://himalayas.app/companies/airzone/jobs/tecnico-commerciale-utente-finale?utm_source=api",
+      "location": "Italy",
+      "field": "Sales & Business Development",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:34:25.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/hire-hangar/jobs/growth-marketing-associate",
+      "source": "Himalayas",
+      "title": "Growth & Marketing Associate",
+      "company": "Hire Hangar",
+      "url": "https://himalayas.app/companies/hire-hangar/jobs/growth-marketing-associate?utm_source=api",
+      "location": "Algeria, Egypt, Ghana, India, Lebanon, Morocco, Philippines, South Africa, Tanzania, Tunisia, Yemen",
+      "field": "Marketing & Content",
+      "skills": [
+        "Sales",
+        "Lead generation",
+        "SEO"
+      ],
+      "skillEvidence": {
+        "Sales": "required",
+        "Lead generation": "mentioned",
+        "SEO": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:34:25.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/nbcuniversal/jobs/senior-staff-ai-engineer-mural",
+      "source": "Himalayas",
+      "title": "Senior Staff AI Engineer - Mural",
+      "company": "NBCUniversal",
+      "url": "https://himalayas.app/companies/nbcuniversal/jobs/senior-staff-ai-engineer-mural?utm_source=api",
+      "location": "United States",
+      "field": "Technology",
+      "skills": [
+        "JavaScript",
+        "Python",
+        "Java",
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "Agile"
+      ],
+      "skillEvidence": {
+        "JavaScript": "mentioned",
+        "Python": "mentioned",
+        "Java": "mentioned",
+        "Go": "mentioned",
+        "Docker": "mentioned",
+        "Kubernetes": "mentioned",
+        "AWS": "mentioned",
+        "Azure": "mentioned",
+        "CI/CD": "mentioned",
+        "Agile": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:33:59.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/vallo-media/jobs/b2b-social-media-content-strategist",
+      "source": "Himalayas",
+      "title": "B2B Social Media & Content Strategist",
+      "company": "Vallo Media",
+      "url": "https://himalayas.app/companies/vallo-media/jobs/b2b-social-media-content-strategist?utm_source=api",
+      "location": "United States",
+      "field": "Marketing & Content",
+      "skills": [
+        "Copywriting",
+        "Social media"
+      ],
+      "skillEvidence": {
+        "Copywriting": "required",
+        "Social media": "required"
+      },
+      "publishedAt": "2026-12-23T02:33:34.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/baramundi-software/jobs/sales-development-representative-italy-all-genders",
+      "source": "Himalayas",
+      "title": "Sales Development Representative Italy (all genders)",
+      "company": "baramundi software",
+      "url": "https://himalayas.app/companies/baramundi-software/jobs/sales-development-representative-italy-all-genders?utm_source=api",
+      "location": "Germany, Italy",
+      "field": "Sales & Business Development",
+      "skills": [
+        "CRM",
+        "Sales",
+        "Research"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Sales": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:33:09.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/newsela/jobs/educational-data-analyst",
+      "source": "Himalayas",
+      "title": "Educational Data Analyst",
+      "company": "Newsela",
+      "url": "https://himalayas.app/companies/newsela/jobs/educational-data-analyst?utm_source=api",
+      "location": "United States",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "SQL",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:33:08.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/kong/jobs/director-web-experiences-growth",
+      "source": "Himalayas",
+      "title": "Director, Web Experiences & Growth",
+      "company": "Kong",
+      "url": "https://himalayas.app/companies/kong/jobs/director-web-experiences-growth?utm_source=api",
+      "location": "United States",
+      "field": "Marketing & Content",
+      "skills": [
+        "Sales",
+        "Digital marketing",
+        "SEO",
+        "Research",
+        "Quality assurance"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned",
+        "Digital marketing": "required",
+        "SEO": "required",
+        "Research": "mentioned",
+        "Quality assurance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:32:11.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/famfluence/jobs/associate-talent-coordinator-influencer-marketing",
+      "source": "Himalayas",
+      "title": "Associate Talent Coordinator (Influencer Marketing)",
+      "company": "FamFluence",
+      "url": "https://himalayas.app/companies/famfluence/jobs/associate-talent-coordinator-influencer-marketing?utm_source=api",
+      "location": "United States",
+      "field": "Marketing & Content",
+      "skills": [
+        "Social media"
+      ],
+      "skillEvidence": {
+        "Social media": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:32:10.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/allara-health/jobs/full-cycle-corporate-recruiter-8833574929",
+      "source": "Himalayas",
+      "title": "Full-Cycle Corporate Recruiter",
+      "company": "Allara Health",
+      "url": "https://himalayas.app/companies/allara-health/jobs/full-cycle-corporate-recruiter-8833574929?utm_source=api",
+      "location": "United States",
+      "field": "People & HR",
+      "skills": [
+        "Recruiting"
+      ],
+      "skillEvidence": {
+        "Recruiting": "required"
+      },
+      "publishedAt": "2026-12-23T02:30:33.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/power-takeoff/jobs/lead-evaluation-measurement-verification",
+      "source": "Himalayas",
+      "title": "Lead, Evaluation, Measurement & Verification",
+      "company": "Power TakeOff",
+      "url": "https://himalayas.app/companies/power-takeoff/jobs/lead-evaluation-measurement-verification?utm_source=api",
+      "location": "Canada, United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "Python",
+        "SQL",
+        "Excel",
+        "CRM",
+        "Project management",
+        "Research",
+        "Statistics"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Excel": "mentioned",
+        "CRM": "mentioned",
+        "Project management": "mentioned",
+        "Research": "mentioned",
+        "Statistics": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:30:10.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/bjak/jobs/business-development-lead-malaysia",
+      "source": "Himalayas",
+      "title": "Business Development Lead (Malaysia)",
+      "company": "Bjak",
+      "url": "https://himalayas.app/companies/bjak/jobs/business-development-lead-malaysia?utm_source=api",
+      "location": "Malaysia",
+      "field": "Sales & Business Development",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:29:52.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/eapc-architects-engineers/jobs/interior-design-student-intern",
+      "source": "Himalayas",
+      "title": "Interior Design Student Intern",
+      "company": "EAPC Architects Engineers",
+      "url": "https://himalayas.app/companies/eapc-architects-engineers/jobs/interior-design-student-intern?utm_source=api",
+      "location": "United States",
+      "field": "Design & Creative",
+      "skills": [
+        "Administration",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Administration": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:29:32.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/abbott/jobs/commercial-excellence-analyst-uk-ireland",
+      "source": "Himalayas",
+      "title": "Commercial Excellence Analyst – UK & Ireland",
+      "company": "Abbott",
+      "url": "https://himalayas.app/companies/abbott/jobs/commercial-excellence-analyst-uk-ireland?utm_source=api",
+      "location": "United Kingdom",
+      "field": "Other",
+      "skills": [
+        "Excel",
+        "CRM",
+        "Sales",
+        "Administration"
+      ],
+      "skillEvidence": {
+        "Excel": "required",
+        "CRM": "mentioned",
+        "Sales": "mentioned",
+        "Administration": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:29:26.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/assistant-cra-8612399573",
+      "source": "Himalayas",
+      "title": "Assistant CRA",
+      "company": "200510503Z Thermo Fisher Scientific Pte. Ltd.",
+      "url": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/assistant-cra-8612399573?utm_source=api",
+      "location": "Romania",
+      "field": "Healthcare",
+      "skills": [
+        "GCP",
+        "Customer service",
+        "Logistics",
+        "Nursing",
+        "Clinical research",
+        "Research"
+      ],
+      "skillEvidence": {
+        "GCP": "mentioned",
+        "Customer service": "mentioned",
+        "Logistics": "mentioned",
+        "Nursing": "mentioned",
+        "Clinical research": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:28:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/signode/jobs/senior-it-training-adoption-specialist-microsoft-dynamics-365",
+      "source": "Himalayas",
+      "title": "Senior IT Training & Adoption Specialist (Microsoft Dynamics 365)",
+      "company": "Signode",
+      "url": "https://himalayas.app/companies/signode/jobs/senior-it-training-adoption-specialist-microsoft-dynamics-365?utm_source=api",
+      "location": "Germany, Spain, United Kingdom",
+      "field": "Design & Creative",
+      "skills": [
+        "CRM",
+        "Sales",
+        "Supply chain",
+        "Instructional design"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Sales": "mentioned",
+        "Supply chain": "preferred",
+        "Instructional design": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:27:48.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/brown-brown-insurance/jobs/senior-account-executive-private-equity-employee-benefits",
+      "source": "Himalayas",
+      "title": "Senior Account Executive, Private Equity, Employee Benefits",
+      "company": "Brown & Brown Insurance",
+      "url": "https://himalayas.app/companies/brown-brown-insurance/jobs/senior-account-executive-private-equity-employee-benefits?utm_source=api",
+      "location": "United States",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Excel",
+        "Negotiation",
+        "Recruiting"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Negotiation": "mentioned",
+        "Recruiting": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:27:35.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/ai-researcher-engineer-1287934448",
+      "source": "Himalayas",
+      "title": "AI Researcher / Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/ai-researcher-engineer-1287934448?utm_source=api",
+      "location": "United States",
+      "field": "Science & Research",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "required"
+      },
+      "publishedAt": "2026-12-23T02:27:12.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/elitebrain/jobs/veterans-program-remote",
+      "source": "Himalayas",
+      "title": "Veterans Program - REMOTE",
+      "company": "ELITEBRAIN",
+      "url": "https://himalayas.app/companies/elitebrain/jobs/veterans-program-remote?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Administration",
+        "Supply chain",
+        "Logistics",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Administration": "mentioned",
+        "Supply chain": "mentioned",
+        "Logistics": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:26:40.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/centrilogic/jobs/sr-manager-ai-apps-managed-services",
+      "source": "Himalayas",
+      "title": "Sr. Manager, AI & Apps Managed Services",
+      "company": "Centrilogic",
+      "url": "https://himalayas.app/companies/centrilogic/jobs/sr-manager-ai-apps-managed-services?utm_source=api",
+      "location": "Canada, United States",
+      "field": "Other",
+      "skills": [
+        "SQL",
+        "Azure",
+        "CI/CD",
+        "Excel",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "SQL": "mentioned",
+        "Azure": "preferred",
+        "CI/CD": "preferred",
+        "Excel": "mentioned",
+        "Sales": "preferred"
+      },
+      "publishedAt": "2026-12-23T02:26:18.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/aurora-healthcare/jobs/workday-application-analyst-senior",
+      "source": "Himalayas",
+      "title": "Workday Application Analyst Senior",
+      "company": "Aurora Healthcare",
+      "url": "https://himalayas.app/companies/aurora-healthcare/jobs/workday-application-analyst-senior?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Project management",
+        "Administration",
+        "Compliance",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Project management": "mentioned",
+        "Administration": "mentioned",
+        "Compliance": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:24:36.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/flex-com/jobs/sr-director-business-development",
+      "source": "Himalayas",
+      "title": "Sr. Director, Business Development",
+      "company": "Flex",
+      "url": "https://himalayas.app/companies/flex-com/jobs/sr-director-business-development?utm_source=api",
+      "location": "United States",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales",
+        "Supply chain",
+        "Logistics",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned",
+        "Supply chain": "mentioned",
+        "Logistics": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:24:36.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/yodo1/jobs/business-development-manager-adtech",
+      "source": "Himalayas",
+      "title": "Business Development Manager - AdTech",
+      "company": "Yodo1",
+      "url": "https://himalayas.app/companies/yodo1/jobs/business-development-manager-adtech?utm_source=api",
+      "location": "Unspecified",
+      "field": "Sales & Business Development",
+      "skills": [
+        "CRM",
+        "Sales",
+        "Negotiation",
+        "Research"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Sales": "required",
+        "Negotiation": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:23:42.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/wikimedia-foundation/jobs/data-scientist-ii-community-growth",
+      "source": "Himalayas",
+      "title": "Data Scientist II, Community Growth",
+      "company": "Wikimedia Foundation",
+      "url": "https://himalayas.app/companies/wikimedia-foundation/jobs/data-scientist-ii-community-growth?utm_source=api",
+      "location": "Brazil, Canada, Colombia, France, Germany, Ghana, India, Indonesia, Italy, Kenya, Mexico, Morocco, Netherlands, Poland, Singapore, South Africa, Spain, Switzerland, United Kingdom, United States",
+      "field": "Science & Research",
+      "skills": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "Social media",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Python": "required",
+        "SQL": "required",
+        "Pandas": "mentioned",
+        "Social media": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:22:55.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/founding-ai-ml-engineer-4078077130",
+      "source": "Himalayas",
+      "title": "Founding AI/ML Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/founding-ai-ml-engineer-4078077130?utm_source=api",
+      "location": "United States",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "PyTorch",
+        "Research"
+      ],
+      "skillEvidence": {
+        "PyTorch": "required",
+        "Research": "required"
+      },
+      "publishedAt": "2026-12-23T02:22:55.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/humana/jobs/clinical-quality-auditor",
+      "source": "Himalayas",
+      "title": "Clinical Quality Auditor",
+      "company": "Humana",
+      "url": "https://himalayas.app/companies/humana/jobs/clinical-quality-auditor?utm_source=api",
+      "location": "United States",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Compliance",
+        "Quality assurance"
+      ],
+      "skillEvidence": {
+        "Compliance": "preferred",
+        "Quality assurance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:22:32.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/avantor/jobs/principal-itgc-analytics",
+      "source": "Himalayas",
+      "title": "Principal, ITGC & Analytics",
+      "company": "Avantor",
+      "url": "https://himalayas.app/companies/avantor/jobs/principal-itgc-analytics?utm_source=api",
+      "location": "United States",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Python",
+        "SQL",
+        "Accounting"
+      ],
+      "skillEvidence": {
+        "Python": "mentioned",
+        "SQL": "mentioned",
+        "Accounting": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:21:38.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/clera/jobs/senior-enterprise-account-executive-660843396",
+      "source": "Himalayas",
+      "title": "Senior Enterprise Account Executive",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/senior-enterprise-account-executive-660843396?utm_source=api",
+      "location": "United States",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales",
+        "Negotiation",
+        "Procurement"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned",
+        "Negotiation": "mentioned",
+        "Procurement": "required"
+      },
+      "publishedAt": "2026-12-23T02:21:04.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/ceezer/jobs/senior-enterprise-account-executive-f-d-m",
+      "source": "Himalayas",
+      "title": "(Senior) Enterprise Account Executive (f/d/m)",
+      "company": "CEEZER",
+      "url": "https://himalayas.app/companies/ceezer/jobs/senior-enterprise-account-executive-f-d-m?utm_source=api",
+      "location": "Germany",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Excel",
+        "Sales",
+        "Procurement"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Sales": "mentioned",
+        "Procurement": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:20:07.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/integrated-technology-strategies-inc/jobs/machine-learning-engineer",
+      "source": "Himalayas",
+      "title": "Machine Learning Engineer",
+      "company": "Integrated Technology Strategies, Inc",
+      "url": "https://himalayas.app/companies/integrated-technology-strategies-inc/jobs/machine-learning-engineer?utm_source=api",
+      "location": "United States",
+      "field": "Technology",
+      "skills": [
+        "Administration",
+        "Logistics"
+      ],
+      "skillEvidence": {
+        "Administration": "mentioned",
+        "Logistics": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:19:35.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/concentrix/jobs/csa-windows-365-identity-governance",
+      "source": "Himalayas",
+      "title": "CSA– Windows 365, Identity & Governance",
+      "company": "Concentrix",
+      "url": "https://himalayas.app/companies/concentrix/jobs/csa-windows-365-identity-governance?utm_source=api",
+      "location": "Morocco",
+      "field": "Technology",
+      "skills": [
+        "Administration",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Administration": "required",
+        "Compliance": "required"
+      },
+      "publishedAt": "2026-12-23T02:19:27.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/kaikaranga/jobs/service-coordinator-work-from-home",
+      "source": "Himalayas",
+      "title": "Service Coordinator - Work from Home",
+      "company": "Kaikaranga",
+      "url": "https://himalayas.app/companies/kaikaranga/jobs/service-coordinator-work-from-home?utm_source=api",
+      "location": "New Zealand",
+      "field": "Other",
+      "skills": [],
+      "skillEvidence": {},
+      "publishedAt": "2026-12-23T02:18:55.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/davita-kidney-care/jobs/social-worker-ikc",
+      "source": "Himalayas",
+      "title": "Social Worker (IKC)",
+      "company": "DaVita Kidney Care",
+      "url": "https://himalayas.app/companies/davita-kidney-care/jobs/social-worker-ikc?utm_source=api",
+      "location": "United States",
+      "field": "Healthcare",
+      "skills": [
+        "Excel",
+        "Patient care"
+      ],
+      "skillEvidence": {
+        "Excel": "mentioned",
+        "Patient care": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:18:15.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/consultec-ti/jobs/backend-developer-java",
+      "source": "Himalayas",
+      "title": "Backend Developer Java",
+      "company": "Consultec-TI",
+      "url": "https://himalayas.app/companies/consultec-ti/jobs/backend-developer-java?utm_source=api",
+      "location": "Venezuela",
+      "field": "Technology",
+      "skills": [
+        "Java",
+        "SQL",
+        "Linux"
+      ],
+      "skillEvidence": {
+        "Java": "mentioned",
+        "SQL": "mentioned",
+        "Linux": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:18:15.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/argonne-national-laboratory/jobs/research-aide-esia-ghose-dipanjan-12-21-2026",
+      "source": "Himalayas",
+      "title": "Research Aide - ESIA - Ghose, Dipanjan - 12.21.2026",
+      "company": "Argonne National Laboratory",
+      "url": "https://himalayas.app/companies/argonne-national-laboratory/jobs/research-aide-esia-ghose-dipanjan-12-21-2026?utm_source=api",
+      "location": "United States",
+      "field": "Science & Research",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:18:15.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/bjak/jobs/talent-acquisition-executive-7617527980",
+      "source": "Himalayas",
+      "title": "Talent Acquisition Executive",
+      "company": "Bjak",
+      "url": "https://himalayas.app/companies/bjak/jobs/talent-acquisition-executive-7617527980?utm_source=api",
+      "location": "China",
+      "field": "People & HR",
+      "skills": [
+        "Recruiting",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Recruiting": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:17:17.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/infinite-lambda/jobs/vietnam-i-senior-analytics-engineer",
+      "source": "Himalayas",
+      "title": "Vietnam I Senior Analytics Engineer",
+      "company": "Infinite Lambda",
+      "url": "https://himalayas.app/companies/infinite-lambda/jobs/vietnam-i-senior-analytics-engineer?utm_source=api",
+      "location": "Vietnam",
+      "field": "Engineering & Manufacturing",
+      "skills": [
+        "SQL",
+        "Git",
+        "Excel",
+        "Agile"
+      ],
+      "skillEvidence": {
+        "SQL": "required",
+        "Git": "required",
+        "Excel": "mentioned",
+        "Agile": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:17:14.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/progressive-leasing/jobs/senior-product-manager-digital-self-service-1013017388",
+      "source": "Himalayas",
+      "title": "Senior Product Manager - Digital Self Service",
+      "company": "Progressive Leasing",
+      "url": "https://himalayas.app/companies/progressive-leasing/jobs/senior-product-manager-digital-self-service-1013017388?utm_source=api",
+      "location": "United States",
+      "field": "Product & Project",
+      "skills": [
+        "Payroll",
+        "Product management",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Payroll": "mentioned",
+        "Product management": "mentioned",
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:16:42.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/danaher/jobs/senior-director-global-customer-master-data",
+      "source": "Himalayas",
+      "title": "Senior Director, Global Customer Master Data",
+      "company": "Danaher",
+      "url": "https://himalayas.app/companies/danaher/jobs/senior-director-global-customer-master-data?utm_source=api",
+      "location": "United States",
+      "field": "Other",
+      "skills": [
+        "Salesforce",
+        "CRM",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Salesforce": "mentioned",
+        "CRM": "mentioned",
+        "Compliance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:16:35.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/sage/jobs/special-sales-project-coordinator",
+      "source": "Himalayas",
+      "title": "Special Sales Project Coordinator",
+      "company": "Sage",
+      "url": "https://himalayas.app/companies/sage/jobs/special-sales-project-coordinator?utm_source=api",
+      "location": "India",
+      "field": "Sales & Business Development",
+      "skills": [
+        "CRM",
+        "Sales",
+        "Logistics"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Sales": "mentioned",
+        "Logistics": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:14:49.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/zoom-communications-inc/jobs/upmarket-account-executive-mea",
+      "source": "Himalayas",
+      "title": "Upmarket Account Executive - MEA",
+      "company": "Zoom Communications, Inc.",
+      "url": "https://himalayas.app/companies/zoom-communications-inc/jobs/upmarket-account-executive-mea?utm_source=api",
+      "location": "United Arab Emirates",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:13:32.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/pitang/jobs/pessoa-desenvolvedora-java-e-angular-remoto",
+      "source": "Himalayas",
+      "title": "PESSOA DESENVOLVEDORA JAVA E ANGULAR - (REMOTO)",
+      "company": "Pitang",
+      "url": "https://himalayas.app/companies/pitang/jobs/pessoa-desenvolvedora-java-e-angular-remoto?utm_source=api",
+      "location": "Brazil",
+      "field": "Technology",
+      "skills": [
+        "Angular",
+        "Java",
+        "SQL",
+        "Spring"
+      ],
+      "skillEvidence": {
+        "Angular": "mentioned",
+        "Java": "mentioned",
+        "SQL": "mentioned",
+        "Spring": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:13:08.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/fluent-trade-technologies/jobs/business-analyst-621879586",
+      "source": "Himalayas",
+      "title": "Business Analyst",
+      "company": "Fluent Trade Technologies",
+      "url": "https://himalayas.app/companies/fluent-trade-technologies/jobs/business-analyst-621879586?utm_source=api",
+      "location": "Ukraine",
+      "field": "Other",
+      "skills": [
+        "Sales"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:13:01.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/chainlink-labs/jobs/sales-executive-apac-banking-capital-markets-4302378711",
+      "source": "Himalayas",
+      "title": "Sales Executive, APAC - Banking & Capital Markets",
+      "company": "Chainlink Labs",
+      "url": "https://himalayas.app/companies/chainlink-labs/jobs/sales-executive-apac-banking-capital-markets-4302378711?utm_source=api",
+      "location": "Japan",
+      "field": "Sales & Business Development",
+      "skills": [
+        "Sales",
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Sales": "mentioned",
+        "Recruiting": "required",
+        "Compliance": "required"
+      },
+      "publishedAt": "2026-12-23T02:12:29.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/iwoca/jobs/business-development-manager-m-w-d",
+      "source": "Himalayas",
+      "title": "Business Development Manager (m/w/d)",
+      "company": "iwoca",
+      "url": "https://himalayas.app/companies/iwoca/jobs/business-development-manager-m-w-d?utm_source=api",
+      "location": "Germany",
+      "field": "Sales & Business Development",
+      "skills": [
+        "CRM",
+        "Sales"
+      ],
+      "skillEvidence": {
+        "CRM": "mentioned",
+        "Sales": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:12:20.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/charter/jobs/senior-it-project-manager-digital-health",
+      "source": "Himalayas",
+      "title": "Senior IT Project Manager – Digital Health",
+      "company": "Charter",
+      "url": "https://himalayas.app/companies/charter/jobs/senior-it-project-manager-digital-health?utm_source=api",
+      "location": "Canada",
+      "field": "Product & Project",
+      "skills": [
+        "Project management",
+        "Agile",
+        "Administration",
+        "Patient care",
+        "Compliance",
+        "Quality assurance"
+      ],
+      "skillEvidence": {
+        "Project management": "required",
+        "Agile": "required",
+        "Administration": "required",
+        "Patient care": "mentioned",
+        "Compliance": "mentioned",
+        "Quality assurance": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:10:29.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/centene-corporation/jobs/senior-health-policy-analyst",
+      "source": "Himalayas",
+      "title": "Senior Health Policy Analyst",
+      "company": "Centene Corporation",
+      "url": "https://himalayas.app/companies/centene-corporation/jobs/senior-health-policy-analyst?utm_source=api",
+      "location": "United States",
+      "field": "Healthcare",
+      "skills": [
+        "Research"
+      ],
+      "skillEvidence": {
+        "Research": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:10:28.000Z"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/vcluster-labs/jobs/customer-support-engineer",
+      "source": "Himalayas",
+      "title": "Customer Support Engineer",
+      "company": "vCluster Labs",
+      "url": "https://himalayas.app/companies/vcluster-labs/jobs/customer-support-engineer?utm_source=api",
+      "location": "United States",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Linux",
+        "Salesforce",
+        "Customer support",
+        "Ticketing",
+        "Administration"
+      ],
+      "skillEvidence": {
+        "Python": "preferred",
+        "Kubernetes": "preferred",
+        "AWS": "preferred",
+        "Azure": "mentioned",
+        "GCP": "mentioned",
+        "Terraform": "preferred",
+        "Linux": "mentioned",
+        "Salesforce": "preferred",
+        "Customer support": "mentioned",
+        "Ticketing": "mentioned",
+        "Administration": "mentioned"
+      },
+      "publishedAt": "2026-12-23T02:10:20.000Z"
+    }
+  ]
+}
