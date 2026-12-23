@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T10:25:17.558Z",
+  "generatedAt": "2026-12-23T11:25:57.667Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3244,6 +3244,43 @@
         "tests/decision.test.js"
       ],
       "file": "sessions/093-planner-accessibility-effort-review.json"
+    },
+    {
+      "id": "094-quality-pass",
+      "stage": "Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Improve planner search, data safeguards, validation, performance and accessibility.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-23T11:15:36.115Z",
+      "turnStartedAt": "2026-12-23T11:15:36.115Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Local project turn context observed while the turn was active. Completed usage was unavailable at review time.",
+      "effortDecision": "Inherited medium for implementation and bounded validation. Deterministic tests check the search against exhaustive small cases.",
+      "acceptance": "Check rare-skill coverage, conservative data handling, worker recovery, keyboard interaction and held-out outcomes.",
+      "capabilityFit": "Unit tests check optimizer correctness and feed failure handling. Browser automation checks the worker, keyboard and accessibility tree. A bounded collection tests transfer on a separate sample.",
+      "capabilities": [
+        "Repository guidance",
+        "Exhaustive test oracle",
+        "Playwright",
+        "Axe accessibility scan",
+        "Browser worker",
+        "Bounded feed collection",
+        "CI"
+      ],
+      "responseSummary": "Added an optional broader search with bounded worker execution and recovery. Explicit negations stay out of required cues. Failed sources cannot refresh observations. The separate holdout had six comparable scopes, all tied, and 18 insufficient scopes. Screen-reader speech and human usability remain unverified.",
+      "artifacts": [
+        "docs/QUALITY-PASS-20261223.md",
+        "src/lib/decision.js",
+        "src/RefinedPlan.jsx",
+        "src/workers/refine-worker.js",
+        "src/lib/matching.js",
+        "src/lib/freshness.js",
+        "tests/refined-decision.test.js",
+        "evidence/benchmarks/refinement-holdout-results.json"
+      ],
+      "file": "sessions/094-quality-pass.json"
     }
   ]
 }

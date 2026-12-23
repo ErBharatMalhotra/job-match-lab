@@ -99,7 +99,8 @@ export function classifySkillEvidence(description = '', title = '') {
         const noRequirement = new RegExp('\\bno\\s+' + name + after + '(?:required|needed)\\b', 'i').test(clause);
         const optionalLine = /^\s*(?:helpful|useful|nice to have)\s*,?\s*but not required\s*:/i.test(line);
         const optionalList = /\b(?:but|although)\s+(?:expertise|experience|knowledge|proficiency)\s+(?:in|with)\s+(?:these|them)\s+(?:is|are)\s+not required\b/i.test(clause);
-        const optional = matches('not (?:strictly )?required') || noRequirement || optionalLine || optionalList;
+        const optional = matches('not (?:strictly )?(?:required|necessary|essential|mandatory|needed|a requirement|a must)') ||
+          noRequirement || optionalLine || optionalList;
         const preferredList = /\b(?:is|are) (?:an? )?(?:advantage|plus)\b/i.test(clause) &&
           /\b(?:familiarity|experience|knowledge) (?:with|of|in)\b/i.test(clause);
         const preferred = !optional && (matches('preferred|nice to have|a plus|desirable') ||

@@ -210,6 +210,79 @@ export function buildDecision(jobs, profile, options = {}) {
   return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40);
 }
 
+// Search unions of posting gaps across all skills. Every minimum-cost useful
+// plan is such a union. Limits keep this optional search bounded in the browser.
+export function refineDecision(jobs, profile, options = {}, limits = {}) {
+  const prepared = prepareDecision(jobs, profile, options);
+  const seed = solveDecision(prepared, options.budget ?? 40);
+  const budget = hourUnits(seed.budget);
+  const names = [...new Set(prepared.gapHours.flatMap(g => g.missing))].sort();
+  const bits = new Map(names.map((name, i) => [name, 1n << BigInt(i)]));
+  const prices = new Map(names.map(name => [bits.get(name), hourUnits(prepared.skillHours(name))]));
+  const maskFor = skills => skills.reduce((mask, name) => mask | (bits.get(name) || 0n), 0n);
+  const groupsByMask = new Map();
+  for (const gap of prepared.gapHours) {
+    const mask = maskFor(gap.missing);
+    if (!groupsByMask.has(mask)) groupsByMask.set(mask, []);
+    groupsByMask.get(mask).push(gap.job);
+  }
+  const groups = [...groupsByMask].map(([mask, rows]) => ({ mask, rows }));
+  const costOf = mask => {
+    let cost = 0;
+    while (mask) { const bit = mask & -mask; cost += prices.get(bit); mask ^= bit; }
+    return cost;
+  };
+  const score = (mask, hours) => {
+    let count = 0;
+    const sources = new Map();
+    for (const group of groups) if ((group.mask & mask) === group.mask) {
+      count += group.rows.length;
+      if (prepared.goal === 'resilient') for (const job of group.rows) {
+        const source = job.source.trim();
+        sources.set(source, (sources.get(source) || 0) + 1);
+      }
+    }
+    return { mask, hours, count, floor: count - Math.max(0, ...sources.values()) };
+  };
+  let best = score(maskFor(seed.selected), hourUnits(seed.hours));
+  const maxNodes = Math.max(1, Math.min(2000, Math.floor(limits.nodes ?? 300)));
+  const branches = Math.max(1, Math.min(32, Math.floor(limits.branches ?? 12)));
+  const stack = [{ mask: 0n, hours: 0 }], seen = new Set([0n]);
+  let visited = 0, truncated = false;
+  while (stack.length && visited < maxNodes) {
+    const state = stack.pop();
+    visited++;
+    const plan = score(state.mask, state.hours);
+    if (betterPlan(plan, best, prepared.goal)) best = plan;
+    const children = [];
+    for (const group of groups) {
+      const missing = group.mask & ~state.mask;
+      if (!missing) continue;
+      const extra = costOf(missing);
+      if (state.hours + extra > budget) continue;
+      const mask = state.mask | group.mask;
+      if (seen.has(mask)) continue;
+      children.push({ mask, hours: state.hours + extra, priority: group.rows.length / extra });
+    }
+    children.sort((a, b) => b.priority - a.priority || a.hours - b.hours ||
+      (a.mask < b.mask ? -1 : a.mask > b.mask ? 1 : 0));
+    if (children.length > branches) truncated = true;
+    for (const child of children.slice(0, branches).reverse()) {
+      if (seen.has(child.mask)) continue;
+      seen.add(child.mask);
+      stack.push(child);
+    }
+  }
+  const complete = !truncated && stack.length === 0;
+  const selected = names.filter(name => (best.mask & bits.get(name)) !== 0n);
+  const newly = prepared.gapHours.filter(g => (maskFor(g.missing) & best.mask) === maskFor(g.missing)).map(g => g.job);
+  return { selected, newly, hours: unitHours(best.hours), remainingWithoutLargest: prepared.assessable && prepared.goal === 'resilient' ? best.floor : null,
+    baselineCount: seed.newly.length, baselineHours: seed.hours, baselineSelected: seed.selected,
+    baselineRemainingWithoutLargest: seed.sourceSensitivity.remainingWithoutLargest, goal: prepared.goal,
+    upperBound: complete && prepared.goal === 'coverage' ? best.count : seed.optimality.upperBound,
+    complete, visited, truncated: truncated || stack.length > 0 };
+}
+
 // Vary one candidate's estimated hours on an integer grid. Each combination
 // containing it has a maximum affordable estimate. Sweep those thresholds
 // once to find the same winner the planner would choose at each grid point.

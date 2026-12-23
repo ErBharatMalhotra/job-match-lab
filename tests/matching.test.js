@@ -6,6 +6,10 @@ import { fromHimalayas, fromJobicy, fromGreenhouse, fromLever, fromAshby } from 
 const job = (id, skills, location = 'India') => ({ id, skills, location, title: 'Engineer', company: 'Example', description: 'Build software' });
 
 describe('skill extraction', () => {
+  it.each(['not necessary', 'not essential', 'not mandatory', 'not needed', 'not a requirement'])(
+    'keeps explicitly %s skills out of required cues', phrase => {
+      expect(classifySkillEvidence('Requirements\nPython is ' + phrase).Python).toBe('optional');
+    });
   it('recognizes candidate headings and direct qualifications outside a heading', () => {
     expect(classifySkillEvidence("You're gonna crush it if\nYou have five years of accounting experience.\nWhat you'll do\nUse Excel"))
       .toEqual({ Excel: 'mentioned', Accounting: 'required' });

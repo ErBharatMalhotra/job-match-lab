@@ -6,6 +6,7 @@ import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, follo
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
 import PlanEvidence from './PlanEvidence.jsx';
+import RefinedPlan from './RefinedPlan.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
 import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
 import { fullSyncTime } from './lib/targeted-feed-recovery.js';
@@ -529,6 +530,8 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">Hypothetical only. This checks every comparable listing while keeping the current skill plan fixed.</p>
       </div>}
     </section>
+    <RefinedPlan key={JSON.stringify([settings, profile.country, profile.skills, now])}
+      jobs={jobs} profile={profile} settings={settings} now={now}/>
     <BudgetFrontier jobs={jobs} profile={profile} settings={settings} now={now}/>
     <div className="notice"><p>Of {result.counts.recent} recent listings in scope, {result.counts.restricted} have restricted location text, {result.counts.unknown} have unclear location text and {result.counts.noCues} location-supported listings lack {basis === 'required' ? 'detected required cues' : 'detected skill mentions'}. {result.counts.comparable} can be compared.</p>
       {basis === 'required' && result.counts.noCues > 0 && <button className="text-button" onClick={() => update('basis', 'mentions')}>Compare all detected mentions</button>}
