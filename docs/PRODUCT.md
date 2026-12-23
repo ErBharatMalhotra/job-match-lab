@@ -80,6 +80,9 @@ Omitted records are retained up to 7 days from the last observation and
 failed-source records up to 14 days. A reobserved record returns to the
 recent set. Feed omission never establishes closure.
 
+Targeted source recovery preserves the full-sync timestamp and leaves other
+sources' observations unchanged. See [feed sources](FEED-SOURCES.md).
+
 ## Learning budget comparisons
 
 The planner compares half, current and double the available hours, capped at

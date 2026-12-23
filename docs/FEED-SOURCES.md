@@ -89,3 +89,16 @@ alone does not grant redistribution rights.
 Arbeitnow UK and RemoShift returned HTTP 403 in the 21 December snapshot.
 Keep their retained records labeled unavailable and respect existing cooldowns.
 Review provider access guidance before retrying or changing integration routes.
+
+## Targeted recovery
+
+The 22 December GitHub sync received 403 from Arbeitnow UK and RemoShift
+and HTML from RemoteCategory. Their documented public endpoints returned
+JSON during the 23 December local recovery. The repair observed 2, 100 and
+100 remote postings respectively. Provider availability can vary by network.
+
+`node scripts/repair-failed-feeds.mjs` checks these failed sources after
+their recorded retry time. Add `--write` to save the result. Requests use the
+scheduled sync's budgets and backoff. Review the index and regenerate coverage
+reports before publishing. Partial repair leaves the full-sync clock unchanged
+so scheduled recovery still runs on time.

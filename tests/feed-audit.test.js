@@ -31,6 +31,8 @@ describe('feed audit', () => {
     expect(indexFreshness('2026-12-20T12:10:00Z', now)).toBe('unknown');
     expect(auditFeedSnapshot({ generatedAt: '2026-12-18T11:00:00Z',
       sourceStatus: [{ state: 'ok' }], jobs: [recent] }, now).healthy).toBe(false);
+    expect(auditFeedSnapshot({ generatedAt:'2026-12-20T11:00:00Z', lastPartialRepairAt:'2026-12-20T11:00:00Z',
+      lastFeedAttemptAt:'2026-12-18T11:00:00Z', sourceStatus:[{ state:'ok' }], jobs:[recent] }, now).indexState).toBe('stale');
   });
   it('separates retained records from recent and explains failures safely', () => {
     const rows = sourceHealth({ sourceStatus: [

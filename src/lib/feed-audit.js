@@ -1,4 +1,5 @@
 import { postingFreshness, sourceKeyFor } from './freshness.js';
+import { fullSyncTime } from './targeted-feed-recovery.js';
 
 export const INDEX_DUE_MS = 28 * 60 * 60 * 1000;
 export const INDEX_STALE_MS = 48 * 60 * 60 * 1000;
@@ -54,7 +55,7 @@ export function auditFeedSnapshot(snapshot, now = Date.now()) {
     ok: sources.filter(source => source.state === 'ok').length,
     failed: sources.filter(source => source.state !== 'ok').length
   };
-  const indexState = indexFreshness(snapshot?.generatedAt, now);
+  const indexState = indexFreshness(fullSyncTime(snapshot), now);
   return {
     checkedAt: new Date(now).toISOString(),
     generatedAt: snapshot?.generatedAt || null,

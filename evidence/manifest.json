@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T06:22:52.427Z",
+  "generatedAt": "2026-12-23T06:39:09.534Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2850,6 +2850,38 @@
         "scripts/skill-gap-actions-check.mjs"
       ],
       "file": "sessions/081-live-visual-verification.json"
+    },
+    {
+      "id": "082-feed-recovery-auth-check",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Recover three unavailable feeds and verify account entry and local resume import.",
+      "reviewedForPublic": true,
+      "evidenceType": "Public endpoint checks, targeted feed repair, automated tests and live synthetic PDF",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Effective model settings, tokens and exact turn boundaries were unavailable.",
+      "effortDecision": "Inherited settings. Focused review covered source backoff, observation timestamps and account callback security.",
+      "capabilityFit": "GitHub logs identified upstream errors. Public API documentation and bounded requests verified recovery. Separate source merging preserved other observations and the full-sync clock. Browser automation tested a synthetic PDF locally on the live site.",
+      "capabilities": [
+        "GitHub CLI",
+        "Public API documentation review",
+        "Bounded HTTP checks",
+        "Unit tests",
+        "Production build",
+        "Browser automation"
+      ],
+      "responseSummary": "Recovered Arbeitnow UK, RemoShift and RemoteCategory with 2, 100 and 100 fetched remote records. The verified snapshot has 12 successful sources, 1088 recent and 1809 retained postings. All 233 tests and build passed. Live Google, GitHub and LinkedIn start endpoints returned provider redirects and flow cookies. Synthetic LinkedIn-style PDF import passed without external requests. Real provider consent and callback completion require a signed-in account and remain unverified.",
+      "artifacts": [
+        "docs/FEED-SOURCES.md",
+        "scripts/repair-failed-feeds.mjs",
+        "tests/targeted-feed-recovery.test.js",
+        "tests/account-api.test.js",
+        "scripts/linkedin-pdf-check.mjs"
+      ],
+      "file": "sessions/082-feed-recovery-auth-check.json"
     }
   ]
 }
