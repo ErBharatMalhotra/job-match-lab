@@ -1613,13 +1613,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Repository inspection, File editing, Unit tests, Browser automation, Production build, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Passing local lab checks can open a hypothetical skill scenario and a targeted ATS review. The browser retains up to 20 task summaries without code. SQL and JavaScript browser checks passed, including unchanged profile skills and target handoff. 221 unit tests and the production build passed. A pre-existing refresh-policy reason precedence conflict was corrected after the stored index made its test fail. Practice does not certify proficiency or modify the resume.
+**Response / outcome** Selected missed assessment topics now link to related hands-on exercises. Passing local lab checks can open a hypothetical skill scenario and a targeted ATS review. The browser retains up to 20 task summaries without code. Browser checks covered assessment recommendations, SQL and JavaScript, unchanged profile skills and target handoff. 222 unit tests and the production build passed. A pre-existing refresh-policy reason precedence conflict was corrected after the stored index made its test fail. Practice does not certify proficiency or modify the resume.
 **Evidence type** Developer-reviewed implementation and synthetic browser workflow
 **Artifacts** src/lib/practice-impact.js, src/ExecutableLab.jsx, src/App.jsx, tests/practice-impact.test.js, scripts/practice-impact-check.mjs, docs/QUESTION-BANK-ATS.md
 
 ## Recent commits
 
 ~~~text
+3a00c6e Connect passing practice checks to job simulation and ATS review
 e6bb75b data: refresh remote job index
 3395e16 Merge pull request #57 from ErBharatMalhotra/codex/feed-safeguards-coverage
 38c98e2 Protect feed requests and document platform access routes
@@ -1631,5 +1632,4 @@ ee55773 Merge pull request #54 from ErBharatMalhotra/codex/company-assessment-ac
 e7f5b28 Add 50 company practice paths and isolated code and SQL lab
 2fad993 Merge pull request #53 from ErBharatMalhotra/codex/assessment-practice-lab
 00a495d Add original assessment practice packs and local review history
-64534c3 Merge pull request #52 from ErBharatMalhotra/codex/structured-resume-import
 ~~~

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T04:31:38.782Z",
+  "generatedAt": "2026-12-23T04:35:51.978Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -2630,7 +2630,7 @@
         "Production build",
         "CI workflow"
       ],
-      "responseSummary": "Passing local lab checks can open a hypothetical skill scenario and a targeted ATS review. The browser retains up to 20 task summaries without code. SQL and JavaScript browser checks passed, including unchanged profile skills and target handoff. 221 unit tests and the production build passed. A pre-existing refresh-policy reason precedence conflict was corrected after the stored index made its test fail. Practice does not certify proficiency or modify the resume.",
+      "responseSummary": "Selected missed assessment topics now link to related hands-on exercises. Passing local lab checks can open a hypothetical skill scenario and a targeted ATS review. The browser retains up to 20 task summaries without code. Browser checks covered assessment recommendations, SQL and JavaScript, unchanged profile skills and target handoff. 222 unit tests and the production build passed. A pre-existing refresh-policy reason precedence conflict was corrected after the stored index made its test fail. Practice does not certify proficiency or modify the resume.",
       "artifacts": [
         "src/lib/practice-impact.js",
         "src/ExecutableLab.jsx",

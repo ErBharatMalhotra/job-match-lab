@@ -3,7 +3,7 @@ import { PRACTICE_PACKS, getPracticePack } from './lib/practice-packs.js';
 import { createPracticeAttempt, scorePractice, updatePractice } from './lib/practice-engine.js';
 import CompanyPaths from './CompanyPaths.jsx';
 import ExecutableLab from './ExecutableLab.jsx';
-import { practiceSkills } from './lib/practice-impact.js';
+import { practiceSkills, practiceRecommendations } from './lib/practice-impact.js';
 const QuestionBank = lazy(() => import('./QuestionBank.jsx'));
 
 function remaining(deadline, time) {
@@ -57,7 +57,7 @@ export default function PracticeLab({ store, setStore, storageWarning, onSimulat
       onBack={() => setView('catalog')} onLab={taskId => { setLabReturn({ bank:true, taskId }); setView('lab'); }}/></Suspense>}
     {view === 'lab' && <ExecutableLab store={store} setStore={setStore} onSimulate={onSimulate} initialLanguage={labReturn?.language}
       initialTaskId={labReturn?.taskId} backLabel={labReturn?.bank ? 'Back to question bank' : undefined}
-      onBack={() => { if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
+      onBack={() => { if (labReturn?.fromResult) setView('result'); else if (labReturn?.bank) setView('bank'); else if (labReturn) setView('paths'); else setView('catalog'); }}/>}
     {view === 'catalog' && <>
       {!!practiceSkills(store.labEvidence).length && <section className="panel content-panel">
         <div className="eyebrow">PRACTICE TO JOBS</div><h2>Explore your practiced skills</h2>
@@ -128,6 +128,13 @@ export default function PracticeLab({ store, setStore, storageWarning, onSimulat
       <div className="eyebrow">PRACTICE RESULTS</div><h2>{getPracticePack(result.packId)?.title}</h2>
       <p><b>{score.correct} / {score.total} correct</b> · {score.answered} answered{result.reason === 'time' ? ' · Time expired' : ''}</p>
       <p className="fine">This score covers these questions only. It does not predict an employer’s decision.</p>
+      {!!practiceRecommendations(score.rows).length && <section className="practice-confirm">
+        <h3>Suggested hands-on practice</h3>
+        {practiceRecommendations(score.rows).map(item => <div className="practice-history" key={item.taskId}>
+          <span><b>{item.topic}</b> · {item.reason}</span>
+          <button className="button secondary" onClick={() => { setLabReturn({ fromResult:true, taskId:item.taskId }); setView('lab'); }}>Practice {item.title}</button>
+        </div>)}
+      </section>}
       {score.rows.map((row, index) => <article className="practice-review" key={row.id}>
         <div className="eyebrow">{row.topic} · {row.answer === null ? 'Unanswered' : row.correctAnswer ? 'Correct' : 'Review'}</div>
         <h3>{index + 1}. {row.prompt}</h3>

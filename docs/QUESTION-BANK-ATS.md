@@ -41,6 +41,10 @@ The implementation uses independent rules.
 
 ## Practice to job impact
 
+For selected missed assessment topics, the results suggest a related hands-on
+exercise. The mapping is limited to explicitly related concepts. Unanswered
+questions can also appear as review suggestions.
+
 After passing all local checks in the JavaScript or SQL lab, use **Simulate in
 jobs** to open a hypothetical skill scenario. The simulator shows newly covered
 postings for the profile's country and selected cue basis. Open **Review in ATS**

@@ -18,6 +18,19 @@ try {
     lastSeenAt:new Date().toISOString(), feedState:'seen', field:'Technology'
   }] } }));
   await page.goto(base + '#practice', { waitUntil:'networkidle' });
+  await page.locator('.practice-card').filter({ has:page.getByRole('heading', { name:'Amazon-inspired' }) })
+    .getByRole('button', { name:'Start practice' }).click();
+  for (let i = 0; i < 5; i++) {
+    if ((await page.locator('.practice-session .eyebrow').innerText()) === 'Algorithms') break;
+    await page.getByRole('button', { name:'Next question' }).click();
+  }
+  await page.getByLabel('A sorted array with linear search').check();
+  await page.getByRole('button', { name:'Finish practice' }).click();
+  await page.getByRole('button', { name:'Confirm finish' }).click();
+  await page.getByRole('button', { name:'Practice Preserve unique IDs' }).click();
+  assert.equal(await page.getByRole('combobox', { name:'Exercise' }).inputValue(), 'unique-ids');
+  await page.getByRole('button', { name:'Back to practice packs' }).click();
+  await page.getByRole('button', { name:'Back to practice packs' }).click();
   await page.getByRole('button', { name:'Open code & SQL lab' }).click();
   await page.getByRole('combobox', { name:'Exercise' }).selectOption('ticket-counts');
   await page.getByLabel('Code editor').fill('SELECT owner, COUNT(*) FROM tickets GROUP BY owner ORDER BY owner;');

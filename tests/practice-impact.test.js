@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { practiceImpact, practiceSkills, savePracticeImpact } from '../src/lib/practice-impact.js';
+import { practiceImpact, practiceSkills, practiceRecommendations, savePracticeImpact } from '../src/lib/practice-impact.js';
 
 const passed = count => ({ results:Array.from({ length:count }, () => ({ passed:true })) });
 describe('practice to job impact', () => {
@@ -20,5 +20,13 @@ describe('practice to job impact', () => {
     expect(practiceSkills(next.labEvidence)).toEqual(['SQL']);
     expect(practiceSkills(next.labEvidence, ['SQL'])).toEqual([]);
     expect(store.labEvidence[0].completedAt).toBe(123);
+  });
+  it('suggests only mapped concepts from missed answers', () => {
+    const items = practiceRecommendations([
+      { topic:'Algorithms', correctAnswer:false }, { topic:'Algorithms', correctAnswer:false },
+      { topic:'Prefix sums', correctAnswer:true }, { topic:'Ownership', correctAnswer:false },
+      { topic:'Boundary tests', correctAnswer:false }
+    ]);
+    expect(items.map(item => item.taskId)).toEqual(['unique-ids', 'capacity']);
   });
 });
