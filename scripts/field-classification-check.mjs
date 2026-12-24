@@ -18,7 +18,10 @@ const jobs = [
     feedState: 'seen', lastSeenAt: now, skills: [], skillEvidence: {} },
   { id: 'legacy-technology', title: 'Senior Gameplay Programmer', company: 'Example Technology',
     url: 'https://example.com/technology', location: 'India', source: 'Fixture', field: 'Other',
-    category: 'software_development', feedState: 'seen', lastSeenAt: now, skills: [], skillEvidence: {} }
+    category: 'software_development', feedState: 'seen', lastSeenAt: now, skills: [], skillEvidence: {} },
+  { id: 'legacy-source-category', title: 'Oracle Database Consultant', company: 'Example Systems',
+    url: 'https://example.com/database', location: 'India', source: 'RemoteJobs.org', field: 'Other',
+    category: 'Programming', feedState: 'seen', lastSeenAt: now, skills: [], skillEvidence: {} }
 ];
 
 try {
@@ -43,7 +46,9 @@ try {
   assert.equal(await rows.count(), 1);
   assert.match(await rows.first().innerText(), /Online Adjunct Faculty[\s\S]*Education/);
   await page.getByLabel('Field filter').selectOption('Technology');
-  assert.equal(await rows.count(), 1);
+  assert.equal(await rows.count(), 2);
   assert.match(await rows.first().innerText(), /Senior Gameplay Programmer[\s\S]*Technology/);
+  assert.match(await rows.allTextContents().then(text => text.join('\n')),
+    /Oracle Database Consultant[\s\S]*Technology/);
   console.log('Stored Other listings classify consistently in field filters, result cards and job details.');
 } finally { await browser.close(); }

@@ -9,7 +9,7 @@ export const JOB_FIELDS = [
 // Classify the role title first. Source categories provide a fallback for
 // uncommon titles, and unrecognized roles remain searchable under Other.
 const rules = [
-  [/\b(?:mlops|full[ -]?stack|front[ -]?end|back[ -]?end|software|platform|support|systems?) engineer\b|\b(?:erp|systems?) (?:system )?administrator\b|\b(?:gis|gpu programmer|programmer|programming language|systems programming|adversary emulation|information systems|erp solutions?)\b/i, 'Technology'],
+  [/\b(?:mlops|full[ -]?stack|front[ -]?end|back[ -]?end|software|platform|support|systems?) engineer\b|\b(?:erp|systems?) (?:system )?administrator\b|\b(?:gis|gpu programmer|programmer|programming language|systems programming|adversary emulation|information systems|erp solutions?|cyber security|solutions? architect)\b/i, 'Technology'],
   [/\b(?:mechanical|industrial|civil|electrical|hardware|production|aec) (?:design )?engineer\b|\bdesign engineer\b|\b(?:embedded systems?|robotics specialist|electronics and embedded systems)\b/i, 'Engineering & Manufacturing'],
   [/\b(?:astronomy|astrophysics|computational biologist)\b/i, 'Science & Research'],
   [/\b(?:art direction|art director)\b/i, 'Design & Creative'],
@@ -34,16 +34,26 @@ const rules = [
   [/\b(engineer|engineering)\b/i, 'Engineering & Manufacturing']
 ];
 
-export function classifyField(title = '', category = '') {
-  for (const text of [title, category]) {
-    const normalized = String(text || '').normalize('NFKC').replace(/[_/-]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const match = rules.find(([pattern]) => pattern.test(normalized));
-    if (match) return match[1];
-  }
+const normalizeFieldText = value => String(value || '').normalize('NFKC').replace(/[_/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+export function classifyField(title = '', category = '', source = '') {
+  const normalizedTitle = normalizeFieldText(title);
+  const titleMatch = rules.find(([pattern]) => pattern.test(normalizedTitle));
+  if (titleMatch) return titleMatch[1];
+
+  const normalizedCategory = normalizeFieldText(category);
+  // RemoteJobs.org's Programming and Cyber Security category names are
+  // explicit technical taxonomies. Other feeds use broader Programming labels
+  // for roles such as account management, so their category alone is ambiguous.
+  if (source === 'RemoteJobs.org' && /^(programming|cyber security)$/i.test(normalizedCategory))
+    return 'Technology';
+
+  const categoryMatch = rules.find(([pattern]) => pattern.test(normalizedCategory));
+  if (categoryMatch) return categoryMatch[1];
   return 'Other';
 }
 
 export function jobField(job) {
   if (JOB_FIELDS.includes(job.field) && job.field !== 'Other') return job.field;
-  return classifyField(job.title, job.category);
+  return classifyField(job.title, job.category, job.source);
 }

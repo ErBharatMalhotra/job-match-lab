@@ -52,7 +52,7 @@
       "field": "Technology",
       "basis": "required",
       "budget": 40,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -61,7 +61,7 @@
       "field": "Technology",
       "basis": "required",
       "budget": 80,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -70,7 +70,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -79,7 +79,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },

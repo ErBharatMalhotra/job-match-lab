@@ -338,7 +338,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -373,7 +373,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -382,11 +382,11 @@
       ],
       "frequencySkills": [
         "Python",
-        "Kubernetes"
+        "CRM"
       ],
       "cheapestSkills": [
         "Python",
-        "Kubernetes"
+        "CRM"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/elliott-davis/jobs/associate-data-engineer",
@@ -411,7 +411,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -422,15 +422,15 @@
       ],
       "frequencySkills": [
         "Python",
+        "CRM",
         "Kubernetes",
-        "TypeScript",
-        "CRM"
+        "TypeScript"
       ],
       "cheapestSkills": [
         "Python",
+        "CRM",
         "Kubernetes",
-        "TypeScript",
-        "CRM"
+        "TypeScript"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/elliott-davis/jobs/associate-data-engineer",
@@ -455,7 +455,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -490,7 +490,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -528,7 +528,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 22,
+      "trainingGaps": 24,
       "heldoutGaps": 11,
       "status": "evaluated",
       "plannerSkills": [
@@ -539,16 +539,16 @@
       ],
       "frequencySkills": [
         "Python",
+        "CRM",
         "Kubernetes",
-        "TypeScript",
         "Next.js"
       ],
       "cheapestSkills": [
         "Kubernetes",
         "Next.js",
         "Project management",
-        "Administration",
-        "GCP"
+        "REST",
+        "Administration"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/elliott-davis/jobs/associate-data-engineer",
@@ -573,7 +573,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -623,7 +623,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -678,25 +678,26 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
         "Python",
         "Compliance",
-        "Research"
+        "Research",
+        "Azure"
       ],
       "frequencySkills": [
         "Python",
         "Compliance",
-        "Kubernetes",
-        "AWS"
+        "AWS",
+        "Kubernetes"
       ],
       "cheapestSkills": [
         "Python",
         "Compliance",
-        "Kubernetes",
-        "AWS"
+        "AWS",
+        "Kubernetes"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/elliott-davis/jobs/associate-data-engineer",
@@ -738,7 +739,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -788,7 +789,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -843,7 +844,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 61,
+      "trainingGaps": 64,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -854,8 +855,8 @@
       "frequencySkills": [
         "Python",
         "Compliance",
-        "Kubernetes",
-        "AWS"
+        "AWS",
+        "Kubernetes"
       ],
       "cheapestSkills": [
         "Kubernetes",

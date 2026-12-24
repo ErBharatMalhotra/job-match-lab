@@ -92,5 +92,5 @@ for (let scenario = 0; scenario < report.scenarios; scenario++) {
 const path = new URL('../evidence/benchmarks/listing-review-validation.json', import.meta.url);
 const output = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--write')) await writeFile(path, output);
-else assert.equal(await readFile(path, 'utf8'), output, 'Validation report differs');
+else assert.equal((await readFile(path, 'utf8')).replace(/\r\n/g, '\n'), output, 'Validation report differs');
 console.log(JSON.stringify(report, null, 2));

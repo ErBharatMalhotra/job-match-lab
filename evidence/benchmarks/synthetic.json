@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:58:53.643Z",
+  "generatedAt": "2026-12-24T07:36:32.254Z",
   "dataset": "manually authored synthetic regression cases",
   "limitations": "Small synthetic suite; does not measure real-world eligibility or hiring accuracy.",
   "passed": 23,

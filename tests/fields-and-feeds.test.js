@@ -27,6 +27,8 @@ describe('cross-field classification', () => {
     ['Senior Product Builder', 'Product & Project'],
     ['Senior ERP Solutions Consultant', 'Technology'],
     ['Adversary Emulation Manager', 'Technology'],
+    ['Lead Solutions Architect', 'Technology'],
+    ['Cyber Security Analyst', 'Technology'],
     ['Accounts Payable Specialist', 'Finance & Accounting'],
     ['Senior Compensation Partner', 'People & HR'],
     ['Telugu Voice Recording Participant', 'Languages & Translation'],
@@ -47,7 +49,12 @@ describe('cross-field classification', () => {
     expect(classifyField('Key Account Director', 'Customer-Success-Director Key-Account-Director'))
       .toBe('Sales & Business Development');
     expect(classifyField('Specialist', 'Customer-Support-Specialist')).toBe('Customer Support');
+    expect(classifyField('Specialist Solutions II', 'Programming', 'RemoteJobs.org')).toBe('Technology');
+    expect(classifyField('Head of Security', 'Cyber Security', 'RemoteJobs.org')).toBe('Technology');
     expect(classifyField('Bilingual Project Contributor (Luo / English)')).toBe('Other');
+    expect(classifyField('Specialist Solutions II', 'programming', 'Remote OK')).toBe('Other');
+    expect(jobField({ title: 'Oracle Database Consultant', category: 'Programming',
+      source: 'RemoteJobs.org', field: 'Other' })).toBe('Technology');
     expect(jobField({ title: 'Specialist', field: 'Education' })).toBe('Education');
     expect(jobField({ title: 'Accounts Payable Specialist', field: 'Other' })).toBe('Finance & Accounting');
     expect(jobField({ title: 'Unusual role', field: 'Other' })).toBe('Other');
