@@ -1,0 +1,96 @@
+{
+  "method": "Read-only same-prompt review by two models on one clean frozen revision. Findings were accepted only after code-path tracing and regression coverage. The full suite, production build and preview browser checks ran after the review-driven fixes.",
+  "commit": "c82f066ab39a533a2261eeb5dd08ed7bcd8969b6",
+  "promptSummary": "Review source selection, grouped listing identity, saved applications, duplicate detection, undo and application-kit persistence. Report concrete defects with a scenario, impact and minimal regression test. Do not edit files or perform network syncs.",
+  "promptSha256": "dcc1da2c4b3c22ae72b1d01b24a60d50fc2a51fd9a84ffcb327793bb3171dd1f",
+  "reviewResults": {
+    "gpt-6-luna": {
+      "reportedFindingCount": 1,
+      "findings": ["Opening a kit for an existing application ignored the currently selected provider URL."]
+    },
+    "gpt-6.3-astra": {
+      "reportedFindingCount": 7,
+      "findings": [
+        "Opening a kit for an existing application ignored the currently selected provider URL.",
+        "A changed grouping could offer a duplicate save when the saved record held the provider observation as an alternate.",
+        "Unsave could delete a different provider's application after the providers became grouped.",
+        "Undo could restore a fresh replacement record and discard prior status and activity history.",
+        "Removing an application could leave its persisted kit target active.",
+        "Selecting an alternate provider could discard the canonical provider URL used for future duplicate detection.",
+        "Removing URL fragments could treat distinct hash-routed listings as the same URL."
+      ]
+    },
+    "uniqueReportedFindings": 7,
+    "sharedFindingCount": 1,
+    "preChangeReproduction": {
+      "directlyReproducedInReadOnlyReview": 5,
+      "additionalCodePathTraces": 2,
+      "note": "The reviews directly exercised five cases in memory. Two findings were identified from the component handlers and persistence flow. All seven now have regression coverage."
+    },
+    "postChangeRegressionCoverage": {
+      "findingsCovered": 7,
+      "unitTests": [
+        "Selected-source saved identity survives source grouping changes.",
+        "The selected provider's posting ID remains an exact match if its URL changes.",
+        "Reopening a saved kit merges the current provider observation with the saved provider URLs and IDs.",
+        "The selected provider observation wins when separately saved records are later grouped.",
+        "Original provider URLs remain available for duplicate detection after selecting an alternate.",
+        "Distinct hash routes are not treated as exact URL matches."
+      ],
+      "previewBrowserFlows": [
+        "An existing application keeps its ID and status while its kit follows the newly selected provider URL.",
+        "A B-only index still recognizes a prior grouped B observation saved under A.",
+        "Unsave removes the selected B record and preserves A's Applied record.",
+        "Undo restores the removed status and activity after the kit recreates a replacement record.",
+        "Removing the active application clears its stale kit selection."
+      ]
+    }
+  },
+  "limitations": [
+    "The review covers one repository, one prompt, one effort level and one frozen revision. It does not establish general model superiority or effort effects.",
+    "The reviewers did not run the full test suite or production build. Validation was run separately after changes.",
+    "The review improves correctness evidence. It provides no user study, job-market evidence or proof of originality.",
+    "Raw prompts and CLI logs remain in the ignored .evidence-private directory. Public records include only a prompt hash, summary, findings and reconciled telemetry."
+  ],
+  "runs": [
+    {
+      "model": "gpt-6-luna",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T09:18:05.991Z",
+      "endedAt": "2026-12-24T09:18:46.077Z",
+      "usage": {
+        "input_tokens": 170099,
+        "cached_input_tokens": 135463,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1783,
+        "reasoning_output_tokens": 996,
+        "total_tokens": 171882
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T09:18:57.460Z",
+      "endedAt": "2026-12-24T09:19:53.903Z",
+      "usage": {
+        "input_tokens": 142210,
+        "cached_input_tokens": 118620,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2131,
+        "reasoning_output_tokens": 44,
+        "total_tokens": 144341
+      }
+    }
+  ],
+  "usageTotals": {
+    "input_tokens": 312309,
+    "cached_input_tokens": 254083,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3914,
+    "reasoning_output_tokens": 1040,
+    "total_tokens": 316223,
+    "notes": "Cached input is included in input. Reasoning output is included in output. Totals sum the two completed CLI review turns and exclude this editing and validation turn."
+  }
+}

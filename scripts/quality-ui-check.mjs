@@ -16,11 +16,12 @@ const jobs = [
   { ...common, id: 'a', source: 'A', url: 'https://example.com/a' },
   { ...common, id: 'b', source: 'B', url: 'https://example.com/b', title: 'Software Engineer (Remote)' }
 ];
+let servedJobs = jobs;
 try {
   const page = await browser.newPage();
   await setReferenceTime(page);
   await page.route('**/assets/jobs-*.json', route => route.fulfill({
-    json: { generatedAt: now, jobs, sourceStatus: [] }
+    json: { generatedAt: now, jobs: servedJobs, sourceStatus: [] }
   }));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
@@ -54,7 +55,81 @@ try {
   await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
   await page.getByRole('button', { name: 'Unsave application' }).click();
   await page.getByRole('button', { name: 'Save application' }).waitFor();
-  console.log('Grouped listing, alternate source filter, original link and saved application passed.');
+  await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
+    a: { job: { ...job[0], alternates: [{ id: 'b', source: 'B', url: job[1].url }] }, status: 'Applied', activity: [] }
+  })), jobs);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Open application kit' }).click();
+  assert.equal(await page.getByRole('link', { name: 'View original listing' }).getAttribute('href'), jobs[1].url);
+  assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}').a.job.url)), jobs[1].url);
+
+  await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
+    a: { job: { ...job[0], alternates: [] }, status: 'Applied' },
+    b: { job: { ...job[1], alternates: [] }, status: 'Saved' }
+  })), jobs);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Unsave application' }).click();
+  assert.deepEqual(Object.keys(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}'))), ['a']);
+
+  await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
+    a: { job: { ...job[0], alternates: [{ id: 'b', source: 'B', url: job[1].url }] }, status: 'Applied' }
+  })), jobs);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Unsave application' }).waitFor();
+  await page.getByRole('button', { name: 'Unsave application' }).click();
+  assert.deepEqual(Object.keys(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}'))), []);
+
+  await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
+    a: { job: { ...job[0], alternates: [{ id: 'b', source: 'B', url: job[1].url }] }, status: 'Applied' }
+  })), jobs);
+  servedJobs = [jobs[1]];
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Unsave application' }).waitFor();
+  await page.getByRole('button', { name: 'Open application kit' }).click();
+  assert.equal(await page.getByText(/already marked as applied or later/).count(), 1);
+  assert.equal(await page.getByRole('link', { name: 'View original listing' }).getAttribute('href'), jobs[1].url);
+  const retainedSources = await page.evaluate(() => {
+    const entry = JSON.parse(localStorage.getItem('jml-saved') || '{}').a;
+    return { keys: Object.keys(JSON.parse(localStorage.getItem('jml-saved') || '{}')),
+      id: entry?.job?.id, selectedSourceId: entry?.job?.selectedSourceId,
+      alternates: entry?.job?.alternates };
+  });
+  assert.deepEqual(retainedSources.keys, ['a']);
+  assert.equal(retainedSources.id, 'a');
+  assert.equal(retainedSources.selectedSourceId, 'b');
+  assert.equal(retainedSources.alternates.find(item => item.source === 'A')?.url, jobs[0].url);
+  servedJobs = jobs;
+
+  await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
+    a: { job: { ...job[0], alternates: [] }, status: 'Applied', activity: [{ id: 'kept-note', type: 'note', text: 'Keep this history', createdAt: new Date().toISOString() }] }
+  })), jobs);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByRole('button', { name: 'Remove application for Software Engineer' }).click();
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Open application kit' }).click();
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  assert.equal(await page.getByLabel('Status for Software Engineer').inputValue(), 'Applied');
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}').a.activity?.[0]?.id), 'kept-note');
+
+  await page.getByRole('button', { name: 'Job explorer', exact: true }).click();
+  await page.getByLabel('Source filter').selectOption('B');
+  await page.getByRole('button', { name: 'Open application kit' }).click();
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
+  await page.getByRole('button', { name: 'Remove application for Software Engineer' }).click();
+  await page.getByRole('button', { name: 'Application kit', exact: true }).click();
+  assert.equal(await page.getByRole('link', { name: 'View original listing' }).count(), 0);
+  console.log('Grouped source selection, application identity, kit URL, duplicate matching, undo history and stale kit target passed.');
 } finally {
   await browser.close();
 }
