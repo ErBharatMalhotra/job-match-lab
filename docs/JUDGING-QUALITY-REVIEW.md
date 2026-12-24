@@ -11,7 +11,7 @@ judges may score differently. The previous 86-point estimate remains in
 | Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
 | Model and reasoning-effort discipline | 18/20 | Two models reviewed the same frozen revision at medium effort twice each with the same prompt. Model, effort and usage were locally reconciled, and findings were independently checked. This is one review task and does not establish model superiority or effort effects. |
-| Working result and engineering craft | 15/15 | Unit, build, browser and production checks passed. Regression coverage now includes simulator state, skill signals, source-specific freshness, geography, decimal budgets, search normalization and field classification. Narrator Speech recap verified selected announcements. Broader screen-reader and human usability evidence remains open. |
+| Working result and engineering craft | 15/15 | Unit, build, browser and production checks passed. Regression coverage includes simulator state, skill signals, source-specific freshness through job details, geography, decimal budgets, search normalization and field classification. Narrator Speech recap verified selected announcements. Broader screen-reader and human usability evidence remains open. |
 | Problem worth solving and originality | 8/10 | The product now supports version-aware local listing corrections and a reproducible source-versus-review coverage comparison. Jobscan, Teal, and Huntr document per-job keyword exclusion or ignores. The multi-listing workflow is a feature-combination distinction, not proven uniqueness. Human usefulness remains untested. |
 | **Total** | **92/100** | Estimate only, with no placement or score guarantee. |
 
@@ -60,7 +60,9 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
   source-specific alternate freshness, formal country-name lists, state-code
   ambiguity, decimal budgets, normalized saved-search queries and the indexed
   video-editor field. Browser checks exercise the timer and source-freshness
-  paths against a production build.
+  paths against a production build. The selected source's URL and observation
+  remain consistent in the detail view, and skill cues identify their indexed
+  source.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included

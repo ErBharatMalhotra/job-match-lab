@@ -38,12 +38,36 @@ try {
   assert.match(await result.textContent(), /Unavailable source/);
   assert.match(await result.textContent(), /Source check failed/);
   await result.click();
+  const detail = page.getByLabel('Job details');
   const otherSources = page.locator('.detail-section').filter({
     has: page.getByRole('heading', { name: 'Other sources for this role' })
   });
-  await otherSources.getByText(/Source check failed/).waitFor();
+  await otherSources.getByText(/Recent source/).waitFor();
+  const selectedFreshness = detail.locator('.detail-section').filter({
+    has: page.getByRole('heading', { name: 'Listing freshness' })
+  });
+  assert.match(await selectedFreshness.textContent(), /Source check failed/);
+  assert.equal(await detail.getByRole('link', { name: /View source/ }).getAttribute('href'),
+    'https://example.com/unavailable');
+  assert.match(await detail.locator('.detail-section').filter({
+    has: page.getByRole('heading', { name: 'Skill breakdown' })
+  }).textContent(), /Recent source/);
+  await page.getByLabel('Source filter').selectOption('Recent source');
+  const recentResult = page.locator('.job-row').first();
+  await recentResult.click();
+  const recentDetail = page.getByLabel('Job details');
+  const recentFreshness = recentDetail.locator('.detail-section').filter({
+    has: page.getByRole('heading', { name: 'Listing freshness' })
+  });
+  assert.match(await recentFreshness.textContent(), /Recently observed/);
+  assert.equal(await recentDetail.getByRole('link', { name: /View source/ }).getAttribute('href'),
+    'https://example.com/recent');
+  const alternateObservation = recentDetail.locator('.detail-section').filter({
+    has: page.getByRole('heading', { name: 'Other sources for this role' })
+  });
+  assert.match(await alternateObservation.textContent(), /Unavailable source.*Source check failed/s);
   assert.deepEqual(errors, []);
-  console.log('Selected-source freshness filtering and alternate observation detail passed.');
+  console.log('Primary and alternate provider links, freshness and indexed-skill attribution remain consistent.');
 } finally {
   await browser.close();
 }

@@ -74,7 +74,9 @@ or a supported local Chrome/Edge executable. Install Chromium with
 The UX checks cover keyboard dialog handling, application undo, resume target
 switching, invalid imports, mobile details, network retry, cached results,
 blocked browser storage and preservation of a simulator plan across its
-one-minute freshness clock. Axe scans fifteen rendered states. Its report is
+one-minute freshness clock. Source-filter checks verify that selected-provider
+freshness and links stay aligned through the detail view, while skill cues name
+their indexed listing. Axe scans nineteen rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Broader screen-reader and manual testing remain useful.
 
