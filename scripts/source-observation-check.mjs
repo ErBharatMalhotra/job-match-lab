@@ -62,7 +62,7 @@ try {
     'https://example.com/unavailable');
   assert.match(await detail.locator('.detail-section').filter({
     has: page.getByRole('heading', { name: 'Skill breakdown' })
-  }).textContent(), /Recent source/);
+  }).textContent(), /Unavailable source/);
   await page.getByLabel('Source filter').selectOption('Recent source');
   const recentResult = page.locator('.job-row').first();
   await recentResult.click();

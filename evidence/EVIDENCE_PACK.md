@@ -2972,7 +2972,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Reviewed source identity and persistence across search, corrections and application snapshots.
-**Acceptance check** 324 application tests and production build passed. Provider, listing review, application, grouped source and backup browser checks passed. Production index hash matched the refreshed snapshot.
+**Acceptance check** 324 application tests and production build passed. Provider, listing review, application, grouped source and backup browser checks passed. CI exposed an assertion expecting primary-source cues after selecting an alternate. The corrected assertion passed locally. Production index hash matched the refreshed snapshot.
 **Capability fit** The existing recovery workflow respected cooldown and refreshed the index. Source-specific fixtures and browser replay verified the repaired grouped-role flow.
 **Token usage** Unavailable
 **Telemetry source** Current turn remains open at this milestone. Reconcile only after completion and context review.
@@ -2986,6 +2986,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+de82ffb Preserve selected provider evidence across grouped job workflows
 c2f6b0c data: refresh remote job index
 48c2c6b Merge pull request #114 from ErBharatMalhotra/codex/receipt-comparison
 d245078 Compare submitted resume receipts with saved workspace preview
@@ -2997,5 +2998,4 @@ b69a07a Record private confirmed submission material receipts
 bec3c72 Surface listing changes and improve disclosure accessibility
 63b427f Disambiguate application activity browser selector
 14ff288 Review saved application listing changes against provider observations
-815c31d Merge pull request #110 from ErBharatMalhotra/codex/workspace-tab-protection
 ~~~
