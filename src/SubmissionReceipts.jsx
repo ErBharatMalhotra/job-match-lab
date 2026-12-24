@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { addSubmissionReceipt, MAX_SUBMISSION_RECEIPTS, removeSubmissionReceipt, savedResumeStartingText } from './lib/submission-receipts.js';
+import { addSubmissionReceipt, compareReceiptResume, MAX_SUBMISSION_RECEIPTS, removeSubmissionReceipt, savedResumeStartingText } from './lib/submission-receipts.js';
 
 export default function SubmissionReceipts({ entry, profile, versions, onUpdate }) {
   const [resume, setResume] = useState('');
@@ -7,6 +7,7 @@ export default function SubmissionReceipts({ entry, profile, versions, onUpdate 
   const [confirmed, setConfirmed] = useState(false);
   const [notice, setNotice] = useState('');
   const [removeId, setRemoveId] = useState('');
+  const [compareId, setCompareId] = useState('');
   const receipts = entry.submissions || [];
   const startingText = savedResumeStartingText(profile, versions[entry.job.id] || versions.general);
   return <details className="activity-details"><summary>Submitted materials</summary>
@@ -17,6 +18,9 @@ export default function SubmissionReceipts({ entry, profile, versions, onUpdate 
         <p className="fine">{receipt.listing.title} · {receipt.listing.company} · {receipt.listing.source}</p>
         <h4>Submitted resume text</h4><pre className="receipt-text">{receipt.resume}</pre>
         {receipt.letter && <><h4>Submitted letter text</h4><pre className="receipt-text">{receipt.letter}</pre></>}
+        <button type="button" className="button secondary" aria-expanded={compareId === receipt.id}
+          onClick={() => setCompareId(compareId === receipt.id ? '' : receipt.id)}>Compare with current saved resume</button>
+        {compareId === receipt.id && <ReceiptComparison submitted={receipt.resume} current={startingText}/>}
         {removeId === receipt.id ? <button className="button secondary" onClick={() => {
           onUpdate(old => removeSubmissionReceipt(old, receipt.id)); setRemoveId(''); setNotice('Receipt removed.');
         }}>Confirm removal</button> : <button className="text-button" onClick={() => setRemoveId(receipt.id)}>Remove receipt</button>}
@@ -44,4 +48,20 @@ export default function SubmissionReceipts({ entry, profile, versions, onUpdate 
       <p className="fine" role="status">{notice}</p>
     </section>
   </details>;
+}
+
+function ReceiptComparison({ submitted, current }) {
+  const comparison = compareReceiptResume(submitted, current);
+  if (!comparison.available) return <p className="fine">{comparison.reason}</p>;
+  return <section aria-label="Resume text comparison">
+    <p className="fine">Compares the submitted text with the current saved workspace preview. PDF formatting and letters are outside this comparison. Reordered lines may appear as removed and added.</p>
+    <p>{comparison.added} added · {comparison.removed} removed lines</p>
+    {comparison.changes.length > 0 && <ul>
+      {comparison.changes.map((change, index) => <li key={index}>
+        <strong>{change.type === 'added' ? 'Current' : 'Submitted'} line {change.line} · {change.type}</strong>
+        <div className="receipt-text">{change.text || '(blank line)'}</div>
+      </li>)}
+    </ul>}
+    {!comparison.changes.length && <p>Text matches line for line.</p>}
+  </section>;
 }

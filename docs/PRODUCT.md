@@ -55,6 +55,11 @@ submitted. A saved resume version can provide editable starting text. Receipts
 remain in the local workspace and its private backup. Recording one does not
 send an application or change its status.
 
+An optional line comparison shows additions and removals between a receipt's
+submitted resume text and the current saved workspace preview. It compares text
+only, normalizes line endings, and treats moved lines as additions and removals.
+It is unavailable above 500 lines or 50,000 characters per resume.
+
 ## Milestones
 1. Research, source permissions, data adapters and evidence setup.
 2. Search, filtering, location evidence and skill simulation.
