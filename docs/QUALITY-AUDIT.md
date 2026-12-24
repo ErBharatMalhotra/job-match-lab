@@ -19,6 +19,12 @@ snapshot time and separates measured results from limitations.
   priority, and the indexed record is classified as Design & Creative. The
   field-coverage report reflects this one-record correction. It is a targeted
   regression example, not a new independent accuracy estimate.
+- Selecting an older or unavailable alternate provider correctly filtered the
+  result row, but the detail panel still showed the primary provider's freshness
+  and source link. The detail now follows the selected provider, identifies
+  other providers separately, and names the indexed listing that supplies skill
+  cues. A production-preview browser regression covers both primary and
+  alternate provider selections.
 - On the 23 December index snapshot, 273 of 694 records stored as `Other` now
   receive another field at runtime. This is the classifier's inferred impact,
   not proof that all 273 labels are correct. The field matrix reports current

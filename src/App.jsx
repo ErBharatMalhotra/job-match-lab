@@ -263,36 +263,38 @@ function JobRow({ job, profile, selected, onSelect, saved, now, source = 'all' }
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, onEdit, onReview, onResetReview }) {
+function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onEdit, onReview, onResetReview }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
+  const observation = sourceObservation(job, source) || job;
+  const otherObservations = [job, ...(job.alternates || [])].filter(item => item.id !== observation.id);
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
-  const freshness = postingFreshness(job, now);
+  const freshness = postingFreshness(observation, now);
   return <aside ref={detailRef} tabIndex={-1} aria-label="Job details" className="detail panel">
     <button className="text-button mobile-back" onClick={onBack}>← Back to results</button>
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
     <div className="detail-company">{job.company}</div><h2>{job.title}</h2>
     <div className="detail-meta"><Pill tone="purple"><Globe2 size={13}/> Remote</Pill><Pill><MapPin size={13}/> {job.location}</Pill><Pill>{jobField(job)}</Pill></div>
-    <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(job.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
+    <div className="detail-actions"><button className="button primary" onClick={onResume}><FileText size={16}/> Tailor resume</button><a className="button secondary" href={safeUrl(observation.url)} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a></div>
     <button className="button secondary kit-open" onClick={onKit}><ClipboardList size={15}/> Open application kit</button>
     <p className="fine">Opening a kit saves the role to Applications in this browser.</p>
     <OpportunityReview job={job} profile={profile} now={now} onEdit={onEdit}/>
-    {SOURCE_URLS[job.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(job.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[job.source]} target="_blank" rel="noreferrer">{job.source}</a></p>}
-    {job.source === 'USAJOBS' && <p className="fine">Independent workspace. Not operated or endorsed by OPM or USAJOBS.
+    {SOURCE_URLS[observation.source] && <p className="fine">{['RemoteJobs.org', 'Dev Global Jobs'].includes(observation.source) ? 'Powered by ' : 'Source · '}<a href={SOURCE_URLS[observation.source]} target="_blank" rel="noreferrer">{observation.source}</a></p>}
+    {observation.source === 'USAJOBS' && <p className="fine">Independent workspace. Not operated or endorsed by OPM or USAJOBS.
       {' '}Verify eligibility and application instructions on the official announcement.</p>}
-    {!!job.alternates?.length && <div className="detail-section"><h3>Other sources for this role</h3>
+    {otherObservations.length > 0 && <div className="detail-section"><h3>Other sources for this role</h3>
       <p className="fine">Matching title, company and location. Verify each original listing.</p>
-      {job.alternates.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
+      {otherObservations.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
         {' '}· {freshnessNames[postingFreshness(alternate, now)]} · Last observed {observedDate(alternate)}.</p>)}
     </div>}
-    {job.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
+    {observation.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
-      <p className="fine">Last observed {observedDate(job)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
+      <p className="fine">{observation.source} · Last observed {observedDate(observation)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
     <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3><span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span></div>
       <div className="progress"><span style={{ width: Math.round(coverage.ratio * 100) + '%' }}/></div>
       <div className="skill-picker compact">{coverage.matched.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}{coverage.missing.map(s => <Pill key={s} tone="amber">{s}</Pill>)}</div>
       {!coverage.total && <p className="muted">No recognized skills in this posting.</p>}
-      <p className="fine">Based on source mentions and any local corrections.</p>
+      <p className="fine">Based on the indexed {job.source} listing and any local corrections.</p>
     </div>
     <div className="detail-section"><h3>Requirement signals</h3>
       {job.skillEvidence ? <>
@@ -312,7 +314,7 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
       ].filter(Boolean).join(' · ')}
     </p>)}</div>}
     <div className="detail-section"><h3>About the role</h3><p className="fine">The index stores detected skills and location metadata. Open the original listing for the full description and requirements.</p></div>
-    <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
+    <div className="source-note">Selected source · <a href={safeUrl(observation.url)} target="_blank" rel="noreferrer">{observation.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
 function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch, onEdit, onReview, onResetReview }) {
@@ -399,7 +401,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
     </div>
   </>;
 }
