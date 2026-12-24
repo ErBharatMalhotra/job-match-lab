@@ -7,8 +7,15 @@
   "endedAt": "2026-12-24T11:22:52Z",
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+  "tokens": {
+    "input_tokens": 10345545,
+    "cached_input_tokens": 10319177,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12661,
+    "reasoning_output_tokens": 3809,
+    "total_tokens": 10358206
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort for a bounded search correction with deterministic unit and browser checks.",
   "acceptance": "301 unit tests and production build pass. Browser checks distinguish Java from JavaScript and SQL from PostgreSQL. Source observation, UX, 21 automated accessibility views and evidence redaction checks pass.",
   "capabilityFit": "Measured the existing search on the stored index, reproduced a failing boundary test, implemented escaped Unicode-aware skill boundaries, and verified the shared explorer and saved-search behavior.",
@@ -26,5 +33,6 @@
     "scripts/source-observation-check.mjs",
     "restore-20261224-pre-skill-search-boundaries-ba2a450"
   ],
-  "telemetryScope": "This work segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T11:19:54.548Z"
 }

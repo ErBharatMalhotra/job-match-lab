@@ -1,0 +1,28 @@
+{
+  "id": "127-evidence-readiness-audit",
+  "stage": "Test / Review / Document / Automate",
+  "task": "Validate private transcript telemetry summaries and reconcile completed desktop milestone usage.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T11:42:42Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn is active. Segment start and final usage have not been reconciled. End is the observed milestone clock time.",
+  "effortDecision": "Used focused deterministic checks for transcript accounting and a full build and test run.",
+  "capabilityFit": "Reviewed local telemetry, tested deduplication and invalid usage handling, and generated a private PDF candidate.",
+  "capabilities": [
+    "Local session metadata inspection",
+    "Automated unit testing",
+    "Private PDF generation",
+    "Evidence reconciliation"
+  ],
+  "responseSummary": "Recovered uniquely matched completed turn usage for reviewed milestones. Shared usage is counted once. The private transcript candidate requires relevance and privacy review before submission.",
+  "acceptance": "305 tests and 4 Python redaction tests passed. Production build passed. Private PDF generated below the upload limit. No private transcript files are committed.",
+  "artifacts": [
+    "docs/EVIDENCE.md",
+    "scripts/turn-usage-summary.mjs",
+    "tests/turn-usage-summary.test.js"
+  ],
+  "telemetryScope": "Current evidence-readiness work segment."
+}

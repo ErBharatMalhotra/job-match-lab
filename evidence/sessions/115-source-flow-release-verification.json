@@ -4,12 +4,12 @@
   "task": "Run the source-flow change through GitHub review and CI, merge the public PR, then verify the active Cloudflare Pages deployment and production user flows.",
   "reviewedForPublic": true,
   "startedAt": "2026-12-24T09:37:09Z",
-  "turnStartedAt": "2026-12-24T09:37:09Z",
+  "turnStartedAt": "2026-12-24T09:23:16.481Z",
   "endedAt": "2026-12-24T09:47:02Z",
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Desktop token usage is unavailable for this turn. Model and inherited effort were observed in session context. CLI review telemetry is recorded separately in source-flow-review-repeatability.json.",
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 114-source-flow-adversarial-review.",
   "effortDecision": "Inherited medium effort. No model or effort change was made for shipping checks. Use GitHub CI and production browser flows as independent release gates.",
   "acceptance": "PR #100 merged as 7f4904050b710d091c36678910da2e9dd66b8190. The PR, merged-main, and evidence-only main-branch GitHub Actions quality runs succeeded. Cloudflare Pages reports deployment 8fc121aa as Active. The full source-flow browser regression passed against both the live project hostname and its active immutable deployment URL.",
   "capabilityFit": "Pushed the reviewed branch, used a public pull request and automated GitHub quality workflow, merged after green checks, inspected Cloudflare Pages deployment state, and used Playwright against the production hostname and its active immutable deployment URL.",
@@ -31,5 +31,5 @@
     "https://8fc121aa.job-match-lab.pages.dev/",
     "restore-20261224-pre-source-flow-review-c82f066"
   ],
-  "telemetryScope": "Whole completed turn."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time."
 }

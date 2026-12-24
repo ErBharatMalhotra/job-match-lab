@@ -7,8 +7,15 @@
   "endedAt": "2026-12-24T10:54:29Z",
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+  "tokens": {
+    "input_tokens": 7183392,
+    "cached_input_tokens": 7131520,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 15093,
+    "reasoning_output_tokens": 5215,
+    "total_tokens": 7198485
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort for the account availability and identity-scoping change. Browser recovery scenarios and API validation provide focused checks.",
   "acceptance": "299 unit tests and production build pass. Browser checks cover continued outage, recovery to a guest session, and recovery to a signed-in identity with a scoped reload. The outage dialog's automated accessibility scan reports zero violations. UX, resume evidence, Functions compilation and redaction tests pass.",
   "capabilityFit": "Traced the account bootstrap and workspace key behavior, separated unavailable responses from configured provider state, added a retry and identity-scoped reload, and tested simulated service failures and recovery in a browser.",
@@ -27,5 +34,6 @@
     "tests/account-workspace.test.js",
     "restore-20261224-pre-account-recovery-a7bbe95"
   ],
-  "telemetryScope": "This work segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T10:50:20.135Z"
 }

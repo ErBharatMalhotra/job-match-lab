@@ -4,12 +4,19 @@
   "task": "Make job detail match the provider selected in the source filter, while identifying which indexed listing supplies skill evidence.",
   "reviewedForPublic": true,
   "startedAt": "2026-12-24T08:45:35Z",
-  "turnStartedAt": "2026-12-24T08:45:35Z",
+  "turnStartedAt": "2026-12-24T08:44:45.549Z",
   "endedAt": "2026-12-24T08:57:56Z",
-  "model": "gpt-6-luna",
+  "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+  "tokens": {
+    "input_tokens": 22818582,
+    "cached_input_tokens": 22705139,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 44439,
+    "reasoning_output_tokens": 23616,
+    "total_tokens": 22863021
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort. This bounded change affects source selection and freshness communication, so add a regression test before implementing the UI change and verify both locally and against the deployed page.",
   "acceptance": "When a primary or alternate provider is selected and opened, its source link and freshness label stay consistent. Other providers display their own status, and the detail explains which indexed listing supplies skill cues. Production-preview and deployed browser checks pass.",
   "capabilityFit": "Reviewed the repo constraints, product and evidence guidance, current judging review and the selected-source implementation. Added a red-first browser assertion reproducing stale primary-source freshness. Updated the detail view, then validated both provider selections using a production build, CI and the deployed Cloudflare Pages URL. The 19-state Axe scan found no violations. Narrator was not started.",
@@ -33,5 +40,5 @@
     "https://job-match-lab.pages.dev",
     "evidence/sessions/112-selected-source-detail-consistency.json"
   ],
-  "telemetryScope": "Whole completed turn."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time."
 }

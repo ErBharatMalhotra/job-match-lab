@@ -8,7 +8,7 @@
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 117-resume-evidence-release.",
   "effortDecision": "Inherited medium effort for a bounded state-consistency change across matching, preview and accessibility. No model or effort setting was changed.",
   "acceptance": "298 unit tests pass, the production build and targeted resume browser flow pass, and UX, source-observation, Functions compilation and redaction checks pass. Automated accessibility checks cover 21 views including expanded resume evidence on desktop and mobile with zero reported violations.",
   "capabilityFit": "Inspected the preview state and found that the master-only check could disagree with excluded or edited bullets. Added failing-first tests, mirrored preview selection and overrides, labeled edited text for review, tested browser transitions, added expanded-panel accessibility scans, and avoided re-extracting unchanged bullet text in draft matching.",
@@ -30,5 +30,6 @@
     "evidence/benchmarks/accessibility.json",
     "restore-20261224-pre-draft-evidence-fbaceb1"
   ],
-  "telemetryScope": "This work segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T10:31:19.670Z"
 }

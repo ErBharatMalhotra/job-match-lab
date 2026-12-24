@@ -62,7 +62,7 @@ output = []
 for turn in sorted(turns.values(), key=lambda t: t['startedAt'] or ''):
     contexts = list(turn['contexts'])
     model, effort = contexts[0] if len(contexts) == 1 else (None, None)
-    output.append({'startedAt': turn['startedAt'], 'endedAt': turn.get('endedAt'),
+    output.append({'id': turn['id'], 'startedAt': turn['startedAt'], 'endedAt': turn.get('endedAt'),
                    'model': model, 'effort': effort,
                    'usage': turn['usage'] if turn.get('endedAt') else None,
                    'messages': turn['messages']})

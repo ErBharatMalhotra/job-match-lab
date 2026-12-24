@@ -8,7 +8,7 @@
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 120-account-availability-recovery.",
   "effortDecision": "Inherited medium effort for release checks. CI and production browser scenarios were used as independent gates.",
   "acceptance": "PR #103 merged as 1bf458314bb32a2b60c8c86475c66a1484d79581 after both quality checks passed. Main CI passed. Cloudflare marked e7ab3159 active. The canonical account endpoint reports Google, GitHub and LinkedIn configured, and the simulated account recovery browser flow passed on the canonical hostname.",
   "capabilityFit": "Checked PR and main CI, inspected the Cloudflare deployment and canonical account response, compared served asset hashes when a browser check timed out, and reran the full account flow.",
@@ -28,5 +28,6 @@
     "https://job-match-lab.pages.dev/",
     "restore-20261224-pre-account-recovery-a7bbe95"
   ],
-  "telemetryScope": "Release verification segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T10:50:20.135Z"
 }

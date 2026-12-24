@@ -7,8 +7,15 @@
   "endedAt": "2026-12-24T10:34:48Z",
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+  "tokens": {
+    "input_tokens": 6748407,
+    "cached_input_tokens": 6640204,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19960,
+    "reasoning_output_tokens": 6066,
+    "total_tokens": 6768367
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort for release verification. GitHub CI and browser checks served as independent gates.",
   "acceptance": "PR #101 merged as c3950f136f16f479c380166cac9f8f1dc60bbc5b after both quality checks passed. Main quality checks passed. Cloudflare Pages marked d19c9b0f active. Fixture browser checks and real-index smoke checks passed on the project hostname and active deployment. The project hostname's account endpoint reports configured providers.",
   "capabilityFit": "Inspected pull-request check results, merged the reviewed change, verified the main workflow and Cloudflare deployment, tested the new panel with a deterministic fixture and with real indexed rows, and checked the account endpoint independently.",
@@ -29,5 +36,6 @@
     "https://job-match-lab.pages.dev/",
     "restore-20261224-pre-resume-evidence-e043208"
   ],
-  "telemetryScope": "Release verification segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T10:31:19.670Z"
 }
