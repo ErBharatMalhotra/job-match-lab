@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:12:21.856Z",
+  "generatedAt": "2026-12-24T06:21:11.347Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3586,12 +3586,12 @@
       "task": "Add local, version-aware listing skill corrections to the explorer and planning workflows.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
+      "turnStartedAt": "2026-12-24T05:43:25.632Z",
       "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Current desktop turn metadata has not been reconciled.",
+      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
       "effortDecision": "Inherited setting. Focused implementation and regression checks covered cross-workflow data changes.",
       "acceptance": "Preserve source cues, apply explicit local reviews consistently, invalidate changed listings and include reviews in isolated backups.",
       "capabilityFit": "Repository inspection located shared planning inputs. Unit tests checked source preservation and stale reviews. Headless browser checks exercised persistence, planner propagation, reset and backup.",
@@ -3612,6 +3612,7 @@
         "tests/listing-skill-review.test.js",
         "docs/LISTING-SIGNAL-REVIEW.md"
       ],
+      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
       "file": "sessions/103-listing-signal-review.json"
     },
     {
@@ -3620,12 +3621,12 @@
       "task": "Show how local listing corrections change coverage under a fixed plan.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
+      "turnStartedAt": "2026-12-24T05:43:25.632Z",
       "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Current desktop turn is still in progress. Reconcile after completion; shared usage with record 103 must be counted once.",
+      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
       "effortDecision": "Inherited setting. The calculation shares the planner scope and is checked against its outputs.",
       "acceptance": "Compare source and local coverage under identical scope and selected skills, show changed listings, and avoid claiming source-only re-optimization.",
       "capabilityFit": "Unit tests compare both coverage totals to the planner. Browser checks verify the displayed delta and run axe on both review regions.",
@@ -3644,6 +3645,7 @@
         "tests/listing-review-impact.test.js",
         "scripts/listing-review-check.mjs"
       ],
+      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
       "file": "sessions/104-listing-review-impact.json"
     },
     {
@@ -3652,12 +3654,12 @@
       "task": "Validate listing review propagation and coverage against independent synthetic fixture calculations.",
       "reviewedForPublic": true,
       "startedAt": null,
-      "turnStartedAt": null,
+      "turnStartedAt": "2026-12-24T05:43:25.632Z",
       "endedAt": null,
-      "model": null,
-      "reasoningEffort": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Current desktop turn is still in progress. Shared usage with records 103 and 104 must be counted once after completion.",
+      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
       "effortDecision": "Inherited setting. A deterministic reference was chosen to verify scope and cue handling across varied cases.",
       "acceptance": "Compare source and reviewed results to fixture expectations and planner outputs, including stale reviews and coverage losses.",
       "capabilityFit": "A seeded reference script verifies calculation behavior independently of the application scope helper and runs in CI.",
@@ -3673,6 +3675,7 @@
         "evidence/benchmarks/listing-review-validation.json",
         "docs/LISTING-SIGNAL-REVIEW.md"
       ],
+      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
       "file": "sessions/105-listing-review-reference-validation.json"
     }
   ]

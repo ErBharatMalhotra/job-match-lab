@@ -2233,16 +2233,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 **Recorded start** Unavailable
 **Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited setting. Focused implementation and regression checks covered cross-workflow data changes.
 **Acceptance check** Preserve source cues, apply explicit local reviews consistently, invalidate changed listings and include reviews in isolated backups.
+**Turn start** 2026-12-24T05:43:25.632Z
 **Capability fit** Repository inspection located shared planning inputs. Unit tests checked source preservation and stale reviews. Headless browser checks exercised persistence, planner propagation, reset and backup.
 **Token usage** Unavailable
-**Telemetry source** Current desktop turn metadata has not been reconciled.
-**Telemetry scope** Unspecified
+**Telemetry source** Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.
+**Telemetry scope** Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.
 **Capabilities** Repository guidance, Code editing, Unit tests, Headless Playwright, Production build, GitHub Actions
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added listing-level skill corrections with explicit source provenance and fingerprint invalidation. Added backup compatibility and account isolation tests. 266 unit tests, build, listing review, backup, decision and privacy browser checks passed locally. Reviews are self-reported; sources without a description hash have limited change detection.
@@ -2255,16 +2256,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 **Recorded start** Unavailable
 **Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited setting. The calculation shares the planner scope and is checked against its outputs.
 **Acceptance check** Compare source and local coverage under identical scope and selected skills, show changed listings, and avoid claiming source-only re-optimization.
+**Turn start** 2026-12-24T05:43:25.632Z
 **Capability fit** Unit tests compare both coverage totals to the planner. Browser checks verify the displayed delta and run axe on both review regions.
 **Token usage** Unavailable
-**Telemetry source** Current desktop turn is still in progress. Reconcile after completion; shared usage with record 103 must be counted once.
-**Telemetry scope** Unspecified
+**Telemetry source** Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.
+**Telemetry scope** Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.
 **Capabilities** Repository guidance, Unit tests, Headless Playwright, Axe, Production build
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added fixed-plan source versus local review impact with per-listing changes. Shared the planner scope predicate. 268 unit tests, build and targeted browser checks passed. Reviews remain self-reported.
@@ -2277,16 +2279,17 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 **Recorded start** Unavailable
 **Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited setting. A deterministic reference was chosen to verify scope and cue handling across varied cases.
 **Acceptance check** Compare source and reviewed results to fixture expectations and planner outputs, including stale reviews and coverage losses.
+**Turn start** 2026-12-24T05:43:25.632Z
 **Capability fit** A seeded reference script verifies calculation behavior independently of the application scope helper and runs in CI.
 **Token usage** Unavailable
-**Telemetry source** Current desktop turn is still in progress. Shared usage with records 103 and 104 must be counted once after completion.
-**Telemetry scope** Unspecified
+**Telemetry source** Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.
+**Telemetry scope** Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.
 **Capabilities** Repository guidance, Deterministic reference calculation, Unit tests, GitHub Actions
 **Chat text** Omitted from public evidence.
 **Response / outcome** Validated 300 synthetic scenarios, 6,000 postings and 600 planner comparisons. The fixture study included 41 coverage gains and 36 losses. It cannot establish employer requirements or user outcomes.
@@ -2296,6 +2299,8 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+101624b Merge pull request #88 from ErBharatMalhotra/codex/validate-review-impact
+36a583a Validate listing review impact against seeded reference cases
 4164482 Merge pull request #87 from ErBharatMalhotra/codex/listing-review-impact
 9444a3e Explain coverage changes from local listing reviews
 e23c60f Merge pull request #86 from ErBharatMalhotra/codex/reconcile-accessibility-evidence
@@ -2306,6 +2311,4 @@ b822223 Reconcile completed backup and accessibility turn telemetry
 a8c347e Improve accessible backup review and keyboard focus
 f71b5ec data: refresh remote job index
 4330063 Merge pull request #83 from ErBharatMalhotra/codex/private-workspace-backup
-77353d7 Verify restored workspace across application and practice views
-76234e7 Add private workspace backup with validated restore
 ~~~
