@@ -28,7 +28,10 @@ try {
   await page.getByLabel('Source filter').selectOption('B');
   assert.equal(await page.locator('.job-row').count(), 1);
   await page.getByRole('heading', { name: 'Other sources for this role' }).waitFor();
-  assert.equal(await page.locator('a[href="https://example.com/b"]').count(), 1);
+  assert.equal(await page.locator('.detail-actions a[href="https://example.com/b"]').count(), 1);
+  assert.equal(await page.locator('.source-note a[href="https://example.com/b"]').count(), 1);
+  assert.equal(await page.locator('.detail-section a[href="https://example.com/a"]').count(), 1);
+  assert.equal(await page.locator('.detail-section a[href="https://example.com/b"]').count(), 0);
   await page.getByRole('button', { name: 'Save application' }).click();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
   assert.equal(await page.locator('.mini-job').count(), 1);
