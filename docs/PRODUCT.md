@@ -18,6 +18,11 @@ Remote job seekers across disciplines, with field and country filters and explic
 5. Create a tailored resume from user-confirmed facts, print to PDF, and track an application.
 6. Compare skill combinations under an editable learning-hour budget.
 
+Explorer and saved searches match every query word across the indexed title,
+company, field and skills. Word order and accents are normalized, and common
+technology punctuation is preserved. Search uses substring matching for each
+word, so results still need review. Equivalent reordered searches are deduplicated.
+
 Users can review a listing's extracted skills against the original source and
 locally correct, exclude or add signals. The explorer, simulator and decision
 planner use the same reviewed signals. The original cues remain visible.

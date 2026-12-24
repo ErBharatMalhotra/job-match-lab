@@ -39,4 +39,12 @@ describe('saved searches', () => {
     expect(searchKey(criteria)).toBe(searchKey({ ...criteria, query: ' sql ' }));
     expect(matchesSearch(job, { ...criteria, query: ' SQL ' }, now)).toBe(matchesSearch(job, criteria, now));
   });
+  it('matches all search words across indexed fields regardless of order and accents', () => {
+    const role = { ...job, title:'Senior Developer', company:'Montréal Labs', skills:['Python', 'Node.js', 'C++'] };
+    expect(matchesSearch(role, { ...criteria, query:'python developer' }, now)).toBe(true);
+    expect(matchesSearch(role, { ...criteria, query:'montreal node.js' }, now)).toBe(true);
+    expect(matchesSearch(role, { ...criteria, query:'C++ senior-developer' }, now)).toBe(true);
+    expect(matchesSearch(role, { ...criteria, query:'python rust developer' }, now)).toBe(false);
+    expect(searchKey({ ...criteria, query:'developer Python' })).toBe(searchKey({ ...criteria, query:'PYTHON  developer' }));
+  });
 });

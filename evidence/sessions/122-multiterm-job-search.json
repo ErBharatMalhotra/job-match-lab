@@ -1,0 +1,31 @@
+{
+  "id": "122-multiterm-job-search",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Improve job discovery and saved searches so multiword queries match across indexed fields and equivalent searches deduplicate.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T11:09:29Z",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+  "effortDecision": "Inherited medium effort for a bounded search behavior change shared by the explorer and saved searches.",
+  "acceptance": "300 unit tests and production build pass. Browser checks verify cross-field search, reordered saved-search deduplication and source filtering. UX, 21 automated accessibility views and evidence redaction checks pass.",
+  "capabilityFit": "Inspected the current index and shared search path, reproduced a failing multiword-query test, implemented normalized all-word matching and compatible saved-search deduplication, and verified browser behavior and local performance on the stored index.",
+  "capabilities": [
+    "Stored index and repository inspection",
+    "Test-first search regression coverage",
+    "Playwright search and saved-search checks",
+    "Automated accessibility and production build checks",
+    "Restore tag and public evidence generation"
+  ],
+  "responseSummary": "Search now requires each word to occur somewhere in the indexed title, company, field or skills. Accent and dash normalization preserve common technology punctuation. Equivalent reordered searches deduplicate, including older saved records. A local ten-run measurement on 3,582 stored jobs averaged about 28–30 ms for two example nonempty queries. Substring matching can still return broad results.",
+  "artifacts": [
+    "src/lib/saved-searches.js",
+    "src/App.jsx",
+    "tests/saved-searches.test.js",
+    "scripts/source-observation-check.mjs",
+    "restore-20261224-pre-multiterm-search-ba2bc6e"
+  ],
+  "telemetryScope": "This work segment."
+}
