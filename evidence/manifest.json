@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T14:42:56.373Z",
+  "generatedAt": "2026-12-24T14:46:49.113Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5050,7 +5050,7 @@
         "CI automation"
       ],
       "responseSummary": "Initial JavaScript transfer fell from 168002 to 140368 bytes in the local preview. Resource requests increased, and latency samples were too variable to establish a speed improvement.",
-      "acceptance": "340 unit tests and the production build passed. The focused browser check covered deferred workspaces and a failed chunk request.",
+      "acceptance": "340 unit tests and the production build passed. The focused browser check covered deferred workspaces and a failed chunk request. CI exposed an immediate assertion on the deferred application kit; the browser test now waits for its visible content.",
       "artifacts": [
         "src/deferredWorkspace.jsx",
         "src/App.jsx",

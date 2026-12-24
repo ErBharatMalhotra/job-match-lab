@@ -94,6 +94,7 @@ try {
   await page.getByLabel('Source filter').selectOption('B');
   await page.getByRole('button', { name: 'Unsave application' }).waitFor();
   await page.getByRole('button', { name: 'Open application kit' }).click();
+  await page.getByText(/already marked as applied or later/).waitFor();
   assert.equal(await page.getByText(/already marked as applied or later/).count(), 1);
   assert.equal(await page.getByRole('link', { name: 'View original listing' }).getAttribute('href'), jobs[1].url);
   const retainedSources = await page.evaluate(() => {
