@@ -2872,13 +2872,13 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Add explicit provider-specific listing change review to saved applications.
 
 **Recorded start** Unavailable
-**Recorded end** 2026-12-24T12:26:08Z
+**Recorded end** 2026-12-24T12:32:04Z
 **Model** Unavailable
 **Reasoning effort** Unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Used focused source-identity, freshness and adoption tests for a consequential saved-application workflow.
-**Acceptance check** 317 unit tests and production build passed. The new browser check passed. PR CI exposed an ambiguous existing activity selector after the new disclosure was added. The selector was corrected and both browser checks passed locally.
+**Acceptance check** 317 unit tests, production build, application browser flows and accessibility scans passed. CI exposed an ambiguous activity selector and insufficient disclosure target size. Both were corrected and locally rechecked.
 **Capability fit** Inspected saved snapshots and source matching, implemented explicit adoption, and replayed the browser workflow in production preview.
 **Token usage** Unavailable
 **Telemetry source** Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.
@@ -2887,11 +2887,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Saved applications compare the same provider observation with their saved snapshot. Users can adopt recent verified changes while preserving status and activity. Missing and failed observations remain uncertain.
 **Evidence type** Unspecified
-**Artifacts** src/lib/application-listing-review.js, src/ApplicationListingReview.jsx, tests/application-listing-review.test.js, scripts/application-listing-review-check.mjs, scripts/application-activity-check.mjs
+**Artifacts** src/lib/application-listing-review.js, src/ApplicationListingReview.jsx, tests/application-listing-review.test.js, scripts/application-listing-review-check.mjs, scripts/application-activity-check.mjs, src/styles.css
 
 ## Recent commits
 
 ~~~text
+63b427f Disambiguate application activity browser selector
 14ff288 Review saved application listing changes against provider observations
 815c31d Merge pull request #110 from ErBharatMalhotra/codex/workspace-tab-protection
 c908a65 Protect workspace writes from cross-tab conflicts
@@ -2903,5 +2904,4 @@ a1067ea Merge pull request #107 from ErBharatMalhotra/codex/evidence-readiness-a
 0e41a53 Audit private evidence telemetry and reconcile completed turns
 1c55fe7 docs: record search test release verification
 500ebf1 Merge pull request #106 from ErBharatMalhotra/codex/search-browser-sync
-2326a12 test: wait for rendered search result counts
 ~~~

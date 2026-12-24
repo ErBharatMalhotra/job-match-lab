@@ -20,6 +20,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json:{ generatedAt:now, jobs:[current], sourceStatus:[] } }));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil:'networkidle' });
   await page.getByRole('button', { name:'Applications', exact:true }).click();
+  await page.getByRole('button', { name:'Listing changes · 1' }).click();
   await page.getByText('Review listing update', { exact:true }).click();
   await page.getByText('Added skill mentions · Python').waitFor();
   await page.getByRole('button', { name:'Save reviewed listing snapshot' }).click();
@@ -28,6 +29,8 @@ try {
   assert.equal(result.status, 'Applied');
   assert.deepEqual(result.job.skills, ['SQL','Python']);
   assert.equal(result.activity.at(-1).type, 'listing');
+  await page.getByRole('button', { name:'Listing changes · 0' }).click();
+  await page.getByText('Review listing update', { exact:true }).click();
   await page.getByText('No changes to comparable indexed fields were detected.').waitFor();
   console.log('Saved listing comparison and explicit snapshot adoption passed.');
 } finally { await browser.close(); }

@@ -9,7 +9,7 @@ import { BACKUP_KEYS, restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import { createWorkspaceWriter } from './lib/workspace-persistence.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import ApplicationListingReview from './ApplicationListingReview.jsx';
-import { adoptApplicationListing } from './lib/application-listing-review.js';
+import { adoptApplicationListing, reviewApplicationListing } from './lib/application-listing-review.js';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
@@ -681,16 +681,22 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
 function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable }) {
   const entries = Object.entries(saved);
   const byId = useMemo(() => new Map(jobs.map(job => [job.id, job])), [jobs]);
+  const listingReviews = useMemo(() => new Map(Object.entries(saved).map(([id, entry]) =>
+    [id, reviewApplicationListing(entry, byId, now, indexAvailable)])), [saved, byId, now, indexAvailable]);
   const [statusFilter, setStatusFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [dueOnly, setDueOnly] = useState(false);
+  const [changedOnly, setChangedOnly] = useState(false);
+  const [listingNotice, setListingNotice] = useState('');
   const statuses = APPLICATION_STATUSES;
   const today = localDay(now);
   const due = entry => ['today', 'overdue'].includes(followUpState(entry, today));
   const dueCount = entries.filter(([, entry]) => due(entry)).length;
+  const changedCount = entries.filter(([id]) => listingReviews.get(id)?.state === 'changed').length;
   const visible = entries.filter(([id, entry]) => {
     const job = entry.job;
-    return job && (!dueOnly || due(entry)) && (statusFilter === 'All' || entry.status === statusFilter) &&
+    return job && (!dueOnly || due(entry)) && (!changedOnly || listingReviews.get(id)?.state === 'changed') &&
+      (statusFilter === 'All' || entry.status === statusFilter) &&
       (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
   });
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
@@ -702,6 +708,9 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
     <section className="panel content-panel">
       <button className="button secondary due-filter" aria-pressed={dueOnly} onClick={() => setDueOnly(old => !old)}>
         Follow-ups due · {dueCount}</button>
+      <button className="button secondary due-filter" aria-pressed={changedOnly} onClick={() => setChangedOnly(old => !old)}>
+        Listing changes · {changedCount}</button>
+      <p className="fine" role="status">{listingNotice}</p>
       <div className="pipeline-filters"><label className="field-label">Search applications<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Role or company"/></label>
         <label className="field-label">Application status<select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
           <option>All</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label></div>
@@ -717,8 +726,11 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       <details className="activity-details"><summary>Activity and follow-up</summary>
         <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
       </details>
-      <ApplicationListingReview entry={entry} byId={byId} now={now} indexAvailable={indexAvailable}
-        onAdopt={() => updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable))}/>
+      <ApplicationListingReview entry={entry} review={listingReviews.get(id)}
+        onAdopt={() => {
+          updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable));
+          setListingNotice('Reviewed listing snapshot saved.');
+        }}/>
       </div>;
     })}</section></div>;
 }

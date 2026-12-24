@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
-import { reviewApplicationListing } from './lib/application-listing-review.js';
+import React from 'react';
 import { safeUrl } from './lib/matching.js';
 
-export default function ApplicationListingReview({ entry, byId, now, indexAvailable, onAdopt }) {
-  const [notice, setNotice] = useState('');
-  const review = reviewApplicationListing(entry, byId, now, indexAvailable);
+export default function ApplicationListingReview({ entry, review, onAdopt }) {
   const url = safeUrl(review.current?.url || entry.job?.url);
   return <details className="activity-details"><summary>Review listing update</summary>
     <section className="application-activity" aria-label="Saved listing comparison">
@@ -19,12 +16,9 @@ export default function ApplicationListingReview({ entry, byId, now, indexAvaila
           {review.changedCues.map(row => <li key={row.skill}>{row.skill} cue · {row.before} → {row.after}</li>)}
           {review.descriptionChanged && <li>Description fingerprint changed. Read the source for the full text.</li>}
         </ul>
-        <button className="button secondary" disabled={!url} onClick={() => {
-          onAdopt(); setNotice('Reviewed listing snapshot saved.');
-        }}>Save reviewed listing snapshot</button>
+        <button className="button secondary" disabled={!url} onClick={onAdopt}>Save reviewed listing snapshot</button>
       </>}
       {url && <p><a href={url} target="_blank" rel="noreferrer">{review.current ? 'Open current provider listing' : 'Open saved provider link'}</a></p>}
-      <p role="status" className="fine">{notice}</p>
       {!review.descriptionComparable && ['changed','unchanged'].includes(review.state) &&
         <p className="fine">A description fingerprint is unavailable for one or both snapshots.</p>}
       <p className="fine">Feed absence does not establish closure. Saving a snapshot preserves application status and notes.</p>
