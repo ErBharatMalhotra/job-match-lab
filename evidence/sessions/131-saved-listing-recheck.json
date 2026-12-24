@@ -5,10 +5,17 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": "2026-12-24T12:32:04Z",
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 10278672,
+    "cached_input_tokens": 10239459,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11802,
+    "reasoning_output_tokens": 2818,
+    "total_tokens": 10290474
+  },
+  "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
   "effortDecision": "Used focused source-identity, freshness and adoption tests for a consequential saved-application workflow.",
   "capabilityFit": "Inspected saved snapshots and source matching, implemented explicit adoption, and replayed the browser workflow in production preview.",
   "capabilities": [
@@ -27,5 +34,6 @@
     "scripts/application-activity-check.mjs",
     "src/styles.css"
   ],
-  "telemetryScope": "Saved listing recheck work segment."
+  "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+  "turnStartedAt": "2026-12-24T12:19:00.691Z"
 }

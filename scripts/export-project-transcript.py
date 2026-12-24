@@ -29,7 +29,7 @@ for path in sorted((Path.home() / '.codex' / 'sessions').rglob('*.jsonl')):
         kind = row.get('type')
         if kind == 'event_msg' and payload.get('type') == 'task_started':
             active = {'id': payload.get('turn_id'), 'startedAt': row.get('timestamp'),
-                      'messages': [], 'project': False, 'contexts': set(), 'usage': None}
+                      'messages': [], 'project': False, 'contexts': set(), 'usage': None, 'usageModels': set()}
         if not active:
             continue
         if kind == 'turn_context':
@@ -39,6 +39,7 @@ for path in sorted((Path.home() / '.codex' / 'sessions').rglob('*.jsonl')):
             active['contexts'].add((payload.get('model'), payload.get('effort')))
         if kind == 'token_usage_record' and payload.get('turn_token_usage'):
             active['usage'] = payload['turn_token_usage']
+            active['usageModels'].add(payload.get('model'))
         if kind == 'response_item' and payload.get('type') == 'message':
             role = payload.get('role')
             if role in ('user', 'assistant') and (role == 'user' or payload.get('phase') in ('commentary', 'final_answer')):
@@ -64,6 +65,7 @@ for turn in sorted(turns.values(), key=lambda t: t['startedAt'] or ''):
     model, effort = contexts[0] if len(contexts) == 1 else (None, None)
     output.append({'id': turn['id'], 'startedAt': turn['startedAt'], 'endedAt': turn.get('endedAt'),
                    'model': model, 'effort': effort,
+                   'usageModel': next(iter(turn['usageModels'])) if len(turn['usageModels']) == 1 else None,
                    'usage': turn['usage'] if turn.get('endedAt') else None,
                    'messages': turn['messages']})
 if not output:

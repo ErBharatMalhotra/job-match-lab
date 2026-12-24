@@ -5,10 +5,17 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": "2026-12-24T12:12:21Z",
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 4488724,
+    "cached_input_tokens": 4452581,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8213,
+    "reasoning_output_tokens": 3041,
+    "total_tokens": 4496937
+  },
+  "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
   "effortDecision": "Used targeted persistence tests and a two-tab browser replay because workspace data loss has high impact.",
   "capabilityFit": "Inspected account isolation and browser storage, implemented per-key conflict detection, and added a CI browser check.",
   "capabilities": [
@@ -25,5 +32,6 @@
     "scripts/workspace-tabs-check.mjs",
     "docs/WORKSPACE-BACKUP.md"
   ],
-  "telemetryScope": "Cross-tab workspace protection work segment."
+  "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+  "turnStartedAt": "2026-12-24T12:08:58.773Z"
 }
