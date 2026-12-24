@@ -11,6 +11,10 @@ signals. The listing detail retains the source label, and plan explanations
 identify locally reviewed skills. A review is self-reported and does not
 verify eligibility or the employer's requirements.
 
+The decision dashboard also compares source-only and locally reviewed coverage
+for the same selected skills. It lists coverage changes and keeps the plan fixed
+for this comparison. The source-only plan is not re-optimized.
+
 Reviews are scoped to the current browser workspace and included in its
 private backup. They are attached to the primary listing ID and a fingerprint
 of the observed listing. A changed title, URL, company, source, location,

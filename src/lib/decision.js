@@ -1,5 +1,6 @@
-import { JOB_FIELDS, jobField } from './fields.js';
+import { JOB_FIELDS } from './fields.js';
 import { postingFreshness } from './freshness.js';
+import { decisionScopeFilter } from './decision-scope.js';
 import { SKILLS, locationStatus, simulationSkills } from './matching.js';
 
 const bounded = (value, fallback, min, max) => {
@@ -39,13 +40,11 @@ function prepareDecision(jobs, profile, options) {
   const { field = 'all', query = '', costs = {}, now = Date.now() } = options;
   const basis = options.basis === 'mentions' ? 'mentions' : 'required';
   const known = new Set(profile.skills || []);
-  const terms = String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const inScope = decisionScopeFilter({ field, query, now });
   const counts = { recent: 0, restricted: 0, unknown: 0, noCues: 0, comparable: 0 };
   const apply = [], gaps = [], frequency = new Map();
   for (const job of jobs) {
-    if (postingFreshness(job, now) !== 'recent' ||
-        (field !== 'all' && jobField(job) !== field) ||
-        !terms.every(term => String(job.title || '').toLowerCase().includes(term))) continue;
+    if (!inScope(job)) continue;
     counts.recent++;
     const location = locationStatus(job.location, profile.country);
     if (location !== 'supported') { counts[location]++; continue; }
