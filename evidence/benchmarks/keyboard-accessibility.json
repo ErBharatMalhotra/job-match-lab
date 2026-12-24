@@ -15,7 +15,11 @@
     {
       "name": "Mobile navigation works by keyboard",
       "status": "passed"
+    },
+    {
+      "name": "Field filter is named in the accessibility tree and selectable by keyboard",
+      "status": "passed"
     }
   ],
-  "limitation": "Chromium accessibility tree and keyboard interaction checks. No screen reader speech or human usability session was measured."
+  "limitation": "Chromium accessibility tree and keyboard interaction checks. A Windows Narrator Speech recap separately verified selected live-page announcements. Audio recording and human usability were not measured."
 }
