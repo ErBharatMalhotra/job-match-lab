@@ -7,6 +7,7 @@ import ListingReviewImpact from './ListingReviewImpact.jsx';
 import { applyListingReview, updateListingReview, validListingReviews } from './lib/listing-skill-review.js';
 import { BACKUP_KEYS, restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import { createWorkspaceWriter } from './lib/workspace-persistence.js';
+import { readPublicIndexCache, validPublicIndex, writePublicIndexCache } from './lib/public-index-cache.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import ApplicationListingReview from './ApplicationListingReview.jsx';
 import SubmissionReceipts from './SubmissionReceipts.jsx';
@@ -97,9 +98,6 @@ function readLocal(key, fallback) {
     return parsed && typeof parsed === typeof fallback && !Array.isArray(parsed) ? parsed : fallback;
   }
   catch { return fallback; }
-}
-function writeLocal(key, value) {
-  try { localStorage.setItem(workspaceKey(key), JSON.stringify(value)); return true; } catch { return false; }
 }
 function useDialogFocus(ref, onClose, active = true) {
   const closeRef = useRef(onClose);
@@ -898,10 +896,8 @@ export default function App({ initialAccount = null }) {
     const timer = setInterval(() => setNow(Date.now()), 60000);
     return () => clearInterval(timer);
   }, []);
-  const [index, setIndex] = useState(() => {
-    const cached = readLocal('jml-index-cache', { jobs: [], sourceStatus: [] });
-    return Array.isArray(cached.jobs) && Array.isArray(cached.sourceStatus) ? cached : { jobs: [], sourceStatus: [] };
-  });
+  const [index, setIndex] = useState({ jobs: [], sourceStatus: [] });
+  const [cacheReady, setCacheReady] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
@@ -910,15 +906,26 @@ export default function App({ initialAccount = null }) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort('timeout'), 20000);
     let active = true;
+    let receivedFresh = false;
     setLoading(true);
     setLoadError('');
+    const cacheRead = readPublicIndexCache().then(cached => {
+      if (!active) return;
+      if (!receivedFresh && cached) setIndex(cached);
+      setCacheReady(true);
+    });
     fetch(indexUrl, { signal: controller.signal, cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
     }).then(data => {
-      if (!Array.isArray(data.jobs) || !Array.isArray(data.sourceStatus)) throw new Error('Invalid index');
-      if (active) { setIndex(data); writeLocal('jml-index-cache', data); }
-    }).catch(() => {
+      if (!validPublicIndex(data)) throw new Error('Invalid index');
+      if (active) {
+        receivedFresh = true;
+        setIndex(data);
+        void writePublicIndexCache(data);
+      }
+    }).catch(async () => {
+      await cacheRead;
       if (active) setLoadError('The latest job index could not be loaded. Any cached results remain available.');
     }).finally(() => { clearTimeout(timeout); if (active) setLoading(false); });
     return () => { active = false; clearTimeout(timeout); controller.abort(); };
@@ -981,7 +988,7 @@ export default function App({ initialAccount = null }) {
       'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews });
     setStorageWarning(result.unavailable);
     setStorageConflicts(result.conflicts);
-  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews]);
+  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews, cacheReady]);
   useEffect(() => {
     const onStorage = event => {
       const result = writer.current.observe(event.key);

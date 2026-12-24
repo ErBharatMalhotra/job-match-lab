@@ -1,0 +1,18 @@
+{
+  "id": "136-public-index-cache-isolation",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Separate the public job index cache from private workspace storage.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T13:32:48Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+  "effortDecision": "Reviewed migration ordering, storage failures and stale cross-tab writes before testing.",
+  "capabilityFit": "Repository inspection identified a public cache competing with private localStorage. IndexedDB transactions preserve the newer snapshot and migration removes legacy data only after commit.",
+  "capabilities": ["Repository inspection", "Unit regression tests", "Playwright production preview", "CI automation"],
+  "responseSummary": "Public index caching moved to IndexedDB with legacy migration, offline reuse and a blocked-storage fallback. Private workspace storage remains separate.",
+  "acceptance": "326 application tests and production build passed. Browser checks verified migration, offline reuse, refreshed data, workspace persistence and blocked IndexedDB. A CI run exposed an asynchronous cache-read assertion race. The error state now waits for cache recovery and the browser test waits for committed storage.",
+  "artifacts": ["src/lib/public-index-cache.js", "src/App.jsx", "tests/public-index-cache.test.js", "scripts/public-index-cache-check.mjs", "docs/PRODUCT.md"]
+}
