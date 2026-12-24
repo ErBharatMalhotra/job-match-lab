@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T07:39:50.844Z",
+  "generatedAt": "2026-12-24T07:46:12.485Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3811,6 +3811,46 @@
       ],
       "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/108-legacy-field-coverage.json"
+    },
+    {
+      "id": "109-field-classifier-release",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Finish release verification for the legacy field-classification improvement, merge the reviewed change, and verify the Cloudflare production deployment.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-24T07:35:46Z",
+      "turnStartedAt": "2026-12-24T07:35:46Z",
+      "endedAt": "2026-12-24T07:45:47Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Observed model and inherited effort. Token usage was unavailable in the session context and is left null.",
+      "effortDecision": "Inherited medium effort. This release changed job field filters and classification at runtime, so local production-browser checks, full CI, merged deployment identity and a live browser check were verified.",
+      "acceptance": "Both PR checks pass, the merge is deployed to Cloudflare Pages, and the live listing-filter flow handles legacy Other rows. Keep accessibility claims within tested evidence.",
+      "capabilityFit": "Used local repository and CI workflows, production browser tests, GitHub CLI for pull-request and check status, Wrangler for deployment inventory, and a live-browser classification check against the commit-specific Pages deployment. The Narrator speech test remains unverified because this environment could not start audio capture.",
+      "capabilities": [
+        "Production-browser UX and accessibility checks",
+        "Automated persona walkthroughs",
+        "GitHub Actions check inspection",
+        "Pull request creation and review workflow",
+        "Cloudflare Pages deployment verification",
+        "Live production browser regression check",
+        "Evidence pack update"
+      ],
+      "responseSummary": "Verified local production UX, axe and keyboard accessibility checks, classifier and listing-review browser checks, and three automated persona walkthroughs. Both GitHub Actions runs passed. PR #94 merged as commit 47e21ce. Wrangler showed production deployment source 47e21ce at https://01e85a73.job-match-lab.pages.dev. The live field-classification check passed against the commit-specific deployment. The production home page returned HTTP 200. This release does not establish human usability or screen-reader speech correctness. The restore point restore-20261224-pre-95-quality remains available.",
+      "artifacts": [
+        "src/lib/fields.js",
+        "tests/fields-and-feeds.test.js",
+        "scripts/field-classification-check.mjs",
+        "scripts/validate-listing-review.mjs",
+        "docs/QUALITY-AUDIT.md",
+        "evidence/benchmarks/field-coverage.json",
+        "evidence/benchmarks/field-other-validation.json",
+        "evidence/sessions/108-legacy-field-coverage.json",
+        "GitHub PR #94",
+        "Cloudflare Pages production deployment 47e21ce"
+      ],
+      "telemetryScope": "Whole completed turn, including shared work.",
+      "file": "sessions/109-field-classifier-release.json"
     }
   ]
 }
