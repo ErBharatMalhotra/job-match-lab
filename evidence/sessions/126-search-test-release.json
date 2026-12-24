@@ -1,0 +1,32 @@
+{
+  "id": "126-search-test-release",
+  "stage": "Test / Review / Document / Ship / Automate",
+  "task": "Verify the search browser synchronization fix through CI and production checks.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T11:35:52Z",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+  "effortDecision": "Inherited medium effort for release verification. GitHub checks and a canonical-host browser replay were used as gates.",
+  "acceptance": "PR #106 merged as 500ebf1fcdb3b2c6d3c5b5e43e85103919db98e1 after both quality checks passed. Main CI succeeded. Cloudflare marked 8f17077c active. The canonical-host source and search browser flow passed.",
+  "capabilityFit": "Checked pull-request and main CI results, verified the active Cloudflare deployment, and replayed the browser test against the canonical hostname.",
+  "capabilities": [
+    "GitHub pull-request and Actions inspection",
+    "Cloudflare Pages deployment inspection",
+    "Production browser regression checks",
+    "Public evidence generation"
+  ],
+  "responseSummary": "The test-only change retains exact expected result counts and waits for the rendered state. The earlier transient count's cause remains unproven.",
+  "artifacts": [
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/106",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51575641976",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51575631659",
+    "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51576179558",
+    "https://8f17077c.job-match-lab.pages.dev/",
+    "https://job-match-lab.pages.dev/",
+    "restore-20261224-pre-search-test-sync-b120c8f"
+  ],
+  "telemetryScope": "Release verification segment."
+}
