@@ -61,7 +61,10 @@ Of 720 overlapping scenarios, 168 had training and held-out gaps, covering
 the coverage goal, the resilient goal had 2 wins, 164 ties and 2 losses on total
 coverage. On remaining coverage it tied in all 18. Against frequency first,
 remaining coverage had 4 wins and 14 ties. Against cheapest first it also
-had 4 wins and 14 ties. These counts do not establish a general advantage.
+had 4 wins and 14 ties. Across total coverage, the resilient goal beat
+frequency first in 19 scenarios, tied in 141 and lost in 8. It beat cheapest
+first in 25, tied in 135 and lost in 8. These counts do not establish a
+general advantage.
 The source-resilient goal fell back in 12 evaluated scenarios.
 
 RemoteCategory cues are title-only, while RemoteJobs.org may include
