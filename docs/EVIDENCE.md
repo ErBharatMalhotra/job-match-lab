@@ -113,3 +113,9 @@ covers common credential formats, authorization codes and private keys.
 Run `python -m unittest discover -s tests -p "test_evidence_redaction.py"`
 to check these cases. The generated PDF must be reviewed for the 10 MB limit. This
 candidate is not automatically a submission-ready file.
+
+The project-context PDF also summarizes completed transcript usage by observed
+context setting. Invalid counters are excluded and reported. These private
+transcript totals overlap with milestone records, so do not add them together.
+Turn identities are used to detect duplicates. Review relevance and privacy
+before uploading any appendix.

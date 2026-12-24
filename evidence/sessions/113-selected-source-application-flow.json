@@ -4,12 +4,12 @@
   "task": "Preserve the provider selected in the job explorer when saving a grouped role and opening its application kit.",
   "reviewedForPublic": true,
   "startedAt": "2026-12-24T09:02:47Z",
-  "turnStartedAt": "2026-12-24T09:02:47Z",
+  "turnStartedAt": "2026-12-24T08:44:45.549Z",
   "endedAt": "2026-12-24T09:12:51Z",
-  "model": "gpt-6-luna",
+  "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 112-selected-source-detail-consistency.",
   "effortDecision": "Inherited medium effort. This change spans grouping, local application persistence and the application kit, so use a UI regression before editing and verify the saved source end-to-end.",
   "acceptance": "Saving a grouped role while an alternate provider is selected preserves its source URL through the Applications view and into Application Kit, while retaining the canonical role key for duplicate handling. All regression, build, CI and deployed checks pass.",
   "capabilityFit": "Reviewed repository and product guidance, traced grouped records through local saving, duplicate detection and Application Kit, then extended the browser workflow to fail before the fix. Added a focused pure-function test and verified the production build, full CI, deployed Cloudflare preview and selected-source detail test. No paid APIs or credentials were used.",
@@ -27,5 +27,5 @@
     "scripts/quality-ui-check.mjs",
     "evidence/sessions/113-selected-source-application-flow.json"
   ],
-  "telemetryScope": "Whole completed turn."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time."
 }

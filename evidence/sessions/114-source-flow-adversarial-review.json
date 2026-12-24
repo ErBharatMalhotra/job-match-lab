@@ -4,12 +4,19 @@
   "task": "Run a read-only adversarial review of the merged source selection, saving, duplicate detection and application-kit flow, independently verify any concrete findings, and fix regressions if needed.",
   "reviewedForPublic": true,
   "startedAt": "2026-12-24T09:17:33Z",
-  "turnStartedAt": "2026-12-24T09:17:33Z",
+  "turnStartedAt": "2026-12-24T09:23:16.481Z",
   "endedAt": "2026-12-24T09:36:23Z",
-  "model": "gpt-6-luna desktop; controlled CLI reviewers gpt-6-luna and gpt-6.3-astra",
+  "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Desktop token usage is unavailable for this turn. The two controlled CLI reviewers' model, medium effort, timestamps and token usage were reconciled to local completed session metadata and are recorded in the public benchmark.",
+  "tokens": {
+    "input_tokens": 16986324,
+    "cached_input_tokens": 16835616,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 62867,
+    "reasoning_output_tokens": 34210,
+    "total_tokens": 17049191
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort for this desktop turn. The frozen-revision reviewers were each explicitly run at medium effort to compare independent findings with one bounded prompt.",
   "acceptance": "Seven unique source, URL and application-history findings were reviewed. Five had direct in-memory reproductions in the read-only reviews and two were traced through handlers and persistence. All seven now have regression coverage. Full suite, production build, preview UX, source-observation, browser-flow and automated accessibility checks pass.",
   "capabilityFit": "Read repository/product/evidence guidance and the judging review. Pushed the pre-change restore tag, ran two same-revision read-only model reviews, independently examined findings, added unit and browser regressions, updated public evidence, and validated a production build locally.",
@@ -26,5 +33,5 @@
     "evidence/benchmarks/accessibility.json",
     "evidence/sessions/114-source-flow-adversarial-review.json"
   ],
-  "telemetryScope": "Whole completed turn."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time."
 }

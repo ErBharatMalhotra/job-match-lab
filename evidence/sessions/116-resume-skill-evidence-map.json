@@ -7,8 +7,15 @@
   "endedAt": "2026-12-24T10:00:34Z",
   "model": "gpt-6-luna desktop",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "This desktop turn's precise start time and token usage were unavailable. The inherited model and medium effort were observed in session context. The end time is observed from the system clock.",
+  "tokens": {
+    "input_tokens": 8323114,
+    "cached_input_tokens": 8207635,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 31359,
+    "reasoning_output_tokens": 17836,
+    "total_tokens": 8354473
+  },
+  "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
   "effortDecision": "Inherited medium effort for a bounded feature spanning resume text parsing, product UI and privacy behavior. No model or effort change was made.",
   "acceptance": "296 unit tests pass, production build passes, targeted resume evidence browser flow passes, UX and source-observation checks pass, 19 accessibility views report zero violations, Cloudflare Functions compile, evidence redaction tests pass, and a synthetic-data visual review confirms the expanded panel is legible and responsive.",
   "capabilityFit": "Read product, evidence and judging guidance; reviewed current official competitor documentation; wrote failing-first unit coverage; implemented a pure local matching module and a clear UI; integrated it in Resume Studio; added browser coverage to CI; reviewed a synthetic-data screenshot; and ran full local validation.",
@@ -33,5 +40,6 @@
     "https://help.tealhq.com/en/articles/12060992-using-the-job-matcher",
     "https://help.huntr.co/en/articles/12241684-job-match-score"
   ],
-  "telemetryScope": "This work segment."
+  "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+  "turnStartedAt": "2026-12-24T09:51:46.577Z"
 }

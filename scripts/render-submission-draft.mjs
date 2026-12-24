@@ -2,6 +2,7 @@
 import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
@@ -66,6 +67,17 @@ if (includeTranscript || expandedTranscript || contextTranscript) {
     '</p><p>This appendix contains available visible messages from matched project turns. Tool output, images and internal reasoning are excluded.</p>';
   if (transcript.unmatchedMilestones?.length) {
     html += detail('Milestones without a matching turn in the supplied log', transcript.unmatchedMilestones.join(', '));
+  }
+  if (contextTranscript) {
+    const summary = summarizeTurnUsage(transcript.turns);
+    html += '<h3>Private transcript telemetry</h3>' +
+      detail('Matched turns', summary.turns) +
+      detail('Completed turns with valid usage', summary.counted) +
+      detail('Unavailable usage', summary.unavailable) +
+      detail('Invalid usage excluded', summary.invalid) +
+      detail('Observed usage totals', format(summary.totals)) +
+      detail('Observed context settings by turn', format(summary.settings)) +
+      '<p>These totals cover the directory-matched transcript, including turns awaiting relevance review. They overlap with milestone totals and must not be added to them. Cached inputs and reasoning outputs are subsets.</p>';
   }
   for (const turn of transcript.turns) {
     html += '<h3>' + escape(turn.milestones?.join(', ') || 'Project conversation') + '</h3>' + detail('Started', turn.startedAt);

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T11:36:13.947Z",
+  "generatedAt": "2026-12-24T11:43:42.450Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3939,12 +3939,19 @@
       "task": "Make job detail match the provider selected in the source filter, while identifying which indexed listing supplies skill evidence.",
       "reviewedForPublic": true,
       "startedAt": "2026-12-24T08:45:35Z",
-      "turnStartedAt": "2026-12-24T08:45:35Z",
+      "turnStartedAt": "2026-12-24T08:44:45.549Z",
       "endedAt": "2026-12-24T08:57:56Z",
-      "model": "gpt-6-luna",
+      "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+      "tokens": {
+        "input_tokens": 22818582,
+        "cached_input_tokens": 22705139,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 44439,
+        "reasoning_output_tokens": 23616,
+        "total_tokens": 22863021
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort. This bounded change affects source selection and freshness communication, so add a regression test before implementing the UI change and verify both locally and against the deployed page.",
       "acceptance": "When a primary or alternate provider is selected and opened, its source link and freshness label stay consistent. Other providers display their own status, and the detail explains which indexed listing supplies skill cues. Production-preview and deployed browser checks pass.",
       "capabilityFit": "Reviewed the repo constraints, product and evidence guidance, current judging review and the selected-source implementation. Added a red-first browser assertion reproducing stale primary-source freshness. Updated the detail view, then validated both provider selections using a production build, CI and the deployed Cloudflare Pages URL. The 19-state Axe scan found no violations. Narrator was not started.",
@@ -3968,7 +3975,7 @@
         "https://job-match-lab.pages.dev",
         "evidence/sessions/112-selected-source-detail-consistency.json"
       ],
-      "telemetryScope": "Whole completed turn.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
       "file": "sessions/112-selected-source-detail-consistency.json"
     },
     {
@@ -3977,12 +3984,12 @@
       "task": "Preserve the provider selected in the job explorer when saving a grouped role and opening its application kit.",
       "reviewedForPublic": true,
       "startedAt": "2026-12-24T09:02:47Z",
-      "turnStartedAt": "2026-12-24T09:02:47Z",
+      "turnStartedAt": "2026-12-24T08:44:45.549Z",
       "endedAt": "2026-12-24T09:12:51Z",
-      "model": "gpt-6-luna",
+      "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 112-selected-source-detail-consistency.",
       "effortDecision": "Inherited medium effort. This change spans grouping, local application persistence and the application kit, so use a UI regression before editing and verify the saved source end-to-end.",
       "acceptance": "Saving a grouped role while an alternate provider is selected preserves its source URL through the Applications view and into Application Kit, while retaining the canonical role key for duplicate handling. All regression, build, CI and deployed checks pass.",
       "capabilityFit": "Reviewed repository and product guidance, traced grouped records through local saving, duplicate detection and Application Kit, then extended the browser workflow to fail before the fix. Added a focused pure-function test and verified the production build, full CI, deployed Cloudflare preview and selected-source detail test. No paid APIs or credentials were used.",
@@ -4000,7 +4007,7 @@
         "scripts/quality-ui-check.mjs",
         "evidence/sessions/113-selected-source-application-flow.json"
       ],
-      "telemetryScope": "Whole completed turn.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
       "file": "sessions/113-selected-source-application-flow.json"
     },
     {
@@ -4009,12 +4016,19 @@
       "task": "Run a read-only adversarial review of the merged source selection, saving, duplicate detection and application-kit flow, independently verify any concrete findings, and fix regressions if needed.",
       "reviewedForPublic": true,
       "startedAt": "2026-12-24T09:17:33Z",
-      "turnStartedAt": "2026-12-24T09:17:33Z",
+      "turnStartedAt": "2026-12-24T09:23:16.481Z",
       "endedAt": "2026-12-24T09:36:23Z",
-      "model": "gpt-6-luna desktop; controlled CLI reviewers gpt-6-luna and gpt-6.3-astra",
+      "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "Desktop token usage is unavailable for this turn. The two controlled CLI reviewers' model, medium effort, timestamps and token usage were reconciled to local completed session metadata and are recorded in the public benchmark.",
+      "tokens": {
+        "input_tokens": 16986324,
+        "cached_input_tokens": 16835616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 62867,
+        "reasoning_output_tokens": 34210,
+        "total_tokens": 17049191
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for this desktop turn. The frozen-revision reviewers were each explicitly run at medium effort to compare independent findings with one bounded prompt.",
       "acceptance": "Seven unique source, URL and application-history findings were reviewed. Five had direct in-memory reproductions in the read-only reviews and two were traced through handlers and persistence. All seven now have regression coverage. Full suite, production build, preview UX, source-observation, browser-flow and automated accessibility checks pass.",
       "capabilityFit": "Read repository/product/evidence guidance and the judging review. Pushed the pre-change restore tag, ran two same-revision read-only model reviews, independently examined findings, added unit and browser regressions, updated public evidence, and validated a production build locally.",
@@ -4031,7 +4045,7 @@
         "evidence/benchmarks/accessibility.json",
         "evidence/sessions/114-source-flow-adversarial-review.json"
       ],
-      "telemetryScope": "Whole completed turn.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
       "file": "sessions/114-source-flow-adversarial-review.json"
     },
     {
@@ -4040,12 +4054,12 @@
       "task": "Run the source-flow change through GitHub review and CI, merge the public PR, then verify the active Cloudflare Pages deployment and production user flows.",
       "reviewedForPublic": true,
       "startedAt": "2026-12-24T09:37:09Z",
-      "turnStartedAt": "2026-12-24T09:37:09Z",
+      "turnStartedAt": "2026-12-24T09:23:16.481Z",
       "endedAt": "2026-12-24T09:47:02Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Desktop token usage is unavailable for this turn. Model and inherited effort were observed in session context. CLI review telemetry is recorded separately in source-flow-review-repeatability.json.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 114-source-flow-adversarial-review.",
       "effortDecision": "Inherited medium effort. No model or effort change was made for shipping checks. Use GitHub CI and production browser flows as independent release gates.",
       "acceptance": "PR #100 merged as 7f4904050b710d091c36678910da2e9dd66b8190. The PR, merged-main, and evidence-only main-branch GitHub Actions quality runs succeeded. Cloudflare Pages reports deployment 8fc121aa as Active. The full source-flow browser regression passed against both the live project hostname and its active immutable deployment URL.",
       "capabilityFit": "Pushed the reviewed branch, used a public pull request and automated GitHub quality workflow, merged after green checks, inspected Cloudflare Pages deployment state, and used Playwright against the production hostname and its active immutable deployment URL.",
@@ -4067,7 +4081,7 @@
         "https://8fc121aa.job-match-lab.pages.dev/",
         "restore-20261224-pre-source-flow-review-c82f066"
       ],
-      "telemetryScope": "Whole completed turn.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
       "file": "sessions/115-source-flow-release-verification.json"
     },
     {
@@ -4079,8 +4093,15 @@
       "endedAt": "2026-12-24T10:00:34Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "This desktop turn's precise start time and token usage were unavailable. The inherited model and medium effort were observed in session context. The end time is observed from the system clock.",
+      "tokens": {
+        "input_tokens": 8323114,
+        "cached_input_tokens": 8207635,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31359,
+        "reasoning_output_tokens": 17836,
+        "total_tokens": 8354473
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for a bounded feature spanning resume text parsing, product UI and privacy behavior. No model or effort change was made.",
       "acceptance": "296 unit tests pass, production build passes, targeted resume evidence browser flow passes, UX and source-observation checks pass, 19 accessibility views report zero violations, Cloudflare Functions compile, evidence redaction tests pass, and a synthetic-data visual review confirms the expanded panel is legible and responsive.",
       "capabilityFit": "Read product, evidence and judging guidance; reviewed current official competitor documentation; wrote failing-first unit coverage; implemented a pure local matching module and a clear UI; integrated it in Resume Studio; added browser coverage to CI; reviewed a synthetic-data screenshot; and ran full local validation.",
@@ -4105,7 +4126,8 @@
         "https://help.tealhq.com/en/articles/12060992-using-the-job-matcher",
         "https://help.huntr.co/en/articles/12241684-job-match-score"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T09:51:46.577Z",
       "file": "sessions/116-resume-skill-evidence-map.json"
     },
     {
@@ -4117,8 +4139,15 @@
       "endedAt": "2026-12-24T10:34:48Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+      "tokens": {
+        "input_tokens": 6748407,
+        "cached_input_tokens": 6640204,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19960,
+        "reasoning_output_tokens": 6066,
+        "total_tokens": 6768367
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for release verification. GitHub CI and browser checks served as independent gates.",
       "acceptance": "PR #101 merged as c3950f136f16f479c380166cac9f8f1dc60bbc5b after both quality checks passed. Main quality checks passed. Cloudflare Pages marked d19c9b0f active. Fixture browser checks and real-index smoke checks passed on the project hostname and active deployment. The project hostname's account endpoint reports configured providers.",
       "capabilityFit": "Inspected pull-request check results, merged the reviewed change, verified the main workflow and Cloudflare deployment, tested the new panel with a deterministic fixture and with real indexed rows, and checked the account endpoint independently.",
@@ -4139,7 +4168,8 @@
         "https://job-match-lab.pages.dev/",
         "restore-20261224-pre-resume-evidence-e043208"
       ],
-      "telemetryScope": "Release verification segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T10:31:19.670Z",
       "file": "sessions/117-resume-evidence-release.json"
     },
     {
@@ -4152,7 +4182,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 117-resume-evidence-release.",
       "effortDecision": "Inherited medium effort for a bounded state-consistency change across matching, preview and accessibility. No model or effort setting was changed.",
       "acceptance": "298 unit tests pass, the production build and targeted resume browser flow pass, and UX, source-observation, Functions compilation and redaction checks pass. Automated accessibility checks cover 21 views including expanded resume evidence on desktop and mobile with zero reported violations.",
       "capabilityFit": "Inspected the preview state and found that the master-only check could disagree with excluded or edited bullets. Added failing-first tests, mirrored preview selection and overrides, labeled edited text for review, tested browser transitions, added expanded-panel accessibility scans, and avoided re-extracting unchanged bullet text in draft matching.",
@@ -4174,7 +4204,8 @@
         "evidence/benchmarks/accessibility.json",
         "restore-20261224-pre-draft-evidence-fbaceb1"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T10:31:19.670Z",
       "file": "sessions/118-draft-aware-resume-evidence.json"
     },
     {
@@ -4187,7 +4218,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 117-resume-evidence-release.",
       "effortDecision": "Inherited medium effort for release checks. Use CI and production browser interactions as independent verification gates.",
       "acceptance": "PR #102 merged as 28f759e1687a0c054b7103f4a764b63e106680c6 after both quality checks passed. Main CI succeeded. Cloudflare Pages marked ebd60b9a active. The draft-aware browser flow passed on the immutable deployment and canonical hostname.",
       "capabilityFit": "Inspected PR checks, merged after green CI, checked the active Cloudflare deployment, and exercised inclusion and edit transitions in production browser tests.",
@@ -4207,7 +4238,8 @@
         "https://job-match-lab.pages.dev/",
         "restore-20261224-pre-draft-evidence-fbaceb1"
       ],
-      "telemetryScope": "Release verification segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T10:31:19.670Z",
       "file": "sessions/119-draft-evidence-release.json"
     },
     {
@@ -4219,8 +4251,15 @@
       "endedAt": "2026-12-24T10:54:29Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+      "tokens": {
+        "input_tokens": 7183392,
+        "cached_input_tokens": 7131520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15093,
+        "reasoning_output_tokens": 5215,
+        "total_tokens": 7198485
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for the account availability and identity-scoping change. Browser recovery scenarios and API validation provide focused checks.",
       "acceptance": "299 unit tests and production build pass. Browser checks cover continued outage, recovery to a guest session, and recovery to a signed-in identity with a scoped reload. The outage dialog's automated accessibility scan reports zero violations. UX, resume evidence, Functions compilation and redaction tests pass.",
       "capabilityFit": "Traced the account bootstrap and workspace key behavior, separated unavailable responses from configured provider state, added a retry and identity-scoped reload, and tested simulated service failures and recovery in a browser.",
@@ -4239,7 +4278,8 @@
         "tests/account-workspace.test.js",
         "restore-20261224-pre-account-recovery-a7bbe95"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T10:50:20.135Z",
       "file": "sessions/120-account-availability-recovery.json"
     },
     {
@@ -4252,7 +4292,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 120-account-availability-recovery.",
       "effortDecision": "Inherited medium effort for release checks. CI and production browser scenarios were used as independent gates.",
       "acceptance": "PR #103 merged as 1bf458314bb32a2b60c8c86475c66a1484d79581 after both quality checks passed. Main CI passed. Cloudflare marked e7ab3159 active. The canonical account endpoint reports Google, GitHub and LinkedIn configured, and the simulated account recovery browser flow passed on the canonical hostname.",
       "capabilityFit": "Checked PR and main CI, inspected the Cloudflare deployment and canonical account response, compared served asset hashes when a browser check timed out, and reran the full account flow.",
@@ -4272,7 +4312,8 @@
         "https://job-match-lab.pages.dev/",
         "restore-20261224-pre-account-recovery-a7bbe95"
       ],
-      "telemetryScope": "Release verification segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T10:50:20.135Z",
       "file": "sessions/121-account-recovery-release.json"
     },
     {
@@ -4284,8 +4325,15 @@
       "endedAt": "2026-12-24T11:09:29Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+      "tokens": {
+        "input_tokens": 8133503,
+        "cached_input_tokens": 8097349,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11408,
+        "reasoning_output_tokens": 3246,
+        "total_tokens": 8144911
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for a bounded search behavior change shared by the explorer and saved searches.",
       "acceptance": "300 unit tests and production build pass. Browser checks verify cross-field search, reordered saved-search deduplication and source filtering. UX, 21 automated accessibility views and evidence redaction checks pass.",
       "capabilityFit": "Inspected the current index and shared search path, reproduced a failing multiword-query test, implemented normalized all-word matching and compatible saved-search deduplication, and verified browser behavior and local performance on the stored index.",
@@ -4304,7 +4352,8 @@
         "scripts/source-observation-check.mjs",
         "restore-20261224-pre-multiterm-search-ba2bc6e"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T11:05:20.523Z",
       "file": "sessions/122-multiterm-job-search.json"
     },
     {
@@ -4317,7 +4366,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 122-multiterm-job-search.",
       "effortDecision": "Inherited medium effort for release verification. CI and browser checks were used as independent gates.",
       "acceptance": "PR #104 merged as 564d0fc857b93c1f1bd1bd11b50103eae9c6b763 after both quality checks passed. Main CI passed. Cloudflare marked 1bd50b2a active. The canonical-host search and source-observation browser flow passed on retry.",
       "capabilityFit": "Checked PR and main CI, inspected the active Cloudflare deployment, ran the production search flow and investigated an initial browser timeout with isolated network and page diagnostics.",
@@ -4337,7 +4386,8 @@
         "https://job-match-lab.pages.dev/",
         "restore-20261224-pre-multiterm-search-ba2bc6e"
       ],
-      "telemetryScope": "Release verification segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T11:05:20.523Z",
       "file": "sessions/123-multiterm-search-release.json"
     },
     {
@@ -4349,8 +4399,15 @@
       "endedAt": "2026-12-24T11:22:52Z",
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+      "tokens": {
+        "input_tokens": 10345545,
+        "cached_input_tokens": 10319177,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12661,
+        "reasoning_output_tokens": 3809,
+        "total_tokens": 10358206
+      },
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full turn usage recorded here.",
       "effortDecision": "Inherited medium effort for a bounded search correction with deterministic unit and browser checks.",
       "acceptance": "301 unit tests and production build pass. Browser checks distinguish Java from JavaScript and SQL from PostgreSQL. Source observation, UX, 21 automated accessibility views and evidence redaction checks pass.",
       "capabilityFit": "Measured the existing search on the stored index, reproduced a failing boundary test, implemented escaped Unicode-aware skill boundaries, and verified the shared explorer and saved-search behavior.",
@@ -4368,7 +4425,8 @@
         "scripts/source-observation-check.mjs",
         "restore-20261224-pre-skill-search-boundaries-ba2a450"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T11:19:54.548Z",
       "file": "sessions/124-skill-search-boundaries.json"
     },
     {
@@ -4381,7 +4439,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 124-skill-search-boundaries.",
       "effortDecision": "Inherited medium effort for a bounded browser-test synchronization issue.",
       "acceptance": "The full 301-test suite, production build and local source browser flow pass. Three full canonical-host browser runs passed after replacing immediate count reads with retrying assertions.",
       "capabilityFit": "Investigated an intermittent live count assertion, inspected actual rendered rows in four isolated runs, and changed only the test synchronization while retaining the exact expected counts.",
@@ -4396,7 +4454,8 @@
         "scripts/source-observation-check.mjs",
         "restore-20261224-pre-search-test-sync-b120c8f"
       ],
-      "telemetryScope": "This work segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T11:19:54.548Z",
       "file": "sessions/125-search-browser-synchronization.json"
     },
     {
@@ -4409,7 +4468,7 @@
       "model": "gpt-6-luna desktop",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and effort were observed in session context. End time was observed from the system clock.",
+      "telemetrySource": "Completed desktop turn matched by recorded segment end and task context. Model and effort are from the observed turn context. Full usage recorded in 124-skill-search-boundaries.",
       "effortDecision": "Inherited medium effort for release verification. GitHub checks and a canonical-host browser replay were used as gates.",
       "acceptance": "PR #106 merged as 500ebf1fcdb3b2c6d3c5b5e43e85103919db98e1 after both quality checks passed. Main CI succeeded. Cloudflare marked 8f17077c active. The canonical-host source and search browser flow passed.",
       "capabilityFit": "Checked pull-request and main CI results, verified the active Cloudflare deployment, and replayed the browser test against the canonical hostname.",
@@ -4429,8 +4488,38 @@
         "https://job-match-lab.pages.dev/",
         "restore-20261224-pre-search-test-sync-b120c8f"
       ],
-      "telemetryScope": "Release verification segment.",
+      "telemetryScope": "Shared completed turn; token usage is counted once per turn. Segment end is the observed clock time.",
+      "turnStartedAt": "2026-12-24T11:19:54.548Z",
       "file": "sessions/126-search-test-release.json"
+    },
+    {
+      "id": "127-evidence-readiness-audit",
+      "stage": "Test / Review / Document / Automate",
+      "task": "Validate private transcript telemetry summaries and reconcile completed desktop milestone usage.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T11:42:42Z",
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Current turn is active. Segment start and final usage have not been reconciled. End is the observed milestone clock time.",
+      "effortDecision": "Used focused deterministic checks for transcript accounting and a full build and test run.",
+      "capabilityFit": "Reviewed local telemetry, tested deduplication and invalid usage handling, and generated a private PDF candidate.",
+      "capabilities": [
+        "Local session metadata inspection",
+        "Automated unit testing",
+        "Private PDF generation",
+        "Evidence reconciliation"
+      ],
+      "responseSummary": "Recovered uniquely matched completed turn usage for reviewed milestones. Shared usage is counted once. The private transcript candidate requires relevance and privacy review before submission.",
+      "acceptance": "305 tests and 4 Python redaction tests passed. Production build passed. Private PDF generated below the upload limit. No private transcript files are committed.",
+      "artifacts": [
+        "docs/EVIDENCE.md",
+        "scripts/turn-usage-summary.mjs",
+        "tests/turn-usage-summary.test.js"
+      ],
+      "telemetryScope": "Current evidence-readiness work segment.",
+      "file": "sessions/127-evidence-readiness-audit.json"
     }
   ]
 }
