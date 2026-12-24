@@ -40,6 +40,7 @@ jobs:
       - run: node scripts/check-quality-cue-report.mjs --verification
       - run: node scripts/evaluate-resilience.mjs --check
       - run: node scripts/evaluate-opportunity-review.mjs
+      - run: node scripts/validate-listing-review.mjs --check
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Check production user flows and accessibility

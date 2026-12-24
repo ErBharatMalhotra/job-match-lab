@@ -1,0 +1,28 @@
+{
+  "id": "105-listing-review-reference-validation",
+  "stage": "Understand / Plan / Test / Review / Document / Automate",
+  "task": "Validate listing review propagation and coverage against independent synthetic fixture calculations.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "turnStartedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current desktop turn is still in progress. Shared usage with records 103 and 104 must be counted once after completion.",
+  "effortDecision": "Inherited setting. A deterministic reference was chosen to verify scope and cue handling across varied cases.",
+  "acceptance": "Compare source and reviewed results to fixture expectations and planner outputs, including stale reviews and coverage losses.",
+  "capabilityFit": "A seeded reference script verifies calculation behavior independently of the application scope helper and runs in CI.",
+  "capabilities": [
+    "Repository guidance",
+    "Deterministic reference calculation",
+    "Unit tests",
+    "GitHub Actions"
+  ],
+  "responseSummary": "Validated 300 synthetic scenarios, 6,000 postings and 600 planner comparisons. The fixture study included 41 coverage gains and 36 losses. It cannot establish employer requirements or user outcomes.",
+  "artifacts": [
+    "scripts/validate-listing-review.mjs",
+    "evidence/benchmarks/listing-review-validation.json",
+    "docs/LISTING-SIGNAL-REVIEW.md"
+  ]
+}

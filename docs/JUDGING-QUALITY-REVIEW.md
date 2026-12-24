@@ -41,6 +41,9 @@ judges may score differently. The previous 86-point estimate remains in
 - [Listing signal review](LISTING-SIGNAL-REVIEW.md) adds local, version-aware
   corrections shared by the explorer and planner. Browser checks cover
   persistence, changed listings and reset. Corrections remain self-reported.
+- The [listing review reference study](../evidence/benchmarks/listing-review-validation.json)
+  checks 300 synthetic scenarios against a separate fixture calculation and
+  the planner. It records gains and losses. It provides no human outcome data.
 - Backup and accessibility milestones 101 and 102 now have reconciled
   completed-turn model, effort and usage records. Both used inherited medium
   effort. This does not establish the effect of changing effort.
