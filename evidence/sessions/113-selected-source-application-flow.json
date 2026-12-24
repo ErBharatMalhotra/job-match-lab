@@ -1,0 +1,31 @@
+{
+  "id": "113-selected-source-application-flow",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
+  "task": "Preserve the provider selected in the job explorer when saving a grouped role and opening its application kit.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-24T09:02:47Z",
+  "turnStartedAt": "2026-12-24T09:02:47Z",
+  "endedAt": "2026-12-24T09:12:51Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+  "effortDecision": "Inherited medium effort. This change spans grouping, local application persistence and the application kit, so use a UI regression before editing and verify the saved source end-to-end.",
+  "acceptance": "Saving a grouped role while an alternate provider is selected preserves its source URL through the Applications view and into Application Kit, while retaining the canonical role key for duplicate handling. All regression, build, CI and deployed checks pass.",
+  "capabilityFit": "Reviewed repository and product guidance, traced grouped records through local saving, duplicate detection and Application Kit, then extended the browser workflow to fail before the fix. Added a focused pure-function test and verified the production build, full CI, deployed Cloudflare preview and selected-source detail test. No paid APIs or credentials were used.",
+  "capabilities": [
+    "Repository and workflow inspection",
+    "Grouped source and saved application tracing",
+    "Red-first Playwright regression",
+    "Production-preview testing",
+    "CI and evidence review"
+  ],
+  "responseSummary": "The source detail fix exposed an adjacent workflow gap. Saving a grouped role while its alternate provider was selected stored the canonical provider A. A red-first end-to-end browser assertion reproduced the mismatch. Added listingForSource to retain the canonical ID used by duplicate detection while carrying the selected provider and URL into the locally saved application. The saved application opened from Applications and its Application Kit retained the selected provider URL. Added a unit test and extended the existing browser flow. npm test passed 287 tests, npm run build succeeded, the production-preview quality UI and source observation checks passed, and Axe reported no violations across 19 rendered states. GitHub CI passed on PR 99, merged as 1edd97a. The Cloudflare deployment for that commit returned HTTP 200 and both the application-kit workflow test and source-observation browser check passed against the deployed page. The first live browser attempt timed out while the deployment was still activating. Rechecking after page load passed. No Narrator session or human usability study was conducted. Restore tag restore-20261224-pre-application-source-a9cffd4 was pushed before edits.",
+  "artifacts": [
+    "src/lib/listings.js",
+    "src/App.jsx",
+    "scripts/quality-ui-check.mjs",
+    "evidence/sessions/113-selected-source-application-flow.json"
+  ],
+  "telemetryScope": "Whole completed turn."
+}
