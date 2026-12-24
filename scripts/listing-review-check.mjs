@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import axe from 'axe-core';
 
 const executablePath = process.env.CHROME_PATH || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -24,6 +25,10 @@ try {
   await page.getByRole('heading', { name: 'Example analyst' }).waitFor();
   await page.getByRole('button', { name: 'Review or correct signals' }).click();
   const review = page.getByRole('region', { name: 'Review skill signals' });
+  await page.addScriptTag({ content: axe.source });
+  const audit = async selector => page.evaluate(async selector =>
+    (await window.axe.run(document.querySelector(selector))).violations.map(v => v.id), selector);
+  assert.deepEqual(await audit('[aria-label="Review skill signals"]'), []);
   await review.getByLabel(/SQL · source required/).selectOption('exclude');
   await review.getByLabel('Add a skill found on the original listing').selectOption('Python');
   await review.getByRole('button', { name: 'Add as my mention' }).click();
@@ -35,6 +40,13 @@ try {
   await page.getByRole('button', { name: 'Compare apply and learn' }).click();
   await page.getByRole('heading', { name: /Apply now/, level: 2 }).waitFor();
   await page.getByText('Example analyst', { exact: true }).first().waitFor();
+  const impact = page.getByRole('region', { name: 'Effect of your listing reviews' });
+  await page.addScriptTag({ content: axe.source });
+  assert.deepEqual(await audit('[aria-labelledby="review-impact-title"]'), []);
+  await impact.getByText(/Source only · 0 of 1/).waitFor();
+  await impact.getByText(/With local reviews · 1 of 1/).waitFor();
+  await impact.getByText('Inspect 1 coverage change', { exact: true }).click();
+  await impact.getByText(/Local review · covered · Python/).waitFor();
   await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover');
   await page.getByRole('button', { name: 'Review or correct signals' }).click();
   job.descriptionHash = 'v2';

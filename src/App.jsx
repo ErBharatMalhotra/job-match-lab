@@ -3,6 +3,7 @@ import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box,
 import ApplicationKit from './ApplicationKit.jsx';
 import WorkspaceBackup from './WorkspaceBackup.jsx';
 import ListingSkillReview from './ListingSkillReview.jsx';
+import ListingReviewImpact from './ListingReviewImpact.jsx';
 import { applyListingReview, updateListingReview, validListingReviews } from './lib/listing-skill-review.js';
 import { restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
@@ -496,6 +497,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
     </div>
     <PlanEvidence jobs={result.newly} profile={profile} selected={result.selected} basis={basis}/>
+    <ListingReviewImpact jobs={jobs} profile={profile} settings={settings} selected={result.selected} now={now}/>
     <section className="panel content-panel">
       <h2>Learning plan</h2>
       <p className="muted">{result.customPlan
