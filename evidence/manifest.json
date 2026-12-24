@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:00:57.360Z",
+  "generatedAt": "2026-12-24T10:35:26.600Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4107,6 +4107,40 @@
       ],
       "telemetryScope": "This work segment.",
       "file": "sessions/116-resume-skill-evidence-map.json"
+    },
+    {
+      "id": "117-resume-evidence-release",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify the resume evidence feature through the public pull request, main-branch CI, Cloudflare Pages deployment and production browser flows.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T10:34:48Z",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+      "effortDecision": "Inherited medium effort for release verification. GitHub CI and browser checks served as independent gates.",
+      "acceptance": "PR #101 merged as c3950f136f16f479c380166cac9f8f1dc60bbc5b after both quality checks passed. Main quality checks passed. Cloudflare Pages marked d19c9b0f active. Fixture browser checks and real-index smoke checks passed on the project hostname and active deployment. The project hostname's account endpoint reports configured providers.",
+      "capabilityFit": "Inspected pull-request check results, merged the reviewed change, verified the main workflow and Cloudflare deployment, tested the new panel with a deterministic fixture and with real indexed rows, and checked the account endpoint independently.",
+      "capabilities": [
+        "GitHub pull-request and CI inspection",
+        "Cloudflare Pages deployment inspection",
+        "Production browser-flow testing",
+        "Real-index smoke testing",
+        "Public evidence generation"
+      ],
+      "responseSummary": "The feature merged after green checks and the active deployment serves the resume evidence panel. The first fixture check timed out waiting for a job row; isolated replay and both full fixture checks passed. Real-index smoke checks passed on both hostnames without page errors. The immutable deployment returned HTTP 503 for the account endpoint, while the canonical project hostname returned HTTP 200 with Google, GitHub and LinkedIn configured. Account functionality on the immutable hostname is therefore unverified and should be tested on the canonical hostname.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/101",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51561240548",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51561231228",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51566229598",
+        "https://d19c9b0f.job-match-lab.pages.dev/",
+        "https://job-match-lab.pages.dev/",
+        "restore-20261224-pre-resume-evidence-e043208"
+      ],
+      "telemetryScope": "Release verification segment.",
+      "file": "sessions/117-resume-evidence-release.json"
     }
   ]
 }
