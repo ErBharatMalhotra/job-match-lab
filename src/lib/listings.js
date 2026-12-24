@@ -18,6 +18,12 @@ export function listingKey(job) {
   return parts.join('|');
 }
 
+export function sourceObservation(job, source = 'all') {
+  if (!job) return null;
+  if (source === 'all' || !source || job.source === source) return job;
+  return job.alternates?.find(alternate => alternate.source === source) || null;
+}
+
 function quality(job, now) {
   const seen = Date.parse(job.lastSeenAt || job.lastCheckedAt || '');
   const recent = job.feedState === 'seen' && Number.isFinite(seen) &&
@@ -39,7 +45,8 @@ export function groupListings(jobs, now = Date.now()) {
     if (sources.size !== bucket.length || bucket.length < 2) return bucket;
     const ranked = [...bucket].sort((a, b) => quality(b, now) - quality(a, now) || String(a.id).localeCompare(String(b.id)));
     const [primary, ...others] = ranked;
-    return [{ ...primary, alternates: others.map(({ id, source, url }) => ({ id, source, url })) }];
+    return [{ ...primary, alternates: others.map(({ id, source, url, feedState, lastSeenAt, lastCheckedAt }) =>
+      ({ id, source, url, feedState, lastSeenAt, lastCheckedAt })) }];
   });
 }
 

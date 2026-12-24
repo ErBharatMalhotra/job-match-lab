@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from '../src/lib/saved-searches.js';
+import { groupListings } from '../src/lib/listings.js';
 
 const now = Date.parse('2026-12-20T12:00:00Z');
 const job = { id: 'a', title: 'Data Analyst', company: 'Acme', field: 'Technology', skills: ['SQL'],
   source: 'Feed', location: 'India', feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z',
-  alternates: [{ id: 'b', source: 'Other' }] };
+  alternates: [{ id: 'b', source: 'Other', feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z' }] };
 const criteria = { query: 'SQL', country: 'India', source: 'Other', field: 'Technology' };
 describe('saved searches', () => {
   it('uses the same location, freshness, field and alternate source filters', () => {
@@ -13,6 +14,18 @@ describe('saved searches', () => {
     expect(matchesSearch(job, { ...criteria, field: 'Healthcare' }, now)).toBe(false);
     expect(matchesSearch(job, criteria, now + 3 * 86400000)).toBe(false);
     expect(matchesSearch(job, criteria, now + 3 * 86400000, true)).toBe(true);
+  });
+  it('requires the selected provider observation itself to be recent', () => {
+    const recent = { ...job, id: 'recent', source: 'Feed', location: 'India',
+      lastSeenAt: '2026-12-20T11:00:00Z', feedState: 'seen' };
+    const failed = { ...recent, id: 'failed', source: 'Other', feedState: 'source_unavailable',
+      lastSeenAt: '2026-12-19T11:00:00Z' };
+    const grouped = groupListings([recent, failed], now)[0];
+    const fromOther = { ...criteria, source: 'Other' };
+    expect(grouped.alternates[0]).toMatchObject({ feedState: 'source_unavailable', lastSeenAt: failed.lastSeenAt });
+    expect(matchesSearch(grouped, fromOther, now)).toBe(false);
+    expect(matchesSearch(grouped, fromOther, now, true)).toBe(true);
+    expect(matchesSearch(grouped, { ...fromOther, source: 'all' }, now)).toBe(true);
   });
   it('does not alert again when an alternate becomes the primary listing', () => {
     const search = markSearchSeen({ criteria, seen: [] }, [job]);
@@ -24,5 +37,6 @@ describe('saved searches', () => {
   });
   it('normalizes search keys for duplicate detection', () => {
     expect(searchKey(criteria)).toBe(searchKey({ ...criteria, query: ' sql ' }));
+    expect(matchesSearch(job, { ...criteria, query: ' SQL ' }, now)).toBe(matchesSearch(job, criteria, now));
   });
 });

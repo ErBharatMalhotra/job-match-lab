@@ -30,7 +30,7 @@ import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
-import { groupListings } from './lib/listings.js';
+import { groupListings, sourceObservation } from './lib/listings.js';
 import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
@@ -248,15 +248,16 @@ function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit
     </section>
   </div>;
 }
-function JobRow({ job, profile, selected, onSelect, saved, now }) {
+function JobRow({ job, profile, selected, onSelect, saved, now, source = 'all' }) {
   const coverage = skillCoverage(job, profile.skills);
-  const freshness = postingFreshness(job, now);
+  const observation = sourceObservation(job, source) || job;
+  const freshness = postingFreshness(observation, now);
   return <button aria-pressed={selected} className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
     <CompanyMark name={job.company}/>
     <span className="job-row-content">
       <span className="job-title">{job.title}</span>
       <span className="company-name">{job.company}</span>
-      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {job.source}</span><span>{jobField(job)}</span></span>
+      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {observation.source}</span><span>{jobField(job)}</span></span>
       {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
@@ -281,7 +282,8 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
       {' '}Verify eligibility and application instructions on the official announcement.</p>}
     {!!job.alternates?.length && <div className="detail-section"><h3>Other sources for this role</h3>
       <p className="fine">Matching title, company and location. Verify each original listing.</p>
-      {job.alternates.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a></p>)}
+      {job.alternates.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
+        {' '}· {freshnessNames[postingFreshness(alternate, now)]} · Last observed {observedDate(alternate)}.</p>)}
     </div>}
     {job.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
@@ -393,7 +395,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
         </details></div>
       </div>
       <div className="results-heading"><h2>Job listings</h2><span className="result-count">{filtered.length.toLocaleString()} results</span></div>
-      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} onSelect={() => selectJob(job.id)}/>)}
+      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} source={source} onSelect={() => selectJob(job.id)}/>)}
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
@@ -591,10 +593,17 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
   const clearPlan = () => { setPlan(null); setComparisons(null); };
   const recentJobs = useMemo(() => jobs.filter(job => postingFreshness(job, now) === 'recent' &&
     (field === 'all' || jobField(job) === field)), [jobs, now, field]);
-  const sampleKey = useMemo(() => recentJobs.map(job => job.id).join('|'), [recentJobs]);
+  const sampleKey = useMemo(() => planningDataKey(recentJobs, now), [recentJobs, now]);
+  const profileKey = JSON.stringify([profile.country, profile.skills]);
+  const initialSkillKey = JSON.stringify(initialSkills);
   useEffect(() => {
-    setPlan(null); setComparisons(null); setAdded(initialSkills.filter(skill => SKILLS.includes(skill) && !profile.skills.includes(skill)));
-  }, [profile, jobs, sampleKey, initialSkills]);
+    setPlan(null); setComparisons(null);
+    setAdded(current => current.filter(skill => !profile.skills.includes(skill)));
+  }, [profileKey, sampleKey]);
+  useEffect(() => {
+    setPlan(null); setComparisons(null);
+    setAdded(initialSkills.filter(skill => SKILLS.includes(skill) && !profile.skills.includes(skill)));
+  }, [initialSkillKey]);
   const candidates = useMemo(() => candidateSkills(recentJobs, profile.skills, profile.country, 8, mode), [recentJobs, profile, mode]);
   const result = useMemo(() => simulate(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);
   const actions = useMemo(() => skillGapAction(recentJobs, profile.skills, added, profile.country, mode), [recentJobs, profile, added, mode]);

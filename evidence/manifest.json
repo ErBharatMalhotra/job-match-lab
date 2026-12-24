@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:06:58.048Z",
+  "generatedAt": "2026-12-24T08:33:22.200Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3884,6 +3884,54 @@
       ],
       "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/110-narrator-and-field-keyboard-review.json"
+    },
+    {
+      "id": "111-core-reliability-and-model-review",
+      "stage": "Understand / Test / Review / Build / Document / Automate",
+      "task": "Run a controlled repeated model review of Job Match Lab reliability, independently reproduce reported defects, implement corrections, and add regression coverage.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-24T08:12:01Z",
+      "turnStartedAt": "2026-12-24T08:12:01Z",
+      "endedAt": "2026-12-24T08:17:16Z",
+      "model": "gpt-6-luna desktop; controlled reviews used gpt-6-luna and gpt-6.3-astra",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input": 1451395,
+        "cachedInput": 1264010,
+        "output": 11093,
+        "reasoning": 1402,
+        "total": 1462488
+      },
+      "telemetrySource": "Aggregate usage is from four local Codex CLI review turns, reconciled against local session metadata. Cached input is included in input, and reasoning is included in output. Desktop-turn usage is unavailable and is not represented in these totals. Individual review run details are in evidence/benchmarks/model-review-repeatability.json.",
+      "effortDecision": "Used the inherited medium desktop setting and medium for all four controlled CLI reviews. Repeated identical prompts at the same repository revision to compare independent model findings without changing the input conditions.",
+      "acceptance": "Reported scenarios are independently reproduced or rejected with probes, relevant fixes have regression tests, production build and repository tests pass, model-review limitations are documented, and a pre-change restore tag is published.",
+      "capabilityFit": "Used controlled independent model review, local session metadata reconciliation, targeted reproduction probes, implementation, unit and production-preview browser tests, field-data validation, production build, public evidence generation, and Git restore tagging. The second reviewer found four defects repeated across runs that the first reviewer missed, supporting the value and limits of independent validation.",
+      "capabilities": [
+        "Repeated controlled model review",
+        "Independent defect reproduction",
+        "Regression-test design and implementation",
+        "Production-preview Playwright checks",
+        "Field classification and source freshness audit",
+        "Evidence and telemetry reconciliation",
+        "Git restore point creation"
+      ],
+      "responseSummary": "Four controlled review runs used the same prompt against commit 80112ec191977509ae61f9e58657cf9b32767603. gpt-6-luna returned no findings in two runs. gpt-6.3-astra returned six findings in each run, with four recurring. Eight distinct candidate scenarios were independently probed and addressed where valid. Changes cover simulator state retention across the minute clock update, optional and negated skill phrasing, source-specific freshness, India-versus-US state ambiguity, formal country aliases, video-editor field classification, decimal skill-hour budgets, and saved-search whitespace. Added focused unit and browser regression checks. Four CLI review turns observed medium effort and aggregate token usage is recorded above. No user study or independent human usability study was conducted. The restore point restore-20261224-pre-core-reliability-80112ec points to the pre-change commit.",
+      "artifacts": [
+        "evidence/benchmarks/model-review-repeatability.json",
+        "scripts/simulator-timer-check.mjs",
+        "scripts/source-observation-check.mjs",
+        "src/App.jsx",
+        "src/lib/matching.js",
+        "src/lib/listings.js",
+        "src/lib/saved-searches.js",
+        "src/lib/fields.js",
+        "tests/matching.test.js",
+        "tests/quality.test.js",
+        "tests/saved-searches.test.js",
+        "evidence/sessions/111-core-reliability-and-model-review.json"
+      ],
+      "telemetryScope": "Whole completed turn, including shared work. Controlled CLI review usage is included; desktop usage is unavailable.",
+      "file": "sessions/111-core-reliability-and-model-review.json"
     }
   ]
 }

@@ -96,10 +96,15 @@ export function classifySkillEvidence(description = '', title = '') {
         const name = '(?<![a-z0-9])(?:' + names + ')(?![a-z0-9])';
         const after = '(?:\\s+(?:experience|knowledge|skills?|proficiency))?\\s*(?:is|are)?\\s*';
         const matches = cue => new RegExp(name + after + '(?:' + cue + ')\\b|\\b(?:' + cue + ')\\s+(?:(?:experience|knowledge|skills?|proficiency)\\s+(?:in|with|of)\\s+)?' + name, 'i').test(clause);
-        const noRequirement = new RegExp('\\bno\\s+' + name + after + '(?:required|needed)\\b', 'i').test(clause);
+        const prior = '(?:(?:prior|previous|formal|professional)\\s+)?';
+        const noSkillRequirement = new RegExp('\\bno\\s+' + prior + name + after + '(?:required|needed)\\b', 'i');
+        const noExperienceRequirement = new RegExp('\\bno\\s+' + prior +
+          '(?:experience|knowledge|skills?|proficiency|expertise|familiarity)\\s+(?:in|with|of)\\s+' +
+          name + '\\s+(?:(?:is|are)\\s+)?(?:required|needed)\\b', 'i');
+        const noRequirement = noSkillRequirement.test(clause) || noExperienceRequirement.test(clause);
         const optionalLine = /^\s*(?:helpful|useful|nice to have)\s*,?\s*but not required\s*:/i.test(line);
         const optionalList = /\b(?:but|although)\s+(?:expertise|experience|knowledge|proficiency)\s+(?:in|with)\s+(?:these|them)\s+(?:is|are)\s+not required\b/i.test(clause);
-        const optional = matches('not (?:strictly )?(?:required|necessary|essential|mandatory|needed|a requirement|a must)') ||
+        const optional = matches('optional|not (?:strictly )?(?:required|necessary|essential|mandatory|needed|a requirement|a must)') ||
           noRequirement || optionalLine || optionalList;
         const preferredList = /\b(?:is|are) (?:an? )?(?:advantage|plus)\b/i.test(clause) &&
           /\b(?:familiarity|experience|knowledge) (?:with|of|in)\b/i.test(clause);
@@ -163,7 +168,7 @@ export function skillCoverage(job, skills) {
 
 const countryAliases = {
   'united states': ['united states', 'usa', 'us', 'united states of america'],
-  'united kingdom': ['united kingdom', 'uk', 'gb', 'great britain'],
+  'united kingdom': ['united kingdom', 'uk', 'gb', 'great britain', 'united kingdom of great britain and northern ireland'],
   'india': ['india', 'in'],
   'canada': ['canada'], 'germany': ['germany'], 'france': ['france'],
   'australia': ['australia'], 'brazil': ['brazil'], 'japan': ['japan'],
@@ -189,11 +194,16 @@ export function locationStatus(location, country) {
     return 'unknown';
   }
   if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
-  const parts = text.split(/[,;|]/).map(part => part.trim().replace(/\s+only$/, '')
+  const parts = text.split(/[,;|]/).map(part => part.trim().replace(/^and\s+/, '').replace(/\s+only$/, '')
     .replace(/^remote\s*[-–—]\s*/, '').replace(/\s*[-–—]\s*remote$/, '').replace(/^the netherlands$/, 'netherlands'));
-  if (parts.includes(canonical(target)) || parts.some(part =>
-    canonical(part) === canonical(target) && Object.values(countryAliases).some(aliases => aliases.includes(part))
-  )) return 'supported';
+  const targetCountry = canonical(target);
+  const hasUnitedStatesContext = /\b(?:usa|united states(?: of america)?)\b/.test(text);
+  const supported = parts.some(part => {
+    if (targetCountry === 'india' && part === 'in' && hasUnitedStatesContext) return false;
+    return part === targetCountry || canonical(part) === targetCountry &&
+      Object.values(countryAliases).some(aliases => aliases.includes(part));
+  });
+  if (supported) return 'supported';
   if (parts.every(part => Object.values(countryAliases).some(aliases => aliases.includes(part)))) return 'restricted';
   return 'unknown';
 }
@@ -230,11 +240,16 @@ export function candidateSkills(jobs, baseSkills, country, limit = 8, mode = 'me
 
 export function recommendSkills(jobs, baseSkills, country, budget, costs, candidates, mode = 'mentions') {
   const options = [...new Set(candidates)].filter(skill => !baseSkills.includes(skill)).slice(0, 10);
+  const hourScale = 10_000_000_000;
+  const toUnits = value => Math.round(Number(value) * hourScale);
+  const toHours = units => units / hourScale;
+  const budgetUnits = toUnits(budget);
   let best = { skills: [], hours: 0, unlocked: 0 };
   for (let mask = 1; mask < 2 ** options.length; mask++) {
     const skills = options.filter((_, i) => (mask & (1 << i)) !== 0);
-    const hours = skills.reduce((sum, skill) => sum + Math.max(1, Number(costs[skill]) || 20), 0);
-    if (hours > budget) continue;
+    const hoursUnits = skills.reduce((sum, skill) => sum + toUnits(Math.max(1, Number(costs[skill]) || 20)), 0);
+    if (hoursUnits > budgetUnits) continue;
+    const hours = toHours(hoursUnits);
     const unlocked = simulate(jobs, baseSkills, skills, country, mode).unlocked.length;
     if (unlocked > best.unlocked || (unlocked === best.unlocked && hours < best.hours)) {
       best = { skills, hours, unlocked };

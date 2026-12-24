@@ -4,6 +4,7 @@ import { groupListings, listingKey, uniquePostingIds } from '../src/lib/listings
 import { allowedLink, linkResult, publicAddress } from '../src/lib/link-health.js';
 import { classifySkillEvidence, locationStatus } from '../src/lib/matching.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
+import snapshot from '../src/data/jobs.json' with { type: 'json' };
 
 const job = (id, source, extra = {}) => ({ id, source, title: 'Senior Engineer',
   company: 'Acme', location: 'India', url: 'https://example.com/' + id,
@@ -14,15 +15,23 @@ describe('quality controls', () => {
     ['Senior Mechanical Design Engineer', 'Engineering & Manufacturing'],
     ['MLOps Engineer', 'Technology'], ['Senior Fullstack Engineer', 'Technology'],
     ['Associate Director, Art Direction', 'Design & Creative'],
+    ['Full-Time Video Editor (Remote, Overseas)', 'Design & Creative'],
     ['Practicante Universitario Finanzas Virtual', 'Finance & Accounting'],
     ['ERP System Administrator', 'Technology'], ['Astronomy/Astrophysics Expert', 'Science & Research'],
     ['Advanced Support Lead', 'Customer Support']
   ])('classifies %s', (title, field) => expect(classifyField(title)).toBe(field));
 
+  it('keeps the indexed video-editor listing in its source-designated field', () => {
+    const listing = snapshot.jobs.find(job => job.source === 'We Work Remotely' &&
+      job.title === 'Full-Time Video Editor (Remote, Overseas)');
+    expect(listing).toMatchObject({ field: 'Design & Creative', category: 'Design' });
+  });
+
   it('groups cross-source matches while retaining alternate links and preferring seen records', () => {
-    const rows = groupListings([job('a', 'A', { feedState: 'not_in_latest_feed' }), job('b', 'B')]);
+    const rows = groupListings([job('a', 'A', { feedState: 'not_in_latest_feed', lastSeenAt: '2026-12-19T12:00:00Z' }), job('b', 'B')]);
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ id: 'b', alternates: [{ id: 'a', source: 'A', url: 'https://example.com/a' }] });
+    expect(rows[0]).toMatchObject({ id: 'b', alternates: [{ id: 'a', source: 'A', url: 'https://example.com/a',
+      feedState: 'not_in_latest_feed', lastSeenAt: '2026-12-19T12:00:00Z' }] });
   });
   it('keeps same-source requisitions and unknown locations separate', () => {
     expect(groupListings([job('a', 'A'), job('b', 'A'), job('c', 'B')])).toHaveLength(3);

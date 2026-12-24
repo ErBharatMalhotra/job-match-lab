@@ -10,6 +10,20 @@ describe('skill extraction', () => {
     'keeps explicitly %s skills out of required cues', phrase => {
       expect(classifySkillEvidence('Requirements\nPython is ' + phrase).Python).toBe('optional');
     });
+  it('does not promote explicit optional or unrequired experience to requirements', () => {
+    for (const description of [
+      'Requirements\nPython is optional',
+      'Requirements\nNo prior Python experience required',
+      'Requirements\nNo experience with Python required',
+      'Qualifications\nNo prior experience with Python is required'
+    ]) expect(classifySkillEvidence(description).Python).toBe('optional');
+  });
+  it('does not let an explicitly unrequired skill unlock required-mode coverage', () => {
+    const listing = makeJob({ source: 'Fixture', sourceId: 'not-required', title: 'Associate',
+      company: 'Example', location: 'India', url: 'https://example.com/not-required',
+      description: 'Requirements\nNo experience with Python required' });
+    expect(simulate([listing], [], ['Python'], 'India', 'required').unlocked).toHaveLength(0);
+  });
   it('recognizes candidate headings and direct qualifications outside a heading', () => {
     expect(classifySkillEvidence("You're gonna crush it if\nYou have five years of accounting experience.\nWhat you'll do\nUse Excel"))
       .toEqual({ Excel: 'mentioned', Accounting: 'required' });
@@ -119,6 +133,14 @@ describe('location evidence', () => {
     expect(locationStatus('Toronto, Canada-Remote', 'Canada')).toBe('supported');
     expect(locationStatus('USA timezones, Remote', 'United States')).toBe('unknown');
   });
+  it('recognizes formal country names in joined lists without treating US state codes as India', () => {
+    const location = 'Australia, Canada, United Kingdom of Great Britain and Northern Ireland, and United States of America';
+    expect(locationStatus(location, 'United Kingdom')).toBe('supported');
+    expect(locationStatus(location, 'United States')).toBe('supported');
+    expect(locationStatus('Indianapolis, IN, United States', 'India')).not.toBe('supported');
+    expect(simulate([job('indiana', ['SQL'], 'Indianapolis, IN, United States')], [], ['SQL'], 'India').eligibleCount)
+      .toBe(0);
+  });
   it.each([
     ['Worldwide', 'India', 'supported'],
     ['Anywhere', 'India', 'supported'],
@@ -180,6 +202,13 @@ describe('simulation', () => {
     expect(result.skills.sort()).toEqual(['Docker', 'SQL']);
     expect(result.hours).toBe(20);
     expect(result.unlocked).toBe(2);
+  });
+  it('accepts decimal skill costs whose sum equals the available budget', () => {
+    const result = recommendSkills(
+      [{ ...job('decimal', ['SQL', 'Python'], 'Worldwide') }], [], 'India', 2.4,
+      { SQL: 1.1, Python: 1.3 }, ['SQL', 'Python']
+    );
+    expect(result).toEqual({ skills: ['SQL', 'Python'], hours: 2.4, unlocked: 1 });
   });
   it('ranks missing skills only for supported locations', () => {
     expect(candidateSkills([job('a', ['SQL']), job('b', ['Docker'], 'United States')], [], 'India')).toEqual(['SQL']);
