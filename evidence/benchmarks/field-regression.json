@@ -1,7 +1,7 @@
 {
   "method": "Developer-reviewed stratified title sample. Multiple plausible fields accepted. Null means insufficient title evidence.",
   "limitations": "Small developer-labeled sample from one snapshot. Ambiguous cases accept multiple fields. No independent review.",
-  "matcherSha256": "cfda3ac5a437af3fed3bd455b1c74111baf73cef5165ede4c6756a47b80334c1",
+  "matcherSha256": "3f15476f2a8fad71f07a24deafcdbc14deb0f9f628eab7e2afd3b794f4b9ea23",
   "passed": 50,
   "total": 50,
   "excluded": 1,

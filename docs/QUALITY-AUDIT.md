@@ -13,9 +13,9 @@ snapshot time and separates measured results from limitations.
   cases to an accepted field. The updated rules map 25/25. Eleven ambiguous
   titles were excluded. This sample informed the changes, so it is a regression
   check rather than an independent holdout.
-- On the 23 December index snapshot, 250 of 694 records stored as `Other` now
+- On the 23 December index snapshot, 273 of 694 records stored as `Other` now
   receive another field at runtime. This is the classifier's inferred impact,
-  not proof that all 250 labels are correct. The field matrix reports current
+  not proof that all 273 labels are correct. The field matrix reports current
   effective counts. Original sources and titles remain unchanged.
 - Selected skill cues improved from 21/23 to 22/23 on the existing
   [external sample](EXTERNAL-VALIDATION.md). Desirable headings are recognized.

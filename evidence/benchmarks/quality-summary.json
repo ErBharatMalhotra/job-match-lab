@@ -6,8 +6,8 @@
     "total": 50,
     "excluded": 1,
     "storedOther": 694,
-    "effectiveOther": 444,
-    "legacyOtherReclassifiedByCurrentRules": 250,
+    "effectiveOther": 421,
+    "legacyOtherReclassifiedByCurrentRules": 273,
     "additionalOtherReview": {
       "passed": 25,
       "total": 25,

@@ -3,16 +3,16 @@
   "method": "Heuristic fields; recent means observed within 48 hours at snapshot time. Retained includes unconfirmed and older records. Counts describe indexed postings only.",
   "fields": {
     "Technology": {
-      "recent": 151,
-      "retained": 502,
+      "recent": 157,
+      "retained": 521,
       "sources": {
         "himalayas": {
-          "recent": 25,
-          "retained": 184
+          "recent": 26,
+          "retained": 186
         },
         "we work remotely": {
           "recent": 27,
-          "retained": 22
+          "retained": 23
         },
         "arbeitnow": {
           "recent": 14,
@@ -20,7 +20,7 @@
         },
         "jobicy": {
           "recent": 16,
-          "retained": 71
+          "retained": 77
         },
         "remote first jobs": {
           "recent": 13,
@@ -28,23 +28,23 @@
         },
         "dev global jobs": {
           "recent": 1,
-          "retained": 1
+          "retained": 2
         },
         "remote ok": {
-          "recent": 22,
+          "recent": 23,
           "retained": 10
         },
+        "remotecategory": {
+          "recent": 7,
+          "retained": 0
+        },
         "remotejobs.org": {
-          "recent": 23,
-          "retained": 108
+          "recent": 26,
+          "retained": 117
         },
         "arbeitnow uk": {
           "recent": 0,
           "retained": 1
-        },
-        "remotecategory": {
-          "recent": 6,
-          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -383,8 +383,8 @@
       }
     },
     "Product & Project": {
-      "recent": 84,
-      "retained": 168,
+      "recent": 83,
+      "retained": 167,
       "sources": {
         "himalayas": {
           "recent": 12,
@@ -392,7 +392,7 @@
         },
         "we work remotely": {
           "recent": 8,
-          "retained": 7
+          "retained": 6
         },
         "jobicy": {
           "recent": 9,
@@ -407,7 +407,7 @@
           "retained": 63
         },
         "remote ok": {
-          "recent": 15,
+          "recent": 14,
           "retained": 5
         },
         "remotejobs.org": {
@@ -691,16 +691,16 @@
       }
     },
     "Other": {
-      "recent": 134,
-      "retained": 310,
+      "recent": 129,
+      "retained": 292,
       "sources": {
         "himalayas": {
-          "recent": 17,
-          "retained": 60
+          "recent": 16,
+          "retained": 58
         },
         "jobicy": {
           "recent": 26,
-          "retained": 88
+          "retained": 82
         },
         "arbeitnow": {
           "recent": 5,
@@ -708,7 +708,7 @@
         },
         "dev global jobs": {
           "recent": 0,
-          "retained": 4
+          "retained": 3
         },
         "remote first jobs": {
           "recent": 9,
@@ -719,7 +719,7 @@
           "retained": 7
         },
         "remotecategory": {
-          "recent": 39,
+          "recent": 38,
           "retained": 3
         },
         "remoshift": {
@@ -727,8 +727,8 @@
           "retained": 32
         },
         "remotejobs.org": {
-          "recent": 25,
-          "retained": 71
+          "recent": 22,
+          "retained": 62
         },
         "we work remotely": {
           "recent": 10,
