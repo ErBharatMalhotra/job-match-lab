@@ -11,7 +11,7 @@ judges may score differently. The previous 86-point estimate remains in
 | Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
 | Model and reasoning-effort discipline | 17/20 | Two review rounds reconcile low, medium and high settings. The rounds use different code revisions. No controlled model comparison was performed. |
-| Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. Full screen-reader speech testing remains open. |
+| Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. A live Windows Narrator Speech recap verified selected announcements. Human usability and recorded audio remain unverified. |
 | Problem worth solving and originality | 8/10 | The product now supports version-aware local listing corrections and a reproducible source-versus-review coverage comparison. Jobscan, Teal, and Huntr document per-job keyword exclusion or ignores. The multi-listing workflow is a feature-combination distinction, not proven uniqueness. Human usefulness remains untested. |
 | **Total** | **90/100** | Estimate only, with no placement or score guarantee. |
 
@@ -56,9 +56,10 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
   the planner. It records gains and losses. It provides no human outcome data.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
-  status text and panel state. Narrator was opened against the live page, but
-  computer audio capture was unavailable in this session, so spoken output
-  remains unverified.
+  status text and panel state. A live Windows Narrator Speech recap included
+  the page title, skip link, field-filter label and selection, and expanded
+  feed-health control. This verifies those selected announcements, not every
+  page state. Recorded audio and human usability remain unverified.
 - Backup and accessibility milestones 101 and 102 now have reconciled
   completed-turn model, effort and usage records. Both used inherited medium
   effort. This does not establish the effect of changing effort.
@@ -70,7 +71,7 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 
 ## Open items
 
-Full screen-reader speech testing and a consent-based human walkthrough remain
+Broader screen-reader coverage and a consent-based human walkthrough remain
 open. The synthetic and keyboard checks do not establish user satisfaction.
 The current model comparison cannot establish which model is best. The final
 submission needs a fresh evidence export and manual privacy review near the

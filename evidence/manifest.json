@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T07:46:12.485Z",
+  "generatedAt": "2026-12-24T08:06:58.048Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3851,6 +3851,39 @@
       ],
       "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/109-field-classifier-release.json"
+    },
+    {
+      "id": "110-narrator-and-field-keyboard-review",
+      "stage": "Test / Review / Build / Document / Automate",
+      "task": "Verify selected live-page announcements with Windows Narrator Speech recap, expand the repeatable field-filter keyboard check, and correct the accessibility evidence and judging review.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-24T08:04:14Z",
+      "turnStartedAt": "2026-12-24T08:04:14Z",
+      "endedAt": "2026-12-24T08:06:49Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Observed model and inherited effort. Token usage was unavailable in the session context and is left null.",
+      "effortDecision": "Inherited medium effort. The bounded change adds a deterministic browser keyboard check and reconciles the screen-reader evidence claim with a live Narrator Speech recap observation.",
+      "acceptance": "Windows Narrator is restored to Off, the project browser returns to All fields, the keyboard accessibility check passes with field filtering and reset, and public evidence describes remaining limitations accurately.",
+      "capabilityFit": "Used the desktop browser to inspect the live production page, Microsoft Narrator Speech recap to inspect actual assistive-technology announcement text, Playwright keyboard interaction and Chromium accessibility tree for repeatable regression coverage, repository tests/build, and reviewed evidence generation. No personal tabs were intentionally opened or changed during the project check.",
+      "capabilities": [
+        "Live production browser verification",
+        "Windows Narrator Speech recap inspection",
+        "Playwright keyboard accessibility regression check",
+        "Chromium accessibility tree inspection",
+        "Repository test and production build",
+        "Evidence pack update"
+      ],
+      "responseSummary": "Windows Narrator Speech recap contained the project page title, Skip to main content link, Field filter name and Technology value, and expanded Index checked / Feed issue / Source health button. The recap also contained unrelated Narrator and capture-overlay text, so it is not treated as a full clean transcript. Updated the keyboard browser check with two fixture listings, keyboard type-to-select for Technology, and keyboard reset to All fields. The report passed all five checks. npm test passed 279 tests across 45 files and npm run build succeeded. Narrator was switched Off after the check and the browser filter was restored to All fields. No audio recording or human usability session was conducted.",
+      "artifacts": [
+        "scripts/keyboard-accessibility-check.mjs",
+        "evidence/benchmarks/keyboard-accessibility.json",
+        "docs/JUDGING-QUALITY-REVIEW.md",
+        "evidence/sessions/110-narrator-and-field-keyboard-review.json"
+      ],
+      "telemetryScope": "Whole completed turn, including shared work.",
+      "file": "sessions/110-narrator-and-field-keyboard-review.json"
     }
   ]
 }

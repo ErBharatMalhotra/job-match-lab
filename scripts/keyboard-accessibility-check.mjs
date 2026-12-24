@@ -20,14 +20,20 @@ try {
     name: 'Keyboard sample', country: 'India', skills: ['React'], bullets: [], isSample: true
   })));
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
-    generatedAt: now, sourceStatus: [], jobs: [{ id: 'keyboard-fixture', title: 'Example engineer',
-      company: 'Example company', source: 'Fixture', url: 'https://example.com/jobs/1',
-      location: 'India', field: 'Technology', feedState: 'seen', lastSeenAt: now,
-      skills: ['React', 'SQL'], skillEvidence: { React: 'required', SQL: 'required' } }]
+    generatedAt: now, sourceStatus: [], jobs: [
+      { id: 'keyboard-fixture', title: 'Example engineer',
+        company: 'Example company', source: 'Fixture', url: 'https://example.com/jobs/1',
+        location: 'India', field: 'Technology', feedState: 'seen', lastSeenAt: now,
+        skills: ['React', 'SQL'], skillEvidence: { React: 'required', SQL: 'required' } },
+      { id: 'keyboard-design-fixture', title: 'Example designer',
+        company: 'Example studio', source: 'Fixture', url: 'https://example.com/jobs/2',
+        location: 'India', field: 'Design & Creative', feedState: 'seen', lastSeenAt: now,
+        skills: ['Figma'], skillEvidence: { Figma: 'required' } }
+    ]
   } }));
   await page.goto(base.replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
   const proof = page.getByRole('region', { name: 'Why this plan changes coverage' });
-  await proof.getByRole('link', { name: /Open original listing/ }).waitFor();
+  await proof.getByRole('link', { name: /Open original listing/ }).first().waitFor();
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Accessibility.enable');
   const tree = async () => (await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n => !n.ignored);
@@ -63,8 +69,8 @@ try {
   await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
   await page.keyboard.press('Space');
   assert.equal(await summary.evaluate(el => el.parentElement.open), false);
-  await proof.getByRole('link', { name: /Open original listing/ }).focus();
-  assert.ok(await proof.getByRole('link', { name: /Open original listing/ }).evaluate(el => el === document.activeElement));
+  await proof.getByRole('link', { name: /Open original listing/ }).first().focus();
+  assert.ok(await proof.getByRole('link', { name: /Open original listing/ }).first().evaluate(el => el === document.activeElement));
   passed('Strategy disclosure and original source link are keyboard operable');
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -76,7 +82,25 @@ try {
   await page.keyboard.press('Enter');
   await page.locator('.job-row').first().waitFor();
   passed('Mobile navigation works by keyboard');
-  const report = { checks, limitation: 'Chromium accessibility tree and keyboard interaction checks. No screen reader speech or human usability session was measured.' };
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base.replace(/#.*$/, ''), { waitUntil: 'networkidle' });
+  const fieldFilter = page.getByRole('combobox', { name: 'Field filter' });
+  await fieldFilter.focus();
+  await page.keyboard.press('t');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.querySelector('[aria-label="Field filter"]')?.value === 'Technology');
+  await page.getByRole('heading', { name: 'Example engineer' }).waitFor();
+  assert.equal(await page.locator('.job-row').count(), 1);
+  nodes = await tree();
+  assert.ok(has(nodes, 'combobox', 'Field filter'));
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.querySelector('[aria-label="Field filter"]')?.value === 'all');
+  assert.equal(await page.locator('.job-row').count(), 2);
+  passed('Field filter is named in the accessibility tree and selectable by keyboard');
+
+  const report = { checks, limitation: 'Chromium accessibility tree and keyboard interaction checks. A Windows Narrator Speech recap separately verified selected live-page announcements. Audio recording and human usability were not measured.' };
   if (process.env.KEYBOARD_REPORT) await writeFile(process.env.KEYBOARD_REPORT, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }
