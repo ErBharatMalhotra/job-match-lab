@@ -1,0 +1,18 @@
+{
+  "id": "140-search-source-identity",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Correct new-match tracking for provider-filtered saved searches.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task telemetry was not available in this record.",
+  "effortDecision": "Traced grouping, search matching and seen-ID persistence before changing the provider-specific identity rule.",
+  "capabilityFit": "Regression tests reproduced a suppressed new provider posting; a production browser fixture checked the saved-search workflow.",
+  "capabilities": ["Repository inspection", "Unit testing", "Production build", "Browser testing", "CI automation"],
+  "responseSummary": "Provider-filtered searches now track only the selected observation ID. All-source searches retain grouped-role deduplication. Legacy seen IDs remain unchanged.",
+  "acceptance": "332 unit tests, production build and focused browser check passed.",
+  "artifacts": ["src/lib/saved-searches.js", "tests/saved-searches.test.js", "scripts/search-source-identity-check.mjs"]
+}
