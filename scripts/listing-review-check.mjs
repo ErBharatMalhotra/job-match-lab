@@ -1,0 +1,48 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const now = new Date().toISOString();
+const job = { id: 'review-fixture', title: 'Example analyst', company: 'Example',
+  url: 'https://example.com/job', location: 'India', source: 'Fixture', field: 'Finance',
+  feedState: 'seen', lastSeenAt: now, descriptionHash: 'v1',
+  skills: ['SQL', 'Excel'], skillEvidence: { SQL: 'required', Excel: 'preferred' } };
+try {
+  const page = await browser.newPage();
+  await page.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Example', country: 'India', skills: ['Python'], bullets: [], isSample: true
+  })));
+  await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
+    generatedAt: now, sourceStatus: [], jobs: [job]
+  } }));
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
+  await page.getByRole('heading', { name: 'Example analyst' }).waitFor();
+  await page.getByRole('button', { name: 'Review or correct signals' }).click();
+  const review = page.getByRole('region', { name: 'Review skill signals' });
+  await review.getByLabel(/SQL · source required/).selectOption('exclude');
+  await review.getByLabel('Add a skill found on the original listing').selectOption('Python');
+  await review.getByRole('button', { name: 'Add as my mention' }).click();
+  await review.getByLabel(/Python · source not detected/).selectOption('required');
+  await page.getByText('Python · required · my review', { exact: true }).waitFor();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('jml-listing-reviews') || '{}')['review-fixture']?.labels.Python === 'required');
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByText('Python · required · my review', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Compare apply and learn' }).click();
+  await page.getByRole('heading', { name: /Apply now/, level: 2 }).waitFor();
+  await page.getByText('Example analyst', { exact: true }).first().waitFor();
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover');
+  await page.getByRole('button', { name: 'Review or correct signals' }).click();
+  job.descriptionHash = 'v2';
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Review or correct signals' }).click();
+  await page.getByText('The listing changed. Previous corrections are inactive until reviewed again.').waitFor();
+  await page.getByText('SQL · required · source cue', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Remove my corrections' }).click();
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('jml-listing-reviews') || '{}')).length === 0);
+  console.log('Listing corrections, persistence, planner propagation, stale review and reset passed.');
+} finally { await browser.close(); }

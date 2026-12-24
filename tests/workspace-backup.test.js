@@ -22,6 +22,14 @@ function storage(initial = {}) {
 }
 
 describe('private workspace backups', () => {
+  it('restores legacy version 1 backups and validates listing reviews', () => {
+    const backup = JSON.parse(createWorkspaceBackup(workspace()));
+    delete backup.data['jml-listing-reviews'];
+    const legacy = parseWorkspaceBackup(JSON.stringify(backup));
+    expect(legacy.data['jml-listing-reviews']).toEqual({});
+    legacy.data['jml-listing-reviews'] = { x: { fingerprint: 'v1', labels: { SQL: 'invented' } } };
+    expect(() => parseWorkspaceBackup(JSON.stringify(legacy))).toThrow();
+  });
   it('round trips real workspace structures without including unrelated storage', () => {
     const input = workspace();
     input['jml-profile'].contact = 'example@example.com';

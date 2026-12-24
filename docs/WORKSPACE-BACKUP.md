@@ -3,7 +3,7 @@
 Open **Sign in / Account** or **Account settings**, then select **Download
 workspace backup**. The JSON contains the current browser workspace's profile,
 saved applications, resume versions, planning settings, kits, searches,
-scenarios and practice data. It excludes account credentials, session cookies,
+scenarios, practice data and listing signal reviews. It excludes account credentials, session cookies,
 the job index and other accounts' workspaces.
 
 The file is unencrypted and can contain contact details and private notes.
@@ -16,6 +16,7 @@ after a successful restore. Account sign-in and server profile settings remain
 unchanged.
 
 Version 1 accepts files up to 4 MB. Invalid files are rejected before writing.
+Earlier version 1 backups without listing reviews restore with an empty review store.
 Storage failures trigger rollback of completed writes, with an error if recovery
 also fails. Browser storage availability and quota can vary.
 

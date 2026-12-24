@@ -18,6 +18,13 @@ Remote job seekers across disciplines, with field and country filters and explic
 5. Create a tailored resume from user-confirmed facts, print to PDF, and track an application.
 6. Compare skill combinations under an editable learning-hour budget.
 
+Users can review a listing's extracted skills against the original source and
+locally correct, exclude or add signals. The explorer, simulator and decision
+planner use the same reviewed signals. The original cues remain visible.
+Corrections apply to the primary listing version only and become inactive when
+its description hash, title, URL or extracted cues change. They are included
+in the private workspace backup and scoped to the current workspace.
+
 ## Boundaries
 - A skill mention is not necessarily a mandatory requirement.
 - Skill coverage is not a hiring probability or proof of eligibility.

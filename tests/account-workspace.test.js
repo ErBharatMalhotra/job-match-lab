@@ -24,10 +24,14 @@ describe('local account workspaces', () => {
     const s = storage();
     s.setItem('jml-profile', JSON.stringify({name:'Guest',country:'India',skills:[]}));
     setWorkspaceAccount(a); s.setItem(workspaceKey('jml-profile'), 'A');
+    const reviewA = workspaceKey('jml-listing-reviews'); s.setItem(reviewA, 'private A review');
     setWorkspaceAccount(b); s.setItem(workspaceKey('jml-profile'), 'B');
+    const reviewB = workspaceKey('jml-listing-reviews'); s.setItem(reviewB, 'private B review');
     clearAccountWorkspace(a, s);
     expect(s.getItem('jml:user:' + a + ':jml-profile')).toBeNull();
     expect(s.getItem(workspaceKey('jml-profile'))).toBe('B');
+    expect(s.getItem(reviewA)).toBeNull();
+    expect(s.getItem(reviewB)).toBe('private B review');
     expect(readGuestProfile(s).name).toBe('Guest');
     setWorkspaceAccount(null);
   });

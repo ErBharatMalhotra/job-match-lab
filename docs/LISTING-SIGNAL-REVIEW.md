@@ -1,0 +1,24 @@
+# Listing signal review
+
+Open a listing in Explore remote jobs and choose **Review or correct signals**.
+Check the original source before marking a skill required, preferred, optional,
+mentioned or excluded. A missing recognized skill can be added as a local
+mention and then reviewed. Use the source signal or remove all corrections to
+undo changes.
+
+The explorer, skill simulator and decision planner share the same effective
+signals. The listing detail retains the source label, and plan explanations
+identify locally reviewed skills. A review is self-reported and does not
+verify eligibility or the employer's requirements.
+
+Reviews are scoped to the current browser workspace and included in its
+private backup. They are attached to the primary listing ID and a fingerprint
+of the observed listing. A changed title, URL, company, source, location,
+description hash or extracted cues makes the previous review inactive.
+If a provider supplies no description hash, changes outside these fields
+cannot be detected. A different primary listing is reviewed separately.
+
+Run `node scripts/listing-review-check.mjs` against a production preview to
+check correction, planner propagation, persistence, changed-listing handling
+and reset. Unit tests cover source preservation, invalid labels, backup
+compatibility and account isolation.
