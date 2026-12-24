@@ -1,7 +1,7 @@
 let accountId = null;
 const workspaceKeys = new Set([
   'jml-profile', 'jml-saved', 'jml-versions', 'jml-decision', 'jml-kits',
-  'jml-kit-target', 'jml-searches', 'jml-scenarios', 'jml-assessments'
+  'jml-kit-target', 'jml-searches', 'jml-scenarios', 'jml-assessments', 'jml-listing-reviews'
 ]);
 
 export function setWorkspaceAccount(id) {

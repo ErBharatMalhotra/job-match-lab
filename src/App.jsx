@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import WorkspaceBackup from './WorkspaceBackup.jsx';
+import ListingSkillReview from './ListingSkillReview.jsx';
+import { applyListingReview, updateListingReview, validListingReviews } from './lib/listing-skill-review.js';
 import { restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
@@ -259,7 +261,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now }) {
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, onEdit }) {
+function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, onEdit, onReview, onResetReview }) {
   if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
@@ -287,16 +289,17 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
       <div className="progress"><span style={{ width: Math.round(coverage.ratio * 100) + '%' }}/></div>
       <div className="skill-picker compact">{coverage.matched.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}{coverage.missing.map(s => <Pill key={s} tone="amber">{s}</Pill>)}</div>
       {!coverage.total && <p className="muted">No recognized skills in this posting.</p>}
-      <p className="fine">Based on detected mentions in the posting.</p>
+      <p className="fine">Based on source mentions and any local corrections.</p>
     </div>
     <div className="detail-section"><h3>Requirement signals</h3>
       {job.skillEvidence ? <>
         {Object.entries(job.skillEvidence).filter(([, label]) => label !== 'mentioned').map(([skill, label]) =>
-          <p className="fine" key={skill}><b>{skill}</b> · {label}</p>)}
+          <p className="fine" key={skill}><b>{skill}</b> · {label}{job.listingReview?.labels[skill] ? ' · my review' : ' · source cue'}</p>)}
         {!Object.values(job.skillEvidence).some(label => label !== 'mentioned') && <p className="fine">No clear requirement cues detected.</p>}
-        <p className="fine">Heuristic cues from the source text. Verify requirements on the original listing.</p>
+        <p className="fine">Source cues are heuristic. Your local corrections are marked as your review. Verify requirements on the original listing.</p>
       </> : <p className="fine">Requirement cues are unavailable for this indexed listing.</p>}
     </div>
+    <ListingSkillReview job={job} onChange={onReview} onReset={onResetReview}/>
     <div className="detail-section"><h3>Location evidence</h3><Pill tone={location === 'supported' ? 'green' : 'amber'}>{statusNames[location]}</Pill><p className="fine">Source says “{job.location}”. Work authorization and time zone still need review.</p></div>
     {!!job.changes?.length && <div className="detail-section"><h3>Posting changes</h3>{job.changes.map((change, i) => <p className="fine" key={i}>
       {new Date(change.detectedAt).toLocaleDateString()} · {[
@@ -309,7 +312,7 @@ function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRe
     <div className="source-note">Source · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.source} <ArrowUpRight size={12}/></a></div>
   </aside>;
 }
-function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch, onEdit }) {
+function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, setPage, startResume, startKit, loading, now, preset, onSaveSearch, onEdit, onReview, onResetReview }) {
   const [query, setQuery] = useState(preset?.query || '');
   const [locationFilter, setLocationFilter] = useState(preset?.country || 'all');
   const [source, setSource] = useState(preset?.source || 'all');
@@ -393,7 +396,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
     </div>
   </>;
 }
@@ -474,7 +477,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <label className="field-label">Role title<input value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. Data Analyst"/></label>
         <label className="field-label">Learning hours<input type="number" min="0" max="1000" value={budget} onChange={e => setBudget(e.target.value === '' ? '' : Math.max(0, Math.min(1000, Number(e.target.value))))} onBlur={() => setBudget(budget === '' ? 0 : budget)}/></label>
         <label className="field-label">Coverage basis<select value={basis} onChange={e => update('basis', e.target.value)}>
-          <option value="required">Explicit required cues</option><option value="mentions">All detected mentions</option></select></label>
+          <option value="required">Required cues and local reviews</option><option value="mentions">All mentions and local reviews</option></select></label>
         <label className="field-label">Planning goal<select value={goal} onChange={e => update('goal', e.target.value)}>
           <option value="coverage">Most additional listings</option>
           <option value="resilient">Keep coverage after one source is removed</option></select></label>
@@ -839,7 +842,7 @@ export default function App({ initialAccount = null }) {
     return Array.isArray(cached.jobs) && Array.isArray(cached.sourceStatus) ? cached : { jobs: [], sourceStatus: [] };
   });
   const [loadError, setLoadError] = useState('');
-  const displayJobs = useMemo(() => groupListings(index.jobs, now), [index.jobs, now]);
+  const sourceJobs = useMemo(() => groupListings(index.jobs, now), [index.jobs, now]);
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
   const [health, setHealth] = useState(false);
@@ -879,6 +882,14 @@ export default function App({ initialAccount = null }) {
   const [kitTarget, setKitTarget] = useState(() => readLocal('jml-kit-target', { job: null }));
   const [searchStore, setSearchStore] = useState(() => readLocal('jml-searches', { items: [] }));
   const [practiceStore, setPracticeStore] = useState(() => readLocal('jml-assessments', { active: null, history: [] }));
+  const [storedReviews, setStoredReviews] = useState(() => readLocal('jml-listing-reviews', {}));
+  const listingReviews = useMemo(() => validListingReviews(storedReviews) ? storedReviews : {}, [storedReviews]);
+  const displayJobs = useMemo(() => sourceJobs.map(job => applyListingReview(job, listingReviews)), [sourceJobs, listingReviews]);
+  const reviewSignal = (id, skill, label) => {
+    const job = sourceJobs.find(item => item.id === id);
+    if (job) setStoredReviews(old => updateListingReview(validListingReviews(old) ? old : {}, job, skill, label));
+  };
+  const resetReview = id => setStoredReviews(old => { const next = { ...old }; delete next[id]; return next; });
   const [searchPreset, setSearchPreset] = useState(null);
   const searches = Array.isArray(searchStore.items) ? searchStore.items : [];
   const [selected, setSelected] = useState(null);
@@ -900,9 +911,10 @@ export default function App({ initialAccount = null }) {
   useEffect(() => {
     const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
       writeLocal('jml-decision', decisionPlan), writeLocal('jml-kits', kits), writeLocal('jml-kit-target', kitTarget),
-      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios), writeLocal('jml-assessments', practiceStore)];
+      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios), writeLocal('jml-assessments', practiceStore),
+      writeLocal('jml-listing-reviews', listingReviews)];
     setStorageWarning(results.some(ok => !ok));
-  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore]);
+  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews]);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -996,7 +1008,7 @@ export default function App({ initialAccount = null }) {
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
-      {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
+      {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} onReview={reviewSignal} onResetReview={resetReview} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
         onBrowse={() => { setSearchPreset(null); navigate('discover'); }}
         onOpen={criteria => { setSearchPreset(criteria); navigate('discover'); }}
@@ -1046,7 +1058,7 @@ export default function App({ initialAccount = null }) {
     {accountOpen && <AccountModal account={account} profile={profile} setProfile={setProfile} onAccount={setAccount}
       workspace={{ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions, 'jml-decision': decisionPlan,
         'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
-        'jml-scenarios': scenarios, 'jml-assessments': practiceStore }}
+        'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews }}
       onEdit={() => { setAccountOpen(false); setModal(true); }}
       initialNotice={authNotice} onClose={() => setAccountOpen(false)}/>}
   </div>;

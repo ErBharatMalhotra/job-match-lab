@@ -31,7 +31,7 @@ try {
   const download = await downloading;
   const backup = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.equal(backup.version, 1);
-  assert.equal(Object.keys(backup.data).length, 9);
+  assert.equal(Object.keys(backup.data).length, 10);
   const input = dialog.getByLabel('Choose backup to review');
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{') });
   await dialog.getByRole('status').filter({ hasText: 'valid JSON' }).waitFor();

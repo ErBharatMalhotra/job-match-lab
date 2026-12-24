@@ -1,8 +1,9 @@
 import { APPLICATION_STATUSES } from './application-activity.js';
+import { validListingReviews } from './listing-skill-review.js';
 
 export const BACKUP_KEYS = [
   'jml-profile', 'jml-saved', 'jml-versions', 'jml-decision', 'jml-kits',
-  'jml-kit-target', 'jml-searches', 'jml-scenarios', 'jml-assessments'
+  'jml-kit-target', 'jml-searches', 'jml-scenarios', 'jml-assessments', 'jml-listing-reviews'
 ];
 export const MAX_BACKUP_BYTES = 4 * 1024 * 1024;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -44,7 +45,8 @@ function safeTree(value, depth = 0, budget = { nodes: 0 }) {
 
 function validWorkspace(data) {
   if (!object(data) || Object.keys(data).length !== BACKUP_KEYS.length ||
-      !BACKUP_KEYS.every(key => Object.hasOwn(data, key) && object(data[key])) || !safeTree(data)) return false;
+      !BACKUP_KEYS.every(key => Object.hasOwn(data, key) && object(data[key])) || !safeTree(data) ||
+      !validListingReviews(data['jml-listing-reviews'])) return false;
   const p = data['jml-profile'], saved = data['jml-saved'], versions = data['jml-versions'];
   const target = data['jml-kit-target'], searches = data['jml-searches'], practice = data['jml-assessments'];
   if (!optionalStrings(p, ['name', 'country', 'headline', 'contact', 'education', 'field']) ||
@@ -86,7 +88,7 @@ function validWorkspace(data) {
 }
 
 export function createWorkspaceBackup(workspace, now = new Date().toISOString()) {
-  const data = Object.fromEntries(BACKUP_KEYS.map(key => [key, workspace[key]]));
+  const data = Object.fromEntries(BACKUP_KEYS.map(key => [key, workspace[key] ?? (key === 'jml-listing-reviews' ? {} : undefined)]));
   if (!validWorkspace(data)) throw new Error('This workspace contains data that cannot be backed up safely.');
   const text = JSON.stringify({ format: 'job-match-lab-workspace', version: 1, createdAt: now, data }, null, 2);
   if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES) throw new Error('Workspace backup exceeds 4 MB.');
@@ -98,6 +100,9 @@ export function parseWorkspaceBackup(text) {
     throw new Error('Backup exceeds 4 MB.');
   let value;
   try { value = JSON.parse(text); } catch { throw new Error('Choose a valid JSON backup file.'); }
+  // Earlier version 1 backups predate listing reviews.
+  if (object(value?.data) && !Object.hasOwn(value.data, 'jml-listing-reviews'))
+    value.data['jml-listing-reviews'] = {};
   if (!object(value) || value.format !== 'job-match-lab-workspace' || value.version !== 1 ||
       typeof value.createdAt !== 'string' || !Number.isFinite(Date.parse(value.createdAt)) || !validWorkspace(value.data))
     throw new Error('This backup has an unsupported version or invalid workspace data.');

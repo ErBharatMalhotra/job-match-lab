@@ -1,0 +1,33 @@
+{
+  "id": "103-listing-signal-review",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Add local, version-aware listing skill corrections to the explorer and planning workflows.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "turnStartedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current desktop turn metadata has not been reconciled.",
+  "effortDecision": "Inherited setting. Focused implementation and regression checks covered cross-workflow data changes.",
+  "acceptance": "Preserve source cues, apply explicit local reviews consistently, invalidate changed listings and include reviews in isolated backups.",
+  "capabilityFit": "Repository inspection located shared planning inputs. Unit tests checked source preservation and stale reviews. Headless browser checks exercised persistence, planner propagation, reset and backup.",
+  "capabilities": [
+    "Repository guidance",
+    "Code editing",
+    "Unit tests",
+    "Headless Playwright",
+    "Production build",
+    "GitHub Actions"
+  ],
+  "responseSummary": "Added listing-level skill corrections with explicit source provenance and fingerprint invalidation. Added backup compatibility and account isolation tests. 266 unit tests, build, listing review, backup, decision and privacy browser checks passed locally. Reviews are self-reported; sources without a description hash have limited change detection.",
+  "artifacts": [
+    "src/lib/listing-skill-review.js",
+    "src/ListingSkillReview.jsx",
+    "src/PlanEvidence.jsx",
+    "scripts/listing-review-check.mjs",
+    "tests/listing-skill-review.test.js",
+    "docs/LISTING-SIGNAL-REVIEW.md"
+  ]
+}
