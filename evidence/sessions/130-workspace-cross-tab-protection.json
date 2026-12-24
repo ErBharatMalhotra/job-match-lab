@@ -1,0 +1,29 @@
+{
+  "id": "130-workspace-cross-tab-protection",
+  "stage": "Build / Test / Review / Document / Automate",
+  "task": "Prevent common cross-tab workspace overwrites and expose conflict recovery.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T12:12:21Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "effortDecision": "Used targeted persistence tests and a two-tab browser replay because workspace data loss has high impact.",
+  "capabilityFit": "Inspected account isolation and browser storage, implemented per-key conflict detection, and added a CI browser check.",
+  "capabilities": [
+    "Account API and storage inspection",
+    "Unit regression tests",
+    "Two-tab Playwright verification",
+    "CI automation"
+  ],
+  "responseSummary": "Workspace writes compare against the last observed stored value. Conflicts preserve the stored version and offer backup and explicit reload. localStorage cannot provide atomic compare-and-swap.",
+  "acceptance": "313 unit tests, production build, two-tab conflict recovery, backup round trip and account UI checks passed.",
+  "artifacts": [
+    "src/lib/workspace-persistence.js",
+    "tests/workspace-persistence.test.js",
+    "scripts/workspace-tabs-check.mjs",
+    "docs/WORKSPACE-BACKUP.md"
+  ],
+  "telemetryScope": "Cross-tab workspace protection work segment."
+}

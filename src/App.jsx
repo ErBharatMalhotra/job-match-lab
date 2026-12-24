@@ -5,7 +5,8 @@ import WorkspaceBackup from './WorkspaceBackup.jsx';
 import ListingSkillReview from './ListingSkillReview.jsx';
 import ListingReviewImpact from './ListingReviewImpact.jsx';
 import { applyListingReview, updateListingReview, validListingReviews } from './lib/listing-skill-review.js';
-import { restoreWorkspaceBackup } from './lib/workspace-backup.js';
+import { BACKUP_KEYS, restoreWorkspaceBackup } from './lib/workspace-backup.js';
+import { createWorkspaceWriter } from './lib/workspace-persistence.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
@@ -936,14 +937,26 @@ export default function App({ initialAccount = null }) {
   const sidebarRef = useRef(null);
   useDialogFocus(sidebarRef, () => setMenu(false), menu);
   const [storageWarning, setStorageWarning] = useState(false);
+  const [storageConflicts, setStorageConflicts] = useState([]);
+  const writer = useRef(null);
+  if (!writer.current) writer.current = createWorkspaceWriter(() => window.localStorage, workspaceKey, BACKUP_KEYS);
   const [removed, setRemoved] = useState(null);
   useEffect(() => {
-    const results = [writeLocal('jml-profile', profile), writeLocal('jml-saved', saved), writeLocal('jml-versions', versions),
-      writeLocal('jml-decision', decisionPlan), writeLocal('jml-kits', kits), writeLocal('jml-kit-target', kitTarget),
-      writeLocal('jml-searches', searchStore), writeLocal('jml-scenarios', scenarios), writeLocal('jml-assessments', practiceStore),
-      writeLocal('jml-listing-reviews', listingReviews)];
-    setStorageWarning(results.some(ok => !ok));
+    const result = writer.current.write({ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions,
+      'jml-decision': decisionPlan, 'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
+      'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews });
+    setStorageWarning(result.unavailable);
+    setStorageConflicts(result.conflicts);
   }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews]);
+  useEffect(() => {
+    const onStorage = event => {
+      const result = writer.current.observe(event.key);
+      setStorageConflicts(result.conflicts);
+      if (result.unavailable) setStorageWarning(true);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
   useEffect(() => {
     if (!menu) return;
     const media = window.matchMedia('(min-width: 851px)');
@@ -1041,6 +1054,14 @@ export default function App({ initialAccount = null }) {
           <span>{s.recent} recent · {s.retained} retained or unverified</span>{s.issue && <span>{s.issue}. Retained records stay marked until reobserved.</span>}</div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
+      {!!storageConflicts.length && <div className="notice" role="alert">
+        Another tab changed this workspace. Conflicting changes in this tab are held in memory.
+        Download a workspace backup before reloading to keep this tab's version.
+        <button className="button secondary" onClick={() => setAccountOpen(true)}>Open backup options</button>
+        <button className="button secondary" onClick={() => {
+          if (window.confirm('Reload the saved workspace? Download a backup first to keep changes held in this tab.')) window.location.reload();
+        }}>Reload saved workspace</button>
+      </div>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
       {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} onReview={reviewSignal} onResetReview={resetReview} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}

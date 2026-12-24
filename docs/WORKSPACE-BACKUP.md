@@ -20,6 +20,11 @@ Earlier version 1 backups without listing reviews restore with an empty review s
 Storage failures trigger rollback of completed writes, with an error if recovery
 also fails. Browser storage availability and quota can vary.
 
+When another tab changes a workspace key, the current tab detects the
+conflict and avoids overwriting the stored value. Download a backup from the
+current tab before explicitly reloading the saved workspace. Browser storage
+has no atomic compare-and-swap, so simultaneous writes can still race.
+
 Practice imports validate answer ranges, unique question IDs and option orders.
 An active bank session from a release with changed or removed questions cannot
 be resumed. The question bank explains the issue and offers a confirmed discard.
