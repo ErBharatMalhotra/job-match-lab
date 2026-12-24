@@ -19,6 +19,12 @@ describe('broader planner search', () => {
       expect(planningDataKey([{ ...rows[0], ...change }], now)).not.toBe(key);
     }
   });
+  it('uses effective field classification when invalidating a reviewed plan', () => {
+    const storedOther = { ...job('legacy-other', ['SQL']), title: 'Accounts Payable Specialist', field: 'Other' };
+    const normalized = { ...storedOther, field: 'Finance & Accounting' };
+    expect(planningDataKey([storedOther], now)).toBe(planningDataKey([normalized], now));
+    expect(planningDataKey([{ ...storedOther, title: 'Unusual role' }], now)).not.toBe(planningDataKey([storedOther], now));
+  });
   it('finds an affordable skill omitted by the frequency pool', () => {
     const skills = SKILLS.slice(0, 17);
     const rows = skills.flatMap((s, i) => Array.from({ length: i < 16 ? 2 : 1 }, (_, n) => job(i + ':' + n, [s])));

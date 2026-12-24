@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:49:46.444Z",
+  "generatedAt": "2026-12-24T07:14:25.422Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3728,11 +3728,18 @@
       "reviewedForPublic": true,
       "startedAt": "2026-12-24T06:36:38.991Z",
       "turnStartedAt": "2026-12-24T06:36:38.991Z",
-      "endedAt": null,
+      "endedAt": "2026-12-24T06:57:28.822Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "Model and effort observed in the active desktop turn context. Final turn end and token usage were not yet available when this record was prepared.",
+      "tokens": {
+        "input_tokens": 9851298,
+        "cached_input_tokens": 9705452,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38375,
+        "reasoning_output_tokens": 23895,
+        "total_tokens": 9889673
+      },
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Inherited medium effort. The accessibility change was bounded to the listing review control and its feedback, followed by the existing regression workflow.",
       "acceptance": "Associate the disclosure button with its panel, provide action-specific status text, and verify panel state and announcements in a production-preview browser check.",
       "capabilityFit": "The live browser accessibility tree exposed the collapsed and expanded control states and the labeled review fields. Windows Narrator was started, but computer audio capture was unsupported, so spoken output could not be verified. Playwright checked the disclosure relationship, hidden and expanded panel states and action-specific status content. The UX suite passed and axe found no violations across 18 rendered states.",
@@ -3756,8 +3763,54 @@
         "docs/JUDGE-WALKTHROUGH.md",
         "docs/JUDGING-QUALITY-REVIEW.md"
       ],
-      "telemetryScope": "Whole completed turn, pending reconciliation after turn completion.",
+      "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/107-narrator-listing-review-feedback.json"
+    },
+    {
+      "id": "108-legacy-field-coverage",
+      "stage": "Understand / Build / Test / Review / Document / Automate",
+      "task": "Improve effective field labels for legacy listings stored as Other, verify filters and planner cache behavior, and record a reproducible review with its limitations.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-24T06:57:28.903Z",
+      "turnStartedAt": "2026-12-24T06:57:28.903Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Observed model and inherited effort. End time and final token usage are pending completed-turn reconciliation.",
+      "effortDecision": "Inherited medium effort. Classifier rules affect the field filters and planner cache, so changes were checked against reviewed cases, legacy-row integration, unit tests, UX and accessibility checks, and a production build.",
+      "acceptance": "Reclassify recognizable legacy Other rows at runtime, keep uncertain rows in Other, use the effective field in planner invalidation, and report sample results without claiming independent accuracy.",
+      "capabilityFit": "Repository instructions, product and evidence docs informed scope. Source-index inspection identified stale Other labels. A reproducible developer-labeled sample compared the previous and revised rules. Unit and Playwright checks covered classification, filters, cards, details and planner cache behavior. CI now runs the regression and UI fixtures.",
+      "capabilities": [
+        "Repository instruction review",
+        "Source-index and classifier analysis",
+        "Deterministic sample review",
+        "React application code review",
+        "Vitest unit tests",
+        "Playwright browser checks",
+        "UX regression checks",
+        "axe accessibility checks",
+        "Production build",
+        "CI workflow updates",
+        "Evidence and quality report updates"
+      ],
+      "responseSummary": "Reclassified recognizable legacy rows stored as Other using existing title and category text, while leaving uncertain rows under Other. Updated planning cache keys to use effective fields. Added 36 reviewed cases across nine sources, with 25 labeled cases and 11 ambiguous exclusions. The developer-labeled sample improved from 0/25 to 25/25, but it informed tuning and is not an independent accuracy measure. On the 23 December snapshot, 250 of 694 raw Other rows receive a different field under current rules. Unit, classifier, legacy-row UI, listing-review, UX, accessibility and build checks passed. The Narrator app inventory showed no open Narrator window when checked, and spoken audio was not tested in this task.",
+      "artifacts": [
+        "src/lib/fields.js",
+        "src/lib/decision.js",
+        "tests/fields-and-feeds.test.js",
+        "tests/refined-decision.test.js",
+        "scripts/review-other-fields.mjs",
+        "scripts/field-classification-check.mjs",
+        "evidence/benchmarks/field-other-review-cases.json",
+        "evidence/benchmarks/field-other-baseline.json",
+        "evidence/benchmarks/field-other-validation.json",
+        "evidence/benchmarks/field-coverage.json",
+        "evidence/benchmarks/quality-summary.json",
+        "docs/QUALITY-AUDIT.md"
+      ],
+      "telemetryScope": "Whole completed turn, including shared work.",
+      "file": "sessions/108-legacy-field-coverage.json"
     }
   ]
 }

@@ -8,18 +8,27 @@ snapshot time and separates measured results from limitations.
 - Field classification improved from 40/50 to 50/50 on a developer-reviewed
   stratified sample. One ambiguous title was excluded. The same sample was used
   for tuning, so this is a regression check.
+- A separate review sample selected four SHA-256(id)-ordered records per source
+  from postings stored as `Other`. The original classifier mapped 0/25 clear
+  cases to an accepted field. The updated rules map 25/25. Eleven ambiguous
+  titles were excluded. This sample informed the changes, so it is a regression
+  check rather than an independent holdout.
+- On the 23 December index snapshot, 250 of 694 records stored as `Other` now
+  receive another field at runtime. This is the classifier's inferred impact,
+  not proof that all 250 labels are correct. The field matrix reports current
+  effective counts. Original sources and titles remain unchanged.
 - Selected skill cues improved from 21/23 to 22/23 on the existing
   [external sample](EXTERNAL-VALIDATION.md). Desirable headings are recognized.
   Alternatives remain mentions when the individual skill is unclear.
 - Location exclusions now take precedence over positive country matches.
   Location labels describe the source text, and work authorization still needs
-  verification. In this snapshot, 157 recent postings have text supporting
-  India, 646 are restricted and 256 are unclear.
+  verification. In the 23 December snapshot, 146 recent postings have text
+  supporting India, 605 are restricted and 214 are unclear.
 - The explorer and simulator group conservative cross-source title, company and
   location matches. Other original links remain visible in job details. Separate
   same-source requisitions and unspecified locations are kept separate.
-  The current snapshot has no groups because earlier ingestion removed some
-  duplicates. Future syncs retain provider IDs for grouping and history.
+  3,441 displayed groups include 138 cross-source groups in this snapshot.
+  Future syncs retain provider IDs for grouping and history.
 - A bounded [link sample](../evidence/benchmarks/link-health.json) checked two
   postings per source. 20 were reachable, none returned 404 or 410, and four
   were inconclusive. A reachable page does not confirm a vacancy is open.
