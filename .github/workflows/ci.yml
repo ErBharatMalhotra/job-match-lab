@@ -24,6 +24,7 @@ jobs:
       - run: npm run evaluate:plans -- --check
       - run: npm run review:locations
       - run: npm run review:fields -- --check
+      - run: npm run review:fields:other -- --check
       - run: node scripts/evaluate-decisions.mjs
       - run: node scripts/evaluate-scenarios.mjs
       - run: node scripts/evaluate-source-transfer.mjs --check
@@ -71,6 +72,7 @@ jobs:
           node scripts/workspace-tools-check.mjs
           node scripts/workspace-backup-check.mjs
           node scripts/listing-review-check.mjs
+          node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs
           node scripts/opportunity-review-ui-check.mjs
           node scripts/judge-demo.mjs

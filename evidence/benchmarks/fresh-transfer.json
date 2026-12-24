@@ -70,7 +70,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -79,7 +79,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -340,7 +340,7 @@
       "field": "Finance & Accounting",
       "basis": "required",
       "budget": 40,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -349,7 +349,7 @@
       "field": "Finance & Accounting",
       "basis": "required",
       "budget": 80,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -358,7 +358,7 @@
       "field": "Finance & Accounting",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -367,7 +367,7 @@
       "field": "Finance & Accounting",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },

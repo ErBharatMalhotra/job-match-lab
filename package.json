@@ -20,6 +20,7 @@
     "test:personas": "node scripts/persona-walkthrough.mjs",
     "test:a11y": "node scripts/accessibility-check.mjs",
     "review:fields": "node scripts/review-fields.mjs",
+    "review:fields:other": "node scripts/review-other-fields.mjs",
     "audit:links": "node scripts/check-job-links.mjs",
     "report:quality": "node scripts/report-quality.mjs",
     "check:functions": "wrangler pages functions build functions --outdir .evidence-private/functions-check --compatibility-date 2026-12-20"

@@ -1,6 +1,6 @@
 {
   "scope": "Post hoc analysis of frozen broad validation. Scenarios overlap and postings repeat. Counts are not independent outcomes. Examples illustrate differences, not causal explanations.",
-  "reportSha256": "fe8a2b72990ca6d0b123fc9424f84dd22b0fca4056d1967356343d93911b4fb2",
+  "reportSha256": "77e268e265b83a02f3344271c039ae0ece2fcfbaf2b4ea8a2e55c7726464c957",
   "fixtureSha256": "a17a3adebe0e52bd9f266012141f4507170948d99ae36ad6d851959dbf98f737",
   "frequency": {
     "lossScenarios": 28,

@@ -1,4 +1,4 @@
-import { JOB_FIELDS } from './fields.js';
+import { JOB_FIELDS, jobField } from './fields.js';
 import { postingFreshness } from './freshness.js';
 import { decisionScopeFilter } from './decision-scope.js';
 import { SKILLS, locationStatus, simulationSkills } from './matching.js';
@@ -32,7 +32,7 @@ export const CANDIDATE_LIMIT = 16;
 // the freshness boundary. Clock ticks alone leave the key unchanged.
 export function planningDataKey(jobs, now) {
   return JSON.stringify(jobs.map(job => [job.id, job.title, job.company, job.url,
-    job.field, job.category, job.location, job.source, job.skills, job.skillEvidence, postingFreshness(job, now)]));
+    jobField(job), job.category, job.location, job.source, job.skills, job.skillEvidence, postingFreshness(job, now)]));
 }
 
 // Prepare the same candidate pool for every budget in a comparison.

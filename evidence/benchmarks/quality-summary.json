@@ -1,10 +1,19 @@
 {
-  "snapshotAt": "2026-12-20T11:23:59.524Z",
+  "snapshotAt": "2026-12-23T14:19:47.211Z",
   "fields": {
     "baseline": 40,
     "regression": 50,
     "total": 50,
-    "excluded": 1
+    "excluded": 1,
+    "storedOther": 694,
+    "effectiveOther": 444,
+    "legacyOtherReclassifiedByCurrentRules": 250,
+    "additionalOtherReview": {
+      "passed": 25,
+      "total": 25,
+      "excluded": 11,
+      "independent": false
+    }
   },
   "skillCues": {
     "correct": 22,
@@ -29,26 +38,26 @@
   },
   "locationTextCounts": {
     "India": {
-      "supported": 157,
-      "restricted": 646,
-      "unknown": 256
+      "supported": 146,
+      "restricted": 605,
+      "unknown": 214
     },
     "United States": {
-      "supported": 636,
-      "restricted": 184,
-      "unknown": 239
+      "supported": 556,
+      "restricted": 210,
+      "unknown": 199
     },
     "United Kingdom": {
-      "supported": 198,
-      "restricted": 608,
-      "unknown": 253
+      "supported": 200,
+      "restricted": 567,
+      "unknown": 198
     }
   },
   "listings": {
-    "indexed": 1185,
-    "recent": 1059,
-    "displayedGroups": 1185,
-    "crossSourceGroups": 0
+    "indexed": 3582,
+    "recent": 965,
+    "displayedGroups": 3441,
+    "crossSourceGroups": 138
   },
   "linkSample": {
     "checkedAt": "2026-12-20T11:50:18.043Z",

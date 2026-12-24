@@ -24,6 +24,14 @@ describe('cross-field classification', () => {
     ['French Translator', 'Languages & Translation'],
     ['Content Reviewer', 'Marketing & Content'],
     ['Project Coordinator', 'Product & Project'],
+    ['Senior Product Builder', 'Product & Project'],
+    ['Senior ERP Solutions Consultant', 'Technology'],
+    ['Adversary Emulation Manager', 'Technology'],
+    ['Accounts Payable Specialist', 'Finance & Accounting'],
+    ['Senior Compensation Partner', 'People & HR'],
+    ['Telugu Voice Recording Participant', 'Languages & Translation'],
+    ['Pflichtpraktikum als Grafikdesigner (gn)', 'Design & Creative'],
+    ['Senior Revenue Ops', 'Sales & Business Development'],
     ['Unusual role', 'Other']
   ])('%s maps to %s', (title, field) => {
     expect(classifyField(title)).toBe(field);
@@ -31,7 +39,18 @@ describe('cross-field classification', () => {
   });
   it('uses source categories as a fallback and preserves stored fields', () => {
     expect(classifyField('Specialist', 'Healthcare')).toBe('Healthcare');
+    expect(classifyField('Online Adjunct Faculty - Intro to Game Development', 'Adjunct-Faculty Programming-Instructor'))
+      .toBe('Education');
+    expect(classifyField('Specialist', 'Programming-Instructor')).toBe('Education');
+    expect(classifyField('Principal, Portfolio Management', 'Portfolio-Manager Business-Development-Manager'))
+      .toBe('Finance & Accounting');
+    expect(classifyField('Key Account Director', 'Customer-Success-Director Key-Account-Director'))
+      .toBe('Sales & Business Development');
+    expect(classifyField('Specialist', 'Customer-Support-Specialist')).toBe('Customer Support');
+    expect(classifyField('Bilingual Project Contributor (Luo / English)')).toBe('Other');
     expect(jobField({ title: 'Specialist', field: 'Education' })).toBe('Education');
+    expect(jobField({ title: 'Accounts Payable Specialist', field: 'Other' })).toBe('Finance & Accounting');
+    expect(jobField({ title: 'Unusual role', field: 'Other' })).toBe('Other');
     expect(jobField({ title: 'Accountant' })).toBe('Finance & Accounting');
   });
 });

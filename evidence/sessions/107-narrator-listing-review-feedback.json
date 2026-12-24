@@ -5,11 +5,18 @@
   "reviewedForPublic": true,
   "startedAt": "2026-12-24T06:36:38.991Z",
   "turnStartedAt": "2026-12-24T06:36:38.991Z",
-  "endedAt": null,
+  "endedAt": "2026-12-24T06:57:28.822Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Model and effort observed in the active desktop turn context. Final turn end and token usage were not yet available when this record was prepared.",
+  "tokens": {
+    "input_tokens": 9851298,
+    "cached_input_tokens": 9705452,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 38375,
+    "reasoning_output_tokens": 23895,
+    "total_tokens": 9889673
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited medium effort. The accessibility change was bounded to the listing review control and its feedback, followed by the existing regression workflow.",
   "acceptance": "Associate the disclosure button with its panel, provide action-specific status text, and verify panel state and announcements in a production-preview browser check.",
   "capabilityFit": "The live browser accessibility tree exposed the collapsed and expanded control states and the labeled review fields. Windows Narrator was started, but computer audio capture was unsupported, so spoken output could not be verified. Playwright checked the disclosure relationship, hidden and expanded panel states and action-specific status content. The UX suite passed and axe found no violations across 18 rendered states.",
@@ -33,5 +40,5 @@
     "docs/JUDGE-WALKTHROUGH.md",
     "docs/JUDGING-QUALITY-REVIEW.md"
   ],
-  "telemetryScope": "Whole completed turn, pending reconciliation after turn completion."
+  "telemetryScope": "Whole completed turn, including shared work."
 }

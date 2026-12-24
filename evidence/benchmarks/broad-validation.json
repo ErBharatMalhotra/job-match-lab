@@ -7,11 +7,11 @@
   },
   "fields": {
     "Customer Support": 18,
-    "Product & Project": 25,
-    "Languages & Translation": 11,
+    "Product & Project": 28,
+    "Languages & Translation": 12,
     "Marketing & Content": 35,
     "Healthcare": 18,
-    "Other": 71,
+    "Other": 67,
     "Technology": 58,
     "Design & Creative": 10,
     "Operations & Administration": 13,
@@ -748,7 +748,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -800,7 +800,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -855,7 +855,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -915,7 +915,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -967,7 +967,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -1022,7 +1022,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 28,
       "status": "evaluated",
       "plannerSkills": [
@@ -3866,7 +3866,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
@@ -3893,7 +3893,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
@@ -3923,26 +3923,26 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "frequencySkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "cheapestSkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/matrix-global/jobs/senior-accountant",
@@ -3959,7 +3959,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
@@ -3986,7 +3986,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
@@ -4016,7 +4016,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
@@ -4052,7 +4052,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
@@ -4088,7 +4088,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
@@ -4097,11 +4097,11 @@
       ],
       "frequencySkills": [
         "Compliance",
-        "Research"
+        "Sales"
       ],
       "cheapestSkills": [
         "Compliance",
-        "Research"
+        "Sales"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/matrix-global/jobs/senior-accountant",
@@ -4129,25 +4129,25 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "frequencySkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "cheapestSkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "heldoutIds": [
@@ -4176,7 +4176,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
@@ -4210,7 +4210,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
@@ -4249,7 +4249,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 33,
+      "trainingGaps": 35,
       "heldoutGaps": 8,
       "status": "evaluated",
       "plannerSkills": [
@@ -4260,8 +4260,8 @@
       ],
       "frequencySkills": [
         "Compliance",
-        "Research",
-        "Sales"
+        "Sales",
+        "Research"
       ],
       "cheapestSkills": [
         "Administration",
@@ -10825,7 +10825,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [
@@ -10859,7 +10859,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [
@@ -10900,7 +10900,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [
@@ -10949,7 +10949,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [
@@ -10985,7 +10985,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [
@@ -11026,7 +11026,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 10,
       "status": "evaluated",
       "plannerSkills": [

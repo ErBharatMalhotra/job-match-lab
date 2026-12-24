@@ -10,14 +10,14 @@
     "Legal & Compliance": 11,
     "Engineering & Manufacturing": 41,
     "Design & Creative": 6,
-    "Other": 79,
-    "Sales & Business Development": 79,
-    "Finance & Accounting": 14,
-    "Technology": 54,
+    "Other": 67,
+    "Sales & Business Development": 82,
+    "Finance & Accounting": 15,
+    "Technology": 55,
     "Marketing & Content": 20,
     "Operations & Administration": 14,
-    "Product & Project": 13,
-    "People & HR": 7,
+    "Product & Project": 19,
+    "People & HR": 8,
     "Healthcare": 15,
     "Logistics & Supply Chain": 4,
     "Science & Research": 2,
@@ -50,47 +50,47 @@
   "sourceBreakdown": {
     "Himalayas": {
       "evaluated": 198,
-      "distinctPostings": 83,
+      "distinctPostings": 85,
       "versusFrequency": {
         "better": 6,
-        "tied": 179,
-        "worse": 13
+        "tied": 178,
+        "worse": 14
       },
       "versusCheapest": {
         "better": 8,
-        "tied": 180,
-        "worse": 10
+        "tied": 179,
+        "worse": 11
       }
     },
     "Jobicy": {
-      "evaluated": 126,
-      "distinctPostings": 63,
+      "evaluated": 144,
+      "distinctPostings": 67,
       "versusFrequency": {
         "better": 8,
-        "tied": 111,
-        "worse": 7
+        "tied": 127,
+        "worse": 9
       },
       "versusCheapest": {
-        "better": 7,
-        "tied": 114,
-        "worse": 5
+        "better": 8,
+        "tied": 130,
+        "worse": 6
       }
     }
   },
   "summary": {
     "scenarios": 720,
-    "evaluated": 234,
-    "insufficient": 486,
-    "distinctHeldoutPostings": 146,
+    "evaluated": 246,
+    "insufficient": 474,
+    "distinctHeldoutPostings": 152,
     "versusFrequency": {
       "better": 12,
-      "tied": 206,
-      "worse": 16
+      "tied": 215,
+      "worse": 19
     },
     "versusCheapest": {
-      "better": 13,
-      "tied": 208,
-      "worse": 13
+      "better": 12,
+      "tied": 220,
+      "worse": 14
     }
   },
   "limitation": "Overlapping synthetic scenarios on heuristic cues and illustrative costs. Counts do not measure user outcomes. Geography is text evidence only.",
@@ -573,7 +573,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -623,7 +623,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -678,7 +678,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -738,7 +738,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -788,7 +788,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -843,7 +843,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 60,
+      "trainingGaps": 61,
       "heldoutGaps": 26,
       "status": "evaluated",
       "plannerSkills": [
@@ -1658,8 +1658,23 @@
       "costModel": "uniform",
       "budget": 20,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "TypeScript"
+      ],
+      "frequencySkills": [
+        "Next.js"
+      ],
+      "cheapestSkills": [
+        "Next.js"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1668,8 +1683,26 @@
       "costModel": "uniform",
       "budget": 40,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "TypeScript",
+        "Sales"
+      ],
+      "frequencySkills": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "cheapestSkills": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1678,8 +1711,32 @@
       "costModel": "uniform",
       "budget": 80,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "TypeScript",
+        "CRM",
+        "REST",
+        "Sales"
+      ],
+      "frequencySkills": [
+        "Next.js",
+        "TypeScript",
+        "CRM",
+        "REST"
+      ],
+      "cheapestSkills": [
+        "Next.js",
+        "TypeScript",
+        "CRM",
+        "REST"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1688,8 +1745,23 @@
       "costModel": "varied",
       "budget": 20,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "TypeScript"
+      ],
+      "frequencySkills": [
+        "Next.js"
+      ],
+      "cheapestSkills": [
+        "Next.js"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1698,8 +1770,25 @@
       "costModel": "varied",
       "budget": 40,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "TypeScript"
+      ],
+      "frequencySkills": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "cheapestSkills": [
+        "Next.js",
+        "REST"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1708,8 +1797,33 @@
       "costModel": "varied",
       "budget": 80,
       "trainingGaps": 7,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Next.js",
+        "TypeScript",
+        "Excel",
+        "Sales"
+      ],
+      "frequencySkills": [
+        "Next.js",
+        "TypeScript",
+        "CRM",
+        "REST"
+      ],
+      "cheapestSkills": [
+        "Next.js",
+        "REST",
+        "Excel",
+        "HTML",
+        "SEO"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1718,8 +1832,23 @@
       "costModel": "uniform",
       "budget": 20,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research"
+      ],
+      "frequencySkills": [
+        "REST"
+      ],
+      "cheapestSkills": [
+        "REST"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1728,8 +1857,26 @@
       "costModel": "uniform",
       "budget": 40,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "SEO"
+      ],
+      "frequencySkills": [
+        "REST",
+        "TypeScript"
+      ],
+      "cheapestSkills": [
+        "REST",
+        "TypeScript"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1738,8 +1885,30 @@
       "costModel": "uniform",
       "budget": 80,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "SEO"
+      ],
+      "frequencySkills": [
+        "REST",
+        "TypeScript",
+        "AWS",
+        "Java"
+      ],
+      "cheapestSkills": [
+        "REST",
+        "TypeScript",
+        "AWS",
+        "Java"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1748,8 +1917,23 @@
       "costModel": "varied",
       "budget": 20,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "SEO"
+      ],
+      "frequencySkills": [
+        "REST"
+      ],
+      "cheapestSkills": [
+        "REST"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1758,8 +1942,26 @@
       "costModel": "varied",
       "budget": 40,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "SEO"
+      ],
+      "frequencySkills": [
+        "REST",
+        "TypeScript"
+      ],
+      "cheapestSkills": [
+        "REST",
+        "Kubernetes"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -1768,8 +1970,31 @@
       "costModel": "varied",
       "budget": 80,
       "trainingGaps": 17,
-      "heldoutGaps": 0,
-      "status": "insufficient data"
+      "heldoutGaps": 1,
+      "status": "evaluated",
+      "plannerSkills": [
+        "Research",
+        "SEO"
+      ],
+      "frequencySkills": [
+        "REST",
+        "TypeScript",
+        "AWS",
+        "Python"
+      ],
+      "cheapestSkills": [
+        "REST",
+        "Kubernetes",
+        "MongoDB",
+        "Next.js",
+        "Node.js"
+      ],
+      "heldoutIds": [
+        "jobicy:170724"
+      ],
+      "plannerIds": [],
+      "frequencyIds": [],
+      "cheapestIds": []
     },
     {
       "field": "Technology",
@@ -2977,8 +3202,8 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Administration"
@@ -2991,6 +3216,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
       "plannerIds": [],
@@ -3003,8 +3229,8 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Research",
@@ -3020,6 +3246,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
       "plannerIds": [],
@@ -3032,34 +3259,41 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "frequencySkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "cheapestSkills": [
         "Research",
         "Administration",
         "Compliance",
-        "Customer service"
+        "Sales"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
-      "plannerIds": [],
-      "frequencyIds": [],
-      "cheapestIds": []
+      "plannerIds": [
+        "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u"
+      ],
+      "frequencyIds": [
+        "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u"
+      ],
+      "cheapestIds": [
+        "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u"
+      ]
     },
     {
       "field": "Finance & Accounting",
@@ -3067,8 +3301,8 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Administration"
@@ -3081,6 +3315,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
       "plannerIds": [],
@@ -3093,8 +3328,8 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Administration",
@@ -3110,6 +3345,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
       "plannerIds": [],
@@ -3122,8 +3358,8 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 10,
-      "heldoutGaps": 2,
+      "trainingGaps": 11,
+      "heldoutGaps": 3,
       "status": "evaluated",
       "plannerSkills": [
         "Research",
@@ -3145,6 +3381,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720"
       ],
       "plannerIds": [],
@@ -3157,8 +3394,8 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -3171,6 +3408,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
@@ -3186,8 +3424,8 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Compliance",
@@ -3195,22 +3433,27 @@
       ],
       "frequencySkills": [
         "Compliance",
-        "Research"
+        "Sales"
       ],
       "cheapestSkills": [
         "Compliance",
-        "Research"
+        "Sales"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
         "himalayas:https://himalayas.app/companies/clevelandcliniclondon/jobs/timekeeper"
       ],
       "plannerIds": [],
-      "frequencyIds": [],
-      "cheapestIds": []
+      "frequencyIds": [
+        "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u"
+      ],
+      "cheapestIds": [
+        "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u"
+      ]
     },
     {
       "field": "Finance & Accounting",
@@ -3218,29 +3461,30 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "frequencySkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "cheapestSkills": [
         "Compliance",
-        "Research",
         "Sales",
+        "Research",
         "Administration"
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
@@ -3262,8 +3506,8 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -3276,6 +3520,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
@@ -3291,8 +3536,8 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Compliance",
@@ -3308,6 +3553,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
@@ -3323,8 +3569,8 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 33,
-      "heldoutGaps": 5,
+      "trainingGaps": 35,
+      "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
         "Compliance",
@@ -3334,8 +3580,8 @@
       ],
       "frequencySkills": [
         "Compliance",
-        "Research",
-        "Sales"
+        "Sales",
+        "Research"
       ],
       "cheapestSkills": [
         "Administration",
@@ -3346,6 +3592,7 @@
       ],
       "heldoutIds": [
         "himalayas:https://himalayas.app/companies/new-york-life-insurance-co/jobs/corporate-vice-president-sr-advanced-planning-consultant-remote-any-state-u",
+        "himalayas:https://himalayas.app/companies/pearson/jobs/principal-portfolio-management",
         "himalayas:https://himalayas.app/companies/cinter/jobs/payroll-expatriate-compensation-specialist-japanese",
         "himalayas:https://himalayas.app/companies/conexwest/jobs/accounting-manager-2632254720",
         "himalayas:https://himalayas.app/companies/health-care-service-corporation/jobs/sr-staff-actuary",
@@ -7323,7 +7570,7 @@
       "costModel": "uniform",
       "budget": 20,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation"
@@ -7341,6 +7588,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7363,6 +7611,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7383,7 +7632,7 @@
       "costModel": "uniform",
       "budget": 40,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation",
@@ -7404,6 +7653,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7426,6 +7676,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7455,7 +7706,7 @@
       "costModel": "uniform",
       "budget": 80,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation",
@@ -7482,6 +7733,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7504,6 +7756,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7548,7 +7801,7 @@
       "costModel": "varied",
       "budget": 20,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation"
@@ -7566,6 +7819,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7588,6 +7842,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7611,7 +7866,7 @@
       "costModel": "varied",
       "budget": 40,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation",
@@ -7632,6 +7887,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7654,6 +7910,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7683,7 +7940,7 @@
       "costModel": "varied",
       "budget": 80,
       "trainingGaps": 45,
-      "heldoutGaps": 36,
+      "heldoutGaps": 38,
       "status": "evaluated",
       "plannerSkills": [
         "Negotiation",
@@ -7711,6 +7968,7 @@
         "himalayas:https://himalayas.app/companies/salesforce/jobs/enterprise-account-executive-apromore",
         "himalayas:https://himalayas.app/companies/navex/jobs/senior-account-executive-mid-market-healthcare",
         "himalayas:https://himalayas.app/companies/ascendix-technologies/jobs/enterprise-sales-executive-real-estate-technology-ai",
+        "himalayas:https://himalayas.app/companies/movemedical/jobs/key-account-director",
         "himalayas:https://himalayas.app/companies/littelfuse/jobs/key-account-manager-data-center-infrastructure-dci",
         "himalayas:https://himalayas.app/companies/wm/jobs/senior-manager-sales-enablement-wmhs",
         "himalayas:https://himalayas.app/companies/hilton/jobs/senior-manager-brand-sales-commercial-integration",
@@ -7733,6 +7991,7 @@
         "jobicy:170579",
         "jobicy:170564",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170367",
         "jobicy:170364",
@@ -7766,6 +8025,7 @@
         "himalayas:https://himalayas.app/companies/heartflow-inc/jobs/sales-training-manager",
         "jobicy:170730",
         "jobicy:170558",
+        "jobicy:170536",
         "jobicy:170521",
         "jobicy:170363",
         "jobicy:170356"
@@ -8185,7 +8445,7 @@
       "costModel": "uniform",
       "budget": 20,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Customer service"
@@ -8208,7 +8468,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [],
@@ -8222,7 +8484,7 @@
       "costModel": "uniform",
       "budget": 40,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Customer service",
@@ -8248,7 +8510,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [
@@ -8265,7 +8529,7 @@
       "costModel": "uniform",
       "budget": 80,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Customer service",
@@ -8297,7 +8561,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [
@@ -8322,7 +8588,7 @@
       "costModel": "varied",
       "budget": 20,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Accounting"
@@ -8345,7 +8611,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [
@@ -8365,7 +8633,7 @@
       "costModel": "varied",
       "budget": 40,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Accounting",
@@ -8390,7 +8658,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [
@@ -8411,7 +8681,7 @@
       "costModel": "varied",
       "budget": 80,
       "trainingGaps": 8,
-      "heldoutGaps": 13,
+      "heldoutGaps": 15,
       "status": "evaluated",
       "plannerSkills": [
         "Customer service",
@@ -8443,7 +8713,9 @@
         "jobicy:170564",
         "jobicy:170558",
         "jobicy:170543",
+        "jobicy:170536",
         "jobicy:170532",
+        "jobicy:170523",
         "jobicy:170521"
       ],
       "plannerIds": [
@@ -9367,7 +9639,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -9397,7 +9669,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -9430,7 +9702,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -9469,7 +9741,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -9499,7 +9771,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -9532,7 +9804,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 25,
+      "trainingGaps": 26,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -12215,7 +12487,7 @@
       "costModel": "uniform",
       "budget": 20,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -12227,7 +12499,8 @@
         "Administration"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
       "plannerIds": [],
       "frequencyIds": [],
@@ -12240,7 +12513,7 @@
       "costModel": "uniform",
       "budget": 40,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -12254,11 +12527,16 @@
         "Compliance"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
       "plannerIds": [],
-      "frequencyIds": [],
-      "cheapestIds": []
+      "frequencyIds": [
+        "jobicy:170746"
+      ],
+      "cheapestIds": [
+        "jobicy:170746"
+      ]
     },
     {
       "field": "People & HR",
@@ -12267,7 +12545,7 @@
       "costModel": "uniform",
       "budget": 80,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Administration",
@@ -12288,11 +12566,18 @@
         "Payroll"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
-      "plannerIds": [],
-      "frequencyIds": [],
-      "cheapestIds": []
+      "plannerIds": [
+        "jobicy:170746"
+      ],
+      "frequencyIds": [
+        "jobicy:170746"
+      ],
+      "cheapestIds": [
+        "jobicy:170746"
+      ]
     },
     {
       "field": "People & HR",
@@ -12301,7 +12586,7 @@
       "costModel": "varied",
       "budget": 20,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -12313,7 +12598,8 @@
         "Administration"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
       "plannerIds": [],
       "frequencyIds": [],
@@ -12326,7 +12612,7 @@
       "costModel": "varied",
       "budget": 40,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Research"
@@ -12340,10 +12626,13 @@
         "Social media"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
       "plannerIds": [],
-      "frequencyIds": [],
+      "frequencyIds": [
+        "jobicy:170746"
+      ],
       "cheapestIds": []
     },
     {
@@ -12353,7 +12642,7 @@
       "costModel": "varied",
       "budget": 80,
       "trainingGaps": 14,
-      "heldoutGaps": 1,
+      "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
         "Administration",
@@ -12375,10 +12664,15 @@
         "Project management"
       ],
       "heldoutIds": [
-        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
+        "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator",
+        "jobicy:170746"
       ],
-      "plannerIds": [],
-      "frequencyIds": [],
+      "plannerIds": [
+        "jobicy:170746"
+      ],
+      "frequencyIds": [
+        "jobicy:170746"
+      ],
       "cheapestIds": [
         "himalayas:https://himalayas.app/companies/carrington/jobs/temporary-remote-human-resources-coordinator"
       ]

@@ -1,0 +1,295 @@
+{
+  "method": "Developer-labeled review sample of four SHA-256(id)-ordered records per source from the 23 December 2026 snapshot that were stored as Other. Multiple categories are accepted when a role title reasonably spans fields. Null excludes a title with insufficient evidence. This sample informed classifier changes and is a regression check, not an independent holdout.",
+  "sourceSnapshotGeneratedAt": "2026-12-23T14:19:47.211Z",
+  "sourceSnapshotSha256": "9ab74b3df800be7a8a5d62bf4d3702b5c3f3bc5830d682d06bb03eaf19cf04f2",
+  "limitations": "Developer-labeled retrospective sample. Multiple plausible fields are accepted, ambiguous titles are excluded, and no independent reviewer or hiring outcome is included.",
+  "baselineRef": null,
+  "matcherSha256": "b978c3a0fc5bbd56309aa780e630ac3848cd3c26f21e214d6af8c7e22261beff",
+  "passed": 25,
+  "total": 25,
+  "excluded": 11,
+  "results": [
+    {
+      "id": "arbeitnow:remote-senior-product-builder-hub-20717",
+      "title": "Senior Product Builder - Hub",
+      "source": "Arbeitnow",
+      "category": "Products",
+      "expected": [
+        "Product & Project"
+      ],
+      "actual": "Product & Project",
+      "passed": true
+    },
+    {
+      "id": "arbeitnow:mitarbeiterin-gis-in-teilzeit-30-std-woche-berlin-28339",
+      "title": "Mitarbeiter:in GIS in Teilzeit (30 Std./Woche)",
+      "source": "Arbeitnow",
+      "category": "Remote Information Systems",
+      "expected": [
+        "Technology"
+      ],
+      "actual": "Technology",
+      "passed": true
+    },
+    {
+      "id": "arbeitnow:remote-pflichtpraktikum-als-grafikdesigner-gn-berlin-380347",
+      "title": "Pflichtpraktikum als Grafikdesigner (gn)",
+      "source": "Arbeitnow",
+      "category": "Content Remote",
+      "expected": [
+        "Design & Creative"
+      ],
+      "actual": "Design & Creative",
+      "passed": true
+    },
+    {
+      "id": "dev global jobs:192849041",
+      "title": "Experienced Wholesale Insurance Broker",
+      "source": "Dev Global Jobs",
+      "category": "international",
+      "expected": [
+        "Finance & Accounting",
+        "Sales & Business Development"
+      ],
+      "actual": "Finance & Accounting",
+      "passed": true
+    },
+    {
+      "id": "dev global jobs:192849055",
+      "title": "Inside Broker",
+      "source": "Dev Global Jobs",
+      "category": "international",
+      "expected": [
+        "Sales & Business Development"
+      ],
+      "actual": "Sales & Business Development",
+      "passed": true
+    },
+    {
+      "id": "dev global jobs:192849044",
+      "title": "Associate Broker - Small Business Unit (SBU)",
+      "source": "Dev Global Jobs",
+      "category": "international",
+      "expected": [
+        "Sales & Business Development"
+      ],
+      "actual": "Sales & Business Development",
+      "passed": true
+    },
+    {
+      "id": "dev global jobs:193426224",
+      "title": "Sr. Centralized Leave Specialist",
+      "source": "Dev Global Jobs",
+      "category": "international",
+      "expected": [
+        "People & HR"
+      ],
+      "actual": "People & HR",
+      "passed": true
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/energy-saving-trust/jobs/engagement-manager-retrofit-programme",
+      "title": "Engagement Manager- Retrofit Programme",
+      "source": "Himalayas",
+      "category": "",
+      "expected": [
+        "Product & Project"
+      ],
+      "actual": "Product & Project",
+      "passed": true
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/tier3md/jobs/chat-moderator",
+      "title": "Chat Moderator",
+      "source": "Himalayas",
+      "category": "Chat-Moderator Community-Moderator Community-Manager Customer-Support-Specialist",
+      "expected": [
+        "Customer Support"
+      ],
+      "actual": "Customer Support",
+      "passed": true
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/i-tech-support/jobs/client-success-manager",
+      "title": "Client Success Manager",
+      "source": "Himalayas",
+      "category": "Customer-Success-Manager Account-Manager Client-Relationship-Manager",
+      "expected": [
+        "Customer Support",
+        "Sales & Business Development"
+      ],
+      "actual": "Customer Support",
+      "passed": true
+    },
+    {
+      "id": "jobicy:170724",
+      "title": "Senior ERP Solutions Consultant - German Fluency",
+      "source": "Jobicy",
+      "category": "",
+      "expected": [
+        "Technology"
+      ],
+      "actual": "Technology",
+      "passed": true
+    },
+    {
+      "id": "jobicy:170295",
+      "title": "Senior Revenue Ops",
+      "source": "Jobicy",
+      "category": "",
+      "expected": [
+        "Sales & Business Development",
+        "Operations & Administration"
+      ],
+      "actual": "Sales & Business Development",
+      "passed": true
+    },
+    {
+      "id": "jobicy:170746",
+      "title": "Senior Compensation Partner",
+      "source": "Jobicy",
+      "category": "",
+      "expected": [
+        "People & HR"
+      ],
+      "actual": "People & HR",
+      "passed": true
+    },
+    {
+      "id": "remoshift:c9a4b0dea7b9266f",
+      "title": "Adversary Emulation Manager",
+      "source": "RemoShift",
+      "category": "",
+      "expected": [
+        "Technology"
+      ],
+      "actual": "Technology",
+      "passed": true
+    },
+    {
+      "id": "remote first jobs:senior-social-influencer-lead-accountants-903395",
+      "title": "Senior Social & Influencer Lead, Accountants",
+      "source": "Remote First Jobs",
+      "category": "finance_legal",
+      "expected": [
+        "Marketing & Content"
+      ],
+      "actual": "Marketing & Content",
+      "passed": true
+    },
+    {
+      "id": "remote first jobs:accounts-payable-specialist-903105",
+      "title": "Accounts Payable Specialist",
+      "source": "Remote First Jobs",
+      "category": "",
+      "expected": [
+        "Finance & Accounting"
+      ],
+      "actual": "Finance & Accounting",
+      "passed": true
+    },
+    {
+      "id": "remote first jobs:senior-autonomous-vehicle-partnership-manager-904373",
+      "title": "Senior Autonomous Vehicle Partnership Manager",
+      "source": "Remote First Jobs",
+      "category": "business",
+      "expected": [
+        "Sales & Business Development",
+        "Product & Project"
+      ],
+      "actual": "Sales & Business Development",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139319",
+      "title": "Sr. Manager, Transformation",
+      "source": "Remote OK",
+      "category": "product",
+      "expected": [
+        "Product & Project",
+        "Operations & Administration"
+      ],
+      "actual": "Product & Project",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139018",
+      "title": "Scheduling Coordinator",
+      "source": "Remote OK",
+      "category": "other",
+      "expected": [
+        "Operations & Administration"
+      ],
+      "actual": "Operations & Administration",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139317",
+      "title": "Associate Director, Systems and Process Excellence",
+      "source": "Remote OK",
+      "category": "exec",
+      "expected": [
+        "Operations & Administration"
+      ],
+      "actual": "Operations & Administration",
+      "passed": true
+    },
+    {
+      "id": "remote ok:1139074",
+      "title": "Senior Deal Desk Manager",
+      "source": "Remote OK",
+      "category": "programming",
+      "expected": [
+        "Finance & Accounting",
+        "Sales & Business Development"
+      ],
+      "actual": "Finance & Accounting",
+      "passed": true
+    },
+    {
+      "id": "remotecategory:micro1/electronics-embedded-systems-and-robotics-specialist",
+      "title": "Electronics, Embedded Systems & Robotics Specialist",
+      "source": "RemoteCategory",
+      "category": "General",
+      "expected": [
+        "Engineering & Manufacturing",
+        "Technology"
+      ],
+      "actual": "Engineering & Manufacturing",
+      "passed": true
+    },
+    {
+      "id": "remotecategory:micro1/sr-gpu-programmer",
+      "title": "Sr. GPU Programmer",
+      "source": "RemoteCategory",
+      "category": "General",
+      "expected": [
+        "Technology"
+      ],
+      "actual": "Technology",
+      "passed": true
+    },
+    {
+      "id": "remotejobs.org:d04e4e85-cfb8-4989-a43b-0904ef123a02",
+      "title": "Telugu Voice Recording Participant",
+      "source": "RemoteJobs.org",
+      "category": "General",
+      "expected": [
+        "Languages & Translation"
+      ],
+      "actual": "Languages & Translation",
+      "passed": true
+    },
+    {
+      "id": "remotejobs.org:a850ae79-1d6c-45b6-9efc-87b7df349d90",
+      "title": "Malayalam Voice Recording Participant",
+      "source": "RemoteJobs.org",
+      "category": "General",
+      "expected": [
+        "Languages & Translation"
+      ],
+      "actual": "Languages & Translation",
+      "passed": true
+    }
+  ]
+}
