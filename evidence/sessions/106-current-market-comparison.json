@@ -5,11 +5,18 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "turnStartedAt": "2026-12-24T06:27:35.127Z",
-  "endedAt": null,
+  "endedAt": "2026-12-24T06:36:38.896Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Desktop turn context matched by task start. Final usage and completion are not yet available.",
+  "tokens": {
+    "input_tokens": 6293702,
+    "cached_input_tokens": 6069039,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11502,
+    "reasoning_output_tokens": 6056,
+    "total_tokens": 6305204
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited setting. Read-only review of official product documentation was bounded to direct feature overlap.",
   "acceptance": "Identify documented keyword-ignore overlaps and describe the product distinction as an inference rather than a uniqueness claim.",
   "capabilityFit": "First-party Jobscan, Teal, Huntr and Indeed descriptions ground the comparison; the limited sample cannot establish exhaustive market novelty.",
@@ -24,5 +31,5 @@
     "docs/ORIGINALITY-REVIEW.md",
     "docs/JUDGING-QUALITY-REVIEW.md"
   ],
-  "telemetryScope": "Current turn is still active; reconcile after completion."
+  "telemetryScope": "Whole completed turn, including shared work."
 }
