@@ -27,9 +27,11 @@ Equivalent reordered searches are deduplicated.
 Users can review a listing's extracted skills against the original source and
 locally correct, exclude or add signals. The explorer, simulator and decision
 planner use the same reviewed signals. The original cues remain visible.
-Corrections apply to the primary listing version only and become inactive when
-its description hash, title, URL or extracted cues change. They are included
-in the private workspace backup and scoped to the current workspace.
+Corrections apply to the selected provider's listing version and become inactive
+when its description hash, title, URL or extracted cues change. Grouped roles
+retain each provider's own cues. Source-filtered search, details and saved
+application snapshots use the selected provider's metadata. Corrections are
+included in the private workspace backup and scoped to the current workspace.
 
 ## Boundaries
 - A skill mention is not necessarily a mandatory requirement.

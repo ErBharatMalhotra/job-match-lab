@@ -34,7 +34,9 @@ export function listingForSource(job, source = 'all') {
     feedState: candidate.feedState, lastSeenAt: candidate.lastSeenAt,
     lastCheckedAt: candidate.lastCheckedAt
   }));
-  return { ...job, source: observation.source, url: observation.url, selectedSourceId: observation.id,
+  // Older saved snapshots may contain only link metadata.
+  const selected = observation.title && Array.isArray(observation.skills) ? observation : job;
+  return { ...selected, id:job.id, source: observation.source, url: observation.url, selectedSourceId: observation.id,
     feedState: observation.feedState, lastSeenAt: observation.lastSeenAt,
     lastCheckedAt: observation.lastCheckedAt, alternates };
 }
@@ -82,8 +84,7 @@ export function groupListings(jobs, now = Date.now()) {
     if (sources.size !== bucket.length || bucket.length < 2) return bucket;
     const ranked = [...bucket].sort((a, b) => quality(b, now) - quality(a, now) || String(a.id).localeCompare(String(b.id)));
     const [primary, ...others] = ranked;
-    return [{ ...primary, alternates: others.map(({ id, source, url, feedState, lastSeenAt, lastCheckedAt }) =>
-      ({ id, source, url, feedState, lastSeenAt, lastCheckedAt })) }];
+    return [{ ...primary, alternates: others.map(job => ({ ...job })) }];
   });
 }
 
