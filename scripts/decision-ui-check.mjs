@@ -109,6 +109,21 @@ try {
   await comparison.getByText(/Nearest whole-hour estimate with a different recommendation/).waitFor();
   await comparison.getByRole('button', { name: 'Use 21h for SQL' }).click();
   assert.equal(await comparison.getByLabel('SQL learning hours').inputValue(), '21');
+  await comparison.getByLabel('SQL learning hours').fill('20');
+  await comparison.getByLabel('SQL learning hours').blur();
+  await comparison.getByText('Stress-test learning estimates', { exact: true }).click();
+  await comparison.getByLabel('SQL upper learning hours').fill('60');
+  await comparison.getByRole('button', { name: 'Recalculate bounds' }).click();
+  const risk = comparison.locator('details').filter({ hasText: 'Stress-test learning estimates' }).first();
+  assert.match(await risk.innerText(), /over budget/);
+  await risk.getByText('Inspect listing changes').click();
+  assert.match(await risk.innerText(), /Gained · 2/);
+  assert.match(await risk.innerText(), /Lost · 3/);
+  await comparison.getByRole('button', { name: 'Use upper-estimate plan' }).click();
+  assert.match(await risk.innerText(), /within budget/);
+  await comparison.reload({ waitUntil: 'networkidle' });
+  await comparison.getByText('Stress-test learning estimates', { exact: true }).click();
+  assert.equal(await comparison.getByLabel('SQL upper learning hours').inputValue(), '60');
   await comparison.close();
   console.log('Decision dashboard budget, filters, uncertainty, save, resume and mobile flows passed.');
 } finally { await browser.close(); }

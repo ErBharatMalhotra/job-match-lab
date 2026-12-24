@@ -10,6 +10,13 @@ const job = { id: 'a', title: 'Data Analyst', company: 'Acme', source: 'Feed',
   feedState: 'seen', lastSeenAt: '2026-12-24T11:00:00Z' };
 const settings = { field: 'all', query: '', budget: 40, costs: { Python: 12 }, basis: 'required' };
 describe('decision brief', () => {
+  it('includes explicit stress-test assumptions in the offline brief', () => {
+    const boundedSettings = { ...settings, upperCosts: { Python: 18, invalid: 999 } };
+    const result = buildDecision([job], profile, { ...boundedSettings, now });
+    const brief = decisionBrief(result, profile, boundedSettings, now);
+    expect(brief).toContain('Stress-test upper estimates (hours, before nominal floor): Python 18');
+    expect(brief).not.toContain('invalid');
+  });
   it('exports actual plan evidence and excludes private profile fields', () => {
     const result = buildDecision([job], profile, { ...settings, now });
     const brief = decisionBrief(result, profile, settings, now);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDecision, buildSkillHourStability } from '../src/lib/decision.js';
+import { analyzeEstimateBounds, buildDecision, buildSkillHourStability } from '../src/lib/decision.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const names = ['SQL', 'Python', 'Git', 'Docker', 'Excel', 'React'];
@@ -45,6 +45,23 @@ function oracle(rows, costs, budget, goal) {
 }
 
 describe('independent planner oracle', () => {
+  it('checks simultaneous upper estimates against independent enumeration', () => {
+    for (let trial = 0; trial < 20; trial++) {
+      const rows = fixture(trial % 4 === 0);
+      const costs = Object.fromEntries(names.map(s => [s, (4 + random(30)) / 4]));
+      const upper = Object.fromEntries(names.map(s => [s, costs[s] + random(20) / 4]));
+      const budget = random(100) / 4;
+      for (const goal of ['coverage', 'resilient']) {
+        const expected = oracle(rows, upper, budget, goal);
+        const actual = analyzeEstimateBounds(rows, { country: 'India', skills: [] },
+          { now, budget, costs, goal }, upper);
+        expect(actual.cautious.selected).toEqual(expected.skills);
+        expect(actual.cautious.hours).toBe(expected.hours);
+        expect(actual.cautious.newly.map(r => r.id)).toEqual(expected.ids);
+        expect(actual.activeWithinBudget).toBe(actual.activeUpperHours <= budget);
+      }
+    }
+  });
   it('checks coverage, source loss, tie breaks and fallback on 40 seeded fixtures', () => {
     for (let trial = 0; trial < 40; trial++) {
       const rows = fixture(trial % 4 === 0);

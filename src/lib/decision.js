@@ -19,11 +19,14 @@ export function decisionSettings(value = {}) {
   const costs = Object.fromEntries(Object.entries(input.costs && typeof input.costs === 'object' ? input.costs : {})
     .filter(([skill]) => SKILLS.includes(skill))
     .map(([skill, hours]) => [skill, bounded(hours, 20, 1, 1000)]));
+  const upperCosts = Object.fromEntries(Object.entries(input.upperCosts && typeof input.upperCosts === 'object' ? input.upperCosts : {})
+    .filter(([skill]) => SKILLS.includes(skill))
+    .map(([skill, hours]) => [skill, bounded(hours, 20, 1, 1000)]));
   return { field: JOB_FIELDS.includes(input.field) ? input.field : 'all',
     query: typeof input.query === 'string' ? input.query.slice(0, 120) : '',
     basis: input.basis === 'mentions' ? 'mentions' : 'required',
     goal: input.goal === 'resilient' ? 'resilient' : 'coverage',
-    budget: bounded(input.budget === '' ? 0 : input.budget ?? 40, 40, 0, 1000), costs };
+    budget: bounded(input.budget === '' ? 0 : input.budget ?? 40, 40, 0, 1000), costs, upperCosts };
 }
 
 export const CANDIDATE_LIMIT = 16;
@@ -224,6 +227,28 @@ function solveDecision(prepared, budget, override = null) {
 
 export function buildDecision(jobs, profile, options = {}) {
   return solveDecision(prepareDecision(jobs, profile, options), options.budget ?? 40, options.selectedSkills);
+}
+
+// Compare the active nominal plan with a plan optimized under simultaneous
+// upper estimates. Upper estimates are assumptions supplied by the user.
+export function analyzeEstimateBounds(jobs, profile, options = {}, upperOverrides = options.upperCosts || {}) {
+  const nominal = buildDecision(jobs, profile, options);
+  const settings = decisionSettings(options);
+  const bounds = Object.fromEntries(nominal.missingSkills.map(skill => {
+    const lower = settings.costs[skill] ?? 20;
+    const fallback = Math.max(lower, Math.min(1000, Math.round(lower * 1.25 * 100) / 100));
+    const upper = bounded(upperOverrides[skill] ?? fallback, fallback, lower, 1000);
+    return [skill, { lower, upper }];
+  }));
+  const upperCosts = Object.fromEntries(Object.entries(bounds).map(([skill, range]) => [skill, range.upper]));
+  const cautious = buildDecision(jobs, profile, { ...options, costs: upperCosts, selectedSkills: undefined });
+  const upperUnits = nominal.selected.reduce((sum, skill) => sum + hourUnits(bounds[skill].upper), 0);
+  const nominalIds = new Set(nominal.newly.map(job => job.id));
+  const cautiousIds = new Set(cautious.newly.map(job => job.id));
+  return { bounds, nominal, cautious, activeUpperHours: unitHours(upperUnits),
+    activeWithinBudget: upperUnits <= hourUnits(nominal.budget),
+    gained: cautious.newly.filter(job => !nominalIds.has(job.id)),
+    lost: nominal.newly.filter(job => !cautiousIds.has(job.id)) };
 }
 
 // Search unions of posting gaps across all skills. Every minimum-cost useful

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:04:11.288Z",
+  "generatedAt": "2026-12-24T15:15:45.696Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5091,6 +5091,40 @@
         "evidence/benchmarks/auth-effort-review.json"
       ],
       "file": "sessions/144-auth-isolation-review.json"
+    },
+    {
+      "id": "145-estimate-risk",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Stress-test the learning plan against simultaneous upper estimates.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop task metadata was not recorded for this milestone.",
+      "effortDecision": "Extend the existing planner with explicit upper estimates. Check the alternative against independent subset enumeration and browser persistence.",
+      "capabilityFit": "Unit and independent oracle tests check bounded optimization. Browser automation verifies edits, listing trade-offs, adoption and reload.",
+      "capabilities": [
+        "Repository guidance",
+        "Planner implementation",
+        "Independent enumeration",
+        "Browser regression testing",
+        "Production build",
+        "CI automation"
+      ],
+      "responseSummary": "Added editable locally saved upper estimates, simultaneous budget stress testing, alternative plans and linked gained/lost listings. The standard alternative searches the top 16 candidates.",
+      "acceptance": "Synthetic scenarios cover budget overruns, joint bounds, clamping, fractional hours and custom plans. Independent enumeration checks both planning goals on seeded fixtures. Browser checks cover editing, adoption and persistence.",
+      "artifacts": [
+        "src/EstimateRisk.jsx",
+        "src/lib/decision.js",
+        "src/lib/decision-brief.js",
+        "tests/estimate-risk.test.js",
+        "tests/planner-oracle.test.js",
+        "scripts/decision-ui-check.mjs",
+        "docs/DECISION-PLANNER.md"
+      ],
+      "file": "sessions/145-estimate-risk.json"
     }
   ]
 }

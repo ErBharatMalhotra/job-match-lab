@@ -13,6 +13,7 @@ import { adoptApplicationListing, reviewApplicationListing } from './lib/applica
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
+import EstimateRisk from './EstimateRisk.jsx';
 import PlanEvidence from './PlanEvidence.jsx';
 import ProviderContinuity from './ProviderContinuity.jsx';
 import RefinedPlan from './RefinedPlan.jsx';
@@ -578,7 +579,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
     <section className="panel content-panel">
       <h2>Learning plan</h2>
       <p className="muted">{result.customPlan
-        ? 'Your selected broader-search plan is active for this scope during this session. Adjusting the scope or estimates resets it.'
+        ? 'Your selected alternative plan is active for this scope during this session. Adjusting the scope or estimates resets it.'
         : 'The standard planner checks every combination of up to 16 frequent missing skills.'} Adjust the estimated hours to match your situation.</p>
       {result.customPlan && <button className="button secondary" onClick={() => { setAdopted(null); setNotice('Standard plan restored.'); }}>Restore standard plan</button>}
       <p className="fine">Skills without an edited estimate use 20 hours, including skills outside the candidate pool.</p>
@@ -608,6 +609,12 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       {!result.customPlan && !!result.candidates.length && <SkillPlanStability jobs={jobs} profile={profile} settings={settings} now={now}
         candidates={result.candidates} selected={result.selected}
         onApply={(skill, hours) => setCosts(old => ({ ...old, [skill]: hours }))}/>}
+      {!!result.candidates.length && <EstimateRisk key={scope} jobs={jobs} profile={profile} settings={settings} now={now}
+        selectedSkills={activeSkills} onBounds={upperCosts => {
+          setAdopted(null); update('upperCosts', upperCosts); setNotice('Upper estimates saved.');
+        }} onUse={skills => {
+          setExtraSkills(skills); setAdopted({ scope, dataKey, skills }); setNotice('Upper-estimate plan selected.');
+        }}/>}
       {!!result.counts.comparable && <details className="plan-explanation">
         <summary>Compare planning strategies</summary>
         <p className="fine">Each strategy uses the same scope, budget and skill-hour estimates. Counts show additional listings with detected cues covered.</p>

@@ -141,3 +141,17 @@ prepared by the assistant before classification and are not independent human
 review. The private source snapshot is excluded from Git. To repeat the
 comparison locally, provide that snapshot to
 `node scripts/evaluate-decision-cues.mjs <snapshot-path>`.
+
+## Simultaneous learning estimate stress test
+
+The decision dashboard can test all skill upper-hour estimates together. Unedited
+bounds default to 125% of the nominal estimate, capped at 1,000 hours. Users
+can edit and save bounds locally, or reset them. Bounds are floored at the
+nominal estimate. The current plan is checked against the budget and compared
+with a standard top-16 plan optimized using the upper estimates. The view
+shows gained and lost source listings and can adopt the alternative for the
+current session. The decision brief includes explicitly saved bounds.
+
+This is a scenario calculation using additive user estimates, not a prediction
+of learning time. It assumes all upper bounds occur together and does not
+establish that the alternative is globally optimal outside the candidate pool.
