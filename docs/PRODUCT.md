@@ -38,6 +38,12 @@ in the private workspace backup and scoped to the current workspace.
 - No automatic applications or fabricated achievements.
 - Source coverage depends on provider permissions and availability.
 
+Resume imports are parsed locally. For an existing profile, reviewed skills and
+experience are added by default, with duplicate entries skipped. Users can
+choose replacement and opt out of individual detected profile fields. Sample
+profiles discard example claims when importing. Review remains necessary
+because text extraction and field detection can be incomplete.
+
 ## Milestones
 1. Research, source permissions, data adapters and evidence setup.
 2. Search, filtering, location evidence and skill simulation.

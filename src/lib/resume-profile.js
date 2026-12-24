@@ -71,7 +71,21 @@ export function mergeImportedProfile(current, parsed) {
   for (const key of ['name', 'headline', 'contact', 'education', 'country']) {
     if (parsed[key]) base[key] = parsed[key];
   }
-  if (parsed.replaceBullets || parsed.bullets.length) base.bullets = [...parsed.bullets];
-  if (parsed.replaceSkills || parsed.skills.length) base.skills = [...parsed.skills];
+  const combine = (existing, incoming) => {
+    const seen = new Set();
+    return [...(existing || []), ...incoming].filter(value => {
+      const key = value.trim().replace(/\s+/g, ' ').toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  if (parsed.listMode === 'merge' && !current.isSample) {
+    base.bullets = combine(base.bullets, parsed.bullets);
+    base.skills = combine(base.skills, parsed.skills);
+  } else {
+    if (parsed.replaceBullets || parsed.bullets.length) base.bullets = [...parsed.bullets];
+    if (parsed.replaceSkills || parsed.skills.length) base.skills = [...parsed.skills];
+  }
   return { ...base, isSample: false };
 }

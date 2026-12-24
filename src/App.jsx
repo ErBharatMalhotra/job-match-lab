@@ -156,7 +156,7 @@ function ProfileModal({ profile, onClose, onSave }) {
     <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
       <div className="modal-head"><div><div className="eyebrow">YOUR PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
       <p className="muted">Changes stay in this browser until you choose to save profile settings to your account. Confirm only skills you actually have.</p>
-      <ResumeProfileImport onApply={parsed => onSave(mergeImportedProfile(draft, parsed))}/>
+      <ResumeProfileImport currentProfile={draft} onApply={parsed => onSave(mergeImportedProfile(draft, parsed))}/>
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
@@ -793,7 +793,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       <label className="field-label">Professional headline<input placeholder="e.g. Frontend Developer" value={profile.headline || ''} onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}/></label>
       <label className="field-label">Contact or portfolio link<input placeholder="Email · portfolio URL" value={profile.contact || ''} onChange={e => setProfile(p => ({ ...p, contact: e.target.value }))}/></label>
       <label className="field-label">Education<input placeholder="Degree · institution · year" value={profile.education || ''} onChange={e => setProfile(p => ({ ...p, education: e.target.value }))}/></label>
-      <ResumeProfileImport onApply={applyImport}/>
+      <ResumeProfileImport currentProfile={profile} onApply={applyImport}/>
       <label className="field-label">Confirmed experience, one bullet per line<textarea rows="7" value={draft} onChange={e => setDraft(e.target.value)}/></label>
       <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); workingVersions.current = {}; setSelected(null); setOverrides({}); setSavedNotice('Experience updated.'); }}>Update evidence</button>
       <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>

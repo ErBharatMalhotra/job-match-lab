@@ -54,7 +54,20 @@ try {
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile') || '{}').bullets), profile.bullets);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
-  console.log('Resume evidence check covers master and draft matches, exclusions, edited wording, aliases and local-only behavior.');
+  await page.getByLabel('Import resume locally').setInputFiles({
+    name: 'example.txt', mimeType: 'text/plain',
+    buffer: Buffer.from('Jordan Lee\nData Analyst\nSkills\nPython, Excel\nExperience\n- Automated monthly reports.')
+  });
+  const review = page.getByRole('region', { name: 'Review imported profile' });
+  await review.waitFor();
+  assert.equal(await review.getByRole('radio', { name: 'Add to existing lists' }).isChecked(), true);
+  await review.getByLabel(/Use this value instead of the current value/).first().uncheck();
+  await review.getByRole('button', { name: 'Apply imported profile' }).click();
+  const imported = await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')));
+  assert.equal(imported.name, profile.name);
+  assert.ok(imported.skills.includes('SQL') && imported.skills.includes('Excel'));
+  assert.ok(imported.bullets.includes(profile.bullets[0]) && imported.bullets.includes('Automated monthly reports.'));
+  console.log('Resume evidence and additive local import checks passed.');
 } finally {
   await browser.close();
 }

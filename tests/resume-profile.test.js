@@ -45,6 +45,18 @@ Computer Science`);
     expect(mergeImportedProfile(real, parsed)).toMatchObject({ education:'Existing degree', bullets:['Existing work'], skills:['SQL'] });
     expect(mergeImportedProfile(real, { ...parsed, skills:[], replaceSkills:true }).skills).toEqual([]);
   });
+
+  it('merges reviewed imports without removing existing skills, evidence or bullet order', () => {
+    const current = { name:'Existing', country:'India', skills:['SQL','React'],
+      bullets:['Built a dashboard.'], skillProofs:{ SQL:{ note:'Used SQL', recordedAt:'2026-01-01' } } };
+    const parsed = { name:'', country:'', skills:['sql','Python'], bullets:[' built a dashboard. ', 'Automated reports.'],
+      replaceSkills:true, replaceBullets:true, listMode:'merge' };
+    expect(mergeImportedProfile(current, parsed)).toMatchObject({ name:'Existing', country:'India',
+      skills:['SQL','React','Python'], bullets:['Built a dashboard.','Automated reports.'],
+      skillProofs:current.skillProofs });
+    expect(current.skills).toEqual(['SQL','React']);
+    expect(mergeImportedProfile(current, { ...parsed, listMode:'replace' }).skills).toEqual(['sql','Python']);
+  });
   it('reads two columns in order and preserves single-column fallback', () => {
     const item = (str, x, y, width) => ({ str, transform:[1,0,0,1,x,y], width, hasEOL:true });
     const items = [item('Contact',20,90,40),item('Asha Sharma',230,90,90),
