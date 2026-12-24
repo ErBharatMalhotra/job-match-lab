@@ -1,0 +1,18 @@
+{
+  "id": "141-search-recovery",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Help job seekers recover from empty explorer searches with verified filter changes.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task telemetry was not available in this record.",
+  "effortDecision": "Checked filter combinations against the same search predicate and delayed suggestions to avoid work on every keystroke.",
+  "capabilityFit": "Unit tests cover single and paired changes and older observations. A production browser fixture verifies explicit recovery. A local index timing check informed the delay.",
+  "capabilities": ["Repository inspection", "Unit testing", "Production build", "Browser testing", "Performance measurement", "CI automation"],
+  "responseSummary": "The explorer offers counted, user-selected recovery actions for empty searches. Older observations remain opt-in.",
+  "acceptance": "337 unit tests and the production build passed. The focused browser check verified that selecting a suggestion restores results.",
+  "artifacts": ["src/lib/search-recovery.js", "src/App.jsx", "tests/search-recovery.test.js", "scripts/search-recovery-check.mjs", "docs/PRODUCT.md"]
+}

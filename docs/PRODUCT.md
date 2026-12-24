@@ -261,3 +261,8 @@ A newly published provider observation can appear as a new match even when a
 different provider's matching role was previously seen. All-source searches
 continue to deduplicate grouped roles. Previously saved seen IDs are retained
 because their original observation context cannot be reconstructed.
+
+When a search returns no roles, the explorer offers filter changes with counts
+from the current index. It checks one- and two-filter changes first, then offers
+a broader reset if needed. Older or unverified observations require an explicit
+selection. Suggestions are delayed while typing and are not applied automatically.

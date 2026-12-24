@@ -400,3 +400,5 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.search-recovery { display: grid; gap: 8px; justify-items: center; margin-top: 12px; }
+.search-recovery .button { max-width: 100%; white-space: normal; }

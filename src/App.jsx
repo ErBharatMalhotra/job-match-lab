@@ -39,6 +39,7 @@ import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
 import { groupListings, listingForApplication, listingForSource, sourceObservation } from './lib/listings.js';
 import { applicationMatches, savedApplicationId, wasSubmitted } from './lib/application-duplicates.js';
+import { searchRecovery } from './lib/search-recovery.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
@@ -359,6 +360,27 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const worldJobs = useMemo(() => jobs.filter(j => matchesSearch(j, { query, country: '', source, field }, now)),
     [jobs, query, source, field, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
+  const [recoveryResult, setRecoveryResult] = useState(null);
+  const recoveryScope = JSON.stringify([query, locationFilter, source, field, now, includeUnverified]);
+  useEffect(() => {
+    if (loading || filtered.length) return;
+    const timer = setTimeout(() => setRecoveryResult({ jobs, scope: recoveryScope,
+      rows: searchRecovery(jobs, { query, country: locationFilter === 'all' ? '' : locationFilter,
+        source, field }, now, includeUnverified) }), 250);
+    return () => clearTimeout(timer);
+  }, [jobs, query, locationFilter, source, field, now, includeUnverified, loading, filtered.length, recoveryScope]);
+  const recovery = !loading && !filtered.length && recoveryResult?.jobs === jobs &&
+    recoveryResult.scope === recoveryScope ? recoveryResult.rows : [];
+  const applyRecovery = changes => {
+    for (const change of changes) {
+      if (change.key === 'query') setQuery(change.value);
+      if (change.key === 'country') setLocationFilter(change.value || 'all');
+      if (change.key === 'source') setSource(change.value);
+      if (change.key === 'field') setField(change.value);
+      if (change.key === 'includeOlder') setIncludeUnverified(change.value);
+    }
+    setLimit(15);
+  };
   const active = filtered.find(j => j.id === selected) || filtered[0];
   const resumeTarget = job => {
     const savedId = savedListingId(job, saved, source);
@@ -414,7 +436,16 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       </div>
       <div className="results-heading"><h2>Job listings</h2><span className="result-count">{filtered.length.toLocaleString()} results</span></div>
       <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved, source)} now={now} source={source} onSelect={() => selectJob(job.id)}/>)}
-      {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
+      {!filtered.length && <div className="empty">
+        <p role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs.' : 'No jobs match these filters.'}</p>
+        {!!recovery.length && <div className="search-recovery" aria-label="Search suggestions">
+          <p className="fine">These changes return results in the current index.</p>
+          {recovery.map(row => <button className="button secondary" key={row.changes.map(c => c.key).join('|')}
+            onClick={() => applyRecovery(row.changes)}>{row.label || row.changes.map(c => c.label).join(' + ')} · {row.count}</button>)}
+          {recovery.some(row => row.changes.some(c => c.key === 'includeOlder')) &&
+            <p className="fine">Older or unverified listings may no longer be open.</p>}
+        </div>}
+      </div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
     <Detail key={(active?.id || 'empty') + ':' + source} job={active} profile={profile} saved={!!savedListingId(active, saved, source)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(sourceObservation(active, source)?.id || active.id, skill, label)} onResetReview={() => active && onResetReview(sourceObservation(active, source)?.id || active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, source) ? { id: savedListingId(active, saved, source) } : listingForSource(active, source))} onResume={() => active && startResume(resumeTarget(active))} onKit={() => active && startKit(listingForSource(active, source), source)}/>
