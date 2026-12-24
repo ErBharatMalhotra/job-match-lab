@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -42,9 +42,9 @@ try {
   await page.getByText('0 results').waitFor();
   await search.fill('');
   await page.getByLabel('Source filter').selectOption('Unavailable source');
-  assert.equal(await page.locator('.job-row').count(), 0);
+  await expect(page.locator('.job-row')).toHaveCount(0);
   await page.getByLabel('Include older or unverified listings').check();
-  assert.equal(await page.locator('.job-row').count(), 1);
+  await expect(page.locator('.job-row')).toHaveCount(1);
   const result = page.locator('.job-row').first();
   assert.match(await result.textContent(), /Unavailable source/);
   assert.match(await result.textContent(), /Source check failed/);
@@ -92,11 +92,11 @@ try {
   const skillSearch = skillsPage.getByLabel('Search title, company or skill');
   await skillSearch.fill('Java');
   await skillsPage.locator('.job-row').filter({ hasText:'Java developer' }).waitFor();
-  assert.equal(await skillsPage.locator('.job-row').count(), 1);
+  await expect(skillsPage.locator('.job-row')).toHaveCount(1);
   assert.match(await skillsPage.locator('.job-row').innerText(), /Java developer/);
   await skillSearch.fill('SQL');
   await skillsPage.locator('.job-row').filter({ hasText:'SQL engineer' }).waitFor();
-  assert.equal(await skillsPage.locator('.job-row').count(), 1);
+  await expect(skillsPage.locator('.job-row')).toHaveCount(1);
   assert.match(await skillsPage.locator('.job-row').innerText(), /SQL engineer/);
   await skillsPage.close();
   console.log('Source attribution, freshness and whole-word skill search remain consistent.');
