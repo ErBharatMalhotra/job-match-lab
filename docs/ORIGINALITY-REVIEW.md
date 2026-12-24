@@ -121,3 +121,15 @@ connection between user-authored bullet evidence, source-linked skill cues,
 and the existing what-if comparison over indexed postings. This is a
 feature-combination hypothesis. No user study or hiring outcome has validated
 its usefulness.
+
+## Application receipts and listing changes, 24 December 2026
+
+[Jobscan](https://www.jobscan.co/job-tracker) describes storing the resume and
+cover letter sent with each application. [Teal](https://help.tealhq.com/en/articles/14435727-how-to-track-your-job-applications)
+recommends saving the full job description, and [Huntr](https://huntr.co/product/job-tracker)
+describes storing documents and activity. These overlap with application
+receipts. Job Match Lab stores user-confirmed submitted text locally and offers
+a separate comparison against a recent observation of the same provider
+listing. Its receipt is a text copy and cannot verify the actual submission.
+The selected public pages do not establish whether competitors offer the same
+combined workflow. No exclusivity or user-outcome claim is made.

@@ -1,5 +1,6 @@
 import { APPLICATION_STATUSES } from './application-activity.js';
 import { validListingReviews } from './listing-skill-review.js';
+import { MAX_SUBMISSION_RECEIPTS } from './submission-receipts.js';
 
 export const BACKUP_KEYS = [
   'jml-profile', 'jml-saved', 'jml-versions', 'jml-decision', 'jml-kits',
@@ -73,7 +74,13 @@ function validWorkspace(data) {
       safeJob(entry.job) && entry.job.id === id && (entry.activity === undefined || Array.isArray(entry.activity) && entry.activity.every(a =>
         object(a) && optionalStrings(a, ['id', 'type', 'text', 'at'])) ) &&
       (entry.contact === undefined || object(entry.contact) && optionalStrings(entry.contact, ['name', 'email'])) &&
-      (entry.followUp === undefined || object(entry.followUp) && optionalStrings(entry.followUp, ['date', 'action'])))) return false;
+      (entry.followUp === undefined || object(entry.followUp) && optionalStrings(entry.followUp, ['date', 'action'])) &&
+      (entry.submissions === undefined || Array.isArray(entry.submissions) && entry.submissions.length <= MAX_SUBMISSION_RECEIPTS &&
+        entry.submissions.every(r => object(r) && typeof r.id === 'string' && typeof r.recordedAt === 'string' &&
+          Number.isFinite(Date.parse(r.recordedAt)) && typeof r.resume === 'string' && r.resume.length > 0 && r.resume.length <= 50000 &&
+          typeof r.letter === 'string' && r.letter.length <= 20000 && object(r.listing) &&
+          ['title','company','source','url'].every(key => typeof r.listing[key] === 'string') &&
+          (!r.listing.url || webUrl(r.listing.url)))))) return false;
   if (!Object.values(versions).every(v => object(v) && strings(v.sourceBullets) &&
       (v.selected === null || Array.isArray(v.selected) && v.selected.every(Number.isSafeInteger)) &&
       object(v.overrides) && Object.values(v.overrides).every(s => typeof s === 'string'))) return false;

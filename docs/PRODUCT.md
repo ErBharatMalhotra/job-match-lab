@@ -50,6 +50,11 @@ changes, preserving application status and activity. Missing or failed feeds
 leave vacancy status unknown. Description changes are detectable only when both
 snapshots have fingerprints.
 
+Applications can retain user-confirmed text receipts for the materials actually
+submitted. A saved resume version can provide editable starting text. Receipts
+remain in the local workspace and its private backup. Recording one does not
+send an application or change its status.
+
 ## Milestones
 1. Research, source permissions, data adapters and evidence setup.
 2. Search, filtering, location evidence and skill simulation.
