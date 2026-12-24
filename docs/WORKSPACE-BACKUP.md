@@ -20,6 +20,10 @@ Earlier version 1 backups without listing reviews restore with an empty review s
 Storage failures trigger rollback of completed writes, with an error if recovery
 also fails. Browser storage availability and quota can vary.
 
+Practice imports validate answer ranges, unique question IDs and option orders.
+An active bank session from a release with changed or removed questions cannot
+be resumed. The question bank explains the issue and offers a confirmed discard.
+
 Run `npm test` and `node scripts/workspace-backup-check.mjs` against a
 production preview to verify the local round trip.
 

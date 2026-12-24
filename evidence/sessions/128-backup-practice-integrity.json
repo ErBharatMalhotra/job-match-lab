@@ -1,0 +1,29 @@
+{
+  "id": "128-backup-practice-integrity",
+  "stage": "Build / Test / Review / Document",
+  "task": "Protect workspace restore against malformed practice data and recover incompatible saved bank sessions.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T11:52:43Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn is active. End is an observed milestone clock time; final turn telemetry is not yet available.",
+  "effortDecision": "Used bounded schema validation and targeted regression checks for imported data and version changes.",
+  "capabilityFit": "Inspected restore and practice consumers, added unit tests and replayed the restore and recovery flow in a production browser preview.",
+  "capabilities": [
+    "Repository code inspection",
+    "Unit regression tests",
+    "Playwright production preview",
+    "Build validation"
+  ],
+  "responseSummary": "Malformed answer ranges and option permutations are rejected. Changed or removed bank questions expose a recovery path with confirmed discard.",
+  "acceptance": "308 unit tests and production build passed. The browser backup round trip and incompatible-session recovery passed. No Narrator was launched.",
+  "artifacts": [
+    "docs/WORKSPACE-BACKUP.md",
+    "tests/workspace-backup.test.js",
+    "tests/bank-session-compatibility.test.js",
+    "scripts/workspace-backup-check.mjs"
+  ],
+  "telemetryScope": "Backup and practice integrity work segment."
+}
