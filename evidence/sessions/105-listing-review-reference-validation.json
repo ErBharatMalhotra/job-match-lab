@@ -4,12 +4,12 @@
   "task": "Validate listing review propagation and coverage against independent synthetic fixture calculations.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
+  "turnStartedAt": "2026-12-24T05:43:25.632Z",
   "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Current desktop turn is still in progress. Shared usage with records 103 and 104 must be counted once after completion.",
+  "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
   "effortDecision": "Inherited setting. A deterministic reference was chosen to verify scope and cue handling across varied cases.",
   "acceptance": "Compare source and reviewed results to fixture expectations and planner outputs, including stale reviews and coverage losses.",
   "capabilityFit": "A seeded reference script verifies calculation behavior independently of the application scope helper and runs in CI.",
@@ -24,5 +24,6 @@
     "scripts/validate-listing-review.mjs",
     "evidence/benchmarks/listing-review-validation.json",
     "docs/LISTING-SIGNAL-REVIEW.md"
-  ]
+  ],
+  "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion."
 }

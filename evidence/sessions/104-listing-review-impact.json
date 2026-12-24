@@ -4,12 +4,12 @@
   "task": "Show how local listing corrections change coverage under a fixed plan.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
+  "turnStartedAt": "2026-12-24T05:43:25.632Z",
   "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Current desktop turn is still in progress. Reconcile after completion; shared usage with record 103 must be counted once.",
+  "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
   "effortDecision": "Inherited setting. The calculation shares the planner scope and is checked against its outputs.",
   "acceptance": "Compare source and local coverage under identical scope and selected skills, show changed listings, and avoid claiming source-only re-optimization.",
   "capabilityFit": "Unit tests compare both coverage totals to the planner. Browser checks verify the displayed delta and run axe on both review regions.",
@@ -27,5 +27,6 @@
     "src/lib/decision-scope.js",
     "tests/listing-review-impact.test.js",
     "scripts/listing-review-check.mjs"
-  ]
+  ],
+  "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion."
 }
