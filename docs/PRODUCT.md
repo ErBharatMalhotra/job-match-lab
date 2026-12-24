@@ -266,3 +266,9 @@ When a search returns no roles, the explorer offers filter changes with counts
 from the current index. It checks one- and two-filter changes first, then offers
 a broader reset if needed. Older or unverified observations require an explicit
 selection. Suggestions are delayed while typing and are not applied automatically.
+
+The decision dashboard can download a local Markdown brief containing the
+current scope, confirmed skills, hypothetical plan, observed listing links and
+limitations. Names, resumes and experience bullets are excluded. Review the
+country, role filter and skills before sharing the file. The download is a
+snapshot and does not update when the index changes.

@@ -1,0 +1,18 @@
+{
+  "id": "142-decision-brief",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Export a source-linked decision brief from the active learning plan.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task telemetry was not available in this record.",
+  "effortDecision": "Reused the active planner result and checked output escaping, privacy exclusions and hypothetical labels.",
+  "capabilityFit": "Unit tests exercised source links and unsafe text. A browser download check inspected the generated file.",
+  "capabilities": ["Repository inspection", "Unit testing", "Production build", "Browser download testing", "CI automation"],
+  "responseSummary": "Added a local Markdown decision brief with scope, estimated learning time, source evidence and limitations. Profile names and experience bullets are excluded.",
+  "acceptance": "340 unit tests and the production build passed. The focused browser check verified the downloaded content and privacy exclusions.",
+  "artifacts": ["src/lib/decision-brief.js", "tests/decision-brief.test.js", "scripts/decision-brief-check.mjs", "docs/PRODUCT.md"]
+}
