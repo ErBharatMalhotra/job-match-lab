@@ -83,6 +83,7 @@ jobs:
           node scripts/provider-continuity-check.mjs
           node scripts/feed-diagnostics-check.mjs
           node scripts/search-source-identity-check.mjs
+          node scripts/search-recovery-check.mjs
           node scripts/public-index-cache-check.mjs
           node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs
