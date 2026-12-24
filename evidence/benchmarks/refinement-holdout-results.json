@@ -278,7 +278,7 @@
       "trainBaseline": 1,
       "trainRefined": 1,
       "complete": true,
-      "visited": 2
+      "visited": 3
     },
     {
       "field": "Education",
@@ -291,7 +291,7 @@
       "trainBaseline": 2,
       "trainRefined": 2,
       "complete": true,
-      "visited": 4
+      "visited": 6
     },
     {
       "field": "Education",

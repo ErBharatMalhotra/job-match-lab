@@ -4,7 +4,7 @@
   "sourceSnapshotSha256": "9ab74b3df800be7a8a5d62bf4d3702b5c3f3bc5830d682d06bb03eaf19cf04f2",
   "limitations": "Developer-labeled retrospective sample. Multiple plausible fields are accepted, ambiguous titles are excluded, and no independent reviewer or hiring outcome is included.",
   "baselineRef": null,
-  "matcherSha256": "0271c1a530983193fd39808440d29dad49853464522f2e14a94e29373fadb796",
+  "matcherSha256": "faf4f32dbee7b1051e4598f4448bce7a3816c87f7f8a0c480fae2bac5d55506a",
   "passed": 25,
   "total": 25,
   "excluded": 11,

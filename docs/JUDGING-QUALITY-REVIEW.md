@@ -10,15 +10,16 @@ judges may score differently. The previous 86-point estimate remains in
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
-| Model and reasoning-effort discipline | 17/20 | Two review rounds reconcile low, medium and high settings. The rounds use different code revisions. No controlled model comparison was performed. |
-| Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. A live Windows Narrator Speech recap verified selected announcements. Human usability and recorded audio remain unverified. |
+| Model and reasoning-effort discipline | 18/20 | Two models reviewed the same frozen revision at medium effort twice each with the same prompt. Model, effort and usage were locally reconciled, and findings were independently checked. This is one review task and does not establish model superiority or effort effects. |
+| Working result and engineering craft | 15/15 | Unit, build, browser and production checks passed. Regression coverage now includes simulator state, skill signals, source-specific freshness, geography, decimal budgets, search normalization and field classification. Narrator Speech recap verified selected announcements. Broader screen-reader and human usability evidence remains open. |
 | Problem worth solving and originality | 8/10 | The product now supports version-aware local listing corrections and a reproducible source-versus-review coverage comparison. Jobscan, Teal, and Huntr document per-job keyword exclusion or ignores. The multi-listing workflow is a feature-combination distinction, not proven uniqueness. Human usefulness remains untested. |
-| **Total** | **90/100** | Estimate only, with no placement or score guarantee. |
+| **Total** | **92/100** | Estimate only, with no placement or score guarantee. |
 
 The listing-review feature and competitor evidence were updated on 24 December.
-The estimate remains 90. The added feature has concrete automated proof, but
-the competitor scan is not exhaustive and the project still lacks human
-usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
+The estimate increased to 92 after independently reproducing and fixing
+high-impact simulator, skill-cue and source-freshness defects and completing a
+same-revision model review. The competitor scan is not exhaustive and the
+project still lacks human usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 “free” alone is not a defensible originality claim.
 
 ## Verification
@@ -37,11 +38,11 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 - [Quality pass](QUALITY-PASS-20261223.md) documents broader planner search,
   data safeguards, measured performance and remaining validation limits.
 - [Keyboard checks](../evidence/benchmarks/keyboard-accessibility.json) cover
-  dialog focus, disclosure, source links and mobile navigation using Chromium's
-  accessibility tree. A CI failure exposed a focus restoration timing issue.
-  The dialog preserves its return target across effect re-runs and the test
-  waits for restoration. This is an automated keyboard check, with no speech
-  or human usability measurement.
+  dialog focus, disclosure, source links, mobile navigation and the field filter
+  using Chromium's accessibility tree. A CI failure exposed a focus restoration
+  timing issue. The dialog preserves its return target across effect re-runs and
+  the test waits for restoration. The separate live Narrator recap verifies only
+  selected announcements. Human usability measurement remains open.
 - [Originality review](ORIGINALITY-REVIEW.md) includes current public product
   descriptions and a reproducible selected in-sample trade-off.
 - [Listing signal review](LISTING-SIGNAL-REVIEW.md) adds local, version-aware
@@ -54,6 +55,12 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 - The [listing review reference study](../evidence/benchmarks/listing-review-validation.json)
   checks 300 synthetic scenarios against a separate fixture calculation and
   the planner. It records gains and losses. It provides no human outcome data.
+- [Adversarial review regressions](../evidence/benchmarks/model-review-repeatability.json)
+  cover simulator state loss on clock refresh, false required-skill cues,
+  source-specific alternate freshness, formal country-name lists, state-code
+  ambiguity, decimal budgets, normalized saved-search queries and the indexed
+  video-editor field. Browser checks exercise the timer and source-freshness
+  paths against a production build.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included
@@ -73,6 +80,6 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 
 Broader screen-reader coverage and a consent-based human walkthrough remain
 open. The synthetic and keyboard checks do not establish user satisfaction.
-The current model comparison cannot establish which model is best. The final
-submission needs a fresh evidence export and manual privacy review near the
-deadline.
+The model review is one task at one effort and cannot establish which model is
+best. The final submission needs a fresh evidence export and manual privacy
+review near the deadline.

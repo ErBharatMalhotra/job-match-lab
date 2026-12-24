@@ -13,6 +13,12 @@ snapshot time and separates measured results from limitations.
   cases to an accepted field. The updated rules map 25/25. Eleven ambiguous
   titles were excluded. This sample informed the changes, so it is a regression
   check rather than an independent holdout.
+- The source-categorized We Work Remotely listing "Full-Time Video Editor
+  (Remote, Overseas)" was stored as Marketing & Content because a broad editor
+  rule ran before the specific video-editor rule. The specific rule now takes
+  priority, and the indexed record is classified as Design & Creative. The
+  field-coverage report reflects this one-record correction. It is a targeted
+  regression example, not a new independent accuracy estimate.
 - On the 23 December index snapshot, 273 of 694 records stored as `Other` now
   receive another field at runtime. This is the classifier's inferred impact,
   not proof that all 273 labels are correct. The field matrix reports current

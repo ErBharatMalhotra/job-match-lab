@@ -1,0 +1,49 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
+const base = (process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '');
+const now = new Date(process.env.TEST_REFERENCE_TIME || '2026-12-23T14:19:47.211Z');
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.clock.install({ time: now });
+  await page.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
+    name: 'Source observation sample', country: 'India', skills: ['SQL'], bullets: [], isSample: true
+  })));
+  await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
+    generatedAt: now.toISOString(), sourceStatus: [], jobs: [
+      { id: 'recent-provider', title: 'Agency Partner Manager-Midwest Region', company: 'Lemonade',
+        source: 'Recent source', url: 'https://example.com/recent', location: 'Worldwide',
+        field: 'Sales & Business Development', skills: ['SQL'], skillEvidence: { SQL: 'required' },
+        feedState: 'seen', lastSeenAt: new Date(now.getTime() - 60 * 60_000).toISOString() },
+      { id: 'unavailable-provider', title: 'Agency Partner Manager-Midwest Region', company: 'Lemonade',
+        source: 'Unavailable source', url: 'https://example.com/unavailable', location: 'Worldwide',
+        field: 'Sales & Business Development', skills: ['SQL'], skillEvidence: { SQL: 'required' },
+        feedState: 'source_unavailable', lastSeenAt: new Date(now.getTime() - 24 * 60 * 60_000).toISOString() }
+    ]
+  } }));
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base + '#discover', { waitUntil: 'networkidle' });
+  await page.getByLabel('Source filter').selectOption('Unavailable source');
+  assert.equal(await page.locator('.job-row').count(), 0);
+  await page.getByLabel('Include older or unverified listings').check();
+  assert.equal(await page.locator('.job-row').count(), 1);
+  const result = page.locator('.job-row').first();
+  assert.match(await result.textContent(), /Unavailable source/);
+  assert.match(await result.textContent(), /Source check failed/);
+  await result.click();
+  const otherSources = page.locator('.detail-section').filter({
+    has: page.getByRole('heading', { name: 'Other sources for this role' })
+  });
+  await otherSources.getByText(/Source check failed/).waitFor();
+  assert.deepEqual(errors, []);
+  console.log('Selected-source freshness filtering and alternate observation detail passed.');
+} finally {
+  await browser.close();
+}

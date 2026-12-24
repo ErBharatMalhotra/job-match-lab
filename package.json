@@ -17,6 +17,8 @@
     "evaluate:plans": "node scripts/evaluate-learning-plans.mjs",
     "review:locations": "node scripts/review-locations.mjs",
     "test:ux": "node scripts/ux-check.mjs",
+    "test:simulator-clock": "node scripts/simulator-timer-check.mjs",
+    "test:source-observations": "node scripts/source-observation-check.mjs",
     "test:personas": "node scripts/persona-walkthrough.mjs",
     "test:a11y": "node scripts/accessibility-check.mjs",
     "review:fields": "node scripts/review-fields.mjs",

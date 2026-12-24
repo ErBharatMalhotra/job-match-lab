@@ -17,6 +17,7 @@ const rules = [
   [/\b(?:advanced support lead|support lead)\b/i, 'Customer Support'],
   [/\b(customer (?:support|success|service|care|experience|advocacy)|client success|technical support|help\s?desk|support (?:specialist|agent|representative)|call cent(?:er|re))\b/i, 'Customer Support'],
   [/\b(translation|translator|translat(?:ion|or|ing)|localization|localisation|linguist|linguistic|language (?:reviewer|evaluator)|reviser|interpreter|voice recording participant)\b/i, 'Languages & Translation'],
+  [/\b(?:video|film) editor\b/i, 'Design & Creative'],
   [/\b(marketing|marketer|copywriter|copywriting|writer|editor|content (?:writer|editor|manager|creator|strategist|reviewer)|seo|social media|influenc\w*|communications|public relations|growth marketer)\b/i, 'Marketing & Content'],
   [/\b(insurance broker|accounts? payable|deal desk|accountant|accounting|bookkeep(?:er|ing)|finance|financial|payroll|auditor|treasury|investment|portfolio management|portfolio manager|actuary|underwriting|underwriter)\b/i, 'Finance & Accounting'],
   [/\b(inside broker|associate broker|broker|partnerships? (?:manager|lead|director|specialist|executive)|key account|enterprise account|revenue ops|revops|sales|account executive|business development|account manager|revenue operations|salesforce administrator|channel manager|partner manager)\b/i, 'Sales & Business Development'],

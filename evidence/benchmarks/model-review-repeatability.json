@@ -1,0 +1,89 @@
+{
+  "method": "Read-only same-prompt review on one clean, frozen commit. Two independent medium-effort runs per requested model. Each CLI usage record was matched to local turn_context, token_usage_record and task_complete metadata.",
+  "commit": "80112ec191977509ae61f9e58657cf9b32767603",
+  "promptSummary": "Adversarial review of job discovery, source and location filters, skill signals and corrections, hypothetical comparisons, and uncertainty communication. Report only reproducible correctness or user-trust defects with scenario, impact and regression test. No source edits or network syncs.",
+  "promptSha256": "0102c17a740170bee627da60f328a249814d7442a22500253d2cc88ee5aa513f",
+  "limitations": [
+    "One repository, one review prompt, one effort level and two runs per model do not establish general model superiority or effort effects.",
+    "The code-review runs did not execute the complete suite or build. The findings were reproduced separately against the repository and converted into regression tests.",
+    "Raw CLI and local session logs remain in the ignored .evidence-private directory."
+  ],
+  "results": {
+    "gpt-6-luna": {
+      "runs": 2,
+      "confirmedFindingsPerRun": [0, 0]
+    },
+    "gpt-6.3-astra": {
+      "runs": 2,
+      "reportedFindingCounts": [6, 6],
+      "sharedFindings": [
+        "Simulator selections and plans reset after the one-minute freshness clock update.",
+        "Explicitly optional or unnecessary experience can be treated as required.",
+        "A selected alternate source can appear recent based on another provider's observation.",
+        "The short India alias IN can match a US state code in a US location."
+      ],
+      "singleRunFindings": [
+        "A formal UK country name and a joined US country name were not recognized in a supported-country list.",
+        "The specific video-editor field rule was shadowed by a broad editor rule.",
+        "A decimal skill-cost sum equal to the budget was rejected by floating-point comparison.",
+        "Whitespace-normalized saved-search keys did not match identically normalized query behavior."
+      ]
+    },
+    "independentValidation": {
+      "distinctCandidateScenarios": 8,
+      "reproduced": 8,
+      "regressionCoverage": [
+        "Timer-controlled production-preview test preserves selected skills and generated plan across 60 seconds.",
+        "Skill cue and required-mode simulation tests cover optional labels and intervening experience phrases.",
+        "Source filter unit and production-preview tests check selected-provider freshness and alternate status.",
+        "Location tests cover formal country names, joined lists and US state-code ambiguity.",
+        "Learning-budget test covers fractional costs whose sum exactly equals the budget.",
+        "Saved-search test checks whitespace-normalized query behavior.",
+        "Field classifier and snapshot tests check the video-editor category correction."
+      ]
+    }
+  },
+  "runs": [
+    {
+      "model": "gpt-6-luna",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T08:12:14.7246981Z",
+      "endedAt": "2026-12-24T08:13:05.5715317Z",
+      "usage": { "input_tokens": 300720, "cached_input_tokens": 243134, "cache_write_input_tokens": 0, "output_tokens": 1694, "reasoning_output_tokens": 678, "total_tokens": 302414 }
+    },
+    {
+      "model": "gpt-6-luna",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T08:13:05.5832323Z",
+      "endedAt": "2026-12-24T08:13:53.6966389Z",
+      "usage": { "input_tokens": 291852, "cached_input_tokens": 245501, "cache_write_input_tokens": 0, "output_tokens": 1729, "reasoning_output_tokens": 560, "total_tokens": 293581 }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T08:13:53.6983141Z",
+      "endedAt": "2026-12-24T08:15:35.2420181Z",
+      "usage": { "input_tokens": 414195, "cached_input_tokens": 379434, "cache_write_input_tokens": 0, "output_tokens": 4055, "reasoning_output_tokens": 77, "total_tokens": 418250 }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "requestedEffort": "medium",
+      "observedEffort": "medium",
+      "startedAt": "2026-12-24T08:15:35.2442292Z",
+      "endedAt": "2026-12-24T08:17:16.6263059Z",
+      "usage": { "input_tokens": 444628, "cached_input_tokens": 395941, "cache_write_input_tokens": 0, "output_tokens": 3615, "reasoning_output_tokens": 87, "total_tokens": 448243 }
+    }
+  ],
+  "usageTotals": {
+    "input_tokens": 1451395,
+    "cached_input_tokens": 1264010,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11093,
+    "reasoning_output_tokens": 1402,
+    "total_tokens": 1462488,
+    "notes": "Cached input is included in input. Reasoning output is included in output. Aggregate totals sum the four independently matched completed CLI turns."
+  }
+}

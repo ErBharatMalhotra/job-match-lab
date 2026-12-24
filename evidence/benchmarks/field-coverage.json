@@ -57,7 +57,7 @@
       }
     },
     "Design & Creative": {
-      "recent": 29,
+      "recent": 30,
       "retained": 66,
       "sources": {
         "himalayas": {
@@ -65,7 +65,7 @@
           "retained": 19
         },
         "we work remotely": {
-          "recent": 9,
+          "recent": 10,
           "retained": 8
         },
         "jobicy": {
@@ -103,7 +103,7 @@
       }
     },
     "Marketing & Content": {
-      "recent": 61,
+      "recent": 60,
       "retained": 190,
       "sources": {
         "himalayas": {
@@ -118,10 +118,6 @@
           "recent": 4,
           "retained": 19
         },
-        "we work remotely": {
-          "recent": 8,
-          "retained": 1
-        },
         "remote first jobs": {
           "recent": 7,
           "retained": 31
@@ -133,6 +129,10 @@
         "remote ok": {
           "recent": 6,
           "retained": 5
+        },
+        "we work remotely": {
+          "recent": 7,
+          "retained": 1
         },
         "remotejobs.org": {
           "recent": 8,

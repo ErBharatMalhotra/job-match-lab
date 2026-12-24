@@ -1,14 +1,15 @@
 import { jobField } from './fields.js';
 import { postingFreshness } from './freshness.js';
 import { locationStatus } from './matching.js';
+import { sourceObservation } from './listings.js';
 
 export function matchesSearch(job, criteria, now, includeOlder = false) {
   const { query = '', country = '', source = 'all', field = 'all' } = criteria;
   const text = [job.title, job.company, jobField(job), ...(job.skills || [])].join(' ').toLowerCase();
-  return (includeOlder || postingFreshness(job, now) === 'recent') &&
-    text.includes(query.toLowerCase()) &&
+  const observation = sourceObservation(job, source);
+  return !!observation && (includeOlder || postingFreshness(observation, now) === 'recent') &&
+    text.includes(query.trim().toLowerCase()) &&
     (!country || locationStatus(job.location, country) === 'supported') &&
-    (source === 'all' || job.source === source || job.alternates?.some(a => a.source === source)) &&
     (field === 'all' || jobField(job) === field);
 }
 

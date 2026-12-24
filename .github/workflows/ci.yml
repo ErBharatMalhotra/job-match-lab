@@ -64,6 +64,8 @@ jobs:
           node scripts/bank-ats-check.mjs
           node scripts/practice-impact-check.mjs
           node scripts/skill-gap-actions-check.mjs
+          node scripts/simulator-timer-check.mjs
+          node scripts/source-observation-check.mjs
           node scripts/quality-ui-check.mjs
           node scripts/decision-ui-check.mjs
           node scripts/refinement-ui-check.mjs

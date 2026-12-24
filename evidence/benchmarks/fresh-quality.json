@@ -905,7 +905,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -915,7 +915,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -925,7 +925,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -935,7 +935,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -945,7 +945,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -955,7 +955,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -965,7 +965,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -991,7 +991,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -1019,7 +1019,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -1051,7 +1051,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -1077,7 +1077,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -1105,7 +1105,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 2,
       "status": "evaluated",
       "plannerSkills": [
@@ -10656,7 +10656,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10666,7 +10666,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10676,7 +10676,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10686,7 +10686,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10696,7 +10696,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10706,7 +10706,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10716,7 +10716,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10726,7 +10726,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10736,7 +10736,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10746,7 +10746,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10756,7 +10756,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10766,7 +10766,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10776,7 +10776,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10786,7 +10786,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10796,7 +10796,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10806,7 +10806,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10816,7 +10816,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10826,7 +10826,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10836,7 +10836,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10846,7 +10846,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10856,7 +10856,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10866,7 +10866,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10876,7 +10876,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -10886,7 +10886,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },

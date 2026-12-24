@@ -72,10 +72,11 @@ or a supported local Chrome/Edge executable. Install Chromium with
 `npx playwright install chromium` if needed.
 
 The UX checks cover keyboard dialog handling, application undo, resume target
-switching, invalid imports, mobile details, network retry, cached results and
-blocked browser storage. Axe scans fifteen rendered states. Its report is
+switching, invalid imports, mobile details, network retry, cached results,
+blocked browser storage and preservation of a simulator plan across its
+one-minute freshness clock. Axe scans fifteen rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
-accessibility. Screen-reader and broader manual testing remain useful.
+accessibility. Broader screen-reader and manual testing remain useful.
 
 ## Feed freshness
 See [feed sources and conditions](FEED-SOURCES.md) and the [coverage report](../evidence/benchmarks/feed-coverage.json) for the current source mix and field counts.
