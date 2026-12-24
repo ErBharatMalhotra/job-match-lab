@@ -81,6 +81,7 @@ jobs:
           node scripts/listing-review-check.mjs
           node scripts/provider-evidence-check.mjs
           node scripts/provider-continuity-check.mjs
+          node scripts/feed-diagnostics-check.mjs
           node scripts/public-index-cache-check.mjs
           node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs

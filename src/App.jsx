@@ -1094,7 +1094,12 @@ export default function App({ initialAccount = null }) {
         <p className="muted">Feed checks can fail or omit listings. A missing listing is not proof that a role has closed.</p>
         <p className="fine">Index status · {indexState}. Recent listings were observed within 48 hours. Retained listings are excluded from default comparisons.</p>
         {healthRows.map(s => <div className="mini-job" key={s.source}><div className="grow"><b>{s.source}</b><span>Checked {s.checkedAt ? new Date(s.checkedAt).toLocaleString() : 'unknown'}</span><span>Last successful check {s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : 'unknown'}</span>
-          <span>{s.recent} recent · {s.retained} retained or unverified</span>{s.issue && <span>{s.issue}. Retained records stay marked until reobserved.</span>}</div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
+          <span>{s.recent} recent · {s.retained} retained or unverified</span>
+          {!!s.retained && <span>{s.retainedStates.not_in_latest_feed} absent from latest feed · {s.retainedStates.source_unavailable} source check failed · {s.retainedStates.stale} old · {s.retainedStates.unknown} time or state unknown</span>}
+          {s.issue && <span>{s.issue}. Retained records stay marked until reobserved.</span>}
+          {s.retryAt && <span>Next retry eligible after {new Date(s.retryAt).toLocaleString()} · scheduled checks may run later.</span>}
+          {SOURCE_URLS[s.source] && <a href={SOURCE_URLS[s.source]} target="_blank" rel="noreferrer">Visit source <ArrowUpRight size={12}/></a>}
+        </div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
       {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
       {!!storageConflicts.length && <div className="notice" role="alert">

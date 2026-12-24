@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T14:02:29.564Z",
+  "generatedAt": "2026-12-24T14:10:13.436Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4906,6 +4906,38 @@
         "docs/SOURCE-RESILIENCE.md"
       ],
       "file": "sessions/138-provider-continuity.json"
+    },
+    {
+      "id": "139-feed-diagnostics",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Separate retained feed states in the source-health panel and read-only audit.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop task telemetry was not available in this record.",
+      "effortDecision": "Used a focused feed audit and regression tests to preserve the distinction between missing and failed observations.",
+      "capabilityFit": "The repository feed audit skill guided inspection. Unit and production-preview browser checks verified the new diagnostics.",
+      "capabilities": [
+        "Repository skill",
+        "Read-only feed audit",
+        "Unit testing",
+        "Production build",
+        "Browser testing",
+        "CI automation"
+      ],
+      "responseSummary": "Source health now exposes retained-state counts, eligible retry times and source links. The audit supports a per-source report.",
+      "acceptance": "331 unit tests, the production build and the focused browser check passed. The stored snapshot contained 10 successful and 2 failed sources. Missing feed items do not establish closure.",
+      "artifacts": [
+        "src/lib/feed-audit.js",
+        "src/App.jsx",
+        "tests/feed-audit.test.js",
+        "scripts/feed-diagnostics-check.mjs",
+        "docs/FEED-SOURCES.md"
+      ],
+      "file": "sessions/139-feed-diagnostics.json"
     }
   ]
 }

@@ -114,3 +114,12 @@ their recorded retry time. Add `--write` to save the result. Requests use the
 scheduled sync's budgets and backoff. Review the index and regenerate coverage
 reports before publishing. Partial repair leaves the full-sync clock unchanged
 so scheduled recovery still runs on time.
+
+## Source health diagnostics
+
+The source-health panel separates records absent from the latest rolling feed,
+failed source checks, old observations and unknown timestamps. A retry time
+is the earliest eligible time, with actual execution dependent on scheduling.
+The read-only command `npm run audit:feeds -- --sources` prints the same
+per-source counts and sanitized failure reasons. A missing feed item does not
+establish that the position closed.

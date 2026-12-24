@@ -49,4 +49,18 @@ describe('feed audit', () => {
     await expect(readFeedJson(new Response('private'))).rejects.toThrow('Invalid JSON response');
     await expect(readFeedJson(new Response('{"jobs":[]}'))).resolves.toEqual({ jobs: [] });
   });
+  it('separates rolling-feed omissions, failed checks, old and unknown records', () => {
+    const rows = sourceHealth({ sourceStatus: [
+      { source: 'A', state: 'failed', retryAt: '2026-12-20T13:00:00Z' },
+      { source: 'B', state: 'ok', retryAt: '2026-12-20T11:00:00Z' }
+    ], jobs: [
+      { ...recent, source: 'A', feedState: 'source_unavailable' },
+      { ...recent, source: 'A', feedState: 'not_in_latest_feed' },
+      { source: 'A', lastSeenAt: '2026-12-15T00:00:00Z' }, { source: 'A' }
+    ] }, now);
+    expect(rows[0]).toMatchObject({ retained: 4, retryAt: '2026-12-20T13:00:00Z',
+      retainedStates: { source_unavailable: 1, not_in_latest_feed: 1, stale: 1, unknown: 1 } });
+    expect(rows[1]).toMatchObject({ retained: 0, retryAt: null,
+      retainedStates: { source_unavailable: 0, not_in_latest_feed: 0, stale: 0, unknown: 0 } });
+  });
 });

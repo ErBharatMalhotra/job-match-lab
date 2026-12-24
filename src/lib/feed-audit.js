@@ -28,18 +28,22 @@ export function sourceHealth(snapshot, now = Date.now()) {
   const counts = new Map();
   for (const job of jobs) {
     const key = sourceKeyFor(job);
-    if (!counts.has(key)) counts.set(key, { recent: 0, retained: 0 });
+    if (!counts.has(key)) counts.set(key, { recent: 0, retained: 0,
+      retainedStates: { stale: 0, unknown: 0, source_unavailable: 0, not_in_latest_feed: 0 } });
     const row = counts.get(key);
-    if (postingFreshness(job, now) === 'recent') row.recent++;
-    else row.retained++;
+    const state = postingFreshness(job, now);
+    if (state === 'recent') row.recent++;
+    else { row.retained++; row.retainedStates[state]++; }
   }
   return sources.map(source => {
     const key = String(source.source || '').toLowerCase();
     const lastSuccessAt = source.lastSuccessAt || (source.state === 'ok' ? source.checkedAt : null) || null;
     return { source: source.source, state: source.state === 'ok' ? 'ok' : 'failed',
       checkedAt: source.checkedAt || null, lastSuccessAt,
+      retryAt: Number.isFinite(Date.parse(source.retryAt || '')) && Date.parse(source.retryAt) > now ? source.retryAt : null,
       issue: source.state === 'ok' ? null : sourceIssue(source.error),
-      ...(counts.get(key) || { recent: 0, retained: 0 }) };
+      ...(counts.get(key) || { recent: 0, retained: 0,
+        retainedStates: { stale: 0, unknown: 0, source_unavailable: 0, not_in_latest_feed: 0 } }) };
   }).sort((a, b) => Number(a.state === 'ok') - Number(b.state === 'ok') || String(a.source).localeCompare(String(b.source)));
 }
 
