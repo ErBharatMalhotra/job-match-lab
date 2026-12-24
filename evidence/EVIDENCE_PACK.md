@@ -3148,7 +3148,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Measured the same production preview before and after splitting optional workspaces, then checked navigation and failed chunk recovery.
-**Acceptance check** 340 unit tests and the production build passed. The focused browser check covered deferred workspaces and a failed chunk request. CI exposed an immediate assertion on the deferred application kit; the browser test now waits for its visible content.
+**Acceptance check** 340 unit tests and the production build passed. Browser checks covered deferred workspaces and a failed chunk request. CI exposed two checks that inspected deferred content before it rendered. The tests now wait for the application kit and backup heading before inspection. Local workflow and accessibility checks passed.
 **Capability fit** Browser resource measurements quantified transferred JavaScript. A browser regression verified deferred requests, navigation and failure recovery.
 **Token usage** Unavailable
 **Telemetry source** Desktop task telemetry was not available in this record.
@@ -3162,6 +3162,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+c0d2856 Wait for deferred application kit in browser regression
 6ecf2c2 Defer optional workspaces and verify load recovery
 0e9d341 Merge pull request #122 from ErBharatMalhotra/codex/plan-export
 43f66ea Export source-linked decision briefs locally
@@ -3173,5 +3174,4 @@ d3beb44 Offer verified recovery actions for empty job searches
 3cd8afd Explain retained feed states and retry eligibility
 b2af2fe Merge pull request #118 from ErBharatMalhotra/codex/provider-continuity
 2f21a3d Show observed provider continuity for selected skill plans
-65116df Merge pull request #117 from ErBharatMalhotra/codex/submission-preflight
 ~~~

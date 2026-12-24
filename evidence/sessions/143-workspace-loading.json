@@ -13,6 +13,6 @@
   "capabilityFit": "Browser resource measurements quantified transferred JavaScript. A browser regression verified deferred requests, navigation and failure recovery.",
   "capabilities": ["Production build", "Browser performance measurement", "Browser regression testing", "CI automation"],
   "responseSummary": "Initial JavaScript transfer fell from 168002 to 140368 bytes in the local preview. Resource requests increased, and latency samples were too variable to establish a speed improvement.",
-  "acceptance": "340 unit tests and the production build passed. The focused browser check covered deferred workspaces and a failed chunk request. CI exposed an immediate assertion on the deferred application kit; the browser test now waits for its visible content.",
+  "acceptance": "340 unit tests and the production build passed. Browser checks covered deferred workspaces and a failed chunk request. CI exposed two checks that inspected deferred content before it rendered. The tests now wait for the application kit and backup heading before inspection. Local workflow and accessibility checks passed.",
   "artifacts": ["src/deferredWorkspace.jsx", "src/App.jsx", "scripts/workspace-loading-check.mjs", "scripts/measure-startup.mjs", "docs/STARTUP-PERFORMANCE.md"]
 }

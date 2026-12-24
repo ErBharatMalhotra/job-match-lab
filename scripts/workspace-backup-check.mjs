@@ -19,6 +19,7 @@ try {
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Sign in to Job Match Lab' });
   await dialog.waitFor();
+  await dialog.getByRole('heading', { name: 'Private workspace backup' }).waitFor();
   await page.addScriptTag({ content: axe.source });
   const violations = await page.evaluate(async () => (await window.axe.run(
     document.querySelector('.workspace-backup')
