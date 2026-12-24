@@ -3,10 +3,15 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { summarizeTurnUsage } from './turn-usage-summary.mjs';
+import { redactPrivateTerms } from './lib/submission-redaction.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
 const contextTranscript = process.argv.includes('--project-context-transcript');
+const termsFlag = process.argv.indexOf('--private-terms');
+const privateTerms = termsFlag >= 0 ? JSON.parse(await readFile(process.argv[termsFlag + 1], 'utf8')) : [];
+if (!Array.isArray(privateTerms) || !privateTerms.every(t => typeof t === 'string'))
+  throw new Error('Private terms must be a JSON array of strings.');
 if ([includeTranscript, expandedTranscript, contextTranscript].filter(Boolean).length > 1) {
   throw new Error('Choose one transcript appendix.');
 }
@@ -15,7 +20,7 @@ const records = manifest.sessions || [];
 if (!records.length || records.some(s => !s.reviewedForPublic || s.prompt || s.rawTranscript)) {
   throw new Error('Review and regenerate the evidence manifest first.');
 }
-const escape = value => String(value ?? 'Unavailable').replace(/[&<>"']/g, c => ({
+const escape = value => redactPrivateTerms(value, privateTerms).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[c]);
 const detail = (label, value) => '<p><b>' + escape(label) + '</b> ' + escape(value) + '</p>';

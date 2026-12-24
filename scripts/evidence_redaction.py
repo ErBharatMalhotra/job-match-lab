@@ -9,7 +9,7 @@ def is_internal_message(text):
     return bool(re.match(r'\s*<(?:codex_internal_context|environment_context|skills_instructions|app-context)\b', text))
 
 
-def redact_visible_text(text):
+def redact_visible_text(text, private_terms=()):
     text = re.sub(r'<(environment_context|in-app-browser-context|skills_instructions|app-context)>.*?</\1>',
                   '[environment context omitted]', text, flags=re.S)
     text = re.sub(r'-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----.*?-----END (?:[A-Z ]+ )?PRIVATE KEY-----',
@@ -21,6 +21,9 @@ def redact_visible_text(text):
     text = re.sub(r'(?i)([?&](?:access_token|refresh_token|token|api_key|client_secret|code)=)[^&#\s]+',
                   r'\1[redacted]', text)
     text = re.sub(r'(?i)[A-Z]:[\\/]Users[\\/][^\s"<>]+', '[local path redacted]', text)
+    text = re.sub(r'(?i)/(?:home|Users)/[^\s"<>]+', '[local path redacted]', text)
     text = re.sub(r'(?i)(\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|secret)\s*[:=]\s*)[^\s,;]+',
                   r'\1[redacted]', text)
+    for term in sorted((t.strip() for t in private_terms if t.strip()), key=len, reverse=True):
+        text = re.sub(r'(?<!\w)' + re.escape(term) + r'(?!\w)', '[private term redacted]', text, flags=re.I)
     return text.strip()

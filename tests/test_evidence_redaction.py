@@ -31,6 +31,12 @@ class EvidenceRedactionTests(unittest.TestCase):
         self.assertIn('before', result)
         self.assertIn('after', result)
 
+    def test_private_terms_and_unix_paths(self):
+        result = redact_visible_text('Example Person used /home/example/private.txt', ['Example Person'])
+        self.assertNotIn('Example Person', result)
+        self.assertNotIn('/home/example', result)
+        self.assertIn('[private term redacted]', result)
+
 
 if __name__ == '__main__':
     unittest.main()

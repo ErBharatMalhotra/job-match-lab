@@ -10,7 +10,11 @@ from evidence_redaction import is_internal_message, redact_visible_text
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--include-active', action='store_true')
+parser.add_argument('--private-terms', type=Path, help='Private JSON array of names or identifiers to redact')
 args = parser.parse_args()
+terms = json.loads(args.private_terms.read_text(encoding='utf8')) if args.private_terms else []
+if not isinstance(terms, list) or not all(isinstance(t, str) for t in terms):
+    parser.error('Private terms must be a JSON array of strings.')
 root = Path(__file__).resolve().parents[1]
 workspace = os.path.normcase(os.path.normpath(str(root)))
 
@@ -47,7 +51,7 @@ for path in sorted((Path.home() / '.codex' / 'sessions').rglob('*.jsonl')):
                                 if p.get('type') in ('input_text', 'output_text'))
                 if is_internal_message(raw):
                     continue
-                text = redact_visible_text(raw)
+                text = redact_visible_text(raw, terms)
                 if text:
                     active['messages'].append({'role': role, 'phase': payload.get('phase'),
                                                'timestamp': row.get('timestamp'), 'text': text})
