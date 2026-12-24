@@ -24,6 +24,12 @@ The current review used inherited gpt-6.3-astra at medium effort. The change
 in model came from the session configuration. No controlled model comparison
 was performed.
 
+The 24 December listing-review build, impact analysis and reference check
+shared one completed gpt-6-luna medium-effort turn. Its whole-turn usage is
+counted once, under record 103. Records 104 and 105 point to that owner.
+The official-source market comparison is a later turn with separate pending
+usage until its completion telemetry is reconciled.
+
 The review found an overstatement when a rare affordable skill fell outside
 the 16 candidates. The dashboard now identifies the least expensive extension
 across every comparable posting. Exhaustive enumeration agreed for all 17

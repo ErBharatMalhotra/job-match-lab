@@ -57,3 +57,50 @@ across sectors and US regions. These overlap with parts of this product.
 The example demonstrates our specific combination of budgeted listing coverage,
 provider-loss sensitivity and linked explanations. It does not establish
 exclusive functionality or superior outcomes across these products.
+
+## Listing-review comparison, 24 December 2026
+
+The local review flow was compared with current first-party descriptions:
+
+- [Jobscan's Match Report](https://www.jobscan.co/video-resume-match-report)
+  lets a user exclude a skill considered irrelevant from an individual resume
+  match report. That overlaps with correcting an extraction result. Its page
+  describes one job/resume report.
+- [Teal's Job Matcher](https://help.tealhq.com/en/articles/12060992-using-the-job-matcher)
+  permits ignoring an individual keyword while matching a resume to a job.
+- [Huntr's qualification matching](https://help.huntr.co/en/articles/11031087-responsibility-qualifications-matching)
+  extracts qualifications and responsibilities from one job description and
+  offers controls to ignore or improve them in a tailored resume.
+- [Indeed Skills Map](https://www.indeed.com/skillsmap) presents skill demand
+  by US geography and category, which overlaps with market-level skill
+  exploration, but uses aggregate demand.
+
+## Free-tier positioning, checked 24 December 2026
+
+“Free competitors have no useful matching” would be inaccurate:
+
+- Teal's [feature comparison](https://help.tealhq.com/en/articles/9530153-teal-vs-teal)
+  lists unlimited job tracking and the top five job-description keywords for
+  the free tier. The full keyword list and custom keywords are in Teal+.
+- Jobscan's [plan page](https://app.jobscan.co/plan) lists five free resume
+  scans monthly alongside a free job tracker, resume builder and resume
+  manager. Its [resume-builder page](https://www.jobscan.co/resume-builder)
+  advertises free resume creation and downloads.
+- Huntr's [plan guide](https://help.huntr.co/en/articles/10714568-plan-types-and-pricing)
+  lists a Basic tier with up to 100 tracked jobs and basic matching, while
+  advanced matching and insights are Pro features.
+
+The defensible positioning is that Job Match Lab's indexed remote listings,
+what-if skill coverage, local per-listing corrections and application workspace
+are free in this project, with no required paid AI API. That is a coherent
+value proposition, not proof that every comparable feature is paywalled
+elsewhere. Feed reuse terms and source gaps also limit the index.
+
+These pages show that per-job keyword exclusion, tailoring, and aggregate
+skills exploration already exist. They do not establish that this product's
+interaction is unique. The narrower distinction is that a user correction is
+stored locally against an observed listing version, then used by this indexed
+job explorer, skill simulator, and fixed-plan source-versus-review coverage
+comparison. Changed listing evidence deactivates the correction. This is a
+feature-combination claim inferred from a selected set of public descriptions,
+not an exhaustive market search or proof of exclusive functionality.

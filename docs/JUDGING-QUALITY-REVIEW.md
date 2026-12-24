@@ -12,8 +12,14 @@ judges may score differently. The previous 86-point estimate remains in
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
 | Model and reasoning-effort discipline | 17/20 | Two review rounds reconcile low, medium and high settings. The rounds use different code revisions. No controlled model comparison was performed. |
 | Working result and engineering craft | 14/15 | Unit, build, browser and production checks passed. Keyboard operation and accessibility tree semantics were checked. Full screen-reader speech testing remains open. |
-| Problem worth solving and originality | 8/10 | The linked, budgeted provider-sensitivity example is reproducible. Competitor overlap and human usefulness remain unresolved. |
+| Problem worth solving and originality | 8/10 | The product now supports version-aware local listing corrections and a reproducible source-versus-review coverage comparison. Jobscan, Teal, and Huntr document per-job keyword exclusion or ignores. The multi-listing workflow is a feature-combination distinction, not proven uniqueness. Human usefulness remains untested. |
 | **Total** | **90/100** | Estimate only, with no placement or score guarantee. |
+
+The listing-review feature and competitor evidence were updated on 24 December.
+The estimate remains 90. The added feature has concrete automated proof, but
+the competitor scan is not exhaustive and the project still lacks human
+usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
+“free” alone is not a defensible originality claim.
 
 ## Verification
 
@@ -41,6 +47,10 @@ judges may score differently. The previous 86-point estimate remains in
 - [Listing signal review](LISTING-SIGNAL-REVIEW.md) adds local, version-aware
   corrections shared by the explorer and planner. Browser checks cover
   persistence, changed listings and reset. Corrections remain self-reported.
+- [Originality review](ORIGINALITY-REVIEW.md#listing-review-comparison-24-december-2026)
+  now compares this workflow with current official Jobscan, Teal, Huntr and
+  Indeed descriptions. The feature-combination distinction is an inference,
+  not an exclusive-functionality claim.
 - The [listing review reference study](../evidence/benchmarks/listing-review-validation.json)
   checks 300 synthetic scenarios against a separate fixture calculation and
   the planner. It records gains and losses. It provides no human outcome data.
