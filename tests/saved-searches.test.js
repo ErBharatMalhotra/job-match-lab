@@ -47,4 +47,10 @@ describe('saved searches', () => {
     expect(matchesSearch(role, { ...criteria, query:'python rust developer' }, now)).toBe(false);
     expect(searchKey({ ...criteria, query:'developer Python' })).toBe(searchKey({ ...criteria, query:'PYTHON  developer' }));
   });
+  it('keeps recognized skill names distinct from longer words', () => {
+    const role = { ...job, title:'JavaScript developer', company:'Google', skills:['PostgreSQL', 'C++'] };
+    for (const query of ['Java', 'Go', 'SQL']) expect(matchesSearch(role, { ...criteria, query }, now)).toBe(false);
+    for (const query of ['JavaScript', 'PostgreSQL', 'C++', 'develop']) expect(matchesSearch(role, { ...criteria, query }, now)).toBe(true);
+    expect(matchesSearch({ ...role, title:'Java / SQL developer' }, { ...criteria, query:'Java SQL' }, now)).toBe(true);
+  });
 });

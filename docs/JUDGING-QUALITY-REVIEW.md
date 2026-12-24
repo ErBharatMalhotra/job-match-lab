@@ -85,6 +85,9 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
 - Job search and saved searches now match all query words across indexed fields,
   normalize accents and word order, and deduplicate equivalent searches.
   Browser checks cover cross-field matching and reordered saved queries.
+- Single-word skill searches now respect word boundaries, so Java excludes
+  JavaScript and SQL excludes PostgreSQL unless the term appears separately.
+  The stored-index comparison measures result counts, not search precision.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included
