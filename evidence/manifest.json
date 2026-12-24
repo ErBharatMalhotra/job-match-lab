@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:21:11.347Z",
+  "generatedAt": "2026-12-24T06:30:55.995Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -3587,11 +3587,18 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "turnStartedAt": "2026-12-24T05:43:25.632Z",
-      "endedAt": null,
+      "endedAt": "2026-12-24T06:27:35.045Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
-      "tokens": null,
-      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
+      "tokens": {
+        "input_tokens": 17550253,
+        "cached_input_tokens": 17439331,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37301,
+        "reasoning_output_tokens": 12551,
+        "total_tokens": 17587554
+      },
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Inherited setting. Focused implementation and regression checks covered cross-workflow data changes.",
       "acceptance": "Preserve source cues, apply explicit local reviews consistently, invalidate changed listings and include reviews in isolated backups.",
       "capabilityFit": "Repository inspection located shared planning inputs. Unit tests checked source preservation and stale reviews. Headless browser checks exercised persistence, planner propagation, reset and backup.",
@@ -3612,7 +3619,7 @@
         "tests/listing-skill-review.test.js",
         "docs/LISTING-SIGNAL-REVIEW.md"
       ],
-      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
+      "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/103-listing-signal-review.json"
     },
     {
@@ -3622,11 +3629,11 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "turnStartedAt": "2026-12-24T05:43:25.632Z",
-      "endedAt": null,
+      "endedAt": "2026-12-24T06:27:35.045Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Inherited setting. The calculation shares the planner scope and is checked against its outputs.",
       "acceptance": "Compare source and local coverage under identical scope and selected skills, show changed listings, and avoid claiming source-only re-optimization.",
       "capabilityFit": "Unit tests compare both coverage totals to the planner. Browser checks verify the displayed delta and run axe on both review regions.",
@@ -3645,7 +3652,7 @@
         "tests/listing-review-impact.test.js",
         "scripts/listing-review-check.mjs"
       ],
-      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
+      "telemetryScope": "Shared completed turn. Usage counted under 103-listing-signal-review.",
       "file": "sessions/104-listing-review-impact.json"
     },
     {
@@ -3655,11 +3662,11 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "turnStartedAt": "2026-12-24T05:43:25.632Z",
-      "endedAt": null,
+      "endedAt": "2026-12-24T06:27:35.045Z",
       "model": "gpt-6-luna",
       "reasoningEffort": "medium",
       "tokens": null,
-      "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
+      "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
       "effortDecision": "Inherited setting. A deterministic reference was chosen to verify scope and cue handling across varied cases.",
       "acceptance": "Compare source and reviewed results to fixture expectations and planner outputs, including stale reviews and coverage losses.",
       "capabilityFit": "A seeded reference script verifies calculation behavior independently of the application scope helper and runs in CI.",
@@ -3675,8 +3682,37 @@
         "evidence/benchmarks/listing-review-validation.json",
         "docs/LISTING-SIGNAL-REVIEW.md"
       ],
-      "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion.",
+      "telemetryScope": "Shared completed turn. Usage counted under 103-listing-signal-review.",
       "file": "sessions/105-listing-review-reference-validation.json"
+    },
+    {
+      "id": "106-current-market-comparison",
+      "stage": "Understand / Review / Document",
+      "task": "Compare the listing signal review with current first-party competitor descriptions.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "turnStartedAt": "2026-12-24T06:27:35.127Z",
+      "endedAt": null,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Desktop turn context matched by task start. Final usage and completion are not yet available.",
+      "effortDecision": "Inherited setting. Read-only review of official product documentation was bounded to direct feature overlap.",
+      "acceptance": "Identify documented keyword-ignore overlaps and describe the product distinction as an inference rather than a uniqueness claim.",
+      "capabilityFit": "First-party Jobscan, Teal, Huntr and Indeed descriptions ground the comparison; the limited sample cannot establish exhaustive market novelty.",
+      "capabilities": [
+        "Web research",
+        "First-party source review",
+        "Market comparison",
+        "Evidence documentation"
+      ],
+      "responseSummary": "Official competitor pages document existing single-job keyword ignore and free-tier matching features. Updated the market review to claim only a cross-index feature combination, not exclusivity or a universal paywall. Human usefulness remains unverified.",
+      "artifacts": [
+        "docs/ORIGINALITY-REVIEW.md",
+        "docs/JUDGING-QUALITY-REVIEW.md"
+      ],
+      "telemetryScope": "Current turn is still active; reconcile after completion.",
+      "file": "sessions/106-current-market-comparison.json"
     }
   ]
 }

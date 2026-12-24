@@ -5,11 +5,18 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "turnStartedAt": "2026-12-24T05:43:25.632Z",
-  "endedAt": null,
+  "endedAt": "2026-12-24T06:27:35.045Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": null,
-  "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
+  "tokens": {
+    "input_tokens": 17550253,
+    "cached_input_tokens": 17439331,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 37301,
+    "reasoning_output_tokens": 12551,
+    "total_tokens": 17587554
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited setting. Focused implementation and regression checks covered cross-workflow data changes.",
   "acceptance": "Preserve source cues, apply explicit local reviews consistently, invalidate changed listings and include reviews in isolated backups.",
   "capabilityFit": "Repository inspection located shared planning inputs. Unit tests checked source preservation and stale reviews. Headless browser checks exercised persistence, planner propagation, reset and backup.",
@@ -30,5 +37,5 @@
     "tests/listing-skill-review.test.js",
     "docs/LISTING-SIGNAL-REVIEW.md"
   ],
-  "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion."
+  "telemetryScope": "Whole completed turn, including shared work."
 }

@@ -5,11 +5,11 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "turnStartedAt": "2026-12-24T05:43:25.632Z",
-  "endedAt": null,
+  "endedAt": "2026-12-24T06:27:35.045Z",
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
   "tokens": null,
-  "telemetrySource": "Desktop turn context and model usage records observed for the active turn. Final usage and completion are not yet available.",
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited setting. The calculation shares the planner scope and is checked against its outputs.",
   "acceptance": "Compare source and local coverage under identical scope and selected skills, show changed listings, and avoid claiming source-only re-optimization.",
   "capabilityFit": "Unit tests compare both coverage totals to the planner. Browser checks verify the displayed delta and run axe on both review regions.",
@@ -28,5 +28,5 @@
     "tests/listing-review-impact.test.js",
     "scripts/listing-review-check.mjs"
   ],
-  "telemetryScope": "Shared active turn across records 103, 104 and 105. Reconcile whole-turn usage once after completion."
+  "telemetryScope": "Shared completed turn. Usage counted under 103-listing-signal-review."
 }
