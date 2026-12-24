@@ -30,7 +30,7 @@ import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
-import { groupListings, sourceObservation } from './lib/listings.js';
+import { groupListings, listingForSource, sourceObservation } from './lib/listings.js';
 import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
@@ -401,7 +401,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : active)} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(active)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : listingForSource(active, source))} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(listingForSource(active, source))}/>
     </div>
   </>;
 }

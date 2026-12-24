@@ -33,8 +33,16 @@ try {
   assert.equal(await page.locator('.detail-section a[href="https://example.com/a"]').count(), 1);
   assert.equal(await page.locator('.detail-section a[href="https://example.com/b"]').count(), 0);
   await page.getByRole('button', { name: 'Save application' }).click();
+  const storedSelection = await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}').a?.job);
+  assert.equal(storedSelection?.id, 'a');
+  assert.equal(storedSelection?.source, 'B');
+  assert.equal(storedSelection?.url, 'https://example.com/b');
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
   assert.equal(await page.locator('.mini-job').count(), 1);
+  await page.getByRole('button', { name: 'Open application kit for Software Engineer' }).click();
+  assert.equal(await page.getByRole('link', { name: 'View original listing' }).getAttribute('href'),
+    'https://example.com/b');
+  await page.getByRole('button', { name: 'Applications', exact: true }).click();
   await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
     [job.id]: { status: 'Applied', job }
   })), jobs[1]);

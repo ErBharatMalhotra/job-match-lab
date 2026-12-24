@@ -80,6 +80,10 @@ their indexed listing. Axe scans nineteen rendered states. Its report is
 `evidence/benchmarks/accessibility.json`. Automated checks cover only part of
 accessibility. Broader screen-reader and manual testing remain useful.
 
+Saving a grouped listing from a selected source preserves the canonical role
+identity for duplicate handling while retaining the selected provider URL for
+the saved application and its application kit.
+
 ## Feed freshness
 See [feed sources and conditions](FEED-SOURCES.md) and the [coverage report](../evidence/benchmarks/feed-coverage.json) for the current source mix and field counts.
 
