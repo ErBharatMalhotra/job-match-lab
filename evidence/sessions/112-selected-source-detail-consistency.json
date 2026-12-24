@@ -1,0 +1,37 @@
+{
+  "id": "112-selected-source-detail-consistency",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
+  "task": "Make job detail match the provider selected in the source filter, while identifying which indexed listing supplies skill evidence.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-24T08:45:35Z",
+  "turnStartedAt": "2026-12-24T08:45:35Z",
+  "endedAt": "2026-12-24T08:57:56Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "Desktop token usage unavailable for this turn. Model and inherited effort observed in session context.",
+  "effortDecision": "Inherited medium effort. This bounded change affects source selection and freshness communication, so add a regression test before implementing the UI change and verify both locally and against the deployed page.",
+  "acceptance": "When a primary or alternate provider is selected and opened, its source link and freshness label stay consistent. Other providers display their own status, and the detail explains which indexed listing supplies skill cues. Production-preview and deployed browser checks pass.",
+  "capabilityFit": "Reviewed the repo constraints, product and evidence guidance, current judging review and the selected-source implementation. Added a red-first browser assertion reproducing stale primary-source freshness. Updated the detail view, then validated both provider selections using a production build, CI and the deployed Cloudflare Pages URL. The 19-state Axe scan found no violations. Narrator was not started.",
+  "capabilities": [
+    "Repository-level product and judging review",
+    "Source-filter detail-flow inspection",
+    "Regression test design",
+    "Production-preview and deployed-browser validation",
+    "Evidence pack update"
+  ],
+  "responseSummary": "Found a remaining mismatch after the earlier source-freshness fix. Selecting an unavailable alternate source filtered the row correctly, but the detail still showed the primary source as recently observed and linked to the primary source. The new regression failed before the UI change with the stale freshness label. The detail panel now follows the selected source for its View source link, source attribution, freshness state and observation time. Other provider observations are listed separately. The skill breakdown explicitly names the indexed listing supplying its cues and local corrections. Production-preview tests cover selected primary and alternate providers, their links, freshness and skill-source attribution. Updated a previous grouped-source test to reflect that the selected provider leaves the Other sources list. npm test passed 286 tests, npm run build succeeded, production-preview browser checks passed, and the Axe scan passed across 19 rendered states with no violations. Pull request 98 was merged as 8c5a08d. The immutable Cloudflare deployment and job-match-lab.pages.dev both returned HTTP 200, and the selected-source browser test passed against each. A transient Cloudflare /api/account 503 occurred during the first deployment probe, then the UI loaded and the repeated deployed checks passed. No Narrator session or human usability study was conducted. The pre-change restore tag was pushed before edits.",
+  "artifacts": [
+    "scripts/source-observation-check.mjs",
+    "scripts/quality-ui-check.mjs",
+    "src/App.jsx",
+    "docs/PRODUCT.md",
+    "docs/QUALITY-AUDIT.md",
+    "docs/JUDGING-QUALITY-REVIEW.md",
+    "evidence/benchmarks/accessibility.json",
+    "https://github.com/ErBharatMalhotra/job-match-lab/pull/98",
+    "https://job-match-lab.pages.dev",
+    "evidence/sessions/112-selected-source-detail-consistency.json"
+  ],
+  "telemetryScope": "Whole completed turn."
+}
