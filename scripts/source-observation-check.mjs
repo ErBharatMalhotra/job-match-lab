@@ -30,6 +30,17 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '#discover', { waitUntil: 'networkidle' });
+  const search = page.getByLabel('Search title, company or skill');
+  await search.fill('SQL partner manager');
+  await page.locator('.job-row').first().waitFor();
+  await page.getByRole('button', { name:'Save search' }).click();
+  await page.getByText(/Search saved/).waitFor();
+  await search.fill('manager SQL partner');
+  await page.getByRole('button', { name:'Save search' }).click();
+  await page.getByText('This search is already saved.').waitFor();
+  await search.fill('SQL missingword');
+  await page.getByText('0 results').waitFor();
+  await search.fill('');
   await page.getByLabel('Source filter').selectOption('Unavailable source');
   assert.equal(await page.locator('.job-row').count(), 0);
   await page.getByLabel('Include older or unverified listings').check();

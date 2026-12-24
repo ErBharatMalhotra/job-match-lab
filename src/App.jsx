@@ -376,8 +376,9 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     </div>
     <div className={'explore-grid ' + (mobileDetail ? 'mobile-detail-open' : '')}><div className="results" ref={resultsRef}>
       <div className={'filters panel' + (mobileFilters ? ' filters-open' : '')}>
-        <div className="search-controls"><div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" placeholder="Search jobs" value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
+        <div className="search-controls"><div className="search-box"><Search size={18} aria-hidden="true"/><input aria-label="Search title, company or skill" aria-describedby="job-search-help" placeholder="e.g. Python developer" maxLength={160} value={query} onChange={e => { setQuery(e.target.value); setLimit(15); }}/></div>
           <button className="button secondary mobile-filter-toggle" aria-expanded={mobileFilters} aria-controls="explorer-filters" onClick={() => setMobileFilters(v => !v)}><Settings2 size={15}/> Filters</button></div>
+        <p id="job-search-help" className="fine">All words are matched across title, company, field and indexed skills.</p>
         <div id="explorer-filters" className="filter-options"><div className="filter-line"><select aria-label="Location filter" value={locationFilter} onChange={e => { setLocationFilter(e.target.value); setLimit(15); }}><option value="all">All locations</option>{countries.map(country => <option key={country} value={country}>{country} supported</option>)}</select>
         <select aria-label="Source filter" value={source} onChange={e => { setSource(e.target.value); setLimit(15); }}><option value="all">All sources</option>{sources.map(s => <option key={s}>{s}</option>)}</select>
         <select aria-label="Field filter" value={field} onChange={e => { setField(e.target.value); setLimit(15); }}><option value="all">All fields</option>{JOB_FIELDS.map(f => <option key={f}>{f}</option>)}</select>
@@ -1002,7 +1003,7 @@ export default function App({ initialAccount = null }) {
   };
   const saveSearch = (criteria, matches) => {
     const id = searchKey(criteria);
-    if (searches.some(s => s.id === id)) return false;
+    if (searches.some(s => searchKey(s.criteria) === id)) return false;
     setSearchStore(old => ({ items: [...(old.items || []), markSearchSeen({ id, criteria, seen: [] }, matches)] }));
     return true;
   };
