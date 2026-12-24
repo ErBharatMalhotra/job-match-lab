@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import axe from 'axe-core';
 import { createApplication } from '../src/lib/application-activity.js';
 
 const executablePath = process.env.CHROME_PATH || [
@@ -32,5 +33,22 @@ try {
   await page.getByRole('button', { name:'Listing changes · 0' }).click();
   await page.getByText('Review listing update', { exact:true }).click();
   await page.getByText('No changes to comparable indexed fields were detected.').waitFor();
-  console.log('Saved listing comparison and explicit snapshot adoption passed.');
+  await page.getByText('Submitted materials', { exact:true }).click();
+  await page.addScriptTag({ content:axe.source });
+  const violations = await page.evaluate(async () => (await window.axe.run(
+    document.querySelector('[aria-label="Submitted materials"]'))).violations.map(v => v.id));
+  assert.deepEqual(violations, []);
+  await page.getByLabel('Submitted resume text').fill('Example submitted resume');
+  await page.getByLabel('Submitted letter text (optional)').fill('Example letter');
+  await page.getByLabel('I confirm these are the materials I sent.').check();
+  await page.getByRole('button', { name:'Save submission receipt' }).click();
+  await page.getByRole('status').filter({ hasText:'Submission receipt saved locally.' }).waitFor();
+  const receipt = await page.evaluate(id => JSON.parse(localStorage.getItem('jml-saved'))[id].submissions[0], old.id);
+  assert.equal(receipt.resume, 'Example submitted resume');
+  assert.equal(receipt.letter, 'Example letter');
+  await page.getByText(/^Receipt ·/).click();
+  await page.getByRole('button', { name:'Remove receipt' }).click();
+  await page.getByRole('button', { name:'Confirm removal' }).click();
+  await page.getByRole('status').filter({ hasText:'Receipt removed.' }).waitFor();
+  console.log('Saved listing comparison, adoption and private submission receipts passed.');
 } finally { await browser.close(); }

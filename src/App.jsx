@@ -9,6 +9,7 @@ import { BACKUP_KEYS, restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import { createWorkspaceWriter } from './lib/workspace-persistence.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
 import ApplicationListingReview from './ApplicationListingReview.jsx';
+import SubmissionReceipts from './SubmissionReceipts.jsx';
 import { adoptApplicationListing, reviewApplicationListing } from './lib/application-listing-review.js';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
@@ -678,7 +679,7 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
     </section>
   </div>;
 }
-function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable }) {
+function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable, profile, versions }) {
   const entries = Object.entries(saved);
   const byId = useMemo(() => new Map(jobs.map(job => [job.id, job])), [jobs]);
   const listingReviews = useMemo(() => new Map(Object.entries(saved).map(([id, entry]) =>
@@ -731,6 +732,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
           updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable));
           setListingNotice('Reviewed listing snapshot saved.');
         }}/>
+      <SubmissionReceipts entry={entry} profile={profile} versions={versions} onUpdate={fn => updateEntry(id, fn)}/>
       </div>;
     })}</section></div>;
 }
@@ -1097,7 +1099,7 @@ export default function App({ initialAccount = null }) {
         onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}
         onPractice={(taskId, scenario) => { setPlannerContext({ taskId, scenario }); navigate('practice'); }}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
-        indexAvailable={!loading && !loadError}
+        indexAvailable={!loading && !loadError} profile={profile} versions={versions}
         update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
       {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application
