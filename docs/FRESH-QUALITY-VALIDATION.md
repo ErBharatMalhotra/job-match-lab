@@ -39,14 +39,17 @@ providers completed their planned pages. After index and prior-study exclusions,
 The [fixture](../evidence/benchmarks/fresh-quality-fixture.json) retains links,
 derived cues and exclusion hashes. Raw descriptions remain private.
 
-The [report](../evidence/benchmarks/fresh-quality.json) contains 720 overlapping
-scenarios. Of these, 234 had comparable gaps and 486 had insufficient data.
-The comparable scopes covered 146 distinct postings.
+On 24 December, the report was recomputed after the field classifier began
+resolving recognizable legacy listings stored as `Other`. The frozen sample
+and planner rules were unchanged. The updated
+[report](../evidence/benchmarks/fresh-quality.json) contains 720 overlapping
+scenarios. Of these, 246 had comparable gaps and 474 had insufficient data.
+The comparable scopes covered 152 distinct postings.
 
 | Baseline | Planner better | Tied | Planner worse |
 | --- | ---: | ---: | ---: |
-| Frequency first | 12 | 206 | 16 |
-| Cheapest first | 13 | 208 | 13 |
+| Frequency first | 12 | 215 | 19 |
+| Cheapest first | 12 | 220 | 14 |
 
 The results do not establish a general advantage. Source-specific counts are
 in the report. This is a fresh posting sample with synthetic profiles and

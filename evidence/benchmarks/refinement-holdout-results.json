@@ -1,10 +1,10 @@
 {
   "method": "Fixed illustrative scopes on a separately collected holdout. Overlapping scenarios; no human outcomes.",
   "scenarios": 24,
-  "comparable": 6,
-  "insufficient": 18,
+  "comparable": 8,
+  "insufficient": 16,
   "better": 0,
-  "tied": 6,
+  "tied": 8,
   "worse": 0,
   "rows": [
     {
@@ -298,7 +298,7 @@
       "country": "United States",
       "basis": "mentions",
       "budget": 20,
-      "heldoutGaps": 0,
+      "heldoutGaps": 1,
       "baseline": 0,
       "refined": 0,
       "trainBaseline": 1,
@@ -311,7 +311,7 @@
       "country": "United States",
       "basis": "mentions",
       "budget": 40,
-      "heldoutGaps": 0,
+      "heldoutGaps": 1,
       "baseline": 0,
       "refined": 0,
       "trainBaseline": 2,
