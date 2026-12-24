@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { backupSummary, createWorkspaceBackup, MAX_BACKUP_BYTES, parseWorkspaceBackup } from './lib/workspace-backup.js';
 
 export default function WorkspaceBackup({ workspace, onRestore }) {
   const [candidate, setCandidate] = useState(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const reviewHeading = useRef(null);
+  const fileInput = useRef(null);
+  useEffect(() => {
+    if (candidate) reviewHeading.current?.focus();
+  }, [candidate]);
   const download = () => {
     try {
       const text = createWorkspaceBackup(workspace);
@@ -34,17 +39,19 @@ export default function WorkspaceBackup({ workspace, onRestore }) {
     <p className="fine">Download your profile, applications, resumes and practice data as a JSON file. Keep it somewhere private. It is not encrypted or sent to a server.</p>
     <button className="button secondary" onClick={download}>Download workspace backup</button>
     <label className="field-label">Choose backup to review
-      <input type="file" accept=".json,application/json" disabled={busy} onChange={inspect}/>
+      <input ref={fileInput} type="file" accept=".json,application/json" aria-describedby="backup-file-help" disabled={busy} onChange={inspect}/>
     </label>
-    {summary && <div className="notice">
+    <p className="fine" id="backup-file-help">Choose a Job Match Lab JSON backup up to 4 MB. You can review it before replacing your workspace.</p>
+    {summary && <section className="notice" aria-labelledby="backup-review-title">
+      <h4 id="backup-review-title" ref={reviewHeading} tabIndex={-1}>Review workspace backup</h4>
       <p>Backup contains {summary.applications} applications, {summary.resumeVersions} resume versions, {summary.savedSearches} saved searches and {summary.practiceSessions} practice sessions.</p>
       <p>Restoring replaces the current browser workspace. Close other Job Match Lab tabs and download a backup of the current workspace first if needed.</p>
       <button className="button secondary" onClick={() => {
         try { onRestore(candidate); }
         catch (error) { setNotice(error.message); }
       }}>Replace workspace with this backup</button>
-      <button className="text-button" onClick={() => setCandidate(null)}>Cancel restore</button>
-    </div>}
+      <button className="text-button" onClick={() => { setCandidate(null); setNotice('Restore canceled.'); fileInput.current?.focus(); }}>Cancel restore</button>
+    </section>}
     <p className="fine" role="status">{busy ? 'Reading backup…' : notice}</p>
   </section>;
 }

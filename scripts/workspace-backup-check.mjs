@@ -14,15 +14,20 @@ const browser = await chromium.launch({ ...(executablePath ? { executablePath } 
 try {
   const page = await browser.newPage({ acceptDownloads: true });
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Sign in / Account' }).click();
+  const account = page.getByRole('button', { name: 'Sign in / Account' });
+  await account.focus();
+  await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Sign in to Job Match Lab' });
+  await dialog.waitFor();
   await page.addScriptTag({ content: axe.source });
   const violations = await page.evaluate(async () => (await window.axe.run(
     document.querySelector('.workspace-backup')
   )).violations.map(v => v.id));
   assert.deepEqual(violations, []);
   const downloading = page.waitForEvent('download');
-  await dialog.getByRole('button', { name: 'Download workspace backup' }).click();
+  const downloadButton = dialog.getByRole('button', { name: 'Download workspace backup' });
+  await downloadButton.focus();
+  await page.keyboard.press('Enter');
   const download = await downloading;
   const backup = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.equal(backup.version, 1);
@@ -40,11 +45,18 @@ try {
   const file = { name: 'workspace.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) };
   await input.setInputFiles(file);
   await dialog.getByText(/Backup contains/).waitFor();
-  await dialog.getByRole('button', { name: 'Cancel restore' }).click();
+  const heading = dialog.getByRole('heading', { name: 'Review workspace backup' });
+  await page.waitForFunction(el => el === document.activeElement, await heading.elementHandle());
+  const review = dialog.getByRole('region', { name: 'Review workspace backup' });
+  await review.getByRole('button', { name: 'Cancel restore' }).focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await input.evaluate(el => el === document.activeElement));
+  await dialog.getByRole('status').filter({ hasText: 'Restore canceled.' }).waitFor();
   assert.equal(await dialog.getByRole('button', { name: 'Replace workspace with this backup' }).count(), 0);
   await input.setInputFiles(file);
   const reloaded = page.waitForEvent('load');
-  await dialog.getByRole('button', { name: 'Replace workspace with this backup' }).click();
+  await dialog.getByRole('button', { name: 'Replace workspace with this backup' }).focus();
+  await page.keyboard.press('Enter');
   await reloaded;
   await page.getByRole('button', { name: /Restored Example/ }).waitFor();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')).name), 'Restored Example');
@@ -54,5 +66,5 @@ try {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-versions')).general.selected[0]), 0);
   await page.getByRole('button', { name: 'Assessment practice', exact: true }).click();
   await page.getByText('Practice in progress', { exact: true }).waitFor();
-  console.log('Private backup download, validation, preview, cancellation and restore passed.');
+  console.log('Private backup download, validation, named review region, keyboard focus, cancellation and restore passed.');
 } finally { await browser.close(); }
