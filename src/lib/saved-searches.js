@@ -28,15 +28,23 @@ export function searchListingIds(job) {
   return [job.id, ...(job.alternates || []).map(a => a.id)].filter(Boolean);
 }
 
+// A provider-filtered search follows that provider's observation. A role seen
+// through another provider must not suppress a newly matching observation.
+function searchObservationIds(job, source) {
+  if (!source || source === 'all') return searchListingIds(job);
+  const observation = sourceObservation(job, source);
+  return observation?.id ? [observation.id] : [];
+}
+
 export function markSearchSeen(search, jobs) {
-  const ids = jobs.flatMap(searchListingIds);
+  const ids = jobs.flatMap(job => searchObservationIds(job, search.criteria?.source));
   return { ...search, seen: [...new Set([...(search.seen || []), ...ids])] };
 }
 
 export function newSearchMatches(search, jobs, now) {
   const seen = new Set(search.seen || []);
   return jobs.filter(job => matchesSearch(job, search.criteria, now) &&
-    !searchListingIds(job).some(id => seen.has(id)));
+    !searchObservationIds(job, search.criteria?.source).some(id => seen.has(id)));
 }
 
 export function searchKey(criteria) {

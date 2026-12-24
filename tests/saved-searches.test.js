@@ -35,6 +35,15 @@ describe('saved searches', () => {
     expect(newSearchMatches({ criteria: { ...criteria, source: 'all' }, seen: ['a', 'b'] },
       [{ ...job, id: 'c', alternates: [] }], now)).toHaveLength(1);
   });
+  it('alerts when a selected provider publishes a new observation for an already seen role', () => {
+    const search = markSearchSeen({ criteria, seen: [] }, [job]);
+    expect(search.seen).toEqual(['b']);
+    const republished = { ...job, alternates: [{ ...job.alternates[0], id: 'b-new' }] };
+    expect(newSearchMatches(search, [republished], now)).toEqual([republished]);
+    expect(newSearchMatches(markSearchSeen(search, [republished]), [republished], now)).toEqual([]);
+    const all = markSearchSeen({ criteria: { ...criteria, source: 'all' }, seen: [] }, [job]);
+    expect(newSearchMatches(all, [republished], now)).toEqual([]);
+  });
   it('normalizes search keys for duplicate detection', () => {
     expect(searchKey(criteria)).toBe(searchKey({ ...criteria, query: ' sql ' }));
     expect(matchesSearch(job, { ...criteria, query: ' SQL ' }, now)).toBe(matchesSearch(job, criteria, now));

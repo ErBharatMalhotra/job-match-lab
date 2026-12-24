@@ -255,3 +255,9 @@ The [question bank and ATS checker](QUESTION-BANK-ATS.md) extend practice with 1
 
 The [skill gap actions](SKILL-GAP-ACTIONS.md) show partial progress, ranked
 next skills and matching practice while keeping scenario skills hypothetical.
+
+Provider-filtered saved searches track the selected provider's posting ID.
+A newly published provider observation can appear as a new match even when a
+different provider's matching role was previously seen. All-source searches
+continue to deduplicate grouped roles. Previously saved seen IDs are retained
+because their original observation context cannot be reconstructed.
