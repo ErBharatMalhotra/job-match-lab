@@ -11,6 +11,11 @@ signals. The listing detail retains the source label, and plan explanations
 identify locally reviewed skills. A review is self-reported and does not
 verify eligibility or the employer's requirements.
 
+The disclosure control identifies its panel and exposes its expanded state.
+Changes announce the affected skill and local action through a polite status
+message. This supports assistive-technology feedback, though actual speech
+output still needs a manual screen-reader check.
+
 The decision dashboard also compares source-only and locally reviewed coverage
 for the same selected skills. It lists coverage changes and keeps the plan fixed
 for this comparison. The source-only plan is not re-optimized.
@@ -24,7 +29,8 @@ cannot be detected. A different primary listing is reviewed separately.
 
 Run `node scripts/listing-review-check.mjs` against a production preview to
 check correction, planner propagation, persistence, changed-listing handling
-and reset. Unit tests cover source preservation, invalid labels, backup
+and reset. It also checks the disclosure relationship and action-specific
+status messages. Unit tests cover source preservation, invalid labels, backup
 compatibility and account isolation.
 
 Run `node scripts/validate-listing-review.mjs --check` for the deterministic

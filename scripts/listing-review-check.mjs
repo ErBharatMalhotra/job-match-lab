@@ -23,16 +23,32 @@ try {
   } }));
   await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Example analyst' }).waitFor();
-  await page.getByRole('button', { name: 'Review or correct signals' }).click();
   const review = page.getByRole('region', { name: 'Review skill signals' });
+  const collapsedToggle = review.getByRole('button', { name: 'Review or correct signals' });
+  assert.equal(await collapsedToggle.getAttribute('aria-expanded'), 'false');
+  const collapsedPanelId = await collapsedToggle.getAttribute('aria-controls');
+  assert.ok(collapsedPanelId);
+  assert.equal(await page.locator(`#${collapsedPanelId}`).isVisible(), false);
+  await collapsedToggle.click();
+  const reviewToggle = review.getByRole('button', { name: 'Close signal review' });
+  assert.equal(await reviewToggle.getAttribute('aria-expanded'), 'true');
+  const controlsId = await reviewToggle.getAttribute('aria-controls');
+  assert.ok(controlsId);
+  assert.equal(await page.locator(`#${controlsId}`).isVisible(), true);
   await page.addScriptTag({ content: axe.source });
   const audit = async selector => page.evaluate(async selector =>
     (await window.axe.run(document.querySelector(selector))).violations.map(v => v.id), selector);
   assert.deepEqual(await audit('[aria-label="Review skill signals"]'), []);
   await review.getByLabel(/SQL · source required/).selectOption('exclude');
+  await review.getByRole('status').filter({ hasText: 'SQL marked excluded from local comparisons.' }).waitFor();
+  await review.getByLabel(/SQL · source required/).selectOption('');
+  await review.getByRole('status').filter({ hasText: 'SQL now uses its original source signal.' }).waitFor();
+  await review.getByLabel(/SQL · source required/).selectOption('exclude');
   await review.getByLabel('Add a skill found on the original listing').selectOption('Python');
   await review.getByRole('button', { name: 'Add as my mention' }).click();
+  await review.getByRole('status').filter({ hasText: 'Added Python as a local mention.' }).waitFor();
   await review.getByLabel(/Python · source not detected/).selectOption('required');
+  await review.getByRole('status').filter({ hasText: 'Python marked required in local comparisons.' }).waitFor();
   await page.getByText('Python · required · my review', { exact: true }).waitFor();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('jml-listing-reviews') || '{}')['review-fixture']?.labels.Python === 'required');
   await page.reload({ waitUntil: 'networkidle' });
@@ -55,6 +71,7 @@ try {
   await page.getByText('The listing changed. Previous corrections are inactive until reviewed again.').waitFor();
   await page.getByText('SQL · required · source cue', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Remove my corrections' }).click();
+  await page.getByRole('status').filter({ hasText: 'Removed local corrections. Original source signals are active again.' }).waitFor();
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('jml-listing-reviews') || '{}')).length === 0);
   console.log('Listing corrections, persistence, planner propagation, stale review and reset passed.');
 } finally { await browser.close(); }

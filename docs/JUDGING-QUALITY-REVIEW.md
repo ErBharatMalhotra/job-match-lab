@@ -54,6 +54,11 @@ usability evidence. Free tiers from Teal, Jobscan and Huntr also exist, so
 - The [listing review reference study](../evidence/benchmarks/listing-review-validation.json)
   checks 300 synthetic scenarios against a separate fixture calculation and
   the planner. It records gains and losses. It provides no human outcome data.
+- Listing review now exposes the disclosure relationship and action-specific
+  polite status messages. The production-preview browser check verifies the
+  status text and panel state. Narrator was opened against the live page, but
+  computer audio capture was unavailable in this session, so spoken output
+  remains unverified.
 - Backup and accessibility milestones 101 and 102 now have reconciled
   completed-turn model, effort and usage records. Both used inherited medium
   effort. This does not establish the effect of changing effort.
