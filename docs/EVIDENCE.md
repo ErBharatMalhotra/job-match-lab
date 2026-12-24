@@ -127,3 +127,23 @@ context setting. Invalid counters are excluded and reported. These private
 transcript totals overlap with milestone records, so do not add them together.
 Turn identities are used to detect duplicates. Review relevance and privacy
 before uploading any appendix.
+
+## Private submission preflight
+
+Install `pypdf` in the local Python environment for the PDF check. Keep a JSON
+array of private names or identifiers in `.evidence-private/terms.json`.
+The optional terms are redacted from the project transcript candidate and can
+also be checked in the resulting PDF.
+
+~~~powershell
+python scripts/export-project-transcript.py --private-terms .evidence-private/terms.json
+node scripts/render-submission-draft.mjs --project-context-transcript --private-terms .evidence-private/terms.json
+python scripts/check-submission-pdf.py .evidence-private/Codex-Evidence-Pack-project-context-review.pdf --private-terms .evidence-private/terms.json --report .evidence-private/pdf-preflight.json
+~~~
+
+The check reports page numbers and categories without printing matched text.
+It checks a conservative 10,000,000-byte limit and common sensitive patterns.
+PDF extraction can miss text, and pattern matching cannot establish relevance,
+consent or complete privacy. Review the rendered PDF before upload. The
+appendix contains available visible messages only, and excludes tool output,
+images and internal reasoning. Keep all candidates and reports private.

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T13:38:43.864Z",
+  "generatedAt": "2026-12-24T13:52:13.315Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4843,6 +4843,37 @@
         "docs/PRODUCT.md"
       ],
       "file": "sessions/136-public-index-cache-isolation.json"
+    },
+    {
+      "id": "137-submission-preflight",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Add private PDF preflight and term redaction for the challenge evidence pack.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T13:51:00Z",
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+      "effortDecision": "Checked the rendered artifact for sensitive patterns and upload size while preserving private source files.",
+      "capabilityFit": "PDF extraction and private term checks found identifying text in milestone fields. Redaction now covers all rendered fields, and the private draft passed the automated preflight.",
+      "capabilities": [
+        "Private transcript export",
+        "PDF rendering",
+        "PDF text inspection",
+        "Unit regression tests",
+        "CI automation"
+      ],
+      "responseSummary": "The private draft was below the form size limit and passed the configured pattern checks. The preflight reports categories without printing matches. Relevance and complete privacy still require review.",
+      "acceptance": "Redaction and preflight tests passed. The rendered private PDF passed the configured checks. No private transcript or term list was committed.",
+      "artifacts": [
+        "scripts/check-submission-pdf.py",
+        "scripts/lib/submission-redaction.mjs",
+        "scripts/render-submission-draft.mjs",
+        "scripts/export-project-transcript.py",
+        "docs/EVIDENCE.md"
+      ],
+      "file": "sessions/137-submission-preflight.json"
     }
   ]
 }
