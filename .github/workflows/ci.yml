@@ -78,6 +78,7 @@ jobs:
           node scripts/workspace-tabs-check.mjs
           node scripts/application-listing-review-check.mjs
           node scripts/listing-review-check.mjs
+          node scripts/provider-evidence-check.mjs
           node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs
           node scripts/opportunity-review-ui-check.mjs

@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T13:02:03.276Z",
+  "generatedAt": "2026-12-24T13:18:25.950Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4780,6 +4780,39 @@
         "docs/PRODUCT.md"
       ],
       "file": "sessions/134-receipt-comparison.json"
+    },
+    {
+      "id": "135-provider-evidence-integrity",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Verify an overdue index refresh and correct provider-specific skill evidence in grouped roles.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T13:16:42Z",
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+      "effortDecision": "Reviewed source identity and persistence across search, corrections and application snapshots.",
+      "capabilityFit": "The existing recovery workflow respected cooldown and refreshed the index. Source-specific fixtures and browser replay verified the repaired grouped-role flow.",
+      "capabilities": [
+        "GitHub Actions recovery",
+        "Production index hash verification",
+        "Repository inspection",
+        "Unit regression tests",
+        "Playwright production preview",
+        "Axe accessibility scan"
+      ],
+      "responseSummary": "The refreshed snapshot contained 962 recently observed postings across ten successful sources and 124 retained records from two failed sources. Grouped roles now preserve each provider's own skill cues and corrections.",
+      "acceptance": "324 application tests and production build passed. Provider, listing review, application, grouped source and backup browser checks passed. Production index hash matched the refreshed snapshot.",
+      "artifacts": [
+        "src/lib/listings.js",
+        "src/lib/saved-searches.js",
+        "src/App.jsx",
+        "tests/provider-evidence.test.js",
+        "scripts/provider-evidence-check.mjs",
+        "docs/PRODUCT.md"
+      ],
+      "file": "sessions/135-provider-evidence-integrity.json"
     }
   ]
 }

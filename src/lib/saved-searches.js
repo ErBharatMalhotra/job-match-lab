@@ -1,7 +1,7 @@
 import { jobField } from './fields.js';
 import { postingFreshness } from './freshness.js';
 import { locationStatus, SKILLS } from './matching.js';
-import { sourceObservation } from './listings.js';
+import { listingForSource, sourceObservation } from './listings.js';
 
 // Keep technology punctuation such as C++, C#, Node.js and CI/CD intact.
 const searchText = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu, '')
@@ -15,12 +15,13 @@ const matchesWord = (text, word) => skillPatterns.has(word) ? skillPatterns.get(
 export function matchesSearch(job, criteria, now, includeOlder = false) {
   const { query = '', country = '', source = 'all', field = 'all' } = criteria;
   const words = searchWords(query);
-  const text = words.length ? searchText([job.title, job.company, jobField(job), ...(job.skills || [])].join(' ')) : '';
   const observation = sourceObservation(job, source);
+  const selected = listingForSource(job, source) || job;
+  const text = words.length ? searchText([selected.title, selected.company, jobField(selected), ...(selected.skills || [])].join(' ')) : '';
   return !!observation && (includeOlder || postingFreshness(observation, now) === 'recent') &&
     words.every(word => matchesWord(text, word)) &&
-    (!country || locationStatus(job.location, country) === 'supported') &&
-    (field === 'all' || jobField(job) === field);
+    (!country || locationStatus(selected.location, country) === 'supported') &&
+    (field === 'all' || jobField(selected) === field);
 }
 
 export function searchListingIds(job) {

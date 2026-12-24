@@ -257,24 +257,26 @@ function AccountModal({ account, accountUnavailable, onRetryAccount, profile, se
   </div>;
 }
 function JobRow({ job, profile, selected, onSelect, saved, now, source = 'all' }) {
-  const coverage = skillCoverage(job, profile.skills);
+  const selectedJob = listingForSource(job, source);
+  const coverage = skillCoverage(selectedJob, profile.skills);
   const observation = sourceObservation(job, source) || job;
   const freshness = postingFreshness(observation, now);
   return <button aria-pressed={selected} className={'job-row ' + (selected ? 'selected' : '')} onClick={onSelect}>
     <CompanyMark name={job.company}/>
     <span className="job-row-content">
-      <span className="job-title">{job.title}</span>
-      <span className="company-name">{job.company}</span>
-      <span className="row-meta"><span><MapPin size={13}/> {job.location}</span><span><Globe2 size={13}/> {observation.source}</span><span>{jobField(job)}</span></span>
+      <span className="job-title">{selectedJob.title}</span>
+      <span className="company-name">{selectedJob.company}</span>
+      <span className="row-meta"><span><MapPin size={13}/> {selectedJob.location}</span><span><Globe2 size={13}/> {observation.source}</span><span>{jobField(selectedJob)}</span></span>
       {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
     <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
   </button>;
 }
-function Detail({ job, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onEdit, onReview, onResetReview }) {
-  if (!job) return <aside className="detail panel empty">Select a job to see its details.</aside>;
-  const observation = sourceObservation(job, source) || job;
-  const otherObservations = [job, ...(job.alternates || [])].filter(item => item.id !== observation.id);
+function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onEdit, onReview, onResetReview }) {
+  if (!group) return <aside className="detail panel empty">Select a job to see its details.</aside>;
+  const observation = sourceObservation(group, source) || group;
+  const job = listingForSource(group, source);
+  const otherObservations = [group, ...(group.alternates || [])].filter(item => item.id !== observation.id);
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
   const freshness = postingFreshness(observation, now);
@@ -349,15 +351,21 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   };
   const criteria = { query, country: locationFilter === 'all' ? '' : locationFilter, source, field };
   const filtered = useMemo(() => jobs.filter(j => matchesSearch(j, criteria, now, includeUnverified)).sort((a, b) => {
-    const aLocation = Number(locationStatus(a.location, profile.country) === 'supported');
-    const bLocation = Number(locationStatus(b.location, profile.country) === 'supported');
+    const selectedA = listingForSource(a, source), selectedB = listingForSource(b, source);
+    const aLocation = Number(locationStatus(selectedA.location, profile.country) === 'supported');
+    const bLocation = Number(locationStatus(selectedB.location, profile.country) === 'supported');
     return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
-      bLocation - aLocation || skillCoverage(b, profile.skills).ratio - skillCoverage(a, profile.skills).ratio;
+      bLocation - aLocation || skillCoverage(selectedB, profile.skills).ratio - skillCoverage(selectedA, profile.skills).ratio;
   }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, now]);
   const worldJobs = useMemo(() => jobs.filter(j => matchesSearch(j, { query, country: '', source, field }, now)),
     [jobs, query, source, field, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
   const active = filtered.find(j => j.id === selected) || filtered[0];
+  const resumeTarget = job => {
+    const savedId = savedListingId(job, saved, source);
+    if (savedId && (source === 'all' || saved[savedId]?.job.source === source)) return savedId;
+    return sourceObservation(job, source)?.id || job.id;
+  };
   const sources = [...new Set([...jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]),
     ...(preset?.source && preset.source !== 'all' ? [preset.source] : [])])].sort();
   return <>
@@ -410,7 +418,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved, source)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, source) ? { id: savedListingId(active, saved, source) } : listingForSource(active, source))} onResume={() => active && startResume(savedListingId(active, saved, source) || active.id)} onKit={() => active && startKit(listingForSource(active, source), source)}/>
+    <Detail key={(active?.id || 'empty') + ':' + source} job={active} profile={profile} saved={!!savedListingId(active, saved, source)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(sourceObservation(active, source)?.id || active.id, skill, label)} onResetReview={() => active && onResetReview(sourceObservation(active, source)?.id || active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, source) ? { id: savedListingId(active, saved, source) } : listingForSource(active, source))} onResume={() => active && startResume(resumeTarget(active))} onKit={() => active && startKit(listingForSource(active, source), source)}/>
     </div>
   </>;
 }
@@ -747,9 +755,12 @@ function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove,
       return <section className="panel content-panel search-card" key={search.id}>
         <div className="section-heading"><h2>{search.criteria.query || 'All jobs'}</h2><Pill tone="purple">{matches.length} new</Pill></div>
         <p className="fine">{search.criteria.field === 'all' ? 'All fields' : search.criteria.field} · {search.criteria.country || 'All locations'} · {search.criteria.source === 'all' ? 'All sources' : search.criteria.source}</p>
-        {matches.slice(0, 10).map(job => <div className="mini-job" key={job.id}><CompanyMark name={job.company}/>
-          <div className="grow"><b>{job.title}</b><span>{job.company} · {job.location}</span></div>
-          <a href={safeUrl(job.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + job.title}><ArrowUpRight size={16}/></a></div>)}
+        {matches.slice(0, 10).map(group => {
+          const job = listingForSource(group, search.criteria.source);
+          return <div className="mini-job" key={group.id}><CompanyMark name={job.company}/>
+            <div className="grow"><b>{job.title}</b><span>{job.company} · {job.location}</span></div>
+            <a href={safeUrl(job.url)} target="_blank" rel="noreferrer" aria-label={'Open ' + job.title}><ArrowUpRight size={16}/></a></div>;
+        })}
         {matches.length > 10 && <p className="fine">Showing 10 of {matches.length} new matches.</p>}
         {!matches.length && <p className="muted">No new matches in the current index.</p>}
         <div className="kit-actions"><button className="button secondary" onClick={() => onOpen(search.criteria)}>Open search</button>
@@ -892,7 +903,6 @@ export default function App({ initialAccount = null }) {
     return Array.isArray(cached.jobs) && Array.isArray(cached.sourceStatus) ? cached : { jobs: [], sourceStatus: [] };
   });
   const [loadError, setLoadError] = useState('');
-  const sourceJobs = useMemo(() => groupListings(index.jobs, now), [index.jobs, now]);
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
   const [health, setHealth] = useState(false);
@@ -934,9 +944,13 @@ export default function App({ initialAccount = null }) {
   const [practiceStore, setPracticeStore] = useState(() => readLocal('jml-assessments', { active: null, history: [] }));
   const [storedReviews, setStoredReviews] = useState(() => readLocal('jml-listing-reviews', {}));
   const listingReviews = useMemo(() => validListingReviews(storedReviews) ? storedReviews : {}, [storedReviews]);
-  const displayJobs = useMemo(() => sourceJobs.map(job => applyListingReview(job, listingReviews)), [sourceJobs, listingReviews]);
+  // Group on source data so local edits cannot change the canonical role ID.
+  const displayJobs = useMemo(() => groupListings(index.jobs, now).map(job => ({
+    ...applyListingReview(job, listingReviews),
+    ...(job.alternates ? { alternates:job.alternates.map(item => applyListingReview(item, listingReviews)) } : {})
+  })), [index.jobs, listingReviews, now]);
   const reviewSignal = (id, skill, label) => {
-    const job = sourceJobs.find(item => item.id === id);
+    const job = index.jobs.find(item => item.id === id);
     if (job) setStoredReviews(old => updateListingReview(validListingReviews(old) ? old : {}, job, skill, label));
   };
   const resetReview = id => setStoredReviews(old => { const next = { ...old }; delete next[id]; return next; });
@@ -1010,7 +1024,7 @@ export default function App({ initialAccount = null }) {
   };
   const resumeJobs = useMemo(() => {
     const byId = new Map(index.jobs.map(job => [job.id, job]));
-    for (const entry of Object.values(saved)) if (entry.job && !byId.has(entry.job.id)) byId.set(entry.job.id, entry.job);
+    for (const entry of Object.values(saved)) if (entry.job) byId.set(entry.job.id, entry.job);
     return [...byId.values()];
   }, [index.jobs, saved]);
   const toggleSave = job => {
