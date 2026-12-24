@@ -88,7 +88,7 @@
       "field": "Technology",
       "basis": "required",
       "budget": 40,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -97,7 +97,7 @@
       "field": "Technology",
       "basis": "required",
       "budget": 80,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -106,7 +106,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -115,7 +115,7 @@
       "field": "Technology",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -818,7 +818,7 @@
       "field": "Education",
       "basis": "required",
       "budget": 40,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -827,7 +827,7 @@
       "field": "Education",
       "basis": "required",
       "budget": 80,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -836,7 +836,7 @@
       "field": "Education",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -845,7 +845,7 @@
       "field": "Education",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 10,
+      "trainingGaps": 11,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -854,7 +854,7 @@
       "field": "Education",
       "basis": "required",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -863,7 +863,7 @@
       "field": "Education",
       "basis": "required",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -872,7 +872,7 @@
       "field": "Education",
       "basis": "mentions",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -881,7 +881,7 @@
       "field": "Education",
       "basis": "mentions",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
