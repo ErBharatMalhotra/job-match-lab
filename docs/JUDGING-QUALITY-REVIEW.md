@@ -71,6 +71,12 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
   cover all seven paths. The review adds
   engineering validation and does not increase the originality or user-value
   estimate. Model agreement on a code defect is not evidence of user demand.
+- Resume studio now shows which target-job skill names appear in the user's
+  experience bullets, appear only in the skills list, or have no recognized
+  text match. The browser check preserves the literal bullet excerpt and makes
+  no skill-proficiency or hiring claim. Teal and Huntr already expose per-job
+  resume keyword evidence, so this is an integration improvement rather than
+  a uniqueness claim. User usefulness remains untested.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included
