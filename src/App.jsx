@@ -8,6 +8,8 @@ import { applyListingReview, updateListingReview, validListingReviews } from './
 import { BACKUP_KEYS, restoreWorkspaceBackup } from './lib/workspace-backup.js';
 import { createWorkspaceWriter } from './lib/workspace-persistence.js';
 import ApplicationActivity from './ApplicationActivity.jsx';
+import ApplicationListingReview from './ApplicationListingReview.jsx';
+import { adoptApplicationListing } from './lib/application-listing-review.js';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
@@ -676,8 +678,9 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
     </section>
   </div>;
 }
-function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now }) {
+function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable }) {
   const entries = Object.entries(saved);
+  const byId = useMemo(() => new Map(jobs.map(job => [job.id, job])), [jobs]);
   const [statusFilter, setStatusFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [dueOnly, setDueOnly] = useState(false);
@@ -686,7 +689,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
   const due = entry => ['today', 'overdue'].includes(followUpState(entry, today));
   const dueCount = entries.filter(([, entry]) => due(entry)).length;
   const visible = entries.filter(([id, entry]) => {
-    const job = jobs.find(j => j.id === id) || entry.job;
+    const job = entry.job;
     return job && (!dueOnly || due(entry)) && (statusFilter === 'All' || entry.status === statusFilter) &&
       (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
   });
@@ -705,7 +708,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       {!entries.length && <div className="empty">Save a job from the explorer to start tracking it here.</div>}
       {!!entries.length && !visible.length && <p className="muted">No applications match these filters.</p>}
     {visible.map(([id, entry]) => {
-      const job = jobs.find(j => j.id === id) || entry.job;
+      const job = entry.job;
       if (!job) return null;
       return <div className="application-entry" key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
       {due(entry) && <span>Follow-up {followUpState(entry, today) === 'today' ? 'due today' : 'overdue'}</span>}</div>
@@ -713,7 +716,10 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(entry.job || job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
       <details className="activity-details"><summary>Activity and follow-up</summary>
         <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
-      </details></div>;
+      </details>
+      <ApplicationListingReview entry={entry} byId={byId} now={now} indexAvailable={indexAvailable}
+        onAdopt={() => updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable))}/>
+      </div>;
     })}</section></div>;
 }
 function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove, onBrowse }) {
@@ -1079,6 +1085,7 @@ export default function App({ initialAccount = null }) {
         onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}
         onPractice={(taskId, scenario) => { setPlannerContext({ taskId, scenario }); navigate('practice'); }}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
+        indexAvailable={!loading && !loadError}
         update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
       {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application

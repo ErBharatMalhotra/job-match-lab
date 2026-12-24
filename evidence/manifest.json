@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:12:39.427Z",
+  "generatedAt": "2026-12-24T12:22:17.085Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4610,6 +4610,36 @@
       ],
       "telemetryScope": "Cross-tab workspace protection work segment.",
       "file": "sessions/130-workspace-cross-tab-protection.json"
+    },
+    {
+      "id": "131-saved-listing-recheck",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Add explicit provider-specific listing change review to saved applications.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T12:22:06Z",
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+      "effortDecision": "Used focused source-identity, freshness and adoption tests for a consequential saved-application workflow.",
+      "capabilityFit": "Inspected saved snapshots and source matching, implemented explicit adoption, and replayed the browser workflow in production preview.",
+      "capabilities": [
+        "Repository workflow inspection",
+        "Unit regression tests",
+        "Playwright production preview",
+        "CI browser automation"
+      ],
+      "responseSummary": "Saved applications compare the same provider observation with their saved snapshot. Users can adopt recent verified changes while preserving status and activity. Missing and failed observations remain uncertain.",
+      "acceptance": "317 unit tests, production build and browser comparison/adoption check passed. The browser check is included in CI.",
+      "artifacts": [
+        "src/lib/application-listing-review.js",
+        "src/ApplicationListingReview.jsx",
+        "tests/application-listing-review.test.js",
+        "scripts/application-listing-review-check.mjs"
+      ],
+      "telemetryScope": "Saved listing recheck work segment.",
+      "file": "sessions/131-saved-listing-recheck.json"
     }
   ]
 }

@@ -75,6 +75,7 @@ jobs:
           node scripts/workspace-tools-check.mjs
           node scripts/workspace-backup-check.mjs
           node scripts/workspace-tabs-check.mjs
+          node scripts/application-listing-review-check.mjs
           node scripts/listing-review-check.mjs
           node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs
