@@ -4,12 +4,19 @@
   "task": "Inspect Windows Narrator availability and improve backup keyboard review and focus behavior.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Turn metadata was not reconciled.",
+  "turnStartedAt": "2026-12-24T05:30:48.290Z",
+  "endedAt": "2026-12-24T05:43:25.234Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 3543786,
+    "cached_input_tokens": 3464826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9031,
+    "reasoning_output_tokens": 2814,
+    "total_tokens": 3552817
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "Inherited setting. A bounded UI change was checked with keyboard and accessibility-tree tests.",
   "acceptance": "Expose a named review region, move focus to its heading after import and return focus to the file field on cancel.",
   "capabilityFit": "Windows window inspection confirmed the live page accessibility tree while Narrator was running. Headless Playwright and axe verified reproducible behavior without using personal workspace data.",
@@ -26,5 +33,6 @@
     "src/WorkspaceBackup.jsx",
     "scripts/workspace-backup-check.mjs",
     "docs/WORKSPACE-BACKUP.md"
-  ]
+  ],
+  "telemetryScope": "Whole completed turn, including shared work."
 }

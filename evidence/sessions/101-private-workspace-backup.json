@@ -4,16 +4,36 @@
   "task": "Protect browser-only workspace data with a private backup and restore flow.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "turnStartedAt": null,
-  "endedAt": null,
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Implementation turn metadata has not been reconciled.",
+  "turnStartedAt": "2026-12-23T12:49:40.408Z",
+  "endedAt": "2026-12-23T13:04:12.851Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 11443716,
+    "cached_input_tokens": 11341771,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 21918,
+    "reasoning_output_tokens": 6857,
+    "total_tokens": 11465634
+  },
+  "telemetrySource": "Desktop turn context and final token usage matched to a completed local turn.",
   "effortDecision": "The inherited setting was used for a bounded feature with storage failure and validation tests.",
   "acceptance": "Export only the current workspace, validate imports, preview replacement and roll back failed writes.",
   "capabilityFit": "Unit tests cover data validation and storage rollback. Headless browser automation covers download and explicit restore without using the desktop.",
-  "capabilities": ["Repository guidance", "Unit tests", "Headless Playwright", "Axe accessibility scan", "CI"],
+  "capabilities": [
+    "Repository guidance",
+    "Unit tests",
+    "Headless Playwright",
+    "Axe accessibility scan",
+    "CI"
+  ],
   "responseSummary": "Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Headless browser checks covered restored applications, resume versions and active practice. Screen-reader speech and human usability were not tested.",
-  "artifacts": ["src/WorkspaceBackup.jsx", "src/lib/workspace-backup.js", "tests/workspace-backup.test.js", "scripts/workspace-backup-check.mjs", "docs/WORKSPACE-BACKUP.md"]
+  "artifacts": [
+    "src/WorkspaceBackup.jsx",
+    "src/lib/workspace-backup.js",
+    "tests/workspace-backup.test.js",
+    "scripts/workspace-backup-check.mjs",
+    "docs/WORKSPACE-BACKUP.md"
+  ],
+  "telemetryScope": "Whole completed turn, including shared work."
 }

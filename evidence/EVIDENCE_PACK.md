@@ -2186,17 +2186,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Protect browser-only workspace data with a private backup and restore flow.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Recorded end** 2026-12-23T13:04:12.851Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** The inherited setting was used for a bounded feature with storage failure and validation tests.
 **Acceptance check** Export only the current workspace, validate imports, preview replacement and roll back failed writes.
+**Turn start** 2026-12-23T12:49:40.408Z
 **Capability fit** Unit tests cover data validation and storage rollback. Headless browser automation covers download and explicit restore without using the desktop.
-**Token usage** Unavailable
-**Telemetry source** Implementation turn metadata has not been reconciled.
-**Telemetry scope** Unspecified
+**Token usage** {"input_tokens":11443716,"cached_input_tokens":11341771,"cache_write_input_tokens":0,"output_tokens":21918,"reasoning_output_tokens":6857,"total_tokens":11465634}
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Repository guidance, Unit tests, Headless Playwright, Axe accessibility scan, CI
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added local-only workspace backup and restore with a 4 MB limit, preview, namespace isolation and rollback. Unit tests and production build passed. Indexed job metadata was checked across 2,897 records. Headless browser checks covered restored applications, resume versions and active practice. Screen-reader speech and human usability were not tested.
@@ -2208,17 +2209,18 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Inspect Windows Narrator availability and improve backup keyboard review and focus behavior.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
-**Model** Unavailable
-**Reasoning effort** Unavailable
+**Recorded end** 2026-12-24T05:43:25.234Z
+**Model** gpt-6-luna
+**Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited setting. A bounded UI change was checked with keyboard and accessibility-tree tests.
 **Acceptance check** Expose a named review region, move focus to its heading after import and return focus to the file field on cancel.
+**Turn start** 2026-12-24T05:30:48.290Z
 **Capability fit** Windows window inspection confirmed the live page accessibility tree while Narrator was running. Headless Playwright and axe verified reproducible behavior without using personal workspace data.
-**Token usage** Unavailable
-**Telemetry source** Turn metadata was not reconciled.
-**Telemetry scope** Unspecified
+**Token usage** {"input_tokens":3543786,"cached_input_tokens":3464826,"cache_write_input_tokens":0,"output_tokens":9031,"reasoning_output_tokens":2814,"total_tokens":3552817}
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Windows computer use, Accessibility skill, Playwright keyboard checks, Axe, Unit tests, Production build
 **Chat text** Omitted from public evidence.
 **Response / outcome** Narrator was started and stopped. The elevated Narrator window could not be inspected and audio capture was unavailable, so spoken output and human usability remain unverified. Added review focus management and a file description. All 262 unit tests, build, backup keyboard checks, Chromium accessibility checks and axe scans passed. The initial axe run lacked a dev server; rerunning against the production preview passed.
@@ -2250,6 +2252,8 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+208960c Merge pull request #85 from ErBharatMalhotra/codex/quality-proof-pass
+33133e2 Add version-aware local listing signal reviews to planning
 9b32f1c Merge pull request #84 from ErBharatMalhotra/codex/keyboard-backup-accessibility
 a8c347e Improve accessible backup review and keyboard focus
 f71b5ec data: refresh remote job index
@@ -2260,6 +2264,4 @@ f130a83 Merge pull request #82 from ErBharatMalhotra/codex/reconcile-planner-tel
 8c94090 Reconcile shared turn usage and protect private evidence drafts
 2d2e053 Merge pull request #81 from ErBharatMalhotra/codex/judge-planner-walkthrough
 1f6ec38 Demonstrate reversible planner adoption in judge walkthrough
-2bde6e1 Merge pull request #80 from ErBharatMalhotra/codex/retain-planner-estimates
-6aaffba Retain edited planner estimates across navigation
 ~~~
