@@ -1,0 +1,29 @@
+{
+  "id": "129-resume-import-preservation",
+  "stage": "Build / Test / Review / Document",
+  "task": "Preserve existing profile data during repeat resume imports and allow field-level opt-out.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T12:02:00Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "effortDecision": "Used focused merge tests and a production browser upload to verify the data-preservation behavior.",
+  "capabilityFit": "Inspected both import entry points, implemented explicit merge and replacement choices, and replayed a local TXT import.",
+  "capabilities": [
+    "Repository code inspection",
+    "Unit regression tests",
+    "Production build",
+    "Playwright browser upload"
+  ],
+  "responseSummary": "Existing profiles default to additive skill and experience imports with duplicate suppression. Individual detected fields can be excluded. Sample profiles still discard example claims.",
+  "acceptance": "309 unit tests and production build passed. Browser upload preserved existing profile name, skills and experience while adding reviewed entries.",
+  "artifacts": [
+    "src/lib/resume-profile.js",
+    "src/ResumeProfileImport.jsx",
+    "tests/resume-profile.test.js",
+    "scripts/resume-evidence-check.mjs"
+  ],
+  "telemetryScope": "Resume import preservation work segment."
+}

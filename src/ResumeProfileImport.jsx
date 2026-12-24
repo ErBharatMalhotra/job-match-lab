@@ -3,7 +3,7 @@ import { parseResumeProfile } from './lib/resume-profile.js';
 import { readResume } from './lib/resume-import.js';
 import { COUNTRIES } from './lib/scenarios.js';
 
-export default function ResumeProfileImport({ onApply }) {
+export default function ResumeProfileImport({ onApply, currentProfile }) {
   const [preview, setPreview] = useState(null);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
@@ -20,7 +20,8 @@ export default function ResumeProfileImport({ onApply }) {
       if (!parsed.name && !parsed.headline && !parsed.contact && !parsed.education && !parsed.bullets.length && !parsed.skills.length) {
         setStatus('No recognizable profile fields found. Try a text-based PDF, DOCX or TXT file.');
       } else {
-        setPreview({ ...parsed, skillOptions: [...parsed.skills], replaceSkills: !!parsed.skills.length, replaceBullets: !!parsed.bullets.length });
+        setPreview({ ...parsed, skillOptions: [...parsed.skills], replaceSkills: !!parsed.skills.length,
+          replaceBullets: !!parsed.bullets.length, listMode: currentProfile?.isSample ? 'replace' : 'merge', excludedFields: [] });
         setStatus('Imported locally. Review the detected profile before applying.');
       }
     } catch (error) {
@@ -38,14 +39,27 @@ export default function ResumeProfileImport({ onApply }) {
     <p className="fine" role="status" aria-atomic="true">{status}</p>
     {preview && <section className="import-review" aria-label="Review imported profile">
       <h3>Review imported profile</h3>
-      <p className="fine">Detected fields will replace their current values. Unrecognized fields stay unchanged. Check suggested skills before applying.</p>
+      <p className="fine">Review detected values before applying. Unchecked fields stay unchanged. Check suggested skills before applying.</p>
       {[['name', 'Detected name'], ['headline', 'Detected headline'], ['contact', 'Detected contact'], ['education', 'Detected education']].map(([key, label]) =>
-        preview[key] && <label className="field-label" key={key}>{label}
+        preview[key] && <div key={key}><label className="field-label">{label}
           <input value={preview[key]} onChange={event => update(key, event.target.value)}/>
-        </label>)}
-      {preview.country && <label className="field-label">Detected country
+        </label><label className="kit-check"><input type="checkbox" checked={!preview.excludedFields.includes(key)}
+          onChange={event => update('excludedFields', event.target.checked ? preview.excludedFields.filter(k => k !== key) : [...preview.excludedFields, key])}/>
+          Use this value{currentProfile?.[key] && currentProfile[key] !== preview[key] ? ' instead of the current value' : ''}</label>
+          {currentProfile?.[key] && currentProfile[key] !== preview[key] && <p className="fine">Current value · {currentProfile[key]}</p>}</div>)}
+      {preview.country && <div><label className="field-label">Detected country
         <select value={preview.country} onChange={event => update('country', event.target.value)}>{COUNTRIES.map(country => <option key={country}>{country}</option>)}</select>
-      </label>}
+      </label><label className="kit-check"><input type="checkbox" checked={!preview.excludedFields.includes('country')}
+        onChange={event => update('excludedFields', event.target.checked ? preview.excludedFields.filter(k => k !== 'country') : [...preview.excludedFields, 'country'])}/>
+        Use detected country</label></div>}
+      {!currentProfile?.isSample && <fieldset className="import-skills"><legend>Skills and experience</legend>
+        <label className="kit-check"><input type="radio" name="import-list-mode" checked={preview.listMode === 'merge'}
+          onChange={() => update('listMode', 'merge')}/> Add to existing lists</label>
+        <label className="kit-check"><input type="radio" name="import-list-mode" checked={preview.listMode === 'replace'}
+          onChange={() => update('listMode', 'replace')}/> Replace detected lists</label>
+        <p className="fine">{preview.listMode === 'merge' ? 'Existing entries are preserved and duplicates are skipped.' :
+          'Detected skills and experience will replace their existing lists. Removing all suggestions can clear a list.'}</p>
+      </fieldset>}
       {!!preview.skillOptions.length && <fieldset className="import-skills"><legend>Suggested skills</legend>
         <div className="skill-picker">{preview.skillOptions.map(skill => <button type="button" key={skill}
           aria-pressed={preview.skills.includes(skill)} className={'skill-chip '+(preview.skills.includes(skill) ? 'active' : '')} onClick={() => toggleSkill(skill)}>{skill} {preview.skills.includes(skill) ? '×' : '+'}</button>)}</div>
@@ -57,7 +71,9 @@ export default function ResumeProfileImport({ onApply }) {
       <div className="modal-actions">
         <button type="button" className="button secondary" onClick={() => { setPreview(null); setStatus('Import cancelled.'); }}>Cancel import</button>
         <button type="button" className="button primary" onClick={() => {
-          onApply({ ...preview, bullets: preview.bullets.map(line => line.trim()).filter(Boolean) });
+          const values = { ...preview, bullets: preview.bullets.map(line => line.trim()).filter(Boolean) };
+          for (const key of preview.excludedFields) values[key] = '';
+          onApply(values);
           setPreview(null); setStatus('Profile imported locally.');
         }}>Apply imported profile</button>
       </div>
