@@ -77,6 +77,9 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
   no skill-proficiency or hiring claim. Teal and Huntr already expose per-job
   resume keyword evidence, so this is an integration improvement rather than
   a uniqueness claim. User usefulness remains untested.
+- The panel follows current draft selection and wording changes. It identifies
+  edited claims for review and master experience absent from the draft. Browser
+  checks cover both transitions and expanded desktop and mobile accessibility.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included

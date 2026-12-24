@@ -40,9 +40,21 @@ try {
   assert.equal(await evidence.getByText('Supported a PostgreSQL migration.').count(), 1);
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile') || '{}').skills), ['Python', 'SQL']);
   assert.match(await evidence.innerText(), /not proof of proficiency/i);
+  const skill = name => evidence.locator('.resume-evidence-item').filter({ has: page.getByRole('heading', { name, exact: true }) });
+  const pythonBullet = page.locator('.resume-bullet').filter({ hasText: 'Built a Python reporting service.' });
+  assert.match(await skill('Python').innerText(), /Included unchanged in the current draft/);
+  await pythonBullet.getByRole('checkbox').uncheck();
+  assert.match(await skill('Python').innerText(), /master experience only/);
+  await pythonBullet.getByRole('checkbox').check();
+  await pythonBullet.getByText('Review wording').click();
+  await pythonBullet.getByLabel('Edit resume bullet').fill('Built React reporting tools.');
+  assert.match(await skill('Python').innerText(), /master experience only/);
+  assert.match(await skill('React').innerText(), /edited draft wording/);
+  assert.match(await skill('React').innerText(), /Built React reporting tools/);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile') || '{}').bullets), profile.bullets);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
-  console.log('Resume evidence check covers literal bullet matches, skills-list-only claims, missing matches, aliases and local-only behavior.');
+  console.log('Resume evidence check covers master and draft matches, exclusions, edited wording, aliases and local-only behavior.');
 } finally {
   await browser.close();
 }
