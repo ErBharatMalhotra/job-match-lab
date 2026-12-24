@@ -78,7 +78,28 @@ try {
   });
   assert.match(await alternateObservation.textContent(), /Unavailable source.*Source check failed/s);
   assert.deepEqual(errors, []);
-  console.log('Primary and alternate provider links, freshness and indexed-skill attribution remain consistent.');
+  const skillsPage = await browser.newPage();
+  await skillsPage.clock.install({ time: now });
+  const skillJobs = [
+    ['java', 'Java developer', ['Java']], ['javascript', 'JavaScript developer', ['JavaScript']],
+    ['postgres', 'Database engineer', ['PostgreSQL']], ['sql', 'SQL engineer', ['SQL']]
+  ].map(([id, title, skills]) => ({ id, title, skills, company:'Example', source:'Fixture',
+    url:'https://example.com/' + id, location:'Worldwide', feedState:'seen', lastSeenAt:now.toISOString() }));
+  await skillsPage.route('**/assets/jobs-*.json', route => route.fulfill({
+    json: { generatedAt:now.toISOString(), sourceStatus:[], jobs:skillJobs }
+  }));
+  await skillsPage.goto(base, { waitUntil:'networkidle' });
+  const skillSearch = skillsPage.getByLabel('Search title, company or skill');
+  await skillSearch.fill('Java');
+  await skillsPage.locator('.job-row').filter({ hasText:'Java developer' }).waitFor();
+  assert.equal(await skillsPage.locator('.job-row').count(), 1);
+  assert.match(await skillsPage.locator('.job-row').innerText(), /Java developer/);
+  await skillSearch.fill('SQL');
+  await skillsPage.locator('.job-row').filter({ hasText:'SQL engineer' }).waitFor();
+  assert.equal(await skillsPage.locator('.job-row').count(), 1);
+  assert.match(await skillsPage.locator('.job-row').innerText(), /SQL engineer/);
+  await skillsPage.close();
+  console.log('Source attribution, freshness and whole-word skill search remain consistent.');
 } finally {
   await browser.close();
 }

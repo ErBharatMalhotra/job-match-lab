@@ -20,8 +20,9 @@ Remote job seekers across disciplines, with field and country filters and explic
 
 Explorer and saved searches match every query word across the indexed title,
 company, field and skills. Word order and accents are normalized, and common
-technology punctuation is preserved. Search uses substring matching for each
-word, so results still need review. Equivalent reordered searches are deduplicated.
+technology punctuation is preserved. Recognized single-word skill names match
+whole words, while other terms support partial matching. Results still need review.
+Equivalent reordered searches are deduplicated.
 
 Users can review a listing's extracted skills against the original source and
 locally correct, exclude or add signals. The explorer, simulator and decision
