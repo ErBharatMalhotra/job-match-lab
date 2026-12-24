@@ -40,6 +40,7 @@ import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
 import { groupListings, listingForApplication, listingForSource, sourceObservation } from './lib/listings.js';
 import { applicationMatches, savedApplicationId, wasSubmitted } from './lib/application-duplicates.js';
 import { searchRecovery } from './lib/search-recovery.js';
+import { decisionBrief } from './lib/decision-brief.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
@@ -489,6 +490,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   const setBudget = value => update('budget', value);
   const setCosts = value => update('costs', value);
   const [notice, setNotice] = useState('');
+  const [exportNotice, setExportNotice] = useState('');
   const scope = JSON.stringify([field, query, budget, costs, basis, goal, profile.country, profile.skills]);
   const baseScope = JSON.stringify([field, query, basis, goal, profile.country, profile.skills]);
   const dataKey = useMemo(() => planningDataKey(jobs, now), [jobs, now]);
@@ -505,6 +507,22 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   const editableCandidates = [...result.candidates, ...[...new Set([...extraSkills, ...(activeSkills || []), ...editedSkills])]
     .filter(skill => !result.candidates.some(c => c.skill === skill)).map(skill => ({ skill }))];
   const scopeKey = field + '|' + query + '|' + budget + '|' + result.selected.join(',');
+  const downloadBrief = () => {
+    try {
+      const content = decisionBrief(result, profile, settings, now);
+      const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'job-match-lab-decision-' + new Date(now).toISOString().slice(0, 10) + '.md';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportNotice('Decision brief downloaded locally.');
+    } catch {
+      setExportNotice('The brief could not be downloaded. Check browser download settings.');
+    }
+  };
   const save = job => { onSave(job); setNotice(job.title + ' saved to Applications.'); };
   const jumpTo = id => {
     const heading = document.getElementById(id);
@@ -547,6 +565,12 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <div className="decision-stat"><strong>+{result.newly.length}</strong><span>With selected skills</span></div>
       <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
     </div>
+    <section className="panel content-panel" aria-label="Download decision brief">
+      <div className="section-heading"><h2>Take your plan offline</h2>
+        <button className="button secondary" disabled={!result.apply.length && !result.newly.length} onClick={downloadBrief}>Download decision brief</button></div>
+      <p className="fine">Downloads a Markdown file with your country, confirmed skills, hypothetical plan and source links. Your name, resume and experience bullets are excluded.</p>
+      <p className="fine" role="status">{exportNotice}</p>
+    </section>
     <PlanEvidence jobs={result.newly} profile={profile} selected={result.selected} basis={basis}/>
     <ListingReviewImpact jobs={jobs} profile={profile} settings={settings} selected={result.selected} now={now}/>
     <section className="panel content-panel">
