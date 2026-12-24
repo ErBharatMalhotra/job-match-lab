@@ -17,7 +17,14 @@ const current = { ...old, skills:['SQL','Python'], skillEvidence:{ SQL:'required
 const saved = { ...createApplication(old), status:'Applied' };
 try {
   const page = await browser.newPage();
-  await page.addInitScript(value => localStorage.setItem('jml-saved', JSON.stringify(value)), { [old.id]:saved });
+  await page.addInitScript(value => {
+    localStorage.setItem('jml-saved', JSON.stringify(value));
+    localStorage.setItem('jml-profile', JSON.stringify({ name:'Example Person', country:'India',
+      headline:'Analyst', contact:'', education:'', skills:['SQL'], bullets:['Current SQL work'], isSample:false }));
+    localStorage.setItem('jml-versions', JSON.stringify({ 'board:1':{
+      sourceBullets:['Current SQL work'], selected:[0], overrides:{}
+    } }));
+  }, { [old.id]:saved });
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json:{ generatedAt:now, jobs:[current], sourceStatus:[] } }));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil:'networkidle' });
   await page.getByRole('button', { name:'Applications', exact:true }).click();
@@ -47,6 +54,13 @@ try {
   assert.equal(receipt.resume, 'Example submitted resume');
   assert.equal(receipt.letter, 'Example letter');
   await page.getByText(/^Receipt ·/).click();
+  await page.getByRole('button', { name:'Compare with current saved resume' }).click();
+  await page.getByRole('region', { name:'Resume text comparison' }).waitFor();
+  await page.getByText('Current line 5 · added').waitFor();
+  await page.getByText('Submitted line 1 · removed').waitFor();
+  const comparisonViolations = await page.evaluate(async () => (await window.axe.run(
+    document.querySelector('[aria-label="Resume text comparison"]'))).violations.map(v => v.id));
+  assert.deepEqual(comparisonViolations, []);
   await page.getByRole('button', { name:'Remove receipt' }).click();
   await page.getByRole('button', { name:'Confirm removal' }).click();
   await page.getByRole('status').filter({ hasText:'Receipt removed.' }).waitFor();

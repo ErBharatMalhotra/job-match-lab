@@ -1,0 +1,18 @@
+{
+  "id": "134-receipt-comparison",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Compare user-confirmed submitted resume text with the current saved workspace preview.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T13:01:47Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+  "effortDecision": "Used bounded line comparison and targeted regression checks for a private application workflow.",
+  "capabilityFit": "Repository inspection identified the existing receipt workflow. Unit tests cover repeated and reordered lines, and Playwright with axe checks the rendered comparison.",
+  "capabilities": ["Repository inspection", "Unit regression tests", "Playwright production preview", "Axe accessibility scan"],
+  "responseSummary": "Receipts can compare submitted text against the current saved preview locally. The comparison labels added and removed lines and excludes PDF formatting and letters.",
+  "acceptance": "322 application tests, production build, and the receipt comparison browser and accessibility checks passed locally.",
+  "artifacts": ["src/lib/submission-receipts.js", "src/SubmissionReceipts.jsx", "tests/submission-receipts.test.js", "scripts/application-listing-review-check.mjs", "docs/PRODUCT.md"]
+}

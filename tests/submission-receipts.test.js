@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addSubmissionReceipt, removeSubmissionReceipt, savedResumeStartingText, MAX_SUBMISSION_RECEIPTS } from '../src/lib/submission-receipts.js';
+import { addSubmissionReceipt, compareReceiptResume, removeSubmissionReceipt, savedResumeStartingText, MAX_SUBMISSION_RECEIPTS } from '../src/lib/submission-receipts.js';
 import { createWorkspaceBackup, parseWorkspaceBackup } from '../src/lib/workspace-backup.js';
 import { createApplication } from '../src/lib/application-activity.js';
 
@@ -8,6 +8,17 @@ const entry = createApplication(job, 1000);
 const draft = { resume:'Actual resume', letter:'Actual letter', confirmed:true };
 
 describe('private submission receipts', () => {
+  it('compares exact lines without hiding edits, duplicates or line-ending differences', () => {
+    expect(compareReceiptResume('A\r\nB\r\nA', 'A\nB\nA')).toMatchObject({ available:true, added:0, removed:0, changes:[] });
+    expect(compareReceiptResume('A\nB\nA', 'A\nC\nA')).toEqual({
+      available:true, added:1, removed:1,
+      changes:[{ type:'removed', line:2, text:'B' }, { type:'added', line:2, text:'C' }]
+    });
+    expect(compareReceiptResume('A\nB', 'B\nA')).toMatchObject({ available:true, added:1, removed:1 });
+    expect(compareReceiptResume('A', '')).toMatchObject({ available:false });
+    expect(compareReceiptResume('x\n'.repeat(501), 'A')).toMatchObject({ available:false });
+    expect(compareReceiptResume('A', 'x'.repeat(50001))).toMatchObject({ available:false });
+  });
   it('requires confirmation, snapshots listing and text, and preserves status', () => {
     expect(addSubmissionReceipt(entry, { ...draft, confirmed:false })).toBe(entry);
     const next = addSubmissionReceipt(entry, draft, 2000);
