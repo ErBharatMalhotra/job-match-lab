@@ -24,6 +24,15 @@ export function sourceObservation(job, source = 'all') {
   return job.alternates?.find(alternate => alternate.source === source) || null;
 }
 
+// Keep the canonical role identity while carrying the provider selected for application actions.
+export function listingForSource(job, source = 'all') {
+  const observation = sourceObservation(job, source);
+  if (!job || !observation || observation === job) return job;
+  return { ...job, source: observation.source, url: observation.url,
+    feedState: observation.feedState, lastSeenAt: observation.lastSeenAt,
+    lastCheckedAt: observation.lastCheckedAt };
+}
+
 function quality(job, now) {
   const seen = Date.parse(job.lastSeenAt || job.lastCheckedAt || '');
   const recent = job.feedState === 'seen' && Number.isFinite(seen) &&

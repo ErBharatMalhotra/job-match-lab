@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { classifyField } from '../src/lib/fields.js';
-import { groupListings, listingKey, uniquePostingIds } from '../src/lib/listings.js';
+import { groupListings, listingForSource, listingKey, uniquePostingIds } from '../src/lib/listings.js';
 import { allowedLink, linkResult, publicAddress } from '../src/lib/link-health.js';
 import { classifySkillEvidence, locationStatus } from '../src/lib/matching.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
@@ -32,6 +32,16 @@ describe('quality controls', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ id: 'b', alternates: [{ id: 'a', source: 'A', url: 'https://example.com/a',
       feedState: 'not_in_latest_feed', lastSeenAt: '2026-12-19T12:00:00Z' }] });
+  });
+  it('keeps the canonical application identity while selecting an alternate provider URL', () => {
+    const grouped = groupListings([
+      job('primary', 'A', { feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z' }),
+      job('alternate', 'B', { feedState: 'source_unavailable', lastSeenAt: '2026-12-19T11:00:00Z' })
+    ], Date.parse('2026-12-20T12:00:00Z'))[0];
+    const selected = listingForSource(grouped, 'B');
+    expect(selected).toMatchObject({ id: 'primary', source: 'B', url: 'https://example.com/alternate',
+      feedState: 'source_unavailable', lastSeenAt: '2026-12-19T11:00:00Z',
+      alternates: [{ id: 'alternate', source: 'B' }] });
   });
   it('keeps same-source requisitions and unknown locations separate', () => {
     expect(groupListings([job('a', 'A'), job('b', 'A'), job('c', 'B')])).toHaveLength(3);

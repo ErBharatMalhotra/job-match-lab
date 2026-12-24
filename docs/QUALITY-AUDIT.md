@@ -23,8 +23,10 @@ snapshot time and separates measured results from limitations.
   result row, but the detail panel still showed the primary provider's freshness
   and source link. The detail now follows the selected provider, identifies
   other providers separately, and names the indexed listing that supplies skill
-  cues. A production-preview browser regression covers both primary and
-  alternate provider selections.
+  cues. Saving a grouped result keeps the canonical duplicate key and carries
+  the selected provider URL through Applications into the application kit. A
+  production-preview browser regression covers both primary and alternate
+  provider selections and the saved application path.
 - On the 23 December index snapshot, 273 of 694 records stored as `Other` now
   receive another field at runtime. This is the classifier's inferred impact,
   not proof that all 273 labels are correct. The field matrix reports current
