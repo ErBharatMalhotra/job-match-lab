@@ -1,0 +1,32 @@
+{
+  "id": "146-submission-evidence-audit",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Audit the submission PDF pipeline and include reconciled review and tool-call metadata.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task metadata is not attached to this record. Separate CLI review metadata is linked from milestone 144.",
+  "effortDecision": "Verify the generated artifact and privacy preflight instead of assuming the evidence index proves the upload is complete.",
+  "capabilityFit": "PDF rendering and extraction checked the artifact. Private session export captured visible messages and bounded tool names without arguments or tool outputs.",
+  "capabilities": [
+    "Evidence generation",
+    "Private transcript export",
+    "PDF preflight",
+    "Python tests",
+    "Unit tests",
+    "Production build"
+  ],
+  "responseSummary": "Attached reconciled CLI review intervals and usage to the PDF. The project appendix now includes recorded tool-call names and counts, and excludes ambiguous model usage.",
+  "acceptance": "The private candidate contained 186 directory-matched turns, 185 completed turns and 872 visible messages. The 309-page, 2552972-byte draft passed automated preflight. Relevance and privacy still require review. Directory matching can include unrelated turns and omit work from other directories.",
+  "artifacts": [
+    "scripts/render-submission-draft.mjs",
+    "scripts/export-project-transcript.py",
+    "scripts/reconcile-auth-reviews.py",
+    "scripts/lib/cli-review-report.mjs",
+    "scripts/check-submission-pdf.py",
+    "docs/EVIDENCE.md"
+  ]
+}

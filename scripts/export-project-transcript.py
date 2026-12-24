@@ -6,7 +6,7 @@ import argparse
 import json
 import os
 from pathlib import Path
-from evidence_redaction import is_internal_message, redact_visible_text
+from evidence_redaction import is_internal_message, redact_visible_text, recorded_tool_name
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--include-active', action='store_true')
@@ -33,7 +33,8 @@ for path in sorted((Path.home() / '.codex' / 'sessions').rglob('*.jsonl')):
         kind = row.get('type')
         if kind == 'event_msg' and payload.get('type') == 'task_started':
             active = {'id': payload.get('turn_id'), 'startedAt': row.get('timestamp'),
-                      'messages': [], 'project': False, 'contexts': set(), 'usage': None, 'usageModels': set()}
+                      'messages': [], 'project': False, 'contexts': set(), 'usage': None, 'usageModels': set(),
+                      'toolCalls': {}}
         if not active:
             continue
         if kind == 'turn_context':
@@ -44,6 +45,10 @@ for path in sorted((Path.home() / '.codex' / 'sessions').rglob('*.jsonl')):
         if kind == 'token_usage_record' and payload.get('turn_token_usage'):
             active['usage'] = payload['turn_token_usage']
             active['usageModels'].add(payload.get('model'))
+        if kind == 'response_item':
+            name = recorded_tool_name(payload)
+            if name:
+                active['toolCalls'][name] = active['toolCalls'].get(name, 0) + 1
         if kind == 'response_item' and payload.get('type') == 'message':
             role = payload.get('role')
             if role in ('user', 'assistant') and (role == 'user' or payload.get('phase') in ('commentary', 'final_answer')):
@@ -70,7 +75,9 @@ for turn in sorted(turns.values(), key=lambda t: t['startedAt'] or ''):
     output.append({'id': turn['id'], 'startedAt': turn['startedAt'], 'endedAt': turn.get('endedAt'),
                    'model': model, 'effort': effort,
                    'usageModel': next(iter(turn['usageModels'])) if len(turn['usageModels']) == 1 else None,
-                   'usage': turn['usage'] if turn.get('endedAt') else None,
+                   'usage': turn['usage'] if turn.get('endedAt') and len(turn['usageModels']) == 1
+                     and model and model in turn['usageModels'] else None,
+                   'toolCalls': turn['toolCalls'],
                    'messages': turn['messages']})
 if not output:
     raise SystemExit('No project turns matched the recorded working directory.')

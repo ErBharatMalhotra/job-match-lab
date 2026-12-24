@@ -3,10 +3,16 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from evidence_redaction import is_internal_message, redact_visible_text
+from evidence_redaction import is_internal_message, redact_visible_text, recorded_tool_name
 
 
 class EvidenceRedactionTests(unittest.TestCase):
+    def test_tool_metadata_excludes_arguments_and_invalid_names(self):
+        self.assertEqual(recorded_tool_name({'type': 'function_call', 'namespace': 'functions',
+                                            'name': 'exec', 'arguments': 'private'}), 'functions.exec')
+        self.assertIsNone(recorded_tool_name({'type': 'function_call', 'name': '../private file'}))
+        self.assertIsNone(recorded_tool_name({'type': 'message', 'name': 'exec'}))
+
     def test_internal_context_is_omitted(self):
         self.assertTrue(is_internal_message('  <codex_internal_context source="goal">internal</codex_internal_context>'))
         self.assertFalse(is_internal_message('Please explain codex_internal_context.'))

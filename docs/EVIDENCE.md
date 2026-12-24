@@ -118,6 +118,9 @@ credentials and other personal details before sharing. Redaction is incomplete.
 Active turns lack completed usage. Tool outputs, images and internal reasoning
 are excluded. Internal goal context is also excluded. First-pass redaction
 covers common credential formats, authorization codes and private keys.
+The project appendix records observed tool-call names and counts per turn,
+without arguments or results. Calls do not prove successful execution.
+Usage is omitted when the recorded model cannot be matched unambiguously.
 Run `python -m unittest discover -s tests -p "test_evidence_redaction.py"`
 to check these cases. The generated PDF must be reviewed for the 10 MB limit. This
 candidate is not automatically a submission-ready file.
@@ -127,6 +130,14 @@ context setting. Invalid counters are excluded and reported. These private
 transcript totals overlap with milestone records, so do not add them together.
 Turn identities are used to detect duplicates. Review relevance and privacy
 before uploading any appendix.
+
+Separately reconciled CLI review reports can be attached to a reviewed
+milestone using `cliReviewReport` with a path under `evidence/benchmarks/`.
+The PDF includes each observed model, effort, completed-turn interval and
+token counters. For the authentication review, run
+`python scripts/reconcile-auth-reviews.py --check` on the machine holding
+the private CLI events and local session logs. The public report contains no
+thread identifiers or raw transcripts.
 
 ## Private submission preflight
 

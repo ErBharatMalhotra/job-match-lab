@@ -5,6 +5,18 @@ This does not replace a human privacy and relevance review.
 import re
 
 
+def recorded_tool_name(payload):
+    """Return a bounded tool name without including arguments or output."""
+    if payload.get('type') not in ('function_call', 'custom_tool_call'):
+        return None
+    name, namespace = payload.get('name'), payload.get('namespace')
+    if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,100}', name):
+        return None
+    if isinstance(namespace, str) and re.fullmatch(r'[A-Za-z0-9_.:-]{1,100}', namespace):
+        return namespace + '.' + name
+    return name
+
+
 def is_internal_message(text):
     return bool(re.match(r'\s*<(?:codex_internal_context|environment_context|skills_instructions|app-context)\b', text))
 

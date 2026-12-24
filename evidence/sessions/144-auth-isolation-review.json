@@ -27,5 +27,6 @@
     "tests/account-api.test.js",
     "scripts/account-ui-check.mjs",
     "evidence/benchmarks/auth-effort-review.json"
-  ]
+  ],
+  "cliReviewReport": "evidence/benchmarks/auth-effort-review.json"
 }
