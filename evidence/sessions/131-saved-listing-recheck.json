@@ -4,7 +4,7 @@
   "task": "Add explicit provider-specific listing change review to saved applications.",
   "reviewedForPublic": true,
   "startedAt": null,
-  "endedAt": "2026-12-24T12:22:06Z",
+  "endedAt": "2026-12-24T12:26:08Z",
   "model": null,
   "reasoningEffort": null,
   "tokens": null,
@@ -18,12 +18,13 @@
     "CI browser automation"
   ],
   "responseSummary": "Saved applications compare the same provider observation with their saved snapshot. Users can adopt recent verified changes while preserving status and activity. Missing and failed observations remain uncertain.",
-  "acceptance": "317 unit tests, production build and browser comparison/adoption check passed. The browser check is included in CI.",
+  "acceptance": "317 unit tests and production build passed. The new browser check passed. PR CI exposed an ambiguous existing activity selector after the new disclosure was added. The selector was corrected and both browser checks passed locally.",
   "artifacts": [
     "src/lib/application-listing-review.js",
     "src/ApplicationListingReview.jsx",
     "tests/application-listing-review.test.js",
-    "scripts/application-listing-review-check.mjs"
+    "scripts/application-listing-review-check.mjs",
+    "scripts/application-activity-check.mjs"
   ],
   "telemetryScope": "Saved listing recheck work segment."
 }

@@ -41,11 +41,11 @@ try {
   await page.getByRole('button', { name:'Applications', exact:true }).click();
   await page.getByLabel('Status for Data Analyst').selectOption('Interview');
   await page.getByRole('button', { name: /Follow-ups due · 1/ }).click();
-  await page.locator('.activity-details summary').click();
+  await page.getByText('Activity and follow-up', { exact:true }).click();
   await page.getByText('Status · Interview', { exact: true }).waitFor();
   assert.equal(await page.getByLabel('Contact email').inputValue(), 'test@example.com');
   await page.reload({ waitUntil: 'networkidle' });
-  await page.locator('.activity-details summary').click();
+  await page.getByText('Activity and follow-up', { exact:true }).click();
   await page.getByText('Interview arranged', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Remove note' }).click();
   assert.equal(await page.getByText('Interview arranged', { exact: true }).count(), 0);
