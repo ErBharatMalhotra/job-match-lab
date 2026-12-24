@@ -70,3 +70,20 @@ The source-resilient goal fell back in 12 evaluated scenarios.
 RemoteCategory cues are title-only, while RemoteJobs.org may include
 description cues. A provider can syndicate another provider's listings.
 The scenarios share postings and are not independent observations.
+
+## Observed provider continuity
+
+The active plan also displays a separate continuity check for newly covered
+listings. It counts a matching alternate only when its own link, recent
+observation, supported location and nonempty selected-basis cues are available
+and those cues are covered by the active plan. Older link-only snapshots and
+unavailable observations do not qualify. Matching uses the same normalized
+company, title and location key as grouping. Matching requisitions remain
+unconfirmed and providers may syndicate one another.
+
+The worst single-provider loss is calculated over the qualifying observations
+for each grouped listing. Listings without qualifying primary evidence are
+excluded and reported separately. This display does not change the primary-only
+optimization objective or the benchmark results. Check the original links
+before applying. Regression coverage includes stale, restricted, mismatched,
+incomplete and uncovered observations and a production browser fixture.
