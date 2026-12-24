@@ -166,6 +166,10 @@ Text-based two-column PDFs are supported heuristically. Scans, unusual layouts,
 unsupported languages and unrecognized skills may need manual corrections.
 No resume is uploaded to the server. Only explicitly saved account profile
 settings are synced under the account feature.
+If the account service cannot be reached, the workspace stays available locally
+and the account panel offers a retry. A recovered signed-in identity reloads
+the page before its private browser workspace is opened. An unavailable service
+is distinct from a provider that has not been configured.
 
 For a selected target role, Resume studio also compares recognized job skill
 names with the user's skills list and each supplied experience bullet. It shows

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Target, X } from 'lucide-react';
 import ApplicationKit from './ApplicationKit.jsx';
 import WorkspaceBackup from './WorkspaceBackup.jsx';
@@ -167,7 +167,7 @@ function ProfileModal({ profile, onClose, onSave }) {
   </div>;
 }
 const accountProviders = [['google', 'Google'], ['github', 'GitHub'], ['linkedin', 'LinkedIn']];
-function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit, initialNotice, workspace }) {
+function AccountModal({ account, accountUnavailable, onRetryAccount, profile, setProfile, onClose, onAccount, onEdit, initialNotice, workspace }) {
   const ref = useRef(null);
   const [notice, setNotice] = useState(initialNotice || '');
   const [busy, setBusy] = useState(false);
@@ -199,6 +199,13 @@ function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit
     <section ref={ref} className="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" onMouseDown={e => e.stopPropagation()}>
       <div className="modal-head"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h2 id="account-title">{user ? 'Your account' : 'Sign in to Job Match Lab'}</h2></div>
         <button className="icon-button" onClick={onClose} aria-label="Close account"><X size={19}/></button></div>
+      {accountUnavailable && <div className="notice" role="status">
+        Account service is unavailable. Your local workspace remains available.
+        <button className="button secondary" disabled={busy} onClick={() => run(async () => {
+          const recovered = await onRetryAccount();
+          setNotice(recovered ? 'Account service is available.' : 'Account service is still unavailable. Try again later.');
+        })}>Retry account service</button>
+      </div>}
       {user ? <>
         <p className="muted">Signed in as <b>{user.name}</b>. Your workspace is separate from other accounts.</p>
         <h3>Profile settings</h3>
@@ -233,9 +240,9 @@ function AccountModal({ account, profile, setProfile, onClose, onAccount, onEdit
         </details>
       </> : <>
         <p className="muted">Sign in to keep your profile settings available across devices. You can also continue using the local workspace.</p>
-        <div className="account-actions">{accountProviders.map(([id, label]) => account?.available?.includes(id)
+        {!accountUnavailable && <div className="account-actions">{accountProviders.map(([id, label]) => account?.available?.includes(id)
           ? <a className="button secondary" key={id} href={'/api/auth/' + id + '/start'}>Continue with {label}</a>
-          : <button className="button secondary" key={id} disabled>{label} · setup pending</button>)}</div>
+          : <button className="button secondary" key={id} disabled>{label} · setup pending</button>)}</div>}
       </>}
       <WorkspaceBackup workspace={workspace} onRestore={backup => {
         restoreWorkspaceBackup(backup, localStorage, workspaceKey);
@@ -814,6 +821,19 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
 }
 export default function App({ initialAccount = null }) {
   const [account, setAccount] = useState(initialAccount);
+  const [accountUnavailable, setAccountUnavailable] = useState(!initialAccount);
+  const checkAccount = useCallback(async () => {
+    const current = await loadAccount();
+    setAccountUnavailable(!current);
+    if (!current) return false;
+    // Reload before opening a different workspace so storage is scoped at boot.
+    if ((current.user?.id || null) !== (initialAccount?.user?.id || null)) {
+      window.location.reload();
+      return true;
+    }
+    setAccount(current);
+    return true;
+  }, [initialAccount]);
   const [authNotice] = useState(() => {
     const value = new URLSearchParams(window.location.search).get('auth');
     return value === 'signed_in' ? 'Signed in successfully.' : value === 'linked' ? 'Sign-in method connected.' : value === 'link_conflict'
@@ -828,10 +848,7 @@ export default function App({ initialAccount = null }) {
       url.searchParams.delete('auth');
       window.history.replaceState(null, '', url);
     }
-    const check = async () => {
-      const current = await loadAccount();
-      if (current && (current.user?.id || null) !== (initialAccount?.user?.id || null)) window.location.reload();
-    };
+    const check = checkAccount;
     window.addEventListener('focus', check);
     const onStorage = event => { if (event.key === 'jml-auth-change') window.location.reload(); };
     const onVisible = () => { if (document.visibilityState === 'visible') check(); };
@@ -842,7 +859,7 @@ export default function App({ initialAccount = null }) {
       window.removeEventListener('storage', onStorage);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [authNotice, initialAccount]);
+  }, [authNotice, checkAccount]);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60000);
@@ -1008,7 +1025,7 @@ export default function App({ initialAccount = null }) {
         <button aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={18}/><span>{label}</span></button>
       </React.Fragment>)}</nav>
       <div className="sidebar-bottom"><button className="account-entry" onClick={() => { setAccountOpen(true); setMenu(false); }}><Settings2 size={16}/> {account?.user ? 'Account settings' : 'Sign in / Account'}</button>
-        <div className="local-indicator"><span/> {account?.user ? 'Private account workspace' : 'Local workspace'}</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
+        <div className={'local-indicator' + (accountUnavailable ? ' account-offline' : '')}><span/> {accountUnavailable ? 'Account status unavailable' : account?.user ? 'Private account workspace' : 'Local workspace'}</div><button className="profile-button" onClick={() => { setModal(true); setMenu(false); }}><span className="avatar">{initials(profile.name)}</span><span><b>{profile.name}</b><small>{profile.country} · Edit profile</small></span><Settings2 size={16}/></button></div>
     </aside>
     {menu && <div className="menu-scrim" onClick={() => setMenu(false)}/>}
     <main id="main-content" className="main" tabIndex={-1}>
@@ -1071,7 +1088,7 @@ export default function App({ initialAccount = null }) {
       </div>
     </main>
     {modal && <ProfileModal profile={profile} onClose={() => setModal(false)} onSave={p => { setProfile(p); setModal(false); }}/>}
-    {accountOpen && <AccountModal account={account} profile={profile} setProfile={setProfile} onAccount={setAccount}
+    {accountOpen && <AccountModal account={account} accountUnavailable={accountUnavailable} onRetryAccount={checkAccount} profile={profile} setProfile={setProfile} onAccount={setAccount}
       workspace={{ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions, 'jml-decision': decisionPlan,
         'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
         'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews }}

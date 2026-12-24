@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { setWorkspaceAccount, workspaceKey, clearAccountWorkspace, readGuestProfile } from '../src/lib/account-workspace.js';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { setWorkspaceAccount, workspaceKey, clearAccountWorkspace, readGuestProfile, loadAccount } from '../src/lib/account-workspace.js';
 const a = '11111111-1111-4111-8111-111111111111';
 const b = '22222222-2222-4222-8222-222222222222';
 function storage() {
@@ -8,6 +8,17 @@ function storage() {
     getItem: k => values.get(k) ?? null, setItem: (k,v) => values.set(k,v), removeItem: k => values.delete(k) };
 }
 describe('local account workspaces', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('treats unavailable or malformed account responses as unavailable', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    fetch.mockResolvedValueOnce(new Response('{}', { status:503 }));
+    fetch.mockResolvedValueOnce(Response.json({ available:['google'], user:{ id:a, name:'Account' } }));
+    fetch.mockResolvedValueOnce(Response.json({ configured:true, available:['google'], linked:[], user:null, profile:null }));
+    expect(await loadAccount()).toBeNull();
+    expect(await loadAccount()).toBeNull();
+    expect(await loadAccount()).toMatchObject({ configured:true, available:['google'], user:null });
+  });
   it('separates guest, account A and account B while sharing the public index', () => {
     setWorkspaceAccount(null);
     const guest = workspaceKey('jml-profile');
