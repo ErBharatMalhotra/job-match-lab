@@ -2301,7 +2301,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Compare the listing signal review with current first-party competitor descriptions.
 
 **Recorded start** Unavailable
-**Recorded end** Unavailable
+**Recorded end** 2026-12-24T06:36:38.896Z
 **Model** gpt-6-luna
 **Reasoning effort** medium
 **Requested model** Unspecified
@@ -2310,9 +2310,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Acceptance check** Identify documented keyword-ignore overlaps and describe the product distinction as an inference rather than a uniqueness claim.
 **Turn start** 2026-12-24T06:27:35.127Z
 **Capability fit** First-party Jobscan, Teal, Huntr and Indeed descriptions ground the comparison; the limited sample cannot establish exhaustive market novelty.
-**Token usage** Unavailable
-**Telemetry source** Desktop turn context matched by task start. Final usage and completion are not yet available.
-**Telemetry scope** Current turn is still active; reconcile after completion.
+**Token usage** {"input_tokens":6293702,"cached_input_tokens":6069039,"cache_write_input_tokens":0,"output_tokens":11502,"reasoning_output_tokens":6056,"total_tokens":6305204}
+**Telemetry source** Desktop turn context and final token usage matched to a completed local turn.
+**Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Web research, First-party source review, Market comparison, Evidence documentation
 **Chat text** Omitted from public evidence.
 **Response / outcome** Official competitor pages document existing single-job keyword ignore and free-tier matching features. Updated the market review to claim only a cross-index feature combination, not exclusivity or a universal paywall. Human usefulness remains unverified.
@@ -2322,6 +2322,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+6bb15a2 Strengthen market and telemetry evidence for quality review
 e94a803 Merge pull request #89 from ErBharatMalhotra/codex/current-turn-evidence
 2eba50a Record observed model and effort for active review turn
 101624b Merge pull request #88 from ErBharatMalhotra/codex/validate-review-impact
@@ -2333,5 +2334,4 @@ b822223 Reconcile completed backup and accessibility turn telemetry
 208960c Merge pull request #85 from ErBharatMalhotra/codex/quality-proof-pass
 33133e2 Add version-aware local listing signal reviews to planning
 9b32f1c Merge pull request #84 from ErBharatMalhotra/codex/keyboard-backup-accessibility
-a8c347e Improve accessible backup review and keyboard focus
 ~~~
