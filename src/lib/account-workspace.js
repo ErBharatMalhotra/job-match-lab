@@ -39,10 +39,10 @@ export async function loadAccount() {
     return data;
   } catch { return null; }
 }
-export async function accountRequest(path, method, body) {
+export async function accountRequest(path, method, body, expectedUserId) {
   const response = await fetch('/api/account/' + path, {
     method, credentials: 'same-origin', cache: 'no-store',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-JML-Account': expectedUserId || '' },
     ...(body === undefined ? {} : { body: JSON.stringify(body) })
   });
   if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) {

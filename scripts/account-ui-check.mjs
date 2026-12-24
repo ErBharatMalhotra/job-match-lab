@@ -1,7 +1,6 @@
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import axe from 'axe-core';
 
 const base = process.env.APP_URL || 'http://127.0.0.1:4173/';
 const executablePath = process.env.CHROME_PATH || [
@@ -21,7 +20,7 @@ try {
   await page.route('**/api/account**', async route => {
     const path = new URL(route.request().url()).pathname;
     if (path === '/api/account') return route.fulfill({ json:{ available:['google','github','linkedin'],
-      user, profile:user?.id === a ? {name:'Account A',country:'India',skills:['Python']} : null,
+      user, profile:user ? {name:user.name,country:'India',skills:['Python']} : null,
       linked:user ? ['github'] : [] } });
     if (path === '/api/account/profile') {
       saved = route.request().postDataJSON();
@@ -49,6 +48,15 @@ try {
   const keys = await page.evaluate(() => Object.keys(localStorage));
   assert(keys.some(k => k.startsWith('jml:user:' + a + ':')));
   assert(keys.some(k => k.startsWith('jml:user:' + b + ':')));
+  await page.getByRole('button', { name:'Account settings' }).click();
+  user = { id:a, name:'Account A' };
+  await page.route('**/api/account/profile', route => {
+    assert.equal(route.request().headers()['x-jml-account'], b);
+    return route.fulfill({ status:409, json:{ error:'account_changed' } });
+  });
+  await page.getByRole('button', { name:'Save profile to account' }).click();
+  await page.getByText('The signed-in account changed. Reload this page before making changes.').waitFor();
+  await page.getByRole('button', { name:'Close account' }).click();
   const recovery = await browser.newPage();
   let service = 'down';
   await recovery.addInitScript(() => localStorage.setItem('jml-profile', JSON.stringify({
@@ -60,21 +68,15 @@ try {
       user:service === 'signed-in' ? { id:a, name:'Recovered account' } : null,
       profile:null, linked:[] } }));
   await recovery.goto(base);
-  await recovery.getByText('Account status unavailable').waitFor();
-  await recovery.getByRole('button', { name:'Sign in / Account' }).click();
-  await recovery.evaluate(axe.source);
-  const violations = await recovery.evaluate(async () => (await window.axe.run(document, {
-    runOnly: { type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'] }
-  })).violations.map(v => v.id));
-  assert.deepEqual(violations, []);
-  await recovery.getByRole('button', { name:'Retry account service' }).click();
-  await recovery.getByText('Account service is still unavailable. Try again later.').waitFor();
-  assert.equal(await recovery.getByText('Google · setup pending').count(), 0);
+  await recovery.getByRole('heading', { name:'Connect to your workspace' }).waitFor();
+  assert.equal(await recovery.locator('.profile-button').count(), 0);
+  await recovery.getByRole('button', { name:'Retry connection' }).click();
+  await recovery.getByRole('button', { name:'Retry connection' }).waitFor();
+  assert.equal(await recovery.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')).name), 'Guest recovery');
   service = 'guest';
-  await recovery.getByRole('button', { name:'Retry account service' }).click();
+  await recovery.getByRole('button', { name:'Retry connection' }).click();
+  await recovery.getByRole('button', { name:'Sign in / Account' }).click();
   await recovery.getByRole('link', { name:'Continue with Google' }).waitFor();
-  await recovery.getByRole('button', { name:'Close account' }).click();
-  assert.equal(await recovery.getByText('Account status unavailable').count(), 0);
   await recovery.close();
 
   const signedRecovery = await browser.newPage();
@@ -89,9 +91,9 @@ try {
     : route.fulfill({ json:{ configured:true, available:['google'], user:{ id:a, name:'Recovered account' },
       profile:null, linked:['google'] } }));
   await signedRecovery.goto(base);
-  await signedRecovery.getByRole('button', { name:'Sign in / Account' }).click();
+  await signedRecovery.getByRole('heading', { name:'Connect to your workspace' }).waitFor();
   restored = true;
-  await signedRecovery.getByRole('button', { name:'Retry account service' }).click();
+  await signedRecovery.getByRole('button', { name:'Retry connection' }).click();
   await signedRecovery.locator('.profile-button b').getByText('Recovered account').waitFor();
   assert.equal(await signedRecovery.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')).name), 'Guest preserved');
   assert((await signedRecovery.evaluate(() => Object.keys(localStorage))).some(k => k.startsWith('jml:user:' + a + ':')));

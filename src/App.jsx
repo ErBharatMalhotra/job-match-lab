@@ -183,20 +183,21 @@ function AccountModal({ account, accountUnavailable, onRetryAccount, profile, se
   useDialogFocus(ref, onClose);
   const run = async action => {
     setBusy(true); setNotice('');
-    try { await action(); } catch (error) { setNotice(error.code === 'reauth_required'
+    try { await action(); } catch (error) { setNotice(error.code === 'account_changed'
+      ? 'The signed-in account changed. Reload this page before making changes.' : error.code === 'reauth_required'
       ? 'Sign out and sign in again before deleting your account.' : 'Account request failed. Please try again.'); }
     finally { setBusy(false); }
   };
   const settings = p => ({ name: p.name, country: p.country, skills: p.skills });
   const applySettings = p => setProfile(old => ({ ...old, ...settings(p), isSample: !!p.isSample }));
   const signOut = () => run(async () => {
-    await accountRequest('logout', 'POST');
+    await accountRequest('logout', 'POST', undefined, user.id);
     if (clearDevice) { try { clearAccountWorkspace(user.id); } catch { /* Storage may be blocked. */ } }
     notifyAccountChange();
     window.location.replace('/');
   });
   const deleteAccount = () => run(async () => {
-    await accountRequest('delete', 'POST', { confirm: 'DELETE' });
+    await accountRequest('delete', 'POST', { confirm: 'DELETE' }, user.id);
     try { clearAccountWorkspace(user.id); } catch { /* Storage may be blocked. */ }
     notifyAccountChange();
     window.location.replace('/');
@@ -219,7 +220,7 @@ function AccountModal({ account, accountUnavailable, onRetryAccount, profile, se
         <div className="account-actions">
           {profile.isSample && <button className="button secondary" onClick={onEdit}>Set up your profile</button>}
           <button className="button primary" disabled={busy || profile.isSample} onClick={() => run(async () => {
-            const result = await accountRequest('profile', 'PUT', settings(profile));
+            const result = await accountRequest('profile', 'PUT', settings(profile), user.id);
             onAccount(old => ({ ...old, profile: result.profile })); setNotice('Profile settings saved to your account.');
           })}>Save profile to account</button>
           {account.profile && <button className="button secondary" disabled={busy} onClick={() => {
@@ -234,7 +235,7 @@ function AccountModal({ account, accountUnavailable, onRetryAccount, profile, se
         <p className="fine">Connecting a method or deleting an account requires a sign-in within the last 15 minutes.</p>
         <div className="account-actions">{accountProviders.map(([id, label]) => account.linked.includes(id)
           ? <span className="pill green" key={id}>{label} connected</span>
-          : account.available.includes(id) && <form key={id} method="post" action={'/api/auth/' + id + '/start'}>
+          : account.available.includes(id) && <form key={id} method="post" action={'/api/auth/' + id + '/start?expected_user_id=' + encodeURIComponent(user.id)}>
             <button className="button secondary" disabled={busy}>Connect {label}</button></form>)}</div>
         <label className="account-check"><input type="checkbox" checked={clearDevice} onChange={e => setClearDevice(e.target.checked)}/>
           Remove this account's local workspace from this browser when signing out</label>
@@ -925,7 +926,7 @@ export default function App({ initialAccount = null }) {
   }, [initialAccount]);
   const [authNotice] = useState(() => {
     const value = new URLSearchParams(window.location.search).get('auth');
-    return value === 'signed_in' ? 'Signed in successfully.' : value === 'linked' ? 'Sign-in method connected.' : value === 'link_conflict'
+    return value === 'account_changed' ? 'The signed-in account changed. Please start again from this page.' : value === 'signed_in' ? 'Signed in successfully.' : value === 'linked' ? 'Sign-in method connected.' : value === 'link_conflict'
       ? 'That sign-in method belongs to another account.' : value === 'reauth'
       ? 'Sign out and sign in again before connecting a sign-in method.' : value ? 'Sign-in was cancelled or could not be completed. Please try again.' : '';
   });

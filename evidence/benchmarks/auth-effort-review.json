@@ -1,0 +1,27 @@
+{
+  "method": "Sequential read-only reviews of one frozen revision. CLI usage matched unique completed local turn contexts. Cached input and reasoning output are subsets.",
+  "runs": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "usage": {
+        "input_tokens": 307715,
+        "cached_input_tokens": 260787,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1881,
+        "reasoning_output_tokens": 599
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 450414,
+        "cached_input_tokens": 395366,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3397,
+        "reasoning_output_tokens": 1492
+      }
+    }
+  ]
+}

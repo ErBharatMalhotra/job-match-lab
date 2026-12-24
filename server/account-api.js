@@ -164,6 +164,8 @@ async function start(request, env, origin, provider) {
   if (!await rateAllowed(request, env)) return json({ error: 'Try again later' }, 429);
   const session = linking ? await sessionFor(request, env, origin) : null;
   if (linking && !session) return json({ error: 'Sign in required' }, 401);
+  if (linking && new URL(request.url).searchParams.get('expected_user_id') !== session.id)
+    return redirect('/?auth=account_changed');
   if (linking && !recent(session)) return redirect('/?auth=reauth');
   const state = random(), verifier = random(), nonce = random(), p = providers[provider];
   await env.DB.prepare('DELETE FROM oauth_flows WHERE expires_at <= ?').bind(now()).run();
@@ -272,6 +274,8 @@ export async function handleAccountRequest(request, env) {
     if (!sameOrigin(request, origin)) return json({ error: 'Forbidden' }, 403);
     const session = await sessionFor(request, env, origin);
     if (!session) return json({ error: 'Sign in required' }, 401);
+    if (request.headers.get('X-JML-Account') !== session.id)
+      return json({ error: 'account_changed' }, 409);
     if (path === '/api/account/profile' && request.method === 'PUT') {
       let value;
       try { value = cleanProfile(await smallJson(request)); } catch { return json({ error: 'Invalid profile' }, 400); }
