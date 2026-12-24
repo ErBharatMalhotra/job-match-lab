@@ -28,8 +28,9 @@ The [adoption review](ADOPTION-REVIEW.md) records the defects found and fixes.
 
 For a source-correction demonstration, open a listing in Explore remote jobs
 and expand **Review or correct signals**. Compare a source cue with a local
-review, then open the planner to see the changed comparison. Remove the
-correction afterward. A changed listing fingerprint deactivates old reviews.
+review. The status message names the skill and action. Then open the planner to
+see the changed comparison. Remove the correction afterward. A changed listing
+fingerprint deactivates old reviews.
 See [listing signal review](LISTING-SIGNAL-REVIEW.md) for the limits.
 
 For a repeatable browser walkthrough, start `npm run preview` after
