@@ -2437,6 +2437,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+1252e78 docs: refresh transfer evaluation after field correction
 a8631cf fix: address independently reproduced reliability issues
 80112ec Merge pull request #96 from ErBharatMalhotra/codex/narrator-keyboard-accessibility
 f643961 Verify Narrator announcements and field keyboard filter
@@ -2448,5 +2449,4 @@ da6b999 Merge pull request #93 from ErBharatMalhotra/codex/field-coverage-reclas
 1a79134 Refresh resilience results with field fixes
 e6e465c Refresh classifier-dependent validation results
 9025963 Refresh field-sensitive transfer evidence
-53c7c44 Normalize field review fingerprint across platforms
 ~~~

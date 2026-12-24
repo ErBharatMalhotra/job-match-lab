@@ -1086,10 +1086,12 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
-      "plannerSkills": [],
+      "plannerSkills": [
+        "TypeScript"
+      ],
       "frequencySkills": [
         "Next.js"
       ],
@@ -1113,20 +1115,19 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
       "plannerSkills": [
-        "CRM",
-        "REST"
+        "TypeScript"
       ],
       "frequencySkills": [
         "Next.js",
-        "CRM"
+        "TypeScript"
       ],
       "cheapestSkills": [
         "Next.js",
-        "CRM"
+        "TypeScript"
       ],
       "heldoutIds": [
         "jobicy:156176",
@@ -1145,24 +1146,25 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
       "plannerSkills": [
+        "TypeScript",
         "CRM",
         "REST"
       ],
       "frequencySkills": [
         "Next.js",
+        "TypeScript",
         "CRM",
-        "REST",
-        "TypeScript"
+        "REST"
       ],
       "cheapestSkills": [
         "Next.js",
+        "TypeScript",
         "CRM",
-        "REST",
-        "TypeScript"
+        "REST"
       ],
       "heldoutIds": [
         "jobicy:156176",
@@ -1181,10 +1183,12 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
-      "plannerSkills": [],
+      "plannerSkills": [
+        "TypeScript"
+      ],
       "frequencySkills": [
         "Next.js"
       ],
@@ -1208,13 +1212,15 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
-      "plannerSkills": [],
+      "plannerSkills": [
+        "TypeScript"
+      ],
       "frequencySkills": [
         "Next.js",
-        "REST"
+        "TypeScript"
       ],
       "cheapestSkills": [
         "Next.js",
@@ -1237,18 +1243,19 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 6,
+      "trainingGaps": 7,
       "heldoutGaps": 5,
       "status": "evaluated",
       "plannerSkills": [
-        "CRM",
-        "REST"
+        "Next.js",
+        "TypeScript",
+        "Excel"
       ],
       "frequencySkills": [
         "Next.js",
+        "TypeScript",
         "CRM",
-        "REST",
-        "TypeScript"
+        "REST"
       ],
       "cheapestSkills": [
         "Next.js",
@@ -1274,7 +1281,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -1305,7 +1312,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -1338,7 +1345,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -1375,7 +1382,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -1406,7 +1413,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -1439,7 +1446,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 16,
+      "trainingGaps": 17,
       "heldoutGaps": 7,
       "status": "evaluated",
       "plannerSkills": [
@@ -11677,7 +11684,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
@@ -11702,7 +11709,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
@@ -11730,22 +11737,25 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
         "Instructional design",
         "Nursing",
+        "Python",
         "Research"
       ],
       "frequencySkills": [
         "Instructional design",
         "Nursing",
+        "Python",
         "Research"
       ],
       "cheapestSkills": [
         "Instructional design",
         "Nursing",
+        "Python",
         "Research"
       ],
       "heldoutIds": [
@@ -11761,7 +11771,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
@@ -11786,7 +11796,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
@@ -11814,22 +11824,25 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 3,
+      "trainingGaps": 4,
       "heldoutGaps": 1,
       "status": "evaluated",
       "plannerSkills": [
         "Instructional design",
         "Nursing",
+        "Python",
         "Research"
       ],
       "frequencySkills": [
         "Instructional design",
         "Nursing",
+        "Python",
         "Research"
       ],
       "cheapestSkills": [
         "Nursing",
         "Instructional design",
+        "Python",
         "Research"
       ],
       "heldoutIds": [
@@ -11845,7 +11858,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -11883,7 +11896,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -11928,7 +11941,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -11979,7 +11992,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -12014,7 +12027,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -12055,7 +12068,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 8,
+      "trainingGaps": 9,
       "heldoutGaps": 6,
       "status": "evaluated",
       "plannerSkills": [
@@ -12103,7 +12116,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12113,7 +12126,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12123,7 +12136,7 @@
       "basis": "required",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12133,7 +12146,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12143,7 +12156,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12153,7 +12166,7 @@
       "basis": "required",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12163,7 +12176,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12173,7 +12186,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12183,7 +12196,7 @@
       "basis": "mentions",
       "costModel": "uniform",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12193,7 +12206,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 20,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12203,7 +12216,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 40,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
@@ -12213,7 +12226,7 @@
       "basis": "mentions",
       "costModel": "varied",
       "budget": 80,
-      "trainingGaps": 0,
+      "trainingGaps": 1,
       "heldoutGaps": 0,
       "status": "insufficient data"
     },
