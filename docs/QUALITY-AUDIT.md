@@ -26,7 +26,14 @@ snapshot time and separates measured results from limitations.
   cues. Saving a grouped result keeps the canonical duplicate key and carries
   the selected provider URL through Applications into the application kit. A
   production-preview browser regression covers both primary and alternate
-  provider selections and the saved application path.
+  provider selections and the saved application path. A later adversarial
+  review exposed source-switch behavior for existing applications, grouping
+  changes that could create duplicate records or unsave the wrong source, loss
+  of original provider URLs, stale kit targets after removal, and hash-route
+  URL collisions. Regression checks now cover source-aware application
+  identity, provider URL retention, history-preserving undo, kit target cleanup
+  and hash-aware URL comparisons. These checks validate local behavior. They do
+  not establish external job-posting quality or user outcomes.
 - On the 23 December index snapshot, 273 of 694 records stored as `Other` now
   receive another field at runtime. This is the classifier's inferred impact,
   not proof that all 273 labels are correct. The field matrix reports current

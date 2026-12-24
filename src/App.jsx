@@ -30,8 +30,8 @@ import { mergeImportedProfile } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
-import { groupListings, listingForSource, sourceObservation } from './lib/listings.js';
-import { applicationMatches, wasSubmitted } from './lib/application-duplicates.js';
+import { groupListings, listingForApplication, listingForSource, sourceObservation } from './lib/listings.js';
+import { applicationMatches, savedApplicationId, wasSubmitted } from './lib/application-duplicates.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
@@ -78,11 +78,7 @@ const freshnessNames = {
   recent: 'Recently observed', stale: 'Observation is older than 48 hours',
   not_in_latest_feed: 'Not in the latest feed', source_unavailable: 'Source check failed', unknown: 'Observation time unknown'
 };
-function savedListingId(job, saved) {
-  if (!job) return null;
-  if (saved[job.id]) return job.id;
-  return job.alternates?.find(alternate => saved[alternate.id])?.id || null;
-}
+function savedListingId(job, saved, source = 'all') { return savedApplicationId(job, saved, source); }
 function observedDate(job) {
   const date = new Date(job.lastSeenAt || job.lastCheckedAt);
   return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
@@ -397,11 +393,11 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
         </details></div>
       </div>
       <div className="results-heading"><h2>Job listings</h2><span className="result-count">{filtered.length.toLocaleString()} results</span></div>
-      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved)} now={now} source={source} onSelect={() => selectJob(job.id)}/>)}
+      <div className="job-list panel">{filtered.slice(0, limit).map(job => <JobRow key={job.id} job={job} profile={profile} selected={active?.id === job.id} saved={!!savedListingId(job, saved, source)} now={now} source={source} onSelect={() => selectJob(job.id)}/>)}
       {!filtered.length && <div className="empty" role="status">{loading && !jobs.length ? 'Loading job index…' : jobs.length && !recentCount && !includeUnverified ? 'No recently observed jobs. Include older or unverified listings to review retained data.' : 'No jobs match these filters. Try a different search.'}</div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved) ? { id: savedListingId(active, saved) } : listingForSource(active, source))} onResume={() => active && startResume(savedListingId(active, saved) || active.id)} onKit={() => active && startKit(listingForSource(active, source))}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved, source)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(active.id, skill, label)} onResetReview={() => active && onResetReview(active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, source) ? { id: savedListingId(active, saved, source) } : listingForSource(active, source))} onResume={() => active && startResume(savedListingId(active, saved, source) || active.id)} onKit={() => active && startKit(listingForSource(active, source), source)}/>
     </div>
   </>;
 }
@@ -704,7 +700,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       return <div className="application-entry" key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
       {due(entry) && <span>Follow-up {followUpState(entry, today) === 'today' ? 'due today' : 'overdue'}</span>}</div>
       <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{statuses.map(s => <option key={s}>{s}</option>)}</select>
-      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(entry.job || job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
       <details className="activity-details"><summary>Activity and follow-up</summary>
         <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
       </details></div>;
@@ -952,10 +948,11 @@ export default function App({ initialAccount = null }) {
     if (!saved[id]) return;
     setRemoved({ id, entry: saved[id] });
     changeSaved(old => { const next = { ...old }; delete next[id]; return next; });
+    setKitTarget(current => current.job?.id === id ? { job: null } : current);
   };
   const undoRemove = () => {
     if (!removed) return;
-    changeSaved(old => ({ ...old, [removed.id]: old[removed.id] || removed.entry }));
+    changeSaved(old => ({ ...old, [removed.id]: removed.entry }));
     setRemoved(null);
   };
   const resumeJobs = useMemo(() => {
@@ -973,10 +970,14 @@ export default function App({ initialAccount = null }) {
     window.scrollTo(0, 0);
   };
   const startResume = id => { setResumeJob(id); navigate('resume'); };
-  const startKit = job => {
-    const existingId = savedListingId(job, saved);
-    const target = existingId ? saved[existingId].job || job : job;
-    if (!existingId) changeSaved(old => ({ ...old, [job.id]: createApplication(job) }));
+  const startKit = (job, source = 'all') => {
+    if (!job) return;
+    const existingId = savedListingId(job, saved, source);
+    const applicationId = existingId || job.id;
+    const target = listingForApplication(job, existingId ? saved[existingId]?.job : null, applicationId);
+    if (existingId) {
+      changeSaved(old => old[existingId] ? { ...old, [existingId]: { ...old[existingId], job: target } } : old);
+    } else changeSaved(old => ({ ...old, [applicationId]: createApplication(target) }));
     setKitTarget({ job: target });
     navigate('kit');
   };

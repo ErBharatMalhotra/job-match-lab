@@ -28,9 +28,37 @@ export function sourceObservation(job, source = 'all') {
 export function listingForSource(job, source = 'all') {
   const observation = sourceObservation(job, source);
   if (!job || !observation || observation === job) return job;
-  return { ...job, source: observation.source, url: observation.url,
+  const observations = [job, ...(job.alternates || [])];
+  const alternates = observations.filter(candidate => candidate !== observation).map((candidate) => ({
+    id: candidate.id, source: candidate.source, url: candidate.url,
+    feedState: candidate.feedState, lastSeenAt: candidate.lastSeenAt,
+    lastCheckedAt: candidate.lastCheckedAt
+  }));
+  return { ...job, source: observation.source, url: observation.url, selectedSourceId: observation.id,
     feedState: observation.feedState, lastSeenAt: observation.lastSeenAt,
-    lastCheckedAt: observation.lastCheckedAt };
+    lastCheckedAt: observation.lastCheckedAt, alternates };
+}
+
+export function listingForApplication(job, existingJob, applicationId) {
+  if (!job) return job;
+  const observations = new Map();
+  for (const item of [existingJob, job].filter(Boolean)) {
+    const primary = { id: item.selectedSourceId || item.id, source: item.source, url: item.url,
+      feedState: item.feedState, lastSeenAt: item.lastSeenAt, lastCheckedAt: item.lastCheckedAt };
+    for (const observation of [primary, ...(item.alternates || [])]) {
+      if (!observation.id || !observation.source) continue;
+      const key = observation.source + '|' + observation.id;
+      observations.set(key, { ...observations.get(key), ...observation });
+    }
+  }
+  const selectedId = job.selectedSourceId || job.id;
+  const selectedKey = job.source + '|' + selectedId;
+  const selected = observations.get(selectedKey) || { id: selectedId, source: job.source, url: job.url,
+    feedState: job.feedState, lastSeenAt: job.lastSeenAt, lastCheckedAt: job.lastCheckedAt };
+  const alternates = [...observations.entries()].filter(([key]) => key !== selectedKey).map(([, value]) => value);
+  return { ...job, id: applicationId || job.id, selectedSourceId: selected.id,
+    source: selected.source, url: selected.url, feedState: selected.feedState,
+    lastSeenAt: selected.lastSeenAt, lastCheckedAt: selected.lastCheckedAt, alternates };
 }
 
 function quality(job, now) {

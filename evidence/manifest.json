@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T09:13:13.992Z",
+  "generatedAt": "2026-12-24T09:36:36.355Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4002,6 +4002,37 @@
       ],
       "telemetryScope": "Whole completed turn.",
       "file": "sessions/113-selected-source-application-flow.json"
+    },
+    {
+      "id": "114-source-flow-adversarial-review",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Run a read-only adversarial review of the merged source selection, saving, duplicate detection and application-kit flow, independently verify any concrete findings, and fix regressions if needed.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-24T09:17:33Z",
+      "turnStartedAt": "2026-12-24T09:17:33Z",
+      "endedAt": "2026-12-24T09:36:23Z",
+      "model": "gpt-6-luna desktop; controlled CLI reviewers gpt-6-luna and gpt-6.3-astra",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "Desktop token usage is unavailable for this turn. The two controlled CLI reviewers' model, medium effort, timestamps and token usage were reconciled to local completed session metadata and are recorded in the public benchmark.",
+      "effortDecision": "Inherited medium effort for this desktop turn. The frozen-revision reviewers were each explicitly run at medium effort to compare independent findings with one bounded prompt.",
+      "acceptance": "Seven unique source, URL and application-history findings were reviewed. Five had direct in-memory reproductions in the read-only reviews and two were traced through handlers and persistence. All seven now have regression coverage. Full suite, production build, preview UX, source-observation, browser-flow and automated accessibility checks pass.",
+      "capabilityFit": "Read repository/product/evidence guidance and the judging review. Pushed the pre-change restore tag, ran two same-revision read-only model reviews, independently examined findings, added unit and browser regressions, updated public evidence, and validated a production build locally.",
+      "capabilities": [
+        "Same-revision independent model review",
+        "Local source and browser-flow inspection",
+        "Independent finding reproduction",
+        "Regression-test design",
+        "Evidence and CI verification"
+      ],
+      "responseSummary": "Fixed source-aware saved identity, selected-provider kit links, primary URL retention, hash-route comparison, application undo history, and stale kit target cleanup. All 293 unit tests pass. Production build, preview UX checks, source-observation checks, browser-flow regression, 18 automated accessibility views, and Cloudflare Functions compilation pass. The automated accessibility scan reported zero violations in all checked views.",
+      "artifacts": [
+        "evidence/benchmarks/source-flow-review-repeatability.json",
+        "evidence/benchmarks/accessibility.json",
+        "evidence/sessions/114-source-flow-adversarial-review.json"
+      ],
+      "telemetryScope": "Whole completed turn.",
+      "file": "sessions/114-source-flow-adversarial-review.json"
     }
   ]
 }

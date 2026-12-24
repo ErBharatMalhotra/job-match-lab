@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { classifyField } from '../src/lib/fields.js';
-import { groupListings, listingForSource, listingKey, uniquePostingIds } from '../src/lib/listings.js';
+import { groupListings, listingForApplication, listingForSource, listingKey, uniquePostingIds } from '../src/lib/listings.js';
 import { allowedLink, linkResult, publicAddress } from '../src/lib/link-health.js';
 import { classifySkillEvidence, locationStatus } from '../src/lib/matching.js';
 import { mergeFeedSnapshots } from '../src/lib/freshness.js';
@@ -41,7 +41,18 @@ describe('quality controls', () => {
     const selected = listingForSource(grouped, 'B');
     expect(selected).toMatchObject({ id: 'primary', source: 'B', url: 'https://example.com/alternate',
       feedState: 'source_unavailable', lastSeenAt: '2026-12-19T11:00:00Z',
-      alternates: [{ id: 'alternate', source: 'B' }] });
+      alternates: [{ id: 'primary', source: 'A', url: 'https://example.com/primary' }] });
+  });
+  it('merges current and saved provider observations when an application target changes', () => {
+    const target = listingForApplication(
+      job('alternate', 'B', { url: 'https://example.com/new-alternate' }),
+      { id: 'primary', selectedSourceId: 'alternate', source: 'B', url: 'https://example.com/old-alternate',
+        alternates: [{ id: 'primary', source: 'A', url: 'https://example.com/primary' }] },
+      'primary'
+    );
+    expect(target).toMatchObject({ id: 'primary', selectedSourceId: 'alternate', source: 'B',
+      url: 'https://example.com/new-alternate',
+      alternates: [{ id: 'primary', source: 'A', url: 'https://example.com/primary' }] });
   });
   it('keeps same-source requisitions and unknown locations separate', () => {
     expect(groupListings([job('a', 'A'), job('b', 'A'), job('c', 'B')])).toHaveLength(3);

@@ -64,6 +64,13 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
   remain consistent in the detail view, and skill cues identify their indexed
   source. The saved application and application kit retain the selected
   provider URL while using the canonical role key for deduplication.
+- [Source and application edge review](../evidence/benchmarks/source-flow-review-repeatability.json)
+  adds a second frozen-revision review with seven unique findings. Five were
+  directly reproduced in the read-only review and two were traced through
+  handlers and persistence. Unit and production-preview browser regressions
+  cover all seven paths. The review adds
+  engineering validation and does not increase the originality or user-value
+  estimate. Model agreement on a code defect is not evidence of user demand.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included
