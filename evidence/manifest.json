@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:41:16.472Z",
+  "generatedAt": "2026-12-24T10:47:35.259Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4176,6 +4176,39 @@
       ],
       "telemetryScope": "This work segment.",
       "file": "sessions/118-draft-aware-resume-evidence.json"
+    },
+    {
+      "id": "119-draft-evidence-release",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify the draft-aware resume evidence change after merge and deployment.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T10:47:15Z",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. End time was observed from the system clock.",
+      "effortDecision": "Inherited medium effort for release checks. Use CI and production browser interactions as independent verification gates.",
+      "acceptance": "PR #102 merged as 28f759e1687a0c054b7103f4a764b63e106680c6 after both quality checks passed. Main CI succeeded. Cloudflare Pages marked ebd60b9a active. The draft-aware browser flow passed on the immutable deployment and canonical hostname.",
+      "capabilityFit": "Inspected PR checks, merged after green CI, checked the active Cloudflare deployment, and exercised inclusion and edit transitions in production browser tests.",
+      "capabilities": [
+        "GitHub pull-request and Actions inspection",
+        "Cloudflare Pages deployment inspection",
+        "Production browser-flow regression checks",
+        "Public evidence generation"
+      ],
+      "responseSummary": "The first immutable-host browser check timed out waiting for a job row. Five isolated fixture replays passed, followed by successful full browser checks on both hostnames. The transient cause was not established. Main CI completed successfully.",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/102",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51567846377",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51567834630",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51568353929",
+        "https://ebd60b9a.job-match-lab.pages.dev/",
+        "https://job-match-lab.pages.dev/",
+        "restore-20261224-pre-draft-evidence-fbaceb1"
+      ],
+      "telemetryScope": "Release verification segment.",
+      "file": "sessions/119-draft-evidence-release.json"
     }
   ]
 }
