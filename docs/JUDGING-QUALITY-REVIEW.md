@@ -38,6 +38,12 @@ judges may score differently. The previous 86-point estimate remains in
   or human usability measurement.
 - [Originality review](ORIGINALITY-REVIEW.md) includes current public product
   descriptions and a reproducible selected in-sample trade-off.
+- [Listing signal review](LISTING-SIGNAL-REVIEW.md) adds local, version-aware
+  corrections shared by the explorer and planner. Browser checks cover
+  persistence, changed listings and reset. Corrections remain self-reported.
+- Backup and accessibility milestones 101 and 102 now have reconciled
+  completed-turn model, effort and usage records. Both used inherited medium
+  effort. This does not establish the effect of changing effort.
 - [Fresh validation](FRESH-QUALITY-VALIDATION.md) includes losses and ties.
 - The private PDF review draft is generated using
   `node scripts/render-submission-draft.mjs --expanded-transcript` after

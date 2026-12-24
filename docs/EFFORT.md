@@ -29,4 +29,12 @@ the 16 candidates. The dashboard now identifies the least expensive extension
 across every comparable posting. Exhaustive enumeration agreed for all 17
 fixture budgets. The browser check confirmed the extra hours and source link.
 The planner also passed the separate ten-scenario snapshot calculation.
+
+## Backup and accessibility turns, 24 December
+
+Records 101 and 102 were matched to distinct completed desktop turns using the
+local user request and turn ID. Both reported gpt-6-luna at medium effort.
+Their token counts cover each whole turn. Cached input and reasoning output
+are subsets of input and output respectively. The raw logs remain private.
+The current turn cannot be reconciled until its completion event is recorded.
 These checks resolved the discrepancy without a further model run.
