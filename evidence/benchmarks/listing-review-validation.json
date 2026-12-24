@@ -1,0 +1,11 @@
+{
+  "seed": 7242026,
+  "scenarios": 300,
+  "postings": 6000,
+  "activeReviews": 3045,
+  "staleReviews": 932,
+  "coverageGains": 41,
+  "coverageLosses": 36,
+  "plannerComparisons": 600,
+  "limitation": "Synthetic bounded fixtures verify calculation and propagation. They do not validate employer requirements or user outcomes."
+}

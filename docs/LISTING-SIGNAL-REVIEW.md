@@ -26,3 +26,9 @@ Run `node scripts/listing-review-check.mjs` against a production preview to
 check correction, planner propagation, persistence, changed-listing handling
 and reset. Unit tests cover source preservation, invalid labels, backup
 compatibility and account isolation.
+
+Run `node scripts/validate-listing-review.mjs --check` for the deterministic
+reference study. It compares 300 synthetic scenarios and 6,000 postings with
+an independent fixture calculation and the planner. It includes stale reviews,
+coverage gains and losses. Regenerate the report with `--write` after reviewing
+intentional changes. This check does not measure hiring outcomes or usability.
