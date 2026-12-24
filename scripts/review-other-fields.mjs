@@ -8,9 +8,12 @@ const fixture = JSON.parse(await readFile('evidence/benchmarks/field-other-revie
 const baselineIndex = process.argv.indexOf('--baseline');
 const baselineRef = baselineIndex >= 0 ? process.argv[baselineIndex + 1] : null;
 if (baselineIndex >= 0 && !baselineRef) throw new Error('--baseline requires a git ref');
-const source = baselineRef
+const sourceBytes = baselineRef
   ? execFileSync('git', ['show', baselineRef + ':src/lib/fields.js'])
   : await readFile('src/lib/fields.js');
+// Normalize line endings so the reviewed-code fingerprint is stable on Windows
+// and Linux CI runners.
+const source = Buffer.from(sourceBytes.toString().replace(/\r\n/g, '\n'));
 const matcher = baselineRef
   ? await import('data:text/javascript;base64,' + source.toString('base64'))
   : current;
