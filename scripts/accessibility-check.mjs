@@ -46,6 +46,9 @@ try {
   await page.getByText('Check skill-plan stability', { exact: true }).click();
   await scan(page, 'Skill plan stability');
   await page.getByText('Check skill-plan stability', { exact: true }).click();
+  await page.getByText('Stress-test learning estimates', { exact: true }).click();
+  await scan(page, 'Learning estimate stress test');
+  await page.getByText('Stress-test learning estimates', { exact: true }).click();
   await page.getByText('Compare planning strategies', { exact: true }).click();
   await scan(page, 'Planning strategy comparison');
   await page.getByText('Compare planning strategies', { exact: true }).click();

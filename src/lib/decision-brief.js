@@ -22,6 +22,10 @@ export function decisionBrief(result, profile, settings, now = Date.now()) {
     '- Planning goal: ' + (result.sourceSensitivity?.goal === 'resilient' ? 'Source resilience' : 'Listing coverage'),
     '- Learning budget: ' + result.budget + ' hours',
     '- Confirmed skills: ' + text([...known].join(', ') || 'None'),
+    ...(Object.keys(options.upperCosts).length ? [
+      '- Stress-test upper estimates (hours, before nominal floor): ' +
+        text(Object.entries(options.upperCosts).map(([skill, hours]) => skill + ' ' + hours).join(', '))
+    ] : []),
     '', '## Hypothetical learning plan', '',
     'Estimated total: ' + result.hours + ' hours.', '',
     ...(result.optimality ? [result.optimality.coverageProven ? 'Maximum detected coverage is proven for the current scope and budget.' :

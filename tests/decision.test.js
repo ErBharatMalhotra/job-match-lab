@@ -228,9 +228,9 @@ describe('apply or learn decisions', () => {
   it('normalizes persisted settings and discards unknown skills and fields', () => {
     expect(decisionSettings({ field: 'invalid', query: 'x'.repeat(150), budget: 9000,
       costs: { SQL: 0, Python: 9000, invalid: 1 } })).toEqual({
-      field: 'all', query: 'x'.repeat(120), basis: 'required', goal: 'coverage', budget: 1000, costs: { SQL: 1, Python: 1000 }
+      field: 'all', query: 'x'.repeat(120), basis: 'required', goal: 'coverage', budget: 1000, costs: { SQL: 1, Python: 1000 }, upperCosts: {}
     });
-    expect(decisionSettings(null)).toEqual({ field: 'all', query: '', basis: 'required', goal: 'coverage', budget: 40, costs: {} });
+    expect(decisionSettings(null)).toEqual({ field: 'all', query: '', basis: 'required', goal: 'coverage', budget: 40, costs: {}, upperCosts: {} });
   });
   it('separates current coverage, hypothetical coverage and uncertainty', () => {
     const result = buildDecision(jobs, profile, { now, budget: 25, costs: { SQL: 10, Python: 15 } });

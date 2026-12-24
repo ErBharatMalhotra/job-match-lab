@@ -110,3 +110,9 @@ open. The synthetic and keyboard checks do not establish user satisfaction.
 The model review is one task at one effort and cannot establish which model is
 best. The final submission needs a fresh evidence export and manual privacy
 review near the deadline.
+
+The decision dashboard also compares the current plan with a plan optimized
+under simultaneous upper learning-hour estimates. The browser saves explicit
+bounds and shows gained and lost listings. Independent enumeration checks
+synthetic fixtures. This adds a decision aid with explicit assumptions and
+does not establish a unique market feature or measured learning outcomes.
