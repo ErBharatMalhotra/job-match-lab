@@ -294,7 +294,8 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .application-entry { border-top: 1px solid var(--line); padding-bottom: 10px; min-width: 0; }
 .application-entry .mini-job { border: 0; }
 .activity-details { margin: 0 0 4px; }
-.activity-details summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 13px; }
+.activity-details summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 13px;
+  min-height: 36px; box-sizing: border-box; padding-block: 8px; }
 .application-activity { min-width: 0; overflow-wrap: anywhere; }
 .application-activity h3 { margin: 15px 0 6px; }
 .activity-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }

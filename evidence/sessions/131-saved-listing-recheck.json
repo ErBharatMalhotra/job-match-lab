@@ -1,0 +1,31 @@
+{
+  "id": "131-saved-listing-recheck",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Add explicit provider-specific listing change review to saved applications.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T12:32:04Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "effortDecision": "Used focused source-identity, freshness and adoption tests for a consequential saved-application workflow.",
+  "capabilityFit": "Inspected saved snapshots and source matching, implemented explicit adoption, and replayed the browser workflow in production preview.",
+  "capabilities": [
+    "Repository workflow inspection",
+    "Unit regression tests",
+    "Playwright production preview",
+    "CI browser automation"
+  ],
+  "responseSummary": "Saved applications compare the same provider observation with their saved snapshot. Users can adopt recent verified changes while preserving status and activity. Missing and failed observations remain uncertain.",
+  "acceptance": "317 unit tests, production build, application browser flows and accessibility scans passed. CI exposed an ambiguous activity selector and insufficient disclosure target size. Both were corrected and locally rechecked.",
+  "artifacts": [
+    "src/lib/application-listing-review.js",
+    "src/ApplicationListingReview.jsx",
+    "tests/application-listing-review.test.js",
+    "scripts/application-listing-review-check.mjs",
+    "scripts/application-activity-check.mjs",
+    "src/styles.css"
+  ],
+  "telemetryScope": "Saved listing recheck work segment."
+}

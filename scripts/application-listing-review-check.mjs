@@ -1,0 +1,36 @@
+import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { createApplication } from '../src/lib/application-activity.js';
+
+const executablePath = process.env.CHROME_PATH || [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+].find(existsSync);
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless:true });
+const now = new Date().toISOString();
+const old = { id:'board:1', source:'Board', title:'Analyst', company:'Example', location:'India',
+  url:'https://example.com/job', skills:['SQL'], skillEvidence:{ SQL:'required' },
+  descriptionHash:'old', feedState:'seen', lastSeenAt:now };
+const current = { ...old, skills:['SQL','Python'], skillEvidence:{ SQL:'required', Python:'required' }, descriptionHash:'new' };
+const saved = { ...createApplication(old), status:'Applied' };
+try {
+  const page = await browser.newPage();
+  await page.addInitScript(value => localStorage.setItem('jml-saved', JSON.stringify(value)), { [old.id]:saved });
+  await page.route('**/assets/jobs-*.json', route => route.fulfill({ json:{ generatedAt:now, jobs:[current], sourceStatus:[] } }));
+  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil:'networkidle' });
+  await page.getByRole('button', { name:'Applications', exact:true }).click();
+  await page.getByRole('button', { name:'Listing changes · 1' }).click();
+  await page.getByText('Review listing update', { exact:true }).click();
+  await page.getByText('Added skill mentions · Python').waitFor();
+  await page.getByRole('button', { name:'Save reviewed listing snapshot' }).click();
+  await page.getByRole('status').filter({ hasText:'Reviewed listing snapshot saved.' }).waitFor();
+  const result = await page.evaluate(id => JSON.parse(localStorage.getItem('jml-saved'))[id], old.id);
+  assert.equal(result.status, 'Applied');
+  assert.deepEqual(result.job.skills, ['SQL','Python']);
+  assert.equal(result.activity.at(-1).type, 'listing');
+  await page.getByRole('button', { name:'Listing changes · 0' }).click();
+  await page.getByText('Review listing update', { exact:true }).click();
+  await page.getByText('No changes to comparable indexed fields were detected.').waitFor();
+  console.log('Saved listing comparison and explicit snapshot adoption passed.');
+} finally { await browser.close(); }

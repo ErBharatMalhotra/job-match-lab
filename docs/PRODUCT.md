@@ -44,6 +44,12 @@ choose replacement and opt out of individual detected profile fields. Sample
 profiles discard example claims when importing. Review remains necessary
 because text extraction and field detection can be incomplete.
 
+Saved applications can compare their stored listing snapshot with the same
+provider's latest recent indexed observation. Users explicitly save reviewed
+changes, preserving application status and activity. Missing or failed feeds
+leave vacancy status unknown. Description changes are detectable only when both
+snapshots have fingerprints.
+
 ## Milestones
 1. Research, source permissions, data adapters and evidence setup.
 2. Search, filtering, location evidence and skill simulation.
