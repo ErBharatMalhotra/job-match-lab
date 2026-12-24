@@ -1,0 +1,18 @@
+{
+  "id": "138-provider-continuity",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Show source continuity for the active skill plan using each matching provider observation's own evidence.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task metadata was not exposed in this work record.",
+  "effortDecision": "Reviewed conservative eligibility and grouping boundaries before adding a separate continuity display.",
+  "capabilityFit": "Repository inspection, targeted implementation, unit tests and a production browser fixture verified source-specific behavior.",
+  "capabilities": ["Repository inspection", "Unit testing", "Production build", "Playwright browser testing", "Git restore tag", "CI automation"],
+  "responseSummary": "Added a separate observed continuity check while preserving the primary-only optimizer. Matching listings may represent different requisitions or syndicated data.",
+  "acceptance": "330 unit tests and production build passed. The browser fixture verified the alternate link and single-provider loss.",
+  "artifacts": ["src/lib/provider-continuity.js", "src/lib/provider-continuity.test.js", "src/ProviderContinuity.jsx", "scripts/provider-continuity-check.mjs", "docs/SOURCE-RESILIENCE.md"]
+}
