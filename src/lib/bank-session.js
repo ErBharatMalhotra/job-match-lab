@@ -2,6 +2,18 @@ import { QUESTION_BANK } from './question-bank.js';
 
 const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
 export const bankQuestion = id => byId.get(id);
+// A saved session may refer to a question removed or changed in a later release.
+export function compatibleBankSession(session) {
+  return !!session && Array.isArray(session.items) && session.items.length > 0 &&
+    Number.isInteger(session.index) && session.index >= 0 && session.index < session.items.length &&
+    session.items.every(item => {
+      const question = bankQuestion(item.id);
+      if (!question || question.type === 'executable' || !Array.isArray(item.order)) return false;
+      const length = question.options?.length || 0;
+      return item.order.length === length && new Set(item.order).size === length &&
+        item.order.every(index => Number.isInteger(index) && index >= 0 && index < length);
+    });
+}
 export function createBankSession(questions, timed = false, now = Date.now(), random = Math.random) {
   return {
     id: 'bank-' + now, index:0, answers:{}, deadline:timed ? now + questions.length * 60000 : null,

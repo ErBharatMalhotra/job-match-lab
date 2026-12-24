@@ -52,6 +52,11 @@ describe('private workspace backups', () => {
       b => { b.data['jml-saved']['job-1'].job.url = 'javascript:alert(1)'; },
       b => { b.data['jml-assessments'].active = { questions: [] }; },
       b => { b.data['jml-assessments'].history = [{ questions: [] }]; },
+      b => { b.data['jml-assessments'].active.answers = { missing: 0 }; },
+      b => { b.data['jml-assessments'].active.questions[0].options = []; },
+      b => { b.data['jml-assessments'].bankSession.items[0].order = [0, 0]; },
+      b => { b.data['jml-assessments'].bankSession.items[0].order = [-1]; },
+      b => { b.data['jml-assessments'].bankSession.answers = { missing: 0 }; },
       b => { b.data['jml-saved']['job-1'].job.changes = [{ addedSkills: null }]; },
       b => { b.data['jml-profile'].skillProofs = { SQL: { note: {} } }; },
       b => { b.data['jml-profile'].skills = {}; },
@@ -65,6 +70,16 @@ describe('private workspace backups', () => {
     const poisoned = JSON.stringify(valid).replace('"country":"India"', '"country":"India","__proto__":{}');
     expect(() => parseWorkspaceBackup(poisoned)).toThrow();
     expect(() => parseWorkspaceBackup(' '.repeat(MAX_BACKUP_BYTES + 1))).toThrow(/4 MB/);
+  });
+
+  it('round trips an answered practice attempt and bank session', () => {
+    const input = workspace();
+    const active = input['jml-assessments'].active;
+    active.answers[active.questions[0].id] = 0;
+    const bank = input['jml-assessments'].bankSession;
+    bank.answers[bank.items[0].id] = 0;
+    expect(parseWorkspaceBackup(createWorkspaceBackup(input)).data['jml-assessments'])
+      .toEqual(input['jml-assessments']);
   });
 
   it('rolls back partial writes on quota errors', () => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BANK_CATEGORIES, QUESTION_BANK } from './lib/question-bank.js';
-import { bankQuestion, createBankSession, finishBankSession, scoreBankSession } from './lib/bank-session.js';
+import { bankQuestion, compatibleBankSession, createBankSession, finishBankSession, scoreBankSession } from './lib/bank-session.js';
 
 const PAGE = 15;
 const difficulties = ['Foundation','Intermediate','Advanced','Reflection'];
@@ -20,6 +20,7 @@ export default function QuestionBank({ store, setStore, onBack, onLab }) {
   const [confirm, setConfirm] = useState(false);
   const [now, setNow] = useState(Date.now);
   const session = store.bankSession;
+  const compatible = !session || compatibleBankSession(session);
   const finish = () => {
     setStore(old => finishBankSession(old, Date.now()));
     setReviewId(''); setConfirm(false); setView('review');
@@ -79,8 +80,9 @@ export default function QuestionBank({ store, setStore, onBack, onLab }) {
           <label className="field-label">Search questions<input value={search} onChange={resetPage(setSearch)} placeholder="Search topics or companies"/></label>
         </div>
         <p role="status">{matching.length} matching exercises</p>
+      {session && !compatible && <p className="notice" role="alert">This saved session contains questions that changed or are no longer available. Discard it to start a new mock.</p>}
         {session ? <div className="detail-actions">
-          <button className="button primary" onClick={() => setView('session')}>Resume bank session</button>
+          <button className="button primary" disabled={!compatible} onClick={() => setView('session')}>Resume bank session</button>
           <button className="button secondary" onClick={() => setConfirm(true)}>Discard session</button>
           {confirm && <button className="button secondary" onClick={() => {
             setStore(old => ({ ...old, bankSession:null })); setConfirm(false);
@@ -107,7 +109,8 @@ export default function QuestionBank({ store, setStore, onBack, onLab }) {
           <div className="practice-history" key={s.id}><span>{s.items.length} exercises · {new Date(s.finishedAt).toLocaleDateString()}</span>
             <button className="button secondary" onClick={() => { setReviewId(s.id); setView('review'); }}>Review session</button></div>)}</>}
       </>}
-      {view === 'session' && session && question && <div className="practice-session">
+      {view === 'session' && session && !compatible && <p className="notice" role="alert">This session changed. Return to Browse bank to discard it.</p>}
+      {view === 'session' && session && compatible && question && <div className="practice-session">
         <div className="practice-meta"><span>{question.category} · Question {session.index + 1} of {session.items.length}</span>
           {session.deadline && <span role="timer">{clock(session.deadline - now)}</span>}</div>
         <progress value={Object.keys(session.answers).length} max={session.items.length} aria-label="Answered exercises"/>

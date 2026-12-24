@@ -21,14 +21,29 @@ const safeJob = job => object(job) && ['id', 'title', 'company', 'url'].every(ke
   && (job.alternates === undefined || Array.isArray(job.alternates) && job.alternates.every(a =>
     object(a) && typeof a.id === 'string' && typeof a.source === 'string' && webUrl(a.url)));
 const integers = value => Array.isArray(value) && value.every(Number.isSafeInteger);
+const nullableTime = value => value === null || Number.isSafeInteger(value) && value >= 0;
+const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
 const validAttempt = a => object(a) && typeof a.id === 'string' && typeof a.packId === 'string' &&
   ['study', 'timed'].includes(a.mode) && object(a.answers) && Number.isSafeInteger(a.index) &&
+  Number.isSafeInteger(a.startedAt) && nullableTime(a.deadline) &&
   Array.isArray(a.questions) && a.index >= 0 && a.index < a.questions.length && a.questions.every(q =>
     object(q) && typeof q.id === 'string' && typeof q.prompt === 'string' && strings(q.options) &&
-    Number.isSafeInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length);
+    q.options.length >= 2 && optionalStrings(q, ['topic', 'explanation']) &&
+    Number.isSafeInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length) &&
+  uniqueIds(a.questions) && Object.entries(a.answers).every(([id, answer]) => {
+    const q = a.questions.find(item => item.id === id);
+    return q && Number.isSafeInteger(answer) && answer >= 0 && answer < q.options.length;
+  });
 const validBank = s => object(s) && typeof s.id === 'string' && object(s.answers) &&
-  Number.isSafeInteger(s.index) && Array.isArray(s.items) && s.index >= 0 && s.index < s.items.length &&
-  s.items.every(item => object(item) && typeof item.id === 'string' && integers(item.order));
+  nullableTime(s.deadline) && Number.isSafeInteger(s.index) && Array.isArray(s.items) &&
+  s.index >= 0 && s.index < s.items.length && s.items.every(item =>
+    object(item) && typeof item.id === 'string' && integers(item.order) &&
+    new Set(item.order).size === item.order.length && item.order.every(n => n >= 0 && n < item.order.length)) &&
+  uniqueIds(s.items) && Object.entries(s.answers).every(([id, answer]) => {
+    const item = s.items.find(entry => entry.id === id);
+    return item && (item.order.length ? Number.isSafeInteger(answer) && answer >= 0 && answer < item.order.length
+      : typeof answer === 'string' && answer.length <= 4000);
+  });
 
 // Reject dangerous keys and excessive nesting before passing imported data to React.
 function safeTree(value, depth = 0, budget = { nodes: 0 }) {

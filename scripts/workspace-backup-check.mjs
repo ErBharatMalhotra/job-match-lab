@@ -66,5 +66,19 @@ try {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-versions')).general.selected[0]), 0);
   await page.getByRole('button', { name: 'Assessment practice', exact: true }).click();
   await page.getByText('Practice in progress', { exact: true }).waitFor();
-  console.log('Private backup download, validation, named review region, keyboard focus, cancellation and restore passed.');
+  // Simulate a structurally valid session from a release whose question was removed.
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('jml-assessments'));
+    store.bankSession = { id: 'old-bank', index: 0, answers: {}, deadline: null,
+      items: [{ id: 'removed-question', order: [0, 1] }] };
+    localStorage.setItem('jml-assessments', JSON.stringify(store));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Explore question bank' }).click();
+  await page.getByRole('alert').filter({ hasText: 'no longer available' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Resume bank session' }).isDisabled(), true);
+  await page.getByRole('button', { name: 'Discard session' }).click();
+  await page.getByRole('button', { name: 'Confirm discard' }).click();
+  await page.getByRole('button', { name: 'Start randomized mock' }).waitFor();
+  console.log('Private backup round trip, keyboard review, and incompatible bank-session recovery passed.');
 } finally { await browser.close(); }
