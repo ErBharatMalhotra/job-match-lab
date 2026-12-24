@@ -2355,19 +2355,21 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Effort decision** Inherited medium effort. Classifier rules affect the field filters and planner cache, so changes were checked against reviewed cases, legacy-row integration, unit tests, UX and accessibility checks, and a production build.
 **Acceptance check** Reclassify recognizable legacy Other rows at runtime, keep uncertain rows in Other, use the effective field in planner invalidation, and report sample results without claiming independent accuracy.
 **Turn start** 2026-12-24T06:57:28.903Z
-**Capability fit** Repository instructions, product and evidence docs informed scope. Source-index inspection identified stale Other labels. A reproducible developer-labeled sample compared the previous and revised rules. Unit and Playwright checks covered classification, filters, cards, details and planner cache behavior. CI now runs the regression and UI fixtures.
+**Capability fit** Repository instructions, product and evidence docs informed scope. Source-index inspection identified stale Other labels. A reproducible developer-labeled sample compared the previous and revised rules. Unit and Playwright checks covered classification, filters, cards, details and planner cache behavior. CI exposed a cross-platform newline-sensitive fingerprint and a fresh-transfer fixture affected by the classifier change. The fingerprint is now normalized and the derived fixture report has been refreshed.
 **Token usage** Unavailable
 **Telemetry source** Observed model and inherited effort. End time and final token usage are pending completed-turn reconciliation.
 **Telemetry scope** Whole completed turn, including shared work.
 **Capabilities** Repository instruction review, Source-index and classifier analysis, Deterministic sample review, React application code review, Vitest unit tests, Playwright browser checks, UX regression checks, axe accessibility checks, Production build, CI workflow updates, Evidence and quality report updates
 **Chat text** Omitted from public evidence.
-**Response / outcome** Reclassified recognizable legacy rows stored as Other using existing title and category text, while leaving uncertain rows under Other. Updated planning cache keys to use effective fields. Added 36 reviewed cases across nine sources, with 25 labeled cases and 11 ambiguous exclusions. The developer-labeled sample improved from 0/25 to 25/25, but it informed tuning and is not an independent accuracy measure. On the 23 December snapshot, 250 of 694 raw Other rows receive a different field under current rules. Unit, classifier, legacy-row UI, listing-review, UX, accessibility and build checks passed. The Narrator app inventory showed no open Narrator window when checked, and spoken audio was not tested in this task.
+**Response / outcome** Reclassified recognizable legacy rows stored as Other using existing title and category text, while leaving uncertain rows under Other. Updated planning cache keys to use effective fields. Added 36 reviewed cases across nine sources, with 25 labeled cases and 11 ambiguous exclusions. The developer-labeled sample improved from 0/25 to 25/25, but it informed tuning and is not an independent accuracy measure. On the 23 December snapshot, 250 of 694 raw Other rows receive a different field under current rules. Updated the frozen fresh-transfer report after training-side field counts changed. Its outcome stayed at 2 better and 2 tied among 4 evaluated scenarios, with 92 insufficient-data scenarios. Unit, classifier, legacy-row UI, listing-review, UX, accessibility and build checks passed. The first CI run exposed two stale/platform-sensitive checks, which were corrected. The Narrator app inventory showed no open Narrator window when checked, and spoken audio was not tested in this task.
 **Evidence type** Unspecified
 **Artifacts** src/lib/fields.js, src/lib/decision.js, tests/fields-and-feeds.test.js, tests/refined-decision.test.js, scripts/review-other-fields.mjs, scripts/field-classification-check.mjs, evidence/benchmarks/field-other-review-cases.json, evidence/benchmarks/field-other-baseline.json, evidence/benchmarks/field-other-validation.json, evidence/benchmarks/field-coverage.json, evidence/benchmarks/quality-summary.json, docs/QUALITY-AUDIT.md
 
 ## Recent commits
 
 ~~~text
+53c7c44 Normalize field review fingerprint across platforms
+3d4db26 Improve legacy job field coverage
 b515e50 Merge pull request #92 from ErBharatMalhotra/codex/narrator-review-feedback
 cc3714d Improve accessible listing review feedback
 cb66735 Merge pull request #91 from ErBharatMalhotra/codex/reconcile-market-telemetry
@@ -2378,6 +2380,4 @@ e94a803 Merge pull request #89 from ErBharatMalhotra/codex/current-turn-evidence
 2eba50a Record observed model and effort for active review turn
 101624b Merge pull request #88 from ErBharatMalhotra/codex/validate-review-impact
 36a583a Validate listing review impact against seeded reference cases
-4164482 Merge pull request #87 from ErBharatMalhotra/codex/listing-review-impact
-9444a3e Explain coverage changes from local listing reviews
 ~~~
