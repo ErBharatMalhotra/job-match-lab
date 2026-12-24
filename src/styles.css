@@ -331,6 +331,15 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 
 .resume-import-panel { border: 1px solid var(--line, #dce2ec); border-radius: 12px; padding: 12px; margin: 12px 0; }
 .resume-import-panel .field-label:first-child { margin-top: 0; }
+.resume-evidence-check { border: 1px solid var(--line, #dce2ec); border-radius: 12px; padding: 12px; margin: 12px 0; }
+.resume-evidence-check > summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.resume-evidence-check > p:first-of-type { margin-top: 10px; }
+.resume-evidence-item { border-top: 1px solid var(--line, #dce2ec); padding: 10px 0; }
+.resume-evidence-item .section-heading { margin-bottom: 4px; }
+.resume-evidence-item h3 { margin: 0; font-size: 14px; }
+.resume-evidence-item p { margin: 4px 0; }
+.resume-evidence-item ul { margin: 6px 0 0; padding-left: 20px; }
+.resume-evidence-item li { margin: 4px 0; line-height: 1.5; overflow-wrap: anywhere; }
 .import-review { margin-top: 12px; padding-top: 10px; border-top: 1px solid #dce2ec; }
 .import-skills { margin: 12px 0; border: 1px solid #dce2ec; border-radius: 8px; }
 

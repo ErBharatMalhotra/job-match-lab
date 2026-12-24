@@ -59,6 +59,7 @@ jobs:
           npm run test:ux
           node scripts/account-ui-check.mjs
           node scripts/linkedin-pdf-check.mjs
+          npm run test:resume-evidence
           node scripts/practice-ui-check.mjs
           node scripts/company-practice-check.mjs
           node scripts/bank-ats-check.mjs

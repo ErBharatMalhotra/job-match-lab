@@ -20,7 +20,7 @@
     "Regression-test design",
     "Evidence and CI verification"
   ],
-  "responseSummary": "Fixed source-aware saved identity, selected-provider kit links, primary URL retention, hash-route comparison, application undo history, and stale kit target cleanup. All 293 unit tests pass. Production build, preview UX checks, source-observation checks, browser-flow regression, 18 automated accessibility views, and Cloudflare Functions compilation pass. The automated accessibility scan reported zero violations in all checked views.",
+  "responseSummary": "Fixed source-aware saved identity, selected-provider kit links, primary URL retention, hash-route comparison, application undo history, and stale kit target cleanup. All 293 unit tests pass. Production build, preview UX checks, source-observation checks, browser-flow regression, 19 automated accessibility views, and Cloudflare Functions compilation pass. The automated accessibility scan reported zero violations in all checked views.",
   "artifacts": [
     "evidence/benchmarks/source-flow-review-repeatability.json",
     "evidence/benchmarks/accessibility.json",

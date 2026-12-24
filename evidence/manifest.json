@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T09:47:34.954Z",
+  "generatedAt": "2026-12-24T10:00:57.360Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4025,7 +4025,7 @@
         "Regression-test design",
         "Evidence and CI verification"
       ],
-      "responseSummary": "Fixed source-aware saved identity, selected-provider kit links, primary URL retention, hash-route comparison, application undo history, and stale kit target cleanup. All 293 unit tests pass. Production build, preview UX checks, source-observation checks, browser-flow regression, 18 automated accessibility views, and Cloudflare Functions compilation pass. The automated accessibility scan reported zero violations in all checked views.",
+      "responseSummary": "Fixed source-aware saved identity, selected-provider kit links, primary URL retention, hash-route comparison, application undo history, and stale kit target cleanup. All 293 unit tests pass. Production build, preview UX checks, source-observation checks, browser-flow regression, 19 automated accessibility views, and Cloudflare Functions compilation pass. The automated accessibility scan reported zero violations in all checked views.",
       "artifacts": [
         "evidence/benchmarks/source-flow-review-repeatability.json",
         "evidence/benchmarks/accessibility.json",
@@ -4069,6 +4069,44 @@
       ],
       "telemetryScope": "Whole completed turn.",
       "file": "sessions/115-source-flow-release-verification.json"
+    },
+    {
+      "id": "116-resume-skill-evidence-map",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Add a local, explainable check that maps indexed target-job skills to exact user-authored resume evidence, then verify behavior, responsive layout, accessibility and build integrity.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T10:00:34Z",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": null,
+      "telemetrySource": "This desktop turn's precise start time and token usage were unavailable. The inherited model and medium effort were observed in session context. The end time is observed from the system clock.",
+      "effortDecision": "Inherited medium effort for a bounded feature spanning resume text parsing, product UI and privacy behavior. No model or effort change was made.",
+      "acceptance": "296 unit tests pass, production build passes, targeted resume evidence browser flow passes, UX and source-observation checks pass, 19 accessibility views report zero violations, Cloudflare Functions compile, evidence redaction tests pass, and a synthetic-data visual review confirms the expanded panel is legible and responsive.",
+      "capabilityFit": "Read product, evidence and judging guidance; reviewed current official competitor documentation; wrote failing-first unit coverage; implemented a pure local matching module and a clear UI; integrated it in Resume Studio; added browser coverage to CI; reviewed a synthetic-data screenshot; and ran full local validation.",
+      "capabilities": [
+        "Repository and product-context review",
+        "Official competitor documentation research",
+        "Test-first implementation",
+        "Browser-local resume text analysis",
+        "Playwright UI and responsive verification",
+        "Automated accessibility audit",
+        "Evidence record and pack generation"
+      ],
+      "responseSummary": "Added a Resume Studio panel that maps target-job skills to exact experience bullet text, identifies skills-list-only entries and unmatched skills, labels job cue importance, and explains that literal text matches do not prove proficiency. The matching is browser-local and does not rewrite or upload resume text. Teal and Huntr already offer adjacent job-to-resume keyword matching, so the feature is documented as an integrated product workflow rather than a unique capability. No human usability study or hiring-outcome claim is made. A first attempt to run a browser screenshot without an installed Playwright browser failed; the repository's Chrome executable was used successfully afterward. The UX check initially targeted an inactive port and passed when pointed at the active preview port.",
+      "artifacts": [
+        "src/lib/resume-evidence.js",
+        "src/ResumeEvidenceCheck.jsx",
+        "tests/resume-evidence.test.js",
+        "scripts/resume-evidence-check.mjs",
+        "docs/ORIGINALITY-REVIEW.md",
+        "docs/PRODUCT.md",
+        "docs/JUDGING-QUALITY-REVIEW.md",
+        "https://help.tealhq.com/en/articles/12060992-using-the-job-matcher",
+        "https://help.huntr.co/en/articles/12241684-job-match-score"
+      ],
+      "telemetryScope": "This work segment.",
+      "file": "sessions/116-resume-skill-evidence-map.json"
     }
   ]
 }

@@ -104,3 +104,20 @@ job explorer, skill simulator, and fixed-plan source-versus-review coverage
 comparison. Changed listing evidence deactivates the correction. This is a
 feature-combination claim inferred from a selected set of public descriptions,
 not an exhaustive market search or proof of exclusive functionality.
+
+## Resume evidence check, 24 December 2026
+
+Resume studio now compares each target posting's recognized skills with the
+user's skills list and supplied experience bullets. It displays matched bullet
+text and separates a skills-list-only mention from a missing text match. The
+check is local, rule-based and makes no proficiency or hiring claim.
+
+This workflow overlaps with existing products. [Teal's Job Matcher](https://help.tealhq.com/en/articles/12060992-using-the-job-matcher)
+shows included and missing job keywords and can navigate to their resume text.
+[Huntr's Job Match Score](https://help.huntr.co/en/articles/12241684-job-match-score)
+describes semantic matching with explanations tied to resume content. The new
+panel does not establish exclusive functionality. Its product value is the
+connection between user-authored bullet evidence, source-linked skill cues,
+and the existing what-if comparison over indexed postings. This is a
+feature-combination hypothesis. No user study or hiring outcome has validated
+its usefulness.

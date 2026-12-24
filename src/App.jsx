@@ -24,6 +24,7 @@ import { suggestWording } from './lib/resume.js';
 import ResumeProfileImport from './ResumeProfileImport.jsx';
 import PracticeLab from './PracticeLab.jsx';
 import AtsChecker from './AtsChecker.jsx';
+import ResumeEvidenceCheck from './ResumeEvidenceCheck.jsx';
 import SkillGapActions from './SkillGapActions.jsx';
 import { skillGapAction } from './lib/skill-gap-action.js';
 import { mergeImportedProfile } from './lib/resume-profile.js';
@@ -774,6 +775,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
       <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => switchTarget(e.target.value)}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
       {job && <p className="fine">Target skills · {job.skills.join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
+      <ResumeEvidenceCheck job={job} profile={profile}/>
       <button className="button secondary" onClick={() => onAts([
         profile.name, profile.headline, profile.contact, 'Experience',
         ...ranked.filter(b => included.includes(b.i)).map(b => overrides[b.i] ?? b.text),

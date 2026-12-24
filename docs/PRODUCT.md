@@ -167,6 +167,14 @@ unsupported languages and unrecognized skills may need manual corrections.
 No resume is uploaded to the server. Only explicitly saved account profile
 settings are synced under the account feature.
 
+For a selected target role, Resume studio also compares recognized job skill
+names with the user's skills list and each supplied experience bullet. It shows
+the exact matching bullet text, skills that appear only in the skills list,
+and skills with no recognized text match. The check runs in the browser and
+does not add or rewrite resume claims. A match is a vocabulary signal, not proof
+of proficiency. Projects, volunteering, education and other evidence may be
+outside the supplied bullet list.
+
 ## Assessment practice
 
 The Assessment practice page offers nine original multiple-choice packs with
