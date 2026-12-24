@@ -21,3 +21,21 @@ also fails. Browser storage availability and quota can vary.
 
 Run `npm test` and `node scripts/workspace-backup-check.mjs` against a
 production preview to verify the local round trip.
+
+## Accessibility checks
+
+The backup file field has a description of the format and size limit. A valid
+import moves focus to the named review heading. Cancel returns focus to the
+file field. Status messages are exposed through a live status region.
+
+`node scripts/workspace-backup-check.mjs` checks the review region, keyboard
+activation, focus restoration, invalid input, and the restore round trip.
+The test supplies the file through Playwright. It does not operate the OS
+file picker or verify spoken output.
+
+For a spoken check on Windows, start Narrator, open the account dialog, and
+tab to the backup controls. Choose a test backup, check that the review heading
+and replacement warning are announced, then cancel and verify focus returns
+to the file field. Repeat with an invalid file and check the error is spoken.
+Use a disposable browser workspace before testing replacement. Stop Narrator
+afterward with Windows + Control + Enter.
