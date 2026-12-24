@@ -5,10 +5,17 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": "2026-12-24T11:52:43Z",
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Current turn is active. End is an observed milestone clock time; final turn telemetry is not yet available.",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 2876393,
+    "cached_input_tokens": 2823089,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6457,
+    "reasoning_output_tokens": 1557,
+    "total_tokens": 2882850
+  },
+  "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
   "effortDecision": "Used bounded schema validation and targeted regression checks for imported data and version changes.",
   "capabilityFit": "Inspected restore and practice consumers, added unit tests and replayed the restore and recovery flow in a production browser preview.",
   "capabilities": [
@@ -25,5 +32,6 @@
     "tests/bank-session-compatibility.test.js",
     "scripts/workspace-backup-check.mjs"
   ],
-  "telemetryScope": "Backup and practice integrity work segment."
+  "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+  "turnStartedAt": "2026-12-24T11:49:45.261Z"
 }

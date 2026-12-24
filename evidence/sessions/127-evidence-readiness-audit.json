@@ -5,10 +5,17 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": "2026-12-24T11:42:42Z",
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Current turn is active. Segment start and final usage have not been reconciled. End is the observed milestone clock time.",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 3214716,
+    "cached_input_tokens": 3156365,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11243,
+    "reasoning_output_tokens": 1857,
+    "total_tokens": 3225959
+  },
+  "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
   "effortDecision": "Used focused deterministic checks for transcript accounting and a full build and test run.",
   "capabilityFit": "Reviewed local telemetry, tested deduplication and invalid usage handling, and generated a private PDF candidate.",
   "capabilities": [
@@ -24,5 +31,6 @@
     "scripts/turn-usage-summary.mjs",
     "tests/turn-usage-summary.test.js"
   ],
-  "telemetryScope": "Current evidence-readiness work segment."
+  "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+  "turnStartedAt": "2026-12-24T11:39:00.565Z"
 }

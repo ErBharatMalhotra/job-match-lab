@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:42:07.036Z",
+  "generatedAt": "2026-12-24T12:52:34.568Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -4499,10 +4499,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T11:42:42Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. Segment start and final usage have not been reconciled. End is the observed milestone clock time.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 3214716,
+        "cached_input_tokens": 3156365,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11243,
+        "reasoning_output_tokens": 1857,
+        "total_tokens": 3225959
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used focused deterministic checks for transcript accounting and a full build and test run.",
       "capabilityFit": "Reviewed local telemetry, tested deduplication and invalid usage handling, and generated a private PDF candidate.",
       "capabilities": [
@@ -4518,7 +4525,8 @@
         "scripts/turn-usage-summary.mjs",
         "tests/turn-usage-summary.test.js"
       ],
-      "telemetryScope": "Current evidence-readiness work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T11:39:00.565Z",
       "file": "sessions/127-evidence-readiness-audit.json"
     },
     {
@@ -4528,10 +4536,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T11:52:43Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. End is an observed milestone clock time; final turn telemetry is not yet available.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 2876393,
+        "cached_input_tokens": 2823089,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6457,
+        "reasoning_output_tokens": 1557,
+        "total_tokens": 2882850
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used bounded schema validation and targeted regression checks for imported data and version changes.",
       "capabilityFit": "Inspected restore and practice consumers, added unit tests and replayed the restore and recovery flow in a production browser preview.",
       "capabilities": [
@@ -4548,7 +4563,8 @@
         "tests/bank-session-compatibility.test.js",
         "scripts/workspace-backup-check.mjs"
       ],
-      "telemetryScope": "Backup and practice integrity work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T11:49:45.261Z",
       "file": "sessions/128-backup-practice-integrity.json"
     },
     {
@@ -4558,10 +4574,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T12:02:00Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 3409504,
+        "cached_input_tokens": 3373704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5912,
+        "reasoning_output_tokens": 1716,
+        "total_tokens": 3415416
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used focused merge tests and a production browser upload to verify the data-preservation behavior.",
       "capabilityFit": "Inspected both import entry points, implemented explicit merge and replacement choices, and replayed a local TXT import.",
       "capabilities": [
@@ -4578,7 +4601,8 @@
         "tests/resume-profile.test.js",
         "scripts/resume-evidence-check.mjs"
       ],
-      "telemetryScope": "Resume import preservation work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T11:59:36.384Z",
       "file": "sessions/129-resume-import-preservation.json"
     },
     {
@@ -4588,10 +4612,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T12:12:21Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 4488724,
+        "cached_input_tokens": 4452581,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8213,
+        "reasoning_output_tokens": 3041,
+        "total_tokens": 4496937
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used targeted persistence tests and a two-tab browser replay because workspace data loss has high impact.",
       "capabilityFit": "Inspected account isolation and browser storage, implemented per-key conflict detection, and added a CI browser check.",
       "capabilities": [
@@ -4608,7 +4639,8 @@
         "scripts/workspace-tabs-check.mjs",
         "docs/WORKSPACE-BACKUP.md"
       ],
-      "telemetryScope": "Cross-tab workspace protection work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T12:08:58.773Z",
       "file": "sessions/130-workspace-cross-tab-protection.json"
     },
     {
@@ -4618,10 +4650,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T12:32:04Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 10278672,
+        "cached_input_tokens": 10239459,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11802,
+        "reasoning_output_tokens": 2818,
+        "total_tokens": 10290474
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used focused source-identity, freshness and adoption tests for a consequential saved-application workflow.",
       "capabilityFit": "Inspected saved snapshots and source matching, implemented explicit adoption, and replayed the browser workflow in production preview.",
       "capabilities": [
@@ -4640,7 +4679,8 @@
         "scripts/application-activity-check.mjs",
         "src/styles.css"
       ],
-      "telemetryScope": "Saved listing recheck work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T12:19:00.691Z",
       "file": "sessions/131-saved-listing-recheck.json"
     },
     {
@@ -4650,10 +4690,17 @@
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": "2026-12-24T12:41:54Z",
-      "model": null,
-      "reasoningEffort": null,
-      "tokens": null,
-      "telemetrySource": "Current turn is active. End is an observed milestone clock time. Final turn usage has not been reconciled.",
+      "model": "gpt-6-luna desktop",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 5083527,
+        "cached_input_tokens": 5061264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7360,
+        "reasoning_output_tokens": 1790,
+        "total_tokens": 5090887
+      },
+      "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
       "effortDecision": "Used targeted data-integrity, backup and browser checks for private application materials.",
       "capabilityFit": "Compared first-party competitor descriptions, added explicit receipt confirmation and backup validation, and tested the rendered workflow.",
       "capabilities": [
@@ -4671,8 +4718,38 @@
         "scripts/application-listing-review-check.mjs",
         "docs/ORIGINALITY-REVIEW.md"
       ],
-      "telemetryScope": "Submission receipt work segment.",
+      "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+      "turnStartedAt": "2026-12-24T12:38:46.741Z",
       "file": "sessions/132-submission-receipts.json"
+    },
+    {
+      "id": "133-telemetry-proof-audit",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Verify recent milestone telemetry against private desktop exports and automate conservative reconciliation.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": "2026-12-24T12:52:11Z",
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+      "effortDecision": "Focused on provenance, shared-turn accounting and rejection of incomplete telemetry.",
+      "capabilityFit": "Private transcript export supplied observed metadata. Deterministic checks validate counters and prevent duplicate ownership without publishing chat contents.",
+      "capabilities": [
+        "Local session metadata inspection",
+        "Deterministic validation",
+        "Unit regression tests",
+        "CI automation"
+      ],
+      "responseSummary": "Six reviewed milestones received consistent completed-turn metadata. The reconciliation tool requires explicit IDs and defaults to preview.",
+      "acceptance": "Four reconciliation tests, 321 application tests and the production build passed locally.",
+      "artifacts": [
+        "scripts/export-project-transcript.py",
+        "scripts/reconcile_project_milestones.py",
+        "tests/test_project_milestones.py",
+        "docs/EVIDENCE.md"
+      ],
+      "file": "sessions/133-telemetry-proof-audit.json"
     }
   ]
 }

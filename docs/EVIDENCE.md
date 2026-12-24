@@ -49,6 +49,14 @@ The original milestone start remains available alongside the turn start.
 Cached inputs are already included in inputs. Reasoning tokens are part of
 outputs. Never add either subset to total usage.
 
+For project-context exports, first review the private transcript against each
+milestone's task context. Then preview explicitly selected records with
+`python scripts/reconcile_project_milestones.py --ids ID [ID ...]`.
+Add `--apply` only after reviewing the matches. The tool requires one
+completed turn with consistent model and usage metadata, and counts shared
+turn usage once. Timestamp overlap alone does not establish task ownership.
+The private export must remain outside Git.
+
 To verify selected reconciled milestones against a private desktop log, use
 `python scripts/check-turn-telemetry.py --log <private-log> --assign ID=TURN_START`
 for each record in the same invocation. The first sorted ID owns shared usage.

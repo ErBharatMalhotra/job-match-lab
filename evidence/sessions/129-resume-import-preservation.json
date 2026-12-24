@@ -5,10 +5,17 @@
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": "2026-12-24T12:02:00Z",
-  "model": null,
-  "reasoningEffort": null,
-  "tokens": null,
-  "telemetrySource": "Current turn is active. End is the observed milestone clock time; final turn telemetry is not yet available.",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 3409504,
+    "cached_input_tokens": 3373704,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5912,
+    "reasoning_output_tokens": 1716,
+    "total_tokens": 3415416
+  },
+  "telemetrySource": "Reviewed task context and milestone end matched to a completed local desktop turn.",
   "effortDecision": "Used focused merge tests and a production browser upload to verify the data-preservation behavior.",
   "capabilityFit": "Inspected both import entry points, implemented explicit merge and replacement choices, and replayed a local TXT import.",
   "capabilities": [
@@ -25,5 +32,6 @@
     "tests/resume-profile.test.js",
     "scripts/resume-evidence-check.mjs"
   ],
-  "telemetryScope": "Resume import preservation work segment."
+  "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
+  "turnStartedAt": "2026-12-24T11:59:36.384Z"
 }

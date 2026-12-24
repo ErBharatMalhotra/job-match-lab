@@ -1,0 +1,28 @@
+{
+  "id": "133-telemetry-proof-audit",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Verify recent milestone telemetry against private desktop exports and automate conservative reconciliation.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T12:52:11Z",
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Current turn remains open at this milestone. Reconcile only after completion and context review.",
+  "effortDecision": "Focused on provenance, shared-turn accounting and rejection of incomplete telemetry.",
+  "capabilityFit": "Private transcript export supplied observed metadata. Deterministic checks validate counters and prevent duplicate ownership without publishing chat contents.",
+  "capabilities": [
+    "Local session metadata inspection",
+    "Deterministic validation",
+    "Unit regression tests",
+    "CI automation"
+  ],
+  "responseSummary": "Six reviewed milestones received consistent completed-turn metadata. The reconciliation tool requires explicit IDs and defaults to preview.",
+  "acceptance": "Four reconciliation tests, 321 application tests and the production build passed locally.",
+  "artifacts": [
+    "scripts/export-project-transcript.py",
+    "scripts/reconcile_project_milestones.py",
+    "tests/test_project_milestones.py",
+    "docs/EVIDENCE.md"
+  ]
+}
