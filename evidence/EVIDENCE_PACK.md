@@ -2508,13 +2508,13 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Task** Run the source-flow change through GitHub review and CI, merge the public PR, then verify the active Cloudflare Pages deployment and production user flows.
 
 **Recorded start** 2026-12-24T09:37:09Z
-**Recorded end** 2026-12-24T09:42:54Z
+**Recorded end** 2026-12-24T09:47:02Z
 **Model** gpt-6-luna desktop
 **Reasoning effort** medium
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inherited medium effort. No model or effort change was made for shipping checks. Use GitHub CI and production browser flows as independent release gates.
-**Acceptance check** PR #100 merged as 7f4904050b710d091c36678910da2e9dd66b8190. Both the PR and main-branch GitHub Actions quality runs succeeded. Cloudflare Pages reports deployment 8289e709 as Active from the merged main source. The full source-flow browser regression passed against the live project URL.
+**Acceptance check** PR #100 merged as 7f4904050b710d091c36678910da2e9dd66b8190. The PR, merged-main, and evidence-only main-branch GitHub Actions quality runs succeeded. Cloudflare Pages reports deployment 8fc121aa as Active. The full source-flow browser regression passed against both the live project hostname and its active immutable deployment URL.
 **Turn start** 2026-12-24T09:37:09Z
 **Capability fit** Pushed the reviewed branch, used a public pull request and automated GitHub quality workflow, merged after green checks, inspected Cloudflare Pages deployment state, and used Playwright against the production hostname and its active immutable deployment URL.
 **Token usage** Unavailable
@@ -2522,13 +2522,14 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Whole completed turn.
 **Capabilities** Git commit, restore tag and branch history preservation, GitHub pull request and Actions check inspection, Cloudflare Pages deployment status verification, Production browser-flow testing, Public evidence and lifecycle record generation
 **Chat text** Omitted from public evidence.
-**Response / outcome** PR #100 was merged after green CI. The active Cloudflare Pages deployment is sourced from the merged commit. The source-aware application-flow browser suite passed on the live project hostname after deployment propagation. One initial live run reported the older provider URL, but immediate isolated replays against both the project hostname and immutable deployment passed, followed by a full passing suite. The transient mismatch's cause was not established. An accessibility command initially targeted an inactive local port and then passed when pointed to the active production-preview port.
+**Response / outcome** PR #100 was merged after green CI. The subsequent evidence-only main commit also passed CI and produced active Cloudflare deployment 8fc121aa. The live source-flow browser suite passed against both the project hostname and active immutable deployment. Two earlier live attempts were transient: one briefly returned the older provider URL and one timed out waiting for a job row. Isolated replays and full-suite retries passed. The transient causes were not established. An accessibility command initially targeted an inactive local port and passed when pointed to the active production-preview port.
 **Evidence type** Unspecified
-**Artifacts** https://github.com/ErBharatMalhotra/job-match-lab/pull/100, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51557191546, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51557674801, https://job-match-lab.pages.dev/, https://8289e709.job-match-lab.pages.dev/, restore-20261224-pre-source-flow-review-c82f066
+**Artifacts** https://github.com/ErBharatMalhotra/job-match-lab/pull/100, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51557191546, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51557674801, https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/51558213567, https://job-match-lab.pages.dev/, https://8289e709.job-match-lab.pages.dev/, https://8fc121aa.job-match-lab.pages.dev/, restore-20261224-pre-source-flow-review-c82f066
 
 ## Recent commits
 
 ~~~text
+c0cf4bd docs: record source-flow release verification
 7f49040 Merge pull request #100 from ErBharatMalhotra/codex/application-source-edge-cases
 3d67a36 fix: preserve source identity across application flows
 c82f066 docs: record selected-source application reliability
@@ -2540,5 +2541,4 @@ a9cffd4 docs: record selected-source reliability improvement
 a28e3ff fix: keep selected job source details consistent
 345612f Merge pull request #97 from ErBharatMalhotra/codex/core-reliability-corrections
 4b4d70b docs: refresh quality evaluations after field correction
-4258266 docs: refresh fresh-quality evaluation
 ~~~
