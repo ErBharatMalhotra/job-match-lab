@@ -85,6 +85,7 @@ jobs:
           node scripts/search-source-identity-check.mjs
           node scripts/search-recovery-check.mjs
           node scripts/decision-brief-check.mjs
+          node scripts/workspace-loading-check.mjs
           node scripts/public-index-cache-check.mjs
           node scripts/field-classification-check.mjs
           node scripts/application-activity-check.mjs

@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, GraduationCap, ScanText, ArrowUpRight, Bell, Bookmark, Box, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardList, Compass, FileText, FlaskConical, Globe2, LayoutDashboard, MapPin, Menu, PanelLeftClose, Search, Settings2, Target, X } from 'lucide-react';
-import ApplicationKit from './ApplicationKit.jsx';
-import WorkspaceBackup from './WorkspaceBackup.jsx';
 import ListingSkillReview from './ListingSkillReview.jsx';
 import ListingReviewImpact from './ListingReviewImpact.jsx';
 import { applyListingReview, updateListingReview, validListingReviews } from './lib/listing-skill-review.js';
@@ -27,9 +25,7 @@ import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
 import { postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
-import ResumeProfileImport from './ResumeProfileImport.jsx';
-import PracticeLab from './PracticeLab.jsx';
-import AtsChecker from './AtsChecker.jsx';
+import { deferredWorkspace } from './deferredWorkspace.jsx';
 import ResumeEvidenceCheck from './ResumeEvidenceCheck.jsx';
 import SkillGapActions from './SkillGapActions.jsx';
 import { skillGapAction } from './lib/skill-gap-action.js';
@@ -48,6 +44,11 @@ import './styles.css';
 import './workspace-design.css';
 
 const CareerVisualization = React.lazy(() => import('./CareerVisualization.jsx'));
+const ApplicationKit = deferredWorkspace(() => import('./ApplicationKit.jsx'), 'application kit');
+const WorkspaceBackup = deferredWorkspace(() => import('./WorkspaceBackup.jsx'), 'backup options');
+const ResumeProfileImport = deferredWorkspace(() => import('./ResumeProfileImport.jsx'), 'resume import');
+const PracticeLab = deferredWorkspace(() => import('./PracticeLab.jsx'), 'assessment practice');
+const AtsChecker = deferredWorkspace(() => import('./AtsChecker.jsx'), 'ATS checker');
 const EMPTY_SKILLS = [];
 
 function VisualViews({ views, ...props }) {
