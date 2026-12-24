@@ -1,0 +1,31 @@
+{
+  "id": "144-auth-isolation-review",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Review account isolation and prevent stale tabs from modifying a different signed-in account.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Implementation used desktop context. Two separate CLI review turns have reconciled telemetry in evidence/benchmarks/auth-effort-review.json.",
+  "effortDecision": "Compared low and high read-only reviews on the same frozen revision. Both flagged stale-tab mutations; high also identified startup outage fallback. This is one task and one run per setting.",
+  "capabilityFit": "Read-only CLI review located identity boundaries. API regression tests exercised two synthetic accounts, and browser checks exercised service failure and recovery.",
+  "capabilities": [
+    "Codex CLI read-only review",
+    "API regression tests",
+    "Browser testing",
+    "Production build",
+    "CI automation"
+  ],
+  "responseSummary": "Require the displayed account ID for mutations and linking. Block workspace startup until account status can be verified. Local browser storage remains accessible to someone with access to the browser profile.",
+  "acceptance": "681 unit tests and production build passed. Account browser checks passed with simulated service failure and recovery. CI and deployment are tracked in the release history.",
+  "artifacts": [
+    "server/account-api.js",
+    "src/lib/account-workspace.js",
+    "src/main.jsx",
+    "tests/account-api.test.js",
+    "scripts/account-ui-check.mjs",
+    "evidence/benchmarks/auth-effort-review.json"
+  ]
+}

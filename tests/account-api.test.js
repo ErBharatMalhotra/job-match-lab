@@ -66,9 +66,17 @@ beforeEach(() => {
   });
 });
 afterEach(() => { env.DB.db.close(); vi.unstubAllGlobals(); });
-function call(path, { method = 'GET', cookie, body, originHeader = origin } = {}) {
+async function call(path, { method = 'GET', cookie, body, originHeader = origin, expected } = {}) {
   const headers = {};
   if (cookie) headers.Cookie = cookie;
+  if (cookie && method !== 'GET') {
+    if (expected === undefined) {
+      const identity = await handleAccountRequest(new Request(origin + '/api/account', { headers: { Cookie: cookie } }), env);
+      expected = (await identity.json()).user?.id;
+    }
+    if (expected) headers['X-JML-Account'] = expected;
+    if (path.startsWith('/api/auth/') && expected) path += '?expected_user_id=' + encodeURIComponent(expected);
+  }
   if (method !== 'GET' && originHeader) headers.Origin = originHeader;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   return handleAccountRequest(new Request(origin + path, { method, headers,
@@ -94,6 +102,24 @@ async function githubLogin(id) {
 }
 
 describe('private accounts', () => {
+  it('rejects stale or missing account identities before changing the active session', async () => {
+    const a = await githubLogin(1), b = await githubLogin(2);
+    const aId = (await (await call('/api/account', { cookie: a })).json()).user.id;
+    for (const [path, method, body] of [
+      ['/api/account/profile', 'PUT', { name: 'A', country: 'India', skills: [] }],
+      ['/api/account/delete', 'POST', { confirm: 'DELETE' }],
+      ['/api/account/logout', 'POST', undefined]
+    ]) {
+      expect((await call(path, { method, cookie: b, body, expected: aId })).status).toBe(409);
+      expect((await call(path, { method, cookie: b, body, expected: null })).status).toBe(409);
+    }
+    const link = await call('/api/auth/google/start', { method: 'POST', cookie: b, expected: aId });
+    expect(link.headers.get('Location')).toContain('auth=account_changed');
+    const current = (await (await call('/api/account', { cookie: b })).json());
+    expect(current.user).toBeTruthy();
+    expect(current.profile).toBeNull();
+    expect(current.linked).toEqual(['github']);
+  });
   it('completes a signed LinkedIn OIDC callback and rejects replay', async () => {
     const flow = await begin('linkedin');
     expect(flow.target.searchParams.get('scope')).toBe('openid profile');
