@@ -40,6 +40,12 @@ included in the private workspace backup and scoped to the current workspace.
 - No automatic applications or fabricated achievements.
 - Source coverage depends on provider permissions and availability.
 
+The public job snapshot is cached in IndexedDB when available. A legacy
+localStorage snapshot is removed only after an equal or newer snapshot has been
+committed to IndexedDB. If IndexedDB is unavailable, the legacy cache remains
+usable and a successful network fetch still works. Private workspace data stays
+in its existing localStorage namespace.
+
 Resume imports are parsed locally. For an existing profile, reviewed skills and
 experience are added by default, with duplicate entries skipped. Users can
 choose replacement and opt out of individual detected profile fields. Sample
