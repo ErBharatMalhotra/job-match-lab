@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resumeEvidenceForJob } from '../src/lib/resume-evidence.js';
+import { resumeDraftEvidenceForJob, resumeEvidenceForJob } from '../src/lib/resume-evidence.js';
 
 describe('resume evidence for a target job', () => {
   it('distinguishes bullet text, skills-section claims and absent skill text', () => {
@@ -27,5 +27,30 @@ describe('resume evidence for a target job', () => {
     expect(resumeEvidenceForJob({ skills: ['Python'] }, {})).toEqual([
       { skill: 'Python', importance: 'mentioned', status: 'not_found', bulletIndexes: [], bullets: [] }
     ]);
+  });
+});
+
+describe('evidence in the current resume draft', () => {
+  it('distinguishes included, excluded and edited text from master evidence', () => {
+    const job = { skills: ['Python', 'SQL', 'React', 'PostgreSQL'] };
+    const profile = { skills: ['SQL'], bullets: [
+      'Built a Python service.', 'Queried SQL reports.', 'Maintained PostgreSQL backups.'
+    ] };
+    const result = resumeDraftEvidenceForJob(job, profile, {
+      selected: [0, 2], overrides: { 2: 'Maintained React dashboards.' }
+    });
+    expect(result.map(({ skill, draftStatus }) => [skill, draftStatus])).toEqual([
+      ['Python', 'included_original'], ['SQL', 'master_only'],
+      ['React', 'edited_draft'], ['PostgreSQL', 'master_only']
+    ]);
+    expect(result[2].draftBullets).toEqual([{ index: 2, text: 'Maintained React dashboards.', edited: true }]);
+    expect(result[2].status).toBe('not_found');
+  });
+
+  it('uses the same nonempty bullet indices as the resume preview and respects empty selection', () => {
+    const job = { skills: ['Python'] };
+    const profile = { bullets: ['', 'Built Python tools.'] };
+    expect(resumeDraftEvidenceForJob(job, profile, { selected: [0] })[0].draftStatus).toBe('included_original');
+    expect(resumeDraftEvidenceForJob(job, profile, { selected: [] })[0].draftStatus).toBe('master_only');
   });
 });

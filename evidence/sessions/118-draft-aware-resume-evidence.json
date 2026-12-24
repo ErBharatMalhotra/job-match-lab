@@ -1,0 +1,34 @@
+{
+  "id": "118-draft-aware-resume-evidence",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Correct the resume evidence panel so its claims track the selected draft's included bullets and edited wording while preserving master-profile context.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T10:40:50Z",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+  "effortDecision": "Inherited medium effort for a bounded state-consistency change across matching, preview and accessibility. No model or effort setting was changed.",
+  "acceptance": "298 unit tests pass, the production build and targeted resume browser flow pass, and UX, source-observation, Functions compilation and redaction checks pass. Automated accessibility checks cover 21 views including expanded resume evidence on desktop and mobile with zero reported violations.",
+  "capabilityFit": "Inspected the preview state and found that the master-only check could disagree with excluded or edited bullets. Added failing-first tests, mirrored preview selection and overrides, labeled edited text for review, tested browser transitions, added expanded-panel accessibility scans, and avoided re-extracting unchanged bullet text in draft matching.",
+  "capabilities": [
+    "Repository state and preview-flow review",
+    "Test-first state-consistency regression coverage",
+    "Browser-local draft evidence analysis",
+    "Playwright interaction and responsive checks",
+    "Automated accessibility scanning",
+    "Evidence generation and restore-tag preservation"
+  ],
+  "responseSummary": "The panel distinguishes unchanged included experience, edited draft wording requiring review, and master experience absent from the draft. It updates as bullets are selected or edited and does not modify the master profile. Two new tests initially failed before implementation. Matching reuses master results for unchanged text. No user study or hiring benefit has been established.",
+  "artifacts": [
+    "src/lib/resume-evidence.js",
+    "src/ResumeEvidenceCheck.jsx",
+    "tests/resume-evidence.test.js",
+    "scripts/resume-evidence-check.mjs",
+    "scripts/accessibility-check.mjs",
+    "evidence/benchmarks/accessibility.json",
+    "restore-20261224-pre-draft-evidence-fbaceb1"
+  ],
+  "telemetryScope": "This work segment."
+}

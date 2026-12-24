@@ -60,6 +60,14 @@ try {
   for (const name of ['Resume studio', 'Applications', 'Skill simulator']) {
     await page.getByRole('button', { name, exact: true }).click();
     await scan(page, name);
+    if (name === 'Resume studio') {
+      await page.getByLabel('Target job').selectOption({ index: 1 });
+      await page.locator('.resume-evidence-check > summary').click();
+      await scan(page, 'Expanded resume evidence');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await scan(page, 'Mobile expanded resume evidence');
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
   }
   await page.getByRole('button', { name: 'Find best combination' }).click();
   await page.getByRole('heading', { name: 'Compare learning budgets' }).waitFor();

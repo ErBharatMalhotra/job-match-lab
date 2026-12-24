@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T09:59:51.246Z",
+  "generatedAt": "2026-12-24T10:39:31.834Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
@@ -61,6 +61,16 @@
     {
       "page": "Resume studio",
       "passedRules": 25,
+      "violations": []
+    },
+    {
+      "page": "Expanded resume evidence",
+      "passedRules": 25,
+      "violations": []
+    },
+    {
+      "page": "Mobile expanded resume evidence",
+      "passedRules": 24,
       "violations": []
     },
     {

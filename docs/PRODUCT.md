@@ -174,6 +174,9 @@ and skills with no recognized text match. The check runs in the browser and
 does not add or rewrite resume claims. A match is a vocabulary signal, not proof
 of proficiency. Projects, volunteering, education and other evidence may be
 outside the supplied bullet list.
+The check also follows the current draft's included bullets and wording changes.
+It distinguishes unchanged text, edited draft claims needing review, and master
+experience absent from the draft.
 
 ## Assessment practice
 
