@@ -2994,7 +2994,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Reviewed migration ordering, storage failures and stale cross-tab writes before testing.
-**Acceptance check** 326 application tests and production build passed. Browser checks verified migration, offline reuse, refreshed data, workspace persistence and blocked IndexedDB.
+**Acceptance check** 326 application tests and production build passed. Browser checks verified migration, offline reuse, refreshed data, workspace persistence and blocked IndexedDB. A CI run exposed an asynchronous cache-read assertion race. The error state now waits for cache recovery and the browser test waits for committed storage.
 **Capability fit** Repository inspection identified a public cache competing with private localStorage. IndexedDB transactions preserve the newer snapshot and migration removes legacy data only after commit.
 **Token usage** Unavailable
 **Telemetry source** Current turn remains open at this milestone. Reconcile only after completion and context review.
@@ -3008,6 +3008,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+8cbeb9d Isolate public index cache from private workspace storage
 0004714 Merge pull request #115 from ErBharatMalhotra/codex/provider-evidence-integrity
 f4bdd6f Update source attribution regression for selected provider
 de82ffb Preserve selected provider evidence across grouped job workflows
@@ -3019,5 +3020,4 @@ bb7b183 Verify reviewed desktop milestone telemetry without duplicate usage
 e084f6d Merge pull request #112 from ErBharatMalhotra/codex/submission-receipts
 b69a07a Record private confirmed submission material receipts
 03b38e3 Merge pull request #111 from ErBharatMalhotra/codex/application-listing-recheck
-bec3c72 Surface listing changes and improve disclosure accessibility
 ~~~

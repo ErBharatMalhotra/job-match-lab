@@ -909,7 +909,7 @@ export default function App({ initialAccount = null }) {
     let receivedFresh = false;
     setLoading(true);
     setLoadError('');
-    readPublicIndexCache().then(cached => {
+    const cacheRead = readPublicIndexCache().then(cached => {
       if (!active) return;
       if (!receivedFresh && cached) setIndex(cached);
       setCacheReady(true);
@@ -924,7 +924,8 @@ export default function App({ initialAccount = null }) {
         setIndex(data);
         void writePublicIndexCache(data);
       }
-    }).catch(() => {
+    }).catch(async () => {
+      await cacheRead;
       if (active) setLoadError('The latest job index could not be loaded. Any cached results remain available.');
     }).finally(() => { clearTimeout(timeout); if (active) setLoading(false); });
     return () => { active = false; clearTimeout(timeout); controller.abort(); };

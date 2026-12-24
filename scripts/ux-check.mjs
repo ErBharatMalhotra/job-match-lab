@@ -102,10 +102,23 @@ try {
   await offline.unroute('**/*', blockIndex);
   await offline.getByRole('button', { name: 'Retry loading' }).click();
   await offline.locator('.job-row').first().waitFor();
+  await offline.waitForFunction(() => new Promise(resolve => {
+    const request = indexedDB.open('job-match-lab-public-index', 1);
+    request.onupgradeneeded = () => { request.transaction.abort(); resolve(false); };
+    request.onerror = () => resolve(false);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('snapshots')) { db.close(); resolve(false); return; }
+      const tx = db.transaction('snapshots', 'readonly');
+      const read = tx.objectStore('snapshots').get('latest');
+      read.onsuccess = () => resolve(!!read.result);
+      tx.oncomplete = () => db.close();
+    };
+  }));
   await offline.route('**/*', blockIndex);
   await offline.reload({ waitUntil: 'networkidle' });
   await offline.getByRole('button', { name: 'Retry loading' }).waitFor();
-  assert.ok(await offline.locator('.job-row').count() > 0, 'Cached results remain available');
+  await offline.locator('.job-row').first().waitFor();
 
   const stalePage = await browser.newPage();
   await setReferenceTime(stalePage);

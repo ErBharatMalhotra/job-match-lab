@@ -75,5 +75,13 @@ try {
   assert.ok(await blocked.evaluate(() => localStorage.getItem('jml-index-cache')));
   await blocked.getByRole('button', { name:'Save application' }).click();
   await blocked.waitForFunction(() => !!JSON.parse(localStorage.getItem('jml-saved') || '{}').fixture);
+  const noCache = await browser.newPage();
+  await noCache.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', { get() { throw new Error('Storage blocked'); } });
+  });
+  await noCache.route('**/assets/jobs-*.json', route => route.fulfill({ json:fresh }));
+  await noCache.goto(base, { waitUntil:'networkidle' });
+  await noCache.getByRole('heading', { name:'Fresh analyst' }).waitFor();
+  assert.equal(await noCache.evaluate(() => localStorage.getItem('jml-index-cache')), null);
   console.log('IndexedDB migration, offline reuse, refresh, workspace isolation and blocked storage passed.');
 } finally { await browser.close(); }
