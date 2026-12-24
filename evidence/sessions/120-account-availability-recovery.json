@@ -1,0 +1,31 @@
+{
+  "id": "120-account-availability-recovery",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Distinguish account-service outages from unconfigured providers and provide a safe recovery path without mixing private workspaces.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": "2026-12-24T10:54:29Z",
+  "model": "gpt-6-luna desktop",
+  "reasoningEffort": "medium",
+  "tokens": null,
+  "telemetrySource": "The exact segment start and desktop token usage were unavailable. Model and inherited effort were observed in session context. The end time was observed from the system clock.",
+  "effortDecision": "Inherited medium effort for the account availability and identity-scoping change. Browser recovery scenarios and API validation provide focused checks.",
+  "acceptance": "299 unit tests and production build pass. Browser checks cover continued outage, recovery to a guest session, and recovery to a signed-in identity with a scoped reload. The outage dialog's automated accessibility scan reports zero violations. UX, resume evidence, Functions compilation and redaction tests pass.",
+  "capabilityFit": "Traced the account bootstrap and workspace key behavior, separated unavailable responses from configured provider state, added a retry and identity-scoped reload, and tested simulated service failures and recovery in a browser.",
+  "capabilities": [
+    "Account API and browser workspace inspection",
+    "Response-shape validation",
+    "Playwright outage and recovery scenarios",
+    "Automated accessibility scan",
+    "Restore tag and public evidence generation"
+  ],
+  "responseSummary": "The account panel now reports service unavailability and offers retry. If recovery identifies a signed-in account, the page reloads before selecting its private local workspace. A recovered guest can continue in the guest workspace. Malformed account responses are treated as unavailable. No live OAuth provider authorization was performed in these simulated tests.",
+  "artifacts": [
+    "src/lib/account-workspace.js",
+    "src/App.jsx",
+    "scripts/account-ui-check.mjs",
+    "tests/account-workspace.test.js",
+    "restore-20261224-pre-account-recovery-a7bbe95"
+  ],
+  "telemetryScope": "This work segment."
+}

@@ -325,6 +325,8 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .account-delete { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
 .account-delete summary { cursor: pointer; font-weight: 650; }
 .account-modal button:disabled { opacity: .55; cursor: not-allowed; }
+.local-indicator.account-offline span { background: #bd7829; }
+.account-modal .notice .button { display: block; margin-top: 8px; }
 .workspace-backup { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line); }
 .workspace-backup .notice { margin-top: 12px; }
 .workspace-backup .text-button { margin-left: 10px; }

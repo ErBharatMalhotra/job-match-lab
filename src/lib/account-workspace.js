@@ -34,7 +34,8 @@ export async function loadAccount() {
       signal: AbortSignal.timeout(5000) });
     if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) return null;
     const data = await response.json();
-    if (!Array.isArray(data.available) || (data.user && !/^[a-f0-9-]{36}$/i.test(data.user.id))) return null;
+    if (!Array.isArray(data.available) || !Array.isArray(data.linked) ||
+      (data.user && (!/^[a-f0-9-]{36}$/i.test(data.user.id) || typeof data.user.name !== 'string'))) return null;
     return data;
   } catch { return null; }
 }

@@ -80,6 +80,8 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
 - The panel follows current draft selection and wording changes. It identifies
   edited claims for review and master experience absent from the draft. Browser
   checks cover both transitions and expanded desktop and mobile accessibility.
+- Account-service failures now expose a retry and distinguish temporary outage
+  from provider setup. Browser checks cover recovery and identity-scoped reload.
 - Listing review now exposes the disclosure relationship and action-specific
   polite status messages. The production-preview browser check verifies the
   status text and panel state. A live Windows Narrator Speech recap included
