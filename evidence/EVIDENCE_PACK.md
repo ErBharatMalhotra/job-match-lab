@@ -2437,6 +2437,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+4258266 docs: refresh fresh-quality evaluation
 d3fa034 docs: refresh broad validation after field correction
 1252e78 docs: refresh transfer evaluation after field correction
 a8631cf fix: address independently reproduced reliability issues
@@ -2448,5 +2449,4 @@ f643961 Verify Narrator announcements and field keyboard filter
 8b45773 Improve legacy job field classification
 da6b999 Merge pull request #93 from ErBharatMalhotra/codex/field-coverage-reclassification
 1a79134 Refresh resilience results with field fixes
-e6e465c Refresh classifier-dependent validation results
 ~~~
