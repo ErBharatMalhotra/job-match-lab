@@ -58,6 +58,12 @@ describe('private workspace backups', () => {
       b => { b.data['jml-assessments'].bankSession.items[0].order = [-1]; },
       b => { b.data['jml-assessments'].bankSession.answers = { missing: 0 }; },
       b => { b.data['jml-saved']['job-1'].job.changes = [{ addedSkills: null }]; },
+      b => { b.data['jml-saved']['job-1'].job.alternates = [{ id:'alt', source:'Other', url:'https://example.com/alt', title:'Role', company:'Example', skills:['SQL'], skillEvidence:[] }]; },
+      b => { b.data['jml-saved']['job-1'].job.alternates = [{ id:'alt', source:'Other', url:'https://example.com/alt', title:'Role', skills:['SQL'] }]; },
+      b => { b.data['jml-versions'].general.selected = [0, 0]; },
+      b => { b.data['jml-versions'].general.selected = [-1]; },
+      b => { b.data['jml-versions'].general.overrides = { '9':'Missing bullet' }; },
+      b => { b.data['jml-versions'].general.overrides = { '01':'Invalid index' }; },
       b => { b.data['jml-profile'].skillProofs = { SQL: { note: {} } }; },
       b => { b.data['jml-profile'].skills = {}; },
       b => { b.data['jml-kits'].bad = { letters: null }; }
@@ -70,6 +76,15 @@ describe('private workspace backups', () => {
     const poisoned = JSON.stringify(valid).replace('"country":"India"', '"country":"India","__proto__":{}');
     expect(() => parseWorkspaceBackup(poisoned)).toThrow();
     expect(() => parseWorkspaceBackup(' '.repeat(MAX_BACKUP_BYTES + 1))).toThrow(/4 MB/);
+  });
+
+  it('preserves full and legacy link-only alternate observations', () => {
+    const input = workspace();
+    input['jml-saved']['job-1'].job.alternates = [
+      { id:'legacy', source:'Legacy', url:'https://example.com/legacy' },
+      { ...job, id:'other', source:'Other', skillEvidence:{ SQL:'required' } }
+    ];
+    expect(parseWorkspaceBackup(createWorkspaceBackup(input)).data['jml-saved']).toEqual(input['jml-saved']);
   });
 
   it('round trips an answered practice attempt and bank session', () => {

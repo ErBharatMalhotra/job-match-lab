@@ -13,14 +13,16 @@ const optionalStrings = (value, keys) => keys.every(key => value[key] === undefi
 const webUrl = value => {
   try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
 };
-const safeJob = job => object(job) && ['id', 'title', 'company', 'url'].every(key => typeof job[key] === 'string' && !!job[key])
-  && webUrl(job.url) && optionalStrings(job, ['location', 'source', 'field', 'category', 'feedState', 'lastSeenAt', 'lastCheckedAt'])
+const validObservationFields = job => optionalStrings(job, ['title', 'company', 'location', 'source', 'field', 'category', 'feedState', 'lastSeenAt', 'lastCheckedAt'])
   && (job.skills === undefined || strings(job.skills))
   && (job.skillEvidence === undefined || object(job.skillEvidence) && Object.values(job.skillEvidence).every(v => typeof v === 'string'))
   && (job.changes === undefined || Array.isArray(job.changes) && job.changes.every(c =>
-    object(c) && strings(c.addedSkills) && strings(c.removedSkills) && typeof c.detectedAt === 'string'))
+    object(c) && strings(c.addedSkills) && strings(c.removedSkills) && typeof c.detectedAt === 'string'));
+const safeJob = job => object(job) && ['id', 'title', 'company', 'url'].every(key => typeof job[key] === 'string' && !!job[key])
+  && webUrl(job.url) && validObservationFields(job)
   && (job.alternates === undefined || Array.isArray(job.alternates) && job.alternates.every(a =>
-    object(a) && typeof a.id === 'string' && typeof a.source === 'string' && webUrl(a.url)));
+    object(a) && typeof a.id === 'string' && typeof a.source === 'string' && webUrl(a.url) && validObservationFields(a) &&
+    (!(a.title && Array.isArray(a.skills)) || typeof a.company === 'string' && !!a.company)));
 const integers = value => Array.isArray(value) && value.every(Number.isSafeInteger);
 const nullableTime = value => value === null || Number.isSafeInteger(value) && value >= 0;
 const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
@@ -81,9 +83,13 @@ function validWorkspace(data) {
           typeof r.letter === 'string' && r.letter.length <= 20000 && object(r.listing) &&
           ['title','company','source','url'].every(key => typeof r.listing[key] === 'string') &&
           (!r.listing.url || webUrl(r.listing.url)))))) return false;
-  if (!Object.values(versions).every(v => object(v) && strings(v.sourceBullets) &&
-      (v.selected === null || Array.isArray(v.selected) && v.selected.every(Number.isSafeInteger)) &&
-      object(v.overrides) && Object.values(v.overrides).every(s => typeof s === 'string'))) return false;
+  if (!Object.values(versions).every(v => {
+    if (!object(v) || !strings(v.sourceBullets)) return false;
+    const validIndex = i => Number.isSafeInteger(i) && i >= 0 && i < v.sourceBullets.length;
+    return (v.selected === null || Array.isArray(v.selected) && v.selected.every(validIndex) && new Set(v.selected).size === v.selected.length) &&
+      object(v.overrides) && Object.entries(v.overrides).every(([key, text]) =>
+        /^(0|[1-9]\d*)$/.test(key) && validIndex(Number(key)) && typeof text === 'string');
+  })) return false;
   if (!Object.values(data['jml-kits']).every(k => object(k) && ['letters', 'notes', 'completed'].every(key =>
       object(k[key]) && Object.values(k[key]).every(v => key === 'completed' ? typeof v === 'boolean' : typeof v === 'string')) &&
       typeof k.date === 'string' && (typeof k.minutes === 'number' || typeof k.minutes === 'string'))) return false;

@@ -16,6 +16,8 @@ after a successful restore. Account sign-in and server profile settings remain
 unchanged.
 
 Version 1 accepts files up to 4 MB. Invalid files are rejected before writing.
+Resume version selections and wording overrides must reference existing bullets.
+Alternate listing observations must have valid link and metadata fields.
 Earlier version 1 backups without listing reviews restore with an empty review store.
 Storage failures trigger rollback of completed writes, with an error if recovery
 also fails. Browser storage availability and quota can vary.
