@@ -1162,7 +1162,7 @@ export default function App({ initialAccount = null }) {
     const existingId = savedListingId(job, saved, source);
     const applicationId = existingId || job.id;
     // Opening a kit must never silently adopt a newer provider snapshot.
-    const target = existingId ? saved[existingId].job : listingForApplication(job, null, applicationId);
+    const target = listingForApplication(job, existingId ? saved[existingId].job : null, applicationId);
     if (!existingId) changeSaved(old => ({ ...old, [applicationId]: createApplication(target) }));
     setKitTarget({ job: target });
     navigate('kit');

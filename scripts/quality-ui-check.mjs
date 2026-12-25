@@ -63,7 +63,8 @@ try {
   await page.getByLabel('Source filter').selectOption('B');
   await page.getByRole('button', { name: 'Open application kit' }).click();
   assert.equal(await page.getByRole('link', { name: 'View original listing' }).getAttribute('href'), jobs[1].url);
-  assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}').a.job.url)), jobs[1].url);
+  assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem('jml-saved') || '{}').a.job.url)), jobs[0].url,
+    'Opening another provider kit must preserve the saved snapshot until explicit review');
 
   await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
     a: { job: { ...job[0], alternates: [] }, status: 'Applied' },
@@ -105,8 +106,8 @@ try {
   });
   assert.deepEqual(retainedSources.keys, ['a']);
   assert.equal(retainedSources.id, 'a');
-  assert.equal(retainedSources.selectedSourceId, 'b');
-  assert.equal(retainedSources.alternates.find(item => item.source === 'A')?.url, jobs[0].url);
+  assert.equal(retainedSources.selectedSourceId, undefined);
+  assert.equal(retainedSources.alternates.find(item => item.source === 'B')?.url, jobs[1].url);
   servedJobs = jobs;
 
   await page.evaluate(job => localStorage.setItem('jml-saved', JSON.stringify({
