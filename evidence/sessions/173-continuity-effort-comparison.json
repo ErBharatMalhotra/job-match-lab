@@ -1,0 +1,18 @@
+{
+  "id": "173-continuity-effort-comparison",
+  "stage": "Plan / Test / Review / Document",
+  "task": "Repeat low and high effort read-only reviews on the same continuity revision.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Per-run observed settings and usage are reconciled in the linked benchmark.",
+  "effortDecision": "Use the same prompt and revision in low, high, high, low order to inspect repeatability.",
+  "capabilityFit": "Read-only CLI reviews identified scope, sighting and accessible-name issues. Regression tests and a browser check validate the fixes.",
+  "capabilities": ["Codex CLI read-only review", "Usage reconciliation", "Unit tests", "Browser automation"],
+  "artifacts": ["docs/CONTINUITY-REVIEW.md", "evidence/benchmarks/continuity-repeat-review.json", "scripts/reconcile-continuity-reviews.py"],
+  "responseSummary": "Scoped continuity to matching observed listings and clarified primary-only optimization and alternate coverage.",
+  "acceptance": "379 tests, build and browser check passed. Four runs do not establish a general effort advantage."
+}

@@ -566,7 +566,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
           <option value="required">Required cues and local reviews</option><option value="mentions">All mentions and local reviews</option></select></label>
         <label className="field-label">Planning goal<select value={goal} onChange={e => update('goal', e.target.value)}>
           <option value="coverage">Most additional listings</option>
-          <option value="resilient">Keep coverage after one source is removed</option></select></label>
+          <option value="resilient">Keep primary-provider coverage after one source is removed</option></select></label>
       </div>
       <p className="fine">Country: {profile.country} · {profile.skills.length} confirmed skills · Only recently observed listings are compared.</p>
       <div className="decision-actions">
@@ -610,7 +610,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         </> : <p className="fine">Sensitivity cannot be assessed with fewer than two known providers or with unknown provider data.</p>}
         <p className="fine">Counts use the primary provider for each listing. Providers may share listings. This measures sensitivity in the current index.</p>
       </div>
-      <ProviderContinuity jobs={result.newly} profile={profile} selected={result.selected} basis={basis} now={now}/>
+      <ProviderContinuity jobs={result.newly} profile={profile} selected={result.selected} basis={basis} now={now} field={field} query={query}/>
       <EmployerConcentration jobs={result.newly} comparisons={result.strategyComparisons}/>
       {!!editableCandidates.length && <div className="cost-grid">{editableCandidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"

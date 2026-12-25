@@ -1,14 +1,15 @@
 import { locationStatus, safeUrl, simulationSkills } from './matching.js';
-import { postingFreshness } from './freshness.js';
+import { decisionScopeFilter } from './decision-scope.js';
 import { listingKey } from './listings.js';
 
 // Count only independently observed, comparable evidence for the active plan.
-export function providerContinuity(jobs, profile, selected, basis, now = Date.now()) {
+export function providerContinuity(jobs, profile, selected, basis, now = Date.now(), scope = {}) {
   const skills = new Set([...(profile.skills || []), ...selected]);
+  const inScope = decisionScopeFilter({ ...scope, now });
   const usable = observation => {
     if (!observation || typeof observation.source !== 'string' || !observation.source.trim() ||
       !observation.title || !Array.isArray(observation.skills) || !safeUrl(observation.url) ||
-      postingFreshness(observation, now) !== 'recent' ||
+      observation.feedState !== 'seen' || !Number.isFinite(Date.parse(observation.lastSeenAt || '')) || !inScope(observation) ||
       locationStatus(observation.location, profile.country) !== 'supported') return false;
     const cues = simulationSkills(observation, basis);
     return cues.length > 0 && cues.every(skill => skills.has(skill));
