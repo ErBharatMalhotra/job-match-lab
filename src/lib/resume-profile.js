@@ -70,6 +70,15 @@ export function profileEditDraft(profile) {
   return { name: '', country: '', skills: [], bullets: [], isSample: true };
 }
 
+export function finalizeProfileEdit(draft) {
+  const retained = new Set((draft.skills || []).map(skill => skill.trim().toLowerCase()));
+  const next = { ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' };
+  if (draft.isSample) delete next.skillProofs;
+  else if (draft.skillProofs) next.skillProofs = Object.fromEntries(Object.entries(draft.skillProofs)
+    .filter(([skill]) => retained.has(skill.trim().toLowerCase())));
+  return next;
+}
+
 export function mergeImportedProfile(current, parsed) {
   const base = current.isSample ? {
     ...current, name: 'Your workspace', headline: '', contact: '', education: '', bullets: [], skills: []

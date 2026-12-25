@@ -31,7 +31,7 @@ import { deferredWorkspace } from './deferredWorkspace.jsx';
 import ResumeEvidenceCheck from './ResumeEvidenceCheck.jsx';
 import SkillGapActions from './SkillGapActions.jsx';
 import { skillGapAction } from './lib/skill-gap-action.js';
-import { mergeImportedProfile, profileEditDraft } from './lib/resume-profile.js';
+import { finalizeProfileEdit, mergeImportedProfile, profileEditDraft } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
@@ -176,7 +176,7 @@ function ProfileModal({ profile, onClose, onSave }) {
       <label className="field-label">Confirmed skills</label>
       <input className="skill-search" aria-label="Filter confirmed skills" placeholder="Filter skills" value={skillQuery} onChange={e => setSkillQuery(e.target.value)}/>
       <div className="skill-picker">{SKILLS.filter(skill => skill.toLowerCase().includes(skillQuery.toLowerCase())).map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
-      <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" disabled={!draft.country} onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
+      <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" disabled={!draft.country} onClick={() => onSave(finalizeProfileEdit(draft))}>Save profile</button></div>
     </section>
   </div>;
 }
@@ -851,7 +851,7 @@ function SavedSearches({ searches, jobs, now, loading, onOpen, onSeen, onRemove,
     })}
   </div>;
 }
-function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning, onAts }) {
+function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, versions, saveVersion, storageWarning, onAts, onEdit }) {
   const versionKey = resumeJob || 'general';
   const previous = versions[versionKey];
   const compatible = previous && JSON.stringify(previous.sourceBullets) === JSON.stringify(profile.bullets);
@@ -893,11 +893,11 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
   };
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">APPLICATION MATERIALS</div><h1>Resume studio</h1><p>Select and reorder your own confirmed experience for a target role.</p></div>
     <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
-      {profile.isSample && <p className="notice">This is a sample profile. Replace the example skills and experience before using a resume.</p>}
+      {profile.isSample && <div className="notice"><p>This is a sample profile. Set up your own profile before exporting or saving a resume.</p><button className="button secondary" onClick={onEdit}>Set up profile</button></div>}
       <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => switchTarget(e.target.value)}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
       {job && <p className="fine">Target skills · {job.skills.join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
       <ResumeEvidenceCheck job={job} profile={profile} selected={selected} overrides={overrides}/>
-      <button className="button secondary" onClick={() => onAts([
+      <button className="button secondary" disabled={profile.isSample} onClick={() => onAts([
         profile.name, profile.headline, profile.contact, 'Experience',
         ...ranked.filter(b => included.includes(b.i)).map(b => overrides[b.i] ?? b.text),
         'Skills', ...profile.skills, profile.education && 'Education', profile.education
@@ -911,9 +911,10 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       <button className="button primary" onClick={() => { setProfile(p => ({ ...p, bullets: draft.split('\n').map(x => x.trim()).filter(Boolean) })); workingVersions.current = {}; setSelected(null); setOverrides({}); setSavedNotice('Experience updated.'); }}>Update evidence</button>
       <p className="fine">Only your supplied text is used. No invented skills or achievements.</p>
     </section>
-    <section className="panel content-panel resume-preview"><div className="section-heading no-print"><h2>Resume preview</h2><button className="button secondary" onClick={() => window.print()}>Print / PDF</button></div>
+    <section className="panel content-panel resume-preview"><div className="section-heading no-print"><h2>{profile.isSample ? 'Sample resume preview' : 'Resume preview'}</h2><button className="button secondary" disabled={profile.isSample} onClick={() => window.print()}>Print / PDF</button></div>
       {previous && !compatible && <p className="notice no-print">The master experience changed since this version was saved. Review the current bullets before saving a new version.</p>}
-      <div className="paper"><h2>{profile.name}</h2>{profile.headline && <p>{profile.headline}</p>}{profile.contact && <p>{profile.contact}</p>}<h3>Experience</h3>
+      {profile.isSample && <p className="sample-print-notice">Set up your profile before printing a resume.</p>}
+      <div className={'paper' + (profile.isSample ? ' sample-resume-paper' : '')}><h2>{profile.name}</h2>{profile.headline && <p>{profile.headline}</p>}{profile.contact && <p>{profile.contact}</p>}<h3>Experience</h3>
       {ranked.map(b => {
         const current = overrides[b.i] ?? b.text;
         const suggestion = suggestWording(current);
@@ -929,7 +930,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
       })}
       <h3>Skills</h3><p>{[...profile.skills].sort((a, b) => Number(job?.skills.includes(b) || false) - Number(job?.skills.includes(a) || false)).join(' · ')}</p>
       {profile.education && <><h3>Education</h3><p>{profile.education}</p></>}</div>
-      <div className="modal-actions no-print"><button className="button primary" onClick={save}>Save tailored version</button></div>
+      <div className="modal-actions no-print"><button className="button primary" disabled={profile.isSample} onClick={save}>Save tailored version</button></div>
       {savedNotice && <p className="fine no-print" role="status">{storageWarning ? 'Changes are only in memory until browser storage is available.' : savedNotice}</p>}
     </section></div></div>;
 }
@@ -1234,7 +1235,7 @@ export default function App({ initialAccount = null }) {
         onSimulate={skills => { const scenario = plannerContext?.scenario; setPracticeSeed({ ...scenario, suggestedSkills:skills,
           skills:[...new Set([...(scenario?.skills || []), ...skills])] }); navigate('simulator'); }}/>}
       {page === 'ats' && <AtsChecker profile={profile} jobs={resumeJobs} initialJobId={atsTarget || (atsSeed ? resumeJob : '')} initialResume={atsSeed}/>}
-      {page === 'resume' && <ResumeStudio profile={profile} setProfile={setProfile} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
+      {page === 'resume' && <ResumeStudio key={profile.isSample ? 'sample' : 'confirmed'} profile={profile} setProfile={setProfile} onEdit={() => setModal(true)} jobs={resumeJobs} resumeJob={resumeJob} setResumeJob={setResumeJob}
         versions={versions} storageWarning={storageWarning} onAts={text => { setAtsSeed(text); navigate('ats'); }} saveVersion={(key, version) => setVersions(old => ({ ...old, [key]: version }))}/>}
       <footer><span><Target size={14}/> Job Match Lab</span><span>Source-linked insights · Private workspace</span></footer>
       </div>

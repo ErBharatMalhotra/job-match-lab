@@ -148,7 +148,10 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
   .explore-grid, .sim-grid { grid-template-columns: 1fr; }.detail { position: static; }.workspace-heading h2 { font-size: 22px; }.form-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; }.content-panel { padding: 15px; }
 }
+.sample-print-notice { display: none; }
 @media print {
+  .sample-resume-paper { display: none !important; }
+  .sample-print-notice { display: block; }
   .resume-bullet.excluded { display: none !important; }
   body { background: white; }.sidebar, .topbar, .no-print, .page-intro, footer, .sim-grid > .content-panel:first-child { display: none !important; }
   .main { margin: 0; }.main-content { padding: 0; }.sim-grid { display: block; }.resume-preview, .paper { border: 0; box-shadow: none; margin: 0; }.resume-preview { padding: 0; }
