@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:39:24.414Z",
+  "generatedAt": "2026-12-25T10:47:16.496Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6256,6 +6256,33 @@
       "responseSummary": "Preserve full alternate evidence when available. Exclude inherited skills and label link-only metadata as incomplete.",
       "acceptance": "The production-preview browser check covers the legacy detail view. Full unit tests and build passed before release.",
       "file": "sessions/187-provider-attribution.json"
+    },
+    {
+      "id": "188-search-ranking",
+      "stage": "Understand / Build / Test / Review / Document / Ship",
+      "task": "Reduce repeated work while ranking provider-specific job search results.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Measure ranking on the stored snapshot and preserve the prior ordering.",
+      "capabilityFit": "A local benchmark and independent comparator regression check both performance and ordering.",
+      "capabilities": [
+        "Performance measurement",
+        "Implementation",
+        "Regression testing"
+      ],
+      "artifacts": [
+        "scripts/benchmark-search-ranking.mjs",
+        "src/lib/saved-searches.js",
+        "src/lib/search-ranking.test.js"
+      ],
+      "responseSummary": "Compute each result's rank once and avoid copying alternate evidence for read-only search.",
+      "acceptance": "On the local snapshot, median all-source ranking was 91.01 ms before and 7.43 ms after across five runs. Orders matched. This is a Node measurement, not browser latency.",
+      "file": "sessions/188-search-ranking.json"
     }
   ]
 }

@@ -42,7 +42,7 @@ import { applicationMatches, savedApplicationId, wasSubmitted } from './lib/appl
 import { searchRecovery } from './lib/search-recovery.js';
 import { decisionBrief } from './lib/decision-brief.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
-import { compareSearchResults, matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
+import { rankSearchResults, matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
 import './styles.css';
 import './workspace-design.css';
@@ -373,8 +373,8 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     requestAnimationFrame(() => resultsRef.current?.querySelector('.job-row.selected')?.focus());
   };
   const criteria = { query, country: locationFilter === 'all' ? '' : locationFilter, source, field };
-  const filtered = useMemo(() => jobs.filter(j => matchesSearch(j, criteria, now, includeUnverified))
-    .sort((a, b) => compareSearchResults(a, b, source, profile, now)),
+  const filtered = useMemo(() => rankSearchResults(jobs.filter(j => matchesSearch(j, criteria, now, includeUnverified)),
+    source, profile, now),
   [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, profile.isSample, now]);
   const worldJobs = useMemo(() => jobs.filter(j => matchesSearch(j, { query, country: '', source, field }, now)),
     [jobs, query, source, field, now]);

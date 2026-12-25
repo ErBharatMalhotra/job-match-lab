@@ -25,14 +25,14 @@ export function sourceObservation(job, source = 'all') {
 }
 
 // Keep the canonical role identity while carrying the provider selected for application actions.
-export function listingForSource(job, source = 'all') {
+export function listingForSource(job, source = 'all', includeAlternates = true) {
   const observation = sourceObservation(job, source);
   if (!job || !observation || observation === job) return job;
   const observations = [job, ...(job.alternates || [])];
-  const alternates = observations.filter(candidate => candidate !== observation).map(candidate => {
+  const alternates = includeAlternates ? observations.filter(candidate => candidate !== observation).map(candidate => {
     const { alternates: nested, selectedSourceId, ...metadata } = candidate;
     return { ...metadata, id:selectedSourceId || candidate.id };
-  });
+  }) : [];
   // Never attribute the primary provider's skills to a link-only alternate.
   const complete = !observation.sourceMetadataIncomplete && observation.title && observation.company &&
     typeof observation.location === 'string' && Array.isArray(observation.skills);
