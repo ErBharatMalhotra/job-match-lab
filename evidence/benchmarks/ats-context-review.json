@@ -1,0 +1,35 @@
+{
+  "revision": "3ae6626eff73dd63750baf043bd5c21c5f3513a7",
+  "promptSha256": "2ad73b0b056d742b42abc6634d0e5fd7d0385dd7cc5b2ab0349f38a07f64ffd3",
+  "method": "Sequential read-only CLI runs; usage matched to completed local turns.",
+  "runs": [
+    {
+      "run": 1,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "startedAt": "2026-12-25T09:30:56.642Z",
+      "endedAt": "2026-12-25T09:31:47.851Z",
+      "usage": {
+        "input_tokens": 215353,
+        "cached_input_tokens": 190208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1839,
+        "reasoning_output_tokens": 209
+      }
+    },
+    {
+      "run": 2,
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "startedAt": "2026-12-25T09:31:50.927Z",
+      "endedAt": "2026-12-25T09:32:54.292Z",
+      "usage": {
+        "input_tokens": 246321,
+        "cached_input_tokens": 225632,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2253,
+        "reasoning_output_tokens": 759
+      }
+    }
+  ]
+}

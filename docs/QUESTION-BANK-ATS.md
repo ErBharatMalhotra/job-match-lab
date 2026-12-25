@@ -62,3 +62,18 @@ The local ATS estimate excludes common explicit English denials and learning
 goals from matched skills. A separate positive mention can still count. The
 checker labels excluded mentions for review. These heuristics cannot establish
 experience and may miss other phrasing or languages.
+
+## Review of claim context
+
+Two read-only Codex reviews used the same revision and prompt at low and high
+effort. The [observed settings and usage](../evidence/benchmarks/ats-context-review.json)
+were reconciled with completed local turns. Both identified denial-scope and
+canonical-name issues. The lower-effort run also flagged independent clauses
+and the high-effort run identified reverse denial notation. Findings were
+checked with regression cases before fixing them.
+
+The [frozen comparison](../evidence/benchmarks/ats-context-regression.json)
+passes 3 of 14 curated cases on the previous revision and 14 of 14 after the
+fix. Run `node scripts/evaluate-ats-context.mjs --check` with the baseline commit
+available locally. These cases were selected from the reviews and do not
+estimate general accuracy. One run per effort cannot establish superiority.

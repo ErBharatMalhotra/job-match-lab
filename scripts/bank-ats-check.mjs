@@ -41,6 +41,16 @@ try {
   await python.getByLabel('I have this skill').check();
   await python.getByRole('button', { name:'Add to draft' }).click();
   await page.getByText('Current · 75%').waitFor();
+  await page.getByLabel('Resume text').fill('Experience\nBuilt tools');
+  await page.getByLabel('Job description').fill('Required skills:\nGo programming\nSpring framework');
+  await page.getByRole('button', { name:'Analyze resume' }).click();
+  for (const skill of ['Go', 'Spring']) {
+    const row = page.locator('.practice-history').filter({ hasText:skill + ' · required' });
+    await row.getByLabel('I have this skill').check();
+    await row.getByRole('button', { name:'Add to draft' }).click();
+    assert.equal(await row.getByRole('button', { name:'Add to draft' }).count(), 0);
+  }
+  await page.getByText('Current · 100%').waitFor();
   await page.goto(base + '#practice');
   await page.getByRole('button', { name:'Explore question bank' }).click();
   await page.getByText('1450 matching exercises').waitFor();
