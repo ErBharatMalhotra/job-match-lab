@@ -1,0 +1,19 @@
+{
+  "id": "179-ats-context-review",
+  "stage": "Plan / Build / Test / Review / Document / Automate",
+  "task": "Review ATS claim context at two effort settings and fix verified edge cases.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Per-run observed settings and usage are reconciled in the linked CLI report.",
+  "effortDecision": "Compare low and high on the same frozen revision and prompt for scope-sensitive claims.",
+  "capabilityFit": "Read-only CLI reviews exposed denial scope and canonical-name defects. Deterministic regressions and a frozen baseline comparison check the fixes.",
+  "capabilities": ["Codex CLI read-only review", "Usage reconciliation", "Unit tests", "Browser automation", "CI"],
+  "cliReviewReport": "evidence/benchmarks/ats-context-review.json",
+  "artifacts": ["scripts/evaluate-ats-context.mjs", "evidence/benchmarks/ats-context-regression.json", "docs/QUESTION-BANK-ATS.md"],
+  "responseSummary": "Scoped common denials and independent claims, and supported confirmed Go and Spring entries in the resume checker.",
+  "acceptance": "The curated comparison improved from 3 to 14 passing cases out of 14. One review per effort does not establish superiority."
+}

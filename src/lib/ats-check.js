@@ -1,15 +1,29 @@
 import { classifySkillEvidence, extractSkills } from './matching.js';
 import { suggestWording } from './resume.js';
 
+// Bare canonical names are accepted in a skills list. In prose the feed
+// extractor remains conservative about words such as Go and Spring.
+function resumeMentions(text) {
+  const skills = new Set(extractSkills(text));
+  for (const item of text.split(/[,|·]/)) {
+    const value = item.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim();
+    if (value === 'Go' || value === 'Spring') skills.add(value);
+  }
+  for (const skill of ['Go', 'Spring']) {
+    if (new RegExp('\\b' + skill + '\\s+(?:experience|knowledge|proficiency|skills?)\\b').test(text)) skills.add(skill);
+  }
+  return [...skills];
+}
+
 // Explicit learning goals and denials are useful context, but they should not
 // increase a resume's coverage. This is a conservative English-language cue
 // check, not a verification of experience.
 export function resumeSkillSignals(text) {
   const positive = new Map(), qualified = new Set();
-  const qualifier = /\b(?:no\s+(?:(?:prior|professional|practical|hands.on)\s+)?(?:experience|knowledge|skills?|proficiency|familiarity)(?:\s+(?:in|with|of))?|(?:not|never)\s+(?:experienced|proficient|familiar|worked|used|learned)(?:\s+(?:in|with|in using))?|(?:currently\s+)?(?:\b(?<!machine )(?<!deep )(?<!reinforcement )learning|studying|aspiring to learn|want to learn|interested in learning)(?:\s+to use)?|without\s+(?:experience|knowledge)(?:\s+(?:in|with|of))?)\s+/gi;
+  const qualifier = /\b(?:no\s+(?:(?:prior|professional|practical|hands.on)\s+)?(?:experience|knowledge|skills?|proficiency|familiarity)(?:\s+(?:in|with|of))?|no|(?:not|never)\s+(?:(?:yet|currently|previously)\s+)?(?:experienced|proficient|familiar|worked|used|learned|know)(?:\s+(?:in|with|in using))?|(?:currently\s+)?(?:\b(?<!machine )(?<!deep )(?<!reinforcement )learning|studying|aspiring to learn|want to learn|interested in learning)(?:\s+(?:how to use|to use))?|without(?:\s+(?:experience|knowledge)(?:\s+(?:in|with|of))?)?)\s+/gi;
   for (const line of String(text).slice(0, 100000).split(/\r?\n/)) {
-    for (const clause of line.split(/;|\b(?:but|however|although)\b|\band\s+(?=(?:built|developed|created|used|use|implemented|maintained|designed|worked)\b)|(?<=[.!?])\s+(?=[A-Z])/i)) {
-      const skills = extractSkills(clause);
+    for (const clause of line.split(/;|\b(?:but|however|although)\b|\band\s+(?=(?:(?:have|has|had)\s+(?!no\b|not\b)|experienced\s+in|built|developed|created|used|use|implemented|maintained|designed|worked)\b)|,\s*(?=[\w+#. /-]{1,30}\s+(?:is|are)\s+(?:my|our)\b)|(?<=[.!?])\s+(?=[A-Z])/i)) {
+      const skills = resumeMentions(clause);
       if (!skills.length) continue;
       const excluded = new Set();
       for (const match of clause.matchAll(qualifier)) {
@@ -19,18 +33,25 @@ export function resumeSkillSignals(text) {
         // a claim of learning SQL.
         const list = tail.replace(/^(?:the|programming in)\s+/i, '').split(/\b(?:for|using|while|because|on|at)\b/i)[0];
         const opening = list.trim().split(/\s+/).slice(0, 2).join(' ');
-        if (extractSkills(opening).length) {
-          for (const skill of extractSkills(list)) excluded.add(skill);
+        if (resumeMentions(opening).length) {
+          for (const skill of resumeMentions(list)) excluded.add(skill);
         }
+      }
+      // "No Python experience or SQL knowledge" qualifies the whole list.
+      if (/^\s*(?:[-*•]\s*)?(?:I (?:have |had )?)?no\s+/i.test(clause) &&
+          /\b(?:experience|knowledge|proficiency)\b/i.test(clause)) {
+        for (const skill of skills) excluded.add(skill);
       }
       // Common resume notation such as "Python: no experience".
       for (const part of clause.split(',')) {
         for (const match of part.matchAll(/\bno\s+([^:;,.!?]{1,35}?)\s+(?:experience|knowledge|proficiency)\b/gi)) {
-          for (const skill of extractSkills(match[1])) excluded.add(skill);
+          for (const skill of resumeMentions(match[1])) excluded.add(skill);
         }
+        const reverse = part.match(/^\s*(.+?)\s+(?:experience|knowledge|proficiency)\s*:\s*(?:none|no|zero)\b/i);
+        if (reverse) for (const skill of resumeMentions(reverse[1])) excluded.add(skill);
         if (/\b(?:no (?:prior |professional )?(?:experience|knowledge)|currently learning|not (?:experienced|proficient|familiar))\b/i.test(part) &&
             /[:(]\s*(?:no|currently|not)\b/i.test(part)) {
-          for (const skill of extractSkills(part.split(/[:(]/)[0])) excluded.add(skill);
+          for (const skill of resumeMentions(part.split(/[:(]/)[0])) excluded.add(skill);
         }
       }
       for (const skill of skills) {

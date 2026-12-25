@@ -41,4 +41,29 @@ describe('local ATS coverage estimate', () => {
     expect(report.rows.find(r => r.skill === 'SQL').present).toBe(true);
     expect(analyzeAts({ resume:'Built a learning platform using SQL', description }).rows.find(r => r.skill === 'SQL').present).toBe(true);
   });
+  it.each([
+    ['Built Python tools without SQL experience', 'Python', 'SQL'],
+    ['No experience with Python and have SQL experience', 'SQL', 'Python'],
+    ['No experience with Python, SQL is my main language', 'SQL', 'Python'],
+    ['Learning Python and experienced in SQL', 'SQL', 'Python']
+  ])('scopes independent claims in %s', (resume, positive, excluded) => {
+    const signals = analyzeAts({ resume, description:'Python, SQL' }).rows;
+    expect(signals.find(r => r.skill === positive).present).toBe(true);
+    expect(signals.find(r => r.skill === excluded)).toMatchObject({ present:false, qualifiedOnly:true });
+  });
+  it.each([
+    'I am not yet proficient in Python', 'I do not know Python',
+    'Python experience: none', 'Learning how to use Python'
+  ])('excludes explicit denial or learning context in %s', resume => {
+    expect(analyzeAts({ resume, description:'Python' }).rows[0]).toMatchObject({ present:false, qualifiedOnly:true });
+  });
+  it('excludes coordinated denials and round-trips confirmed canonical names', () => {
+    const denied = analyzeAts({ resume:'No Python experience or SQL knowledge', description:'Python, SQL' });
+    expect(denied.rows.every(row => !row.present && row.qualifiedOnly)).toBe(true);
+    for (const [skill, description] of [['Go', 'Go programming'], ['Spring', 'Spring framework']]) {
+      const updated = appendConfirmedSkill('', skill, [skill]);
+      expect(analyzeAts({ resume:updated, description }).rows[0].present).toBe(true);
+      expect(appendConfirmedSkill(updated, skill, [skill])).toBe(updated);
+    }
+  });
 });

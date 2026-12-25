@@ -1,0 +1,79 @@
+{
+  "revision": "3ae6626eff73dd63750baf043bd5c21c5f3513a7",
+  "method": "Curated English regression cases with manually specified expectations. Not a representative accuracy study.",
+  "cases": [
+    {
+      "id": "without",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "intervening",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "know",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "reverse",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "learning",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "denial-list",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "comma-assertion",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "and-assertion",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "experience-assertion",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "machine-learning",
+      "baselinePassed": true,
+      "currentPassed": true
+    },
+    {
+      "id": "learning-platform",
+      "baselinePassed": true,
+      "currentPassed": true
+    },
+    {
+      "id": "separate-positive",
+      "baselinePassed": true,
+      "currentPassed": true
+    },
+    {
+      "id": "insert-Go",
+      "baselinePassed": false,
+      "currentPassed": true
+    },
+    {
+      "id": "insert-Spring",
+      "baselinePassed": false,
+      "currentPassed": true
+    }
+  ],
+  "baselinePassed": 3,
+  "currentPassed": 14,
+  "total": 14
+}

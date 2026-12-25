@@ -43,6 +43,11 @@ jobs:
       - run: node scripts/check-quality-cue-report.mjs --confirmation
       - run: node scripts/check-quality-cue-report.mjs --verification
       - run: node scripts/evaluate-resilience.mjs --check
+      - name: Check frozen ATS claim-context comparison
+        run: |
+          revision=$(node -p "require('./evidence/benchmarks/ats-context-regression.json').revision")
+          git fetch --no-tags origin "$revision"
+          node scripts/evaluate-ats-context.mjs --check
       - name: Check frozen observed-continuity audit
         run: |
           revision=$(node -p "require('./evidence/benchmarks/observed-resilience-audit.json').revision")
