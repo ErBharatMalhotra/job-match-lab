@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:08:14.485Z",
+  "generatedAt": "2026-12-25T08:14:34.888Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5793,6 +5793,32 @@
       "responseSummary": "Three synthetic profiles completed all five live tasks. Planner validation passed 40 exhaustive cases and 18 comparisons.",
       "acceptance": "Live build hashes were checked separately. No human usability or hiring outcomes were measured.",
       "file": "sessions/170-live-journey-audit.json"
+    },
+    {
+      "id": "171-continuity-observation-fallback",
+      "stage": "Understand / Build / Test / Review / Document",
+      "task": "Evaluate each matching provider observation independently for continuity.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Check the primary and alternates independently while retaining exact listing-key and freshness requirements.",
+      "capabilityFit": "Regression fixtures cover a bad primary with usable alternatives and the absence of any usable observation.",
+      "capabilities": [
+        "Code inspection",
+        "Unit tests",
+        "Production build"
+      ],
+      "artifacts": [
+        "src/lib/provider-continuity.js",
+        "src/lib/provider-continuity.test.js"
+      ],
+      "responseSummary": "Continuity can use a verified matching alternate when the primary link or evidence is unusable.",
+      "acceptance": "377 tests and build passed. Matching listing keys do not prove identical requisitions.",
+      "file": "sessions/171-continuity-observation-fallback.json"
     }
   ]
 }

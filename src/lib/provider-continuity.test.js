@@ -34,4 +34,22 @@ describe('observed provider continuity', () => {
     expect(result.worstRemaining).toBeNull();
     expect(providerContinuity([job('A', { skills: ['SQL'], skillEvidence: {} })], profile, [], 'mentions', now).rows).toHaveLength(1);
   });
+  it('uses a verified matching alternate when the primary cannot be verified', () => {
+    const result = check([job('A', { url: 'javascript:alert(1)', alternates: [
+      job('B'), job('C'), job('D', { title: 'Different role' })
+    ] })]);
+    expect(result.unverified).toBe(0);
+    expect(result.rows[0]).toMatchObject({ primary: 'B', url: 'https://example.com/B',
+      alternatives: [{ source: 'C', url: 'https://example.com/C' }] });
+    expect(result.withAlternates).toBe(1);
+    expect(result.worstRemaining).toBe(1);
+  });
+  it('excludes the role when neither the primary nor a matching alternate is usable', () => {
+    const result = check([job('A', { feedState: 'source_unavailable', alternates: [
+      job('B', { title: 'Different role' }), job('C', { skillEvidence: {} })
+    ] })]);
+    expect(result.unverified).toBe(1);
+    expect(result.rows).toEqual([]);
+    expect(result.worstRemaining).toBeNull();
+  });
 });

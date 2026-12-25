@@ -16,20 +16,20 @@ export function providerContinuity(jobs, profile, selected, basis, now = Date.no
   const rows = [];
   let unverified = 0;
   for (const job of jobs) {
-    if (!usable(job)) { unverified++; continue; }
-    const primary = job.source.trim();
-    const seen = new Set([primary.toLowerCase()]);
     const key = listingKey(job);
-    const alternatives = [];
-    for (const observation of job.alternates || []) {
-      if (!key || !usable(observation) || listingKey(observation) !== key) continue;
+    const observations = [];
+    const seen = new Set();
+    for (const observation of [job, ...(job.alternates || [])]) {
+      if (!usable(observation) || (observation !== job && (!key || listingKey(observation) !== key))) continue;
       const source = observation.source.trim();
       if (seen.has(source.toLowerCase())) continue;
       seen.add(source.toLowerCase());
-      alternatives.push({ source, url: safeUrl(observation.url) });
+      observations.push({ source, url: safeUrl(observation.url) });
     }
-    rows.push({ id: job.id, title: job.title, company: job.company, primary,
-      url: safeUrl(job.url), alternatives });
+    if (!observations.length) { unverified++; continue; }
+    const [primary, ...alternatives] = observations;
+    rows.push({ id: job.id, title: job.title, company: job.company, primary: primary.source,
+      url: primary.url, alternatives });
   }
   const sourceNames = new Map();
   for (const row of rows) for (const name of [row.primary, ...row.alternatives.map(a => a.source)]) {
