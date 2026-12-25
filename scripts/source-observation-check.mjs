@@ -99,6 +99,27 @@ try {
   await expect(skillsPage.locator('.job-row')).toHaveCount(1);
   assert.match(await skillsPage.locator('.job-row').innerText(), /SQL engineer/);
   await skillsPage.close();
+  const expiryPage = await browser.newPage();
+  await expiryPage.clock.install({ time: now });
+  const expiryJobs = [
+    ['expired', 'Expired fixture', -1000],
+    ['soon', 'Expiring fixture', 30000],
+    ['unknown', 'Unknown expiry fixture', null]
+  ].map(([id, title, offset]) => ({
+    id, title, company:'Example', source:'Fixture', url:'https://example.com/' + id,
+    location:'Worldwide', skills:['SQL'], feedState:'seen', lastSeenAt:now.toISOString(),
+    ...(offset === null ? {} : { expiresAt:new Date(now.getTime() + offset).toISOString() })
+  }));
+  await expiryPage.route('**/assets/jobs-*.json', route => route.fulfill({
+    json:{ generatedAt:now.toISOString(), sourceStatus:[], jobs:expiryJobs }
+  }));
+  await expiryPage.goto(base, { waitUntil:'networkidle' });
+  await expect(expiryPage.locator('.job-row')).toHaveCount(2);
+  await expect(expiryPage.getByText('Expired fixture')).toHaveCount(0);
+  await expiryPage.clock.fastForward(61000);
+  await expect(expiryPage.locator('.job-row')).toHaveCount(1);
+  await expect(expiryPage.locator('.job-row')).toContainText('Unknown expiry fixture');
+  await expiryPage.close();
   console.log('Source attribution, freshness and whole-word skill search remain consistent.');
 } finally {
   await browser.close();
