@@ -769,7 +769,7 @@ function Simulator({ profile, jobs, now, initialScenario, onAts, onPractice }) {
     </section>
   </div>;
 }
-function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable, profile, versions }) {
+function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit, now, indexAvailable, profile, versions, listingSignals, storageProblem }) {
   const entries = Object.entries(saved);
   const byId = useMemo(() => new Map(jobs.map(job => [job.id, job])), [jobs]);
   const listingReviews = useMemo(() => new Map(Object.entries(saved).map(([id, entry]) =>
@@ -798,6 +798,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
     target.scrollIntoView({ block:'nearest' });
   }, [queueTarget]);
   const openAction = action => {
+    if (action.kind === 'prepare') { onKit(saved[action.id].job); return; }
     setStatusFilter('All'); setQuery(''); setDueOnly(false); setChangedOnly(false);
     setQueueTarget({ id:action.id, kind:action.kind });
   };
@@ -807,6 +808,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       (statusFilter === 'All' || entry.status === statusFilter) &&
       (job.title + ' ' + job.company).toLowerCase().includes(query.trim().toLowerCase());
   });
+  const visibleIds = new Set(visible.map(([id]) => id));
   return <div className="subpage"><div className="page-intro"><div className="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p>Track saved roles and the next step for each application.</p></div>
     <VisualViews views={[['board', 'Application board · 3D']]} saved={saved} today={today}
       onStatus={status => { setStatusFilter(status); setDueOnly(false); }}/>
@@ -818,7 +820,7 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
       <p className="fine">One action per open application. Due follow-ups come first, then changed listings and preparation. This is a scheduling order.</p>
       {(allActions ? actions : actions.slice(0, 5)).map(action => <div className="queue-row" key={action.id}>
         <div className="grow"><b>{action.label} · {action.title}</b><span>{action.company} · {action.detail}{action.date ? ' · ' + action.date : ''}</span></div>
-        <button className="button secondary" onClick={() => openAction(action)} aria-label={'Open ' + action.label + ' for ' + action.title}>Open</button>
+        <button className="button secondary" onClick={() => openAction(action)} aria-label={'Open ' + action.label + ' for ' + action.title + ' at ' + action.company}>Open</button>
       </div>)}
       {actions.length > 5 && <button className="text-button" onClick={() => setAllActions(old => !old)}>{allActions ? 'Show fewer actions' : 'Show all ' + actions.length + ' actions'}</button>}
     </section>}
@@ -833,22 +835,22 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
           <option>All</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label></div>
       {!entries.length && <div className="empty">Save a job from the explorer to start tracking it here.</div>}
       {!!entries.length && !visible.length && <p className="muted">No applications match these filters.</p>}
-    {visible.map(([id, entry]) => {
+    {entries.map(([id, entry]) => {
       const job = entry.job;
       if (!job) return null;
-      return <div className="application-entry" id={'application-entry-' + id} tabIndex={-1} key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
+      return <div className="application-entry" hidden={!visibleIds.has(id)} id={'application-entry-' + id} tabIndex={-1} key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
       {due(entry) && <span>Follow-up {followUpState(entry, today) === 'today' ? 'due today' : 'overdue'}</span>}</div>
       <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{statuses.map(s => <option key={s}>{s}</option>)}</select>
       <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button data-queue-kit className="icon-button" onClick={() => onKit(entry.job || job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
       <details className="activity-details" data-queue-section="followup"><summary>Activity and follow-up</summary>
-        <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
+        <ApplicationActivity entry={entry} today={today} storageProblem={storageProblem} onUpdate={fn => updateEntry(id, fn)}/>
       </details>
       <ApplicationListingReview entry={entry} review={listingReviews.get(id)}
         onAdopt={() => {
-          updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable));
+          updateEntry(id, old => adoptApplicationListing(old, byId, now, indexAvailable, listingSignals));
           setListingNotice('Reviewed listing snapshot saved.');
         }}/>
-      <SubmissionReceipts entry={entry} profile={profile} versions={versions} onUpdate={fn => updateEntry(id, fn)}/>
+      <SubmissionReceipts entry={entry} profile={profile} versions={versions} storageProblem={storageProblem} onUpdate={fn => updateEntry(id, fn)}/>
       </div>;
     })}</section></div>;
 }
@@ -1159,10 +1161,9 @@ export default function App({ initialAccount = null }) {
     if (!job) return;
     const existingId = savedListingId(job, saved, source);
     const applicationId = existingId || job.id;
-    const target = listingForApplication(job, existingId ? saved[existingId]?.job : null, applicationId);
-    if (existingId) {
-      changeSaved(old => old[existingId] ? { ...old, [existingId]: { ...old[existingId], job: target } } : old);
-    } else changeSaved(old => ({ ...old, [applicationId]: createApplication(target) }));
+    // Opening a kit must never silently adopt a newer provider snapshot.
+    const target = existingId ? saved[existingId].job : listingForApplication(job, null, applicationId);
+    if (!existingId) changeSaved(old => ({ ...old, [applicationId]: createApplication(target) }));
     setKitTarget({ job: target });
     navigate('kit');
   };
@@ -1236,7 +1237,8 @@ export default function App({ initialAccount = null }) {
         onAts={id => { setAtsTarget(id); setAtsSeed(''); navigate('ats'); }}
         onPractice={(taskId, scenario) => { setPlannerContext({ taskId, scenario }); navigate('practice'); }}/>}
       {page === 'applications' && <Applications saved={saved} jobs={index.jobs} now={now} updateEntry={updateEntry}
-        indexAvailable={!loading && !loadError} profile={profile} versions={versions}
+        indexAvailable={!loading && !loadError} profile={profile} versions={versions} listingSignals={listingReviews}
+        storageProblem={storageWarning || storageConflicts.includes('jml-saved')}
         update={updateApplicationStatus}
         remove={removeApplication} onOpen={startResume} onKit={startKit}/>}
       {page === 'kit' && <><label className="field-label kit-selector">Choose a saved application
@@ -1254,7 +1256,7 @@ export default function App({ initialAccount = null }) {
           onResume={() => startResume(kitTarget.job.id)}
           onChange={value => setKits(old => ({ ...old, [kitTarget.job.id]: value }))}/>
         {saved[kitTarget.job?.id] && <section className="panel content-panel kit-page">
-          <ApplicationActivity key={kitTarget.job.id} entry={saved[kitTarget.job.id]} today={localDay(now)}
+          <ApplicationActivity key={kitTarget.job.id} entry={saved[kitTarget.job.id]} today={localDay(now)} storageProblem={storageWarning || storageConflicts.includes('jml-saved')}
             onUpdate={fn => updateEntry(kitTarget.job.id, fn)}/>
         </section>}</>}
       {page === 'practice' && <PracticeLab store={practiceStore} setStore={setPracticeStore} storageWarning={storageWarning}

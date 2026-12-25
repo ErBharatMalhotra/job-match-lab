@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reviewApplicationListing, adoptApplicationListing } from '../src/lib/application-listing-review.js';
+import { applyListingReview, updateListingReview } from '../src/lib/listing-skill-review.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const job = { id:'a', source:'Board', title:'Analyst', company:'Example', location:'India',
@@ -9,6 +10,18 @@ const entry = { status:'Applied', job, activity:[{ id:'old', type:'note', text:'
 const index = current => new Map([[current.id, current]]);
 
 describe('saved application listing review', () => {
+  it('does not report local cue corrections as provider changes and preserves current corrections on adoption', () => {
+    const reviews = updateListingReview({}, job, 'SQL', 'exclude');
+    const corrected = applyListingReview(job, reviews);
+    const localEntry = { ...entry, job:corrected };
+    expect(corrected.skills).toEqual([]);
+    expect(reviewApplicationListing(localEntry, index(job), now).state).toBe('unchanged');
+    const current = { ...job, title:'Senior Analyst' };
+    const currentReviews = updateListingReview({}, current, 'SQL', 'preferred');
+    const adopted = adoptApplicationListing(localEntry, index(current), now, true, currentReviews);
+    expect(adopted.job.skillEvidence.SQL).toBe('preferred');
+    expect(reviewApplicationListing(adopted, index(current), now).state).toBe('unchanged');
+  });
   it('compares source cues and preserves application history on explicit adoption', () => {
     const current = { ...job, skills:['SQL','Python'], skillEvidence:{ SQL:'preferred', Python:'required' },
       location:'India or Canada', descriptionHash:'new' };
