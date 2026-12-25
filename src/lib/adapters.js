@@ -7,12 +7,12 @@ function date(value) {
 }
 
 export function fromHimalayas(j) {
-  return makeJob({
+  return { ...makeJob({
     source: 'Himalayas', sourceId: j.guid, title: j.title, company: j.companyName,
     location: j.locationRestrictions?.join(', ') || 'Unspecified',
     description: j.description, url: j.applicationLink || j.guid,
     publishedAt: date(j.pubDate), type: j.employmentType, category: (j.categories || []).join(' ')
-  });
+  }), expiresAt: date(j.expiryDate) };
 }
 
 export function fromJobicy(j) {

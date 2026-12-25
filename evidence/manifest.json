@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:01:07.211Z",
+  "generatedAt": "2026-12-25T05:08:46.083Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5322,6 +5322,29 @@
         "docs/FEED-SOURCES.md"
       ],
       "file": "sessions/152-source-recovery-automation.json"
+    },
+    {
+      "id": "153-explicit-expiry",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Respect explicit Himalayas listing expiry in feed ingestion and cached exploration.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Use a bounded change because only explicit provider expiry establishes this boundary. Preserve uncertain observations during outages.",
+      "capabilityFit": "Official API documentation and a read-only sample confirmed Unix seconds. Unit tests cover boundary, failed feeds and expired incoming records.",
+      "capabilities": [
+        "Source inspection",
+        "API schema verification",
+        "Unit tests",
+        "Production build"
+      ],
+      "responseSummary": "Map Himalayas expiry, exclude explicitly expired postings from index merges and cached explorer results, and preserve unknown expiry.",
+      "acceptance": "353 tests passed and production build succeeded. Existing records without expiry gain the field on their next successful sync.",
+      "file": "sessions/153-explicit-expiry.json"
     }
   ]
 }

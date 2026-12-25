@@ -11,7 +11,14 @@ function timestamp(value) {
   return Number.isFinite(time) ? time : null;
 }
 
+// Only a provider's explicit expiry establishes this boundary.
+export function isExplicitlyExpired(job, now = Date.now()) {
+  const expires = timestamp(job?.expiresAt);
+  return expires !== null && expires <= now;
+}
+
 export function postingFreshness(job, now = Date.now()) {
+  if (isExplicitlyExpired(job, now)) return 'unknown';
   const seen = timestamp(job.lastSeenAt || job.lastCheckedAt);
   if (seen === null || seen > now + 5 * 60 * 1000) return 'unknown';
   if (job.feedState === 'source_unavailable') return 'source_unavailable';
@@ -39,7 +46,9 @@ export function mergeFeedSnapshots(previous, incoming, statuses, now = new Date(
   const oldById = new Map(oldJobs.map(job => [job.id, job]));
   // Partial responses from a failed or unrecognized source cannot establish
   // a new observation or overwrite a previously retained record.
-  const confirmed = incoming.filter(job => bySource.get(sourceKeyFor(job))?.state === 'ok');
+  const validIncoming = incoming.filter(job => bySource.get(sourceKeyFor(job))?.state === 'ok');
+  const expiredIds = new Set(validIncoming.filter(job => isExplicitlyExpired(job, nowMs)).map(job => job.id));
+  const confirmed = validIncoming.filter(job => !expiredIds.has(job.id));
   const observedIds = new Set(confirmed.map(job => job.id));
   const fresh = confirmed.map(job => {
     const old = oldById.get(job.id);
@@ -53,6 +62,7 @@ export function mergeFeedSnapshots(previous, incoming, statuses, now = new Date(
   });
   const retained = [];
   for (const job of oldJobs) {
+    if (expiredIds.has(job.id) || isExplicitlyExpired(job, nowMs)) continue;
     if (observedIds.has(job.id)) continue;
     const key = sourceKeyFor(job);
     const status = bySource.get(key);

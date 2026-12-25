@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FAILURE_RETENTION_MS, MISSING_RETENTION_MS, RECENT_WINDOW_MS, mergeFeedSnapshots, postingFreshness } from '../src/lib/freshness.js';
+import { FAILURE_RETENTION_MS, MISSING_RETENTION_MS, RECENT_WINDOW_MS, isExplicitlyExpired, mergeFeedSnapshots, postingFreshness } from '../src/lib/freshness.js';
+import { fromHimalayas } from '../src/lib/adapters.js';
 
 const now = '2026-12-20T12:00:00.000Z';
 const ago = ms => new Date(Date.parse(now) - ms).toISOString();
@@ -10,6 +11,22 @@ const job = (id, source = 'Himalayas', extra = {}) => ({
 const status = (source, state = 'ok') => ({ source, state, checkedAt: now });
 
 describe('feed observations', () => {
+  it('honors explicit provider expiry without treating missing or failed feeds as closure', () => {
+    const at = Date.parse(now);
+    const mapped = fromHimalayas({ guid: 'x', title: 'Engineer', companyName: 'Example',
+      expiryDate: at / 1000, applicationLink: 'https://example.com/job' });
+    expect(mapped.expiresAt).toBe(now);
+    expect(isExplicitlyExpired(mapped, at - 1)).toBe(false);
+    expect(isExplicitlyExpired(mapped, at)).toBe(true);
+    expect(isExplicitlyExpired({ expiresAt: 'invalid' }, at)).toBe(false);
+    const old = job(mapped.id);
+    expect(mergeFeedSnapshots({ jobs: [old] }, [{ ...mapped, source: 'Himalayas' }], [status('Himalayas')], now).jobs).toEqual([]);
+    const retained = mergeFeedSnapshots({ jobs: [job('unknown'), { ...job('expired'), expiresAt: now }] },
+      [], [status('Himalayas', 'failed')], now).jobs;
+    expect(retained.map(item => item.id)).toEqual(['unknown']);
+    expect(retained[0].feedState).toBe('source_unavailable');
+    expect(postingFreshness({ ...mapped, lastSeenAt: now }, at)).toBe('unknown');
+  });
   it('does not refresh records from failed or unrecognized sources', () => {
     const old = job('a');
     const partial = { ...old, title: 'Partial response' };
