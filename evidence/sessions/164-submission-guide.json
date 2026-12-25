@@ -1,0 +1,18 @@
+{
+  "id": "164-submission-guide",
+  "stage": "Review / Document / Test",
+  "task": "Make the private evidence draft navigable by rubric and check its internal links.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Prioritize submission usability and privacy review because the form accepts one evidence file.",
+  "capabilityFit": "A browser PDF render and PDF parser verify the rubric links, file size and common sensitive patterns. A selected visible-message appendix is reviewed privately.",
+  "capabilities": ["PDF rendering", "PDF preflight", "Unit tests"],
+  "artifacts": ["scripts/lib/judging-guide.mjs", "scripts/check-submission-pdf.py"],
+  "responseSummary": "The draft begins with a five-criterion guide linking to milestone evidence. Private transcript selection and missing coverage are explicit.",
+  "acceptance": "The selected appendix covers 16 of 194 candidate turns. Automatic checks cannot establish complete privacy or relevance. Final human review and submission remain open."
+}

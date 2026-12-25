@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 MAX_BYTES = 10_000_000
-REQUIRED_SECTIONS = ("Job Match Lab", "Codex Evidence Pack", "Lifecycle coverage",
+REQUIRED_SECTIONS = ("Job Match Lab", "Codex Evidence Pack", "Judging guide", "Lifecycle coverage",
                      "Model and effort", "Milestone records")
 PATTERNS = {
     "email": re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}"),
@@ -34,7 +34,19 @@ def inspect_pdf(path, terms=()):
     if reader.is_encrypted:
         raise ValueError("Encrypted PDFs cannot be inspected.")
     findings, empty_pages, text_parts = [], [], []
+    destinations = {str(key) for key in reader.named_destinations}
+    internal_links, broken_links = 0, []
     for number, page in enumerate(reader.pages, 1):
+        for ref in page.get('/Annots', []):
+            annotation = ref.get_object()
+            target = annotation.get('/Dest')
+            action = annotation.get('/A')
+            if target is None and action and action.get('/S') == '/GoTo':
+                target = action.get('/D')
+            if isinstance(target, str):
+                internal_links += 1
+                if target not in destinations:
+                    broken_links.append(number)
         text = page.extract_text() or ""
         if not text.strip():
             empty_pages.append(number)
@@ -46,9 +58,10 @@ def inspect_pdf(path, terms=()):
     normalized = " ".join(" ".join(text_parts).lower().split())
     missing = [section for section in REQUIRED_SECTIONS if section.lower() not in normalized]
     return {"bytes": size, "withinLimit": size <= MAX_BYTES, "pages": len(reader.pages),
+            "internalLinks": internal_links, "brokenInternalLinkPages": broken_links,
             "pageFindings": findings, "metadataFindings": metadata,
             "emptyTextPages": empty_pages, "missingSections": missing,
-            "automaticChecksPassed": size <= MAX_BYTES and not findings and not metadata and not empty_pages and not missing,
+            "automaticChecksPassed": size <= MAX_BYTES and internal_links > 0 and not broken_links and not findings and not metadata and not empty_pages and not missing,
             "manualReviewRequired": True}
 
 
