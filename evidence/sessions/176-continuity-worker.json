@@ -1,0 +1,29 @@
+{
+  "id": "176-continuity-worker",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Keep the observed continuity comparison responsive and cancellable.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "A bounded worker integration uses existing search behavior and browser regression coverage. The desktop setting was inherited.",
+  "capabilityFit": "Repository inspection identified a synchronous search on the UI thread. Production browser automation exercised success, cancellation and timeout.",
+  "capabilities": [
+    "Repository inspection",
+    "Worker integration",
+    "Unit tests",
+    "Production build",
+    "Browser automation"
+  ],
+  "responseSummary": "Moved continuity search off the main thread, added cancellation and a timeout, and invalidated results when the planning scope changes.",
+  "acceptance": "384 unit tests and the production build passed. The production continuity browser check passed, including interruption paths.",
+  "artifacts": [
+    "src/ObservedResilience.jsx",
+    "src/workers/continuity-worker.js",
+    "scripts/provider-continuity-check.mjs",
+    "docs/SOURCE-RESILIENCE.md"
+  ]
+}
