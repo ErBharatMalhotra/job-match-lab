@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:02:30.385Z",
+  "generatedAt": "2026-12-25T07:16:34.676Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5631,6 +5631,33 @@
       "responseSummary": "The draft begins with a five-criterion guide linking to milestone evidence. Private transcript selection and missing coverage are explicit.",
       "acceptance": "The selected appendix covers 16 of 194 candidate turns. Automatic checks cannot establish complete privacy or relevance. Final human review and submission remain open.",
       "file": "sessions/164-submission-guide.json"
+    },
+    {
+      "id": "165-strategy-adoption",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Make the existing strategy comparison actionable and expose provider sensitivity for each alternative.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Retain the standard optimizer and historical validation. Let users select a compared strategy explicitly for the current scope.",
+      "capabilityFit": "Unit checks compare adopted plan coverage and provider sensitivity. Browser checks exercise selection and restoration under a resilience goal.",
+      "capabilities": [
+        "Code review",
+        "Unit tests",
+        "Browser automation",
+        "Production build"
+      ],
+      "artifacts": [
+        "tests/decision.test.js",
+        "scripts/decision-ui-check.mjs"
+      ],
+      "responseSummary": "Frequency-first and cheapest-first comparisons can be adopted for the session, with provider-removal coverage shown when assessable.",
+      "acceptance": "369 tests, build, browser checks and frozen validation checks passed. This does not establish better outcomes for users.",
+      "file": "sessions/165-strategy-adoption.json"
     }
   ]
 }

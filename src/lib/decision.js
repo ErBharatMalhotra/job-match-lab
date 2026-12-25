@@ -185,7 +185,13 @@ function solveDecision(prepared, budget, override = null) {
     const set = new Set(skills);
     const covered = gapHours.filter(gap => gap.missing.every(skill => set.has(skill))).map(gap => gap.job);
     const coveredIds = new Set(covered.map(job => job.id));
+    const sourceCounts = new Map([...prepared.sourceCounts.keys()].map(source => [source, 0]));
+    for (const job of covered) {
+      const source = typeof job.source === 'string' ? job.source.trim() : '';
+      if (sourceCounts.has(source)) sourceCounts.set(source, sourceCounts.get(source) + 1);
+    }
     return { skills, hours: unitHours(units), covered: covered.length,
+      remainingWithoutLargest: prepared.assessable ? covered.length - Math.max(...sourceCounts.values()) : null,
       plannerOnly: newly.filter(job => !coveredIds.has(job.id)),
       baselineOnly: covered.filter(job => !plannedIds.has(job.id)) };
   };
