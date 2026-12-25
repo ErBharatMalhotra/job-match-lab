@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-25T14:14:49.890Z",
-  "totalIndexed": 4257,
+  "generatedAt": "2026-12-25T18:59:41.651Z",
+  "totalIndexed": 4947,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
     "Himalayas": {
       "state": "ok",
       "fetched": 340,
-      "indexed": 1444,
-      "recent": 269
+      "indexed": 1689,
+      "recent": 248
     },
     "Jobicy": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 581,
+      "indexed": 681,
       "recent": 100
     },
     "Remotive": {
@@ -24,126 +24,126 @@
     "Remote OK": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 204,
+      "indexed": 248,
       "recent": 100
     },
     "Arbeitnow": {
       "state": "ok",
       "fetched": 28,
-      "indexed": 176,
+      "indexed": 198,
       "recent": 28
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 10,
+      "recent": 0
     },
     "We Work Remotely": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 179,
+      "indexed": 194,
       "recent": 99
     },
     "RemoteJobs.org": {
       "state": "ok",
       "fetched": 150,
-      "indexed": 845,
+      "indexed": 995,
       "recent": 150
-    },
-    "Remote First Jobs": {
-      "state": "ok",
-      "fetched": 100,
-      "indexed": 549,
-      "recent": 100
-    },
-    "Dev Global Jobs": {
-      "state": "ok",
-      "fetched": 4,
-      "indexed": 24,
-      "recent": 4
-    },
-    "RemoteCategory": {
-      "state": "ok",
-      "fetched": 100,
-      "indexed": 111,
-      "recent": 100
-    },
-    "Arbeitnow UK": {
-      "state": "ok",
-      "fetched": 6,
-      "indexed": 10,
-      "recent": 6
     },
     "RemoShift": {
       "state": "failed",
       "fetched": 0,
       "indexed": 120,
       "recent": 0
+    },
+    "Remote First Jobs": {
+      "state": "ok",
+      "fetched": 100,
+      "indexed": 649,
+      "recent": 100
+    },
+    "Dev Global Jobs": {
+      "state": "ok",
+      "fetched": 13,
+      "indexed": 36,
+      "recent": 13
+    },
+    "RemoteCategory": {
+      "state": "ok",
+      "fetched": 100,
+      "indexed": 113,
+      "recent": 100
     }
   },
   "fields": {
     "Technology": {
-      "total": 794,
-      "recent": 169
+      "total": 913,
+      "recent": 168
     },
     "Design & Creative": {
-      "total": 114,
-      "recent": 35
+      "total": 128,
+      "recent": 31
     },
     "Marketing & Content": {
-      "total": 314,
-      "recent": 82
+      "total": 357,
+      "recent": 60
     },
     "Sales & Business Development": {
-      "total": 608,
-      "recent": 115
+      "total": 727,
+      "recent": 136
     },
     "Customer Support": {
-      "total": 243,
+      "total": 292,
       "recent": 61
     },
     "Finance & Accounting": {
-      "total": 277,
-      "recent": 80
+      "total": 323,
+      "recent": 69
     },
     "People & HR": {
-      "total": 139,
-      "recent": 37
+      "total": 176,
+      "recent": 40
     },
     "Operations & Administration": {
-      "total": 140,
-      "recent": 12
+      "total": 162,
+      "recent": 25
     },
     "Product & Project": {
-      "total": 285,
-      "recent": 51
+      "total": 330,
+      "recent": 59
     },
     "Healthcare": {
-      "total": 177,
-      "recent": 45
+      "total": 203,
+      "recent": 34
     },
     "Education": {
-      "total": 60,
-      "recent": 18
+      "total": 73,
+      "recent": 22
     },
     "Legal & Compliance": {
-      "total": 136,
-      "recent": 39
+      "total": 155,
+      "recent": 29
     },
     "Engineering & Manufacturing": {
-      "total": 333,
+      "total": 379,
       "recent": 63
     },
     "Logistics & Supply Chain": {
-      "total": 28,
+      "total": 30,
       "recent": 3
     },
     "Science & Research": {
-      "total": 46,
-      "recent": 12
+      "total": 54,
+      "recent": 17
     },
     "Languages & Translation": {
-      "total": 55,
+      "total": 68,
       "recent": 13
     },
     "Other": {
-      "total": 508,
-      "recent": 133
+      "total": 577,
+      "recent": 120
     }
   }
 }
