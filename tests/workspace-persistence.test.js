@@ -49,4 +49,31 @@ describe('workspace cross-tab persistence', () => {
     available = true;
     expect(a.write({ profile: {}, saved: {} })).toEqual({ unavailable:false, conflicts:[] });
   });
+  it('resolves a conflict when another tab saves the pending value', () => {
+    const store = storage(), a = writer(store);
+    a.write({ profile: {}, saved: {} });
+    const b = writer(store);
+    b.write({ profile: {}, saved: {} });
+    a.write({ profile: { name:'A' }, saved: {} });
+    expect(b.write({ profile: { name:'B' }, saved: {} }).conflicts).toEqual(['profile']);
+    a.write({ profile: { name:'B' }, saved: {} });
+    expect(b.observe(keyFor('profile')).conflicts).toEqual([]);
+    expect(b.write({ profile: { name:'C' }, saved: {} }).conflicts).toEqual([]);
+    expect(JSON.parse(store.getItem(keyFor('profile'))).name).toBe('C');
+  });
+  it('retries a failed write without overwriting a newer tab', () => {
+    const store = storage();
+    let blocked = false;
+    const a = createWorkspaceWriter(() => ({ ...store, setItem: (key, value) => {
+      if (blocked) throw Error('full');
+      store.setItem(key, value);
+    } }), keyFor, keys);
+    a.write({ profile: {}, saved: {} });
+    blocked = true;
+    expect(a.write({ profile: { name:'Pending' }, saved: {} }).unavailable).toBe(true);
+    store.setItem(keyFor('profile'), JSON.stringify({ name:'Other tab' }));
+    blocked = false;
+    expect(a.write({ profile: { name:'Pending' }, saved: {} }).conflicts).toEqual(['profile']);
+    expect(JSON.parse(store.getItem(keyFor('profile'))).name).toBe('Other tab');
+  });
 });

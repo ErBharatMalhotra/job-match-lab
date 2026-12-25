@@ -1102,13 +1102,22 @@ export default function App({ initialAccount = null }) {
   const writer = useRef(null);
   if (!writer.current) writer.current = createWorkspaceWriter(() => window.localStorage, workspaceKey, BACKUP_KEYS);
   const [removed, setRemoved] = useState(null);
-  useEffect(() => {
+  const persistWorkspace = () => {
     const result = writer.current.write({ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions,
       'jml-decision': decisionPlan, 'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
       'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews });
     setStorageWarning(result.unavailable);
     setStorageConflicts(result.conflicts);
+  };
+  useEffect(() => {
+    persistWorkspace();
   }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews, cacheReady]);
+  useEffect(() => {
+    if (!storageWarning && !storageConflicts.length) return;
+    const warn = event => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [storageWarning, storageConflicts]);
   useEffect(() => {
     const onStorage = event => {
       const result = writer.current.observe(event.key);
@@ -1218,7 +1227,10 @@ export default function App({ initialAccount = null }) {
           {SOURCE_URLS[s.source] && <a href={SOURCE_URLS[s.source]} target="_blank" rel="noreferrer">Visit source <ArrowUpRight size={12}/></a>}
         </div><Pill tone={s.state === 'ok' ? 'green' : 'amber'}>{s.state}</Pill></div>)}</section>}
       {loadError && <div className="notice" role="alert">{loadError} <button className="text-button" onClick={() => setReload(n => n + 1)}>Retry loading</button></div>}
-      {storageWarning && <p className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.</p>}
+      {storageWarning && <div className="notice" role="alert">Browser storage is unavailable or full. Changes may be lost when you close this page.
+        <button className="button secondary" onClick={persistWorkspace}>Retry saving workspace</button>
+        <button className="button secondary" onClick={() => setAccountOpen(true)}>Open backup options</button>
+      </div>}
       {!!storageConflicts.length && <div className="notice" role="alert">
         Another tab changed this workspace. Conflicting changes in this tab are held in memory.
         Download a workspace backup before reloading to keep this tab's version.

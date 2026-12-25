@@ -13,7 +13,11 @@ export function createWorkspaceWriter(getStorage, keyFor, keys) {
       if (storageKey !== null && keyFor(key) !== storageKey) continue;
       try {
         const current = read(key);
-        if (baseline.has(key) ? current !== baseline.get(key) : current !== null) conflicts.add(key);
+        // Another tab may have saved exactly this tab's pending value.
+        if (local.has(key) && current === local.get(key)) {
+          baseline.set(key, current);
+          conflicts.delete(key);
+        } else if (baseline.has(key) ? current !== baseline.get(key) : current !== null) conflicts.add(key);
         else conflicts.delete(key);
       } catch { unavailable = true; }
     }
