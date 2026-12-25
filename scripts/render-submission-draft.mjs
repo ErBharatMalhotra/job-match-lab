@@ -7,11 +7,14 @@ import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 import { redactPrivateTerms } from './lib/submission-redaction.mjs';
 import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs';
 import { validateJudgingGuide } from './lib/judging-guide.mjs';
+import { candidateTurnInventory } from './lib/submission-turn-inventory.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
 const contextTranscript = process.argv.includes('--project-context-transcript');
 const reviewedTranscript = process.argv.includes('--reviewed-project-transcript');
+const inventory = process.argv.includes('--candidate-inventory');
+if (inventory && !reviewedTranscript) throw new Error('Candidate inventory requires the reviewed appendix.');
 const termsFlag = process.argv.indexOf('--private-terms');
 const privateTerms = termsFlag >= 0 ? JSON.parse(await readFile(process.argv[termsFlag + 1], 'utf8')) : [];
 if (!Array.isArray(privateTerms) || !privateTerms.every(t => typeof t === 'string'))
@@ -134,6 +137,24 @@ if (includeTranscript || expandedTranscript || contextTranscript || reviewedTran
   }
   html += '</article>';
 }
+if (inventory) {
+  const raw = await readFile('.evidence-private/project-context-transcript-fresh.json');
+  const candidate = JSON.parse(raw);
+  const { summary, rows, excludedIncomplete } = candidateTurnInventory(candidate.turns);
+  html += '<article><h2>Candidate turn metadata inventory</h2><p>Directory matches only. Relevance and message privacy are not established for these candidates. Message text and tool output are omitted. This inventory overlaps the reviewed appendix and milestone records.</p>' +
+    detail('Candidate source SHA-256', createHash('sha256').update(raw).digest('hex')) +
+    detail('Completed candidates', rows.length) + detail('Incomplete candidates excluded', excludedIncomplete) +
+    detail('Valid usage records', summary.counted) + detail('Unavailable usage', summary.unavailable) +
+    detail('Invalid usage excluded', summary.invalid) +
+    '<table><thead><tr><th>Turn / UTC interval</th><th>Model / effort</th><th>Tokens in / out / reasoning</th><th>Tool calls</th></tr></thead><tbody>';
+  for (const row of rows) {
+    html += '<tr><td>' + escape(row.number + ' · ' + (row.startedAt || 'Unknown') + ' – ' + (row.endedAt || 'Unknown')) +
+      '</td><td>' + escape((row.model || 'Unknown') + ' / ' + (row.effort || 'Unknown')) + '</td><td>' +
+      escape(row.usage ? [row.usage.input_tokens, row.usage.output_tokens, row.usage.reasoning_output_tokens].join(' / ') : 'Unavailable') +
+      '</td><td>' + escape(row.toolCallCount) + '</td></tr>';
+  }
+  html += '</tbody></table><p>Reasoning output is included in output tokens. Token values describe matched completed turns only.</p></article>';
+}
 const document = '<!doctype html><html><head><meta charset="utf-8"><style>' +
   '@page{size:A4;margin:18mm 16mm 19mm}body{font:10pt/1.45 "Segoe UI","Nirmala UI",Arial,sans-serif;color:#172338}' +
   'h1{font-size:28pt;color:#17385a;margin:0}h2{font-size:17pt;color:#245781;margin:16pt 0 7pt}' +
@@ -153,7 +174,7 @@ try {
   await page.setContent(document);
   await page.evaluate(() => window.document.fonts.ready);
   await mkdir('.evidence-private', { recursive: true });
-  const path = '.evidence-private/Codex-Evidence-Pack-' + (reviewedTranscript ? 'reviewed-project' : contextTranscript ? 'project-context' : expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
+  const path = '.evidence-private/Codex-Evidence-Pack-' + (inventory ? 'reviewed-with-inventory' : reviewedTranscript ? 'reviewed-project' : contextTranscript ? 'project-context' : expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
   await page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="font:9px Arial;color:#526079;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>Job Match Lab | Codex Evidence Pack</span><span class="pageNumber"></span></div>' });

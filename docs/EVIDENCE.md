@@ -1,5 +1,15 @@
 # Codex evidence collection
 
+For a private metadata inventory alongside the reviewed appendix, export a
+fresh candidate with `python scripts/export-project-transcript.py --private-terms
+.evidence-private/terms.json`. Copy the candidate to
+`.evidence-private/project-context-transcript-fresh.json` after preserving the
+source used by the reviewed appendix. Then run
+`node scripts/render-submission-draft.mjs --reviewed-project-transcript --candidate-inventory --private-terms .evidence-private/terms.json`.
+The inventory includes completed directory-matched turns and observed metadata
+only. It does not establish project relevance or approve message contents.
+Review the private PDF before sharing. Inventory and milestone totals overlap.
+
 For each meaningful session, record the stage, task, actual prompt and response
 where available, start/end timestamps, model and effort if observed, available
 token usage, tools used, decisions, tests and commit references.

@@ -1,0 +1,18 @@
+{
+  "id": "169-candidate-evidence-inventory",
+  "stage": "Understand / Build / Test / Review / Document",
+  "task": "Add an optional private inventory of completed candidate turn metadata to the submission draft.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Separate observed metadata from message approval and preserve the existing reviewed appendix.",
+  "capabilityFit": "Export inspection, unit tests and PDF preflight verify the bounded inventory workflow.",
+  "capabilities": ["Private export", "Code inspection", "Unit tests", "PDF preflight"],
+  "artifacts": ["scripts/lib/submission-turn-inventory.mjs", "scripts/render-submission-draft.mjs", "tests/submission-turn-inventory.test.js"],
+  "responseSummary": "The optional inventory lists completed directory-matched turn metadata without message text. Relevance and privacy review remain separate.",
+  "acceptance": "375 tests and build passed. Private draft preflight passed. Manual review remains required."
+}
