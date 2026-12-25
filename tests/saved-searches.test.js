@@ -5,9 +5,14 @@ import { groupListings } from '../src/lib/listings.js';
 const now = Date.parse('2026-12-20T12:00:00Z');
 const job = { id: 'a', title: 'Data Analyst', company: 'Acme', field: 'Technology', skills: ['SQL'],
   source: 'Feed', location: 'India', feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z',
-  alternates: [{ id: 'b', source: 'Other', feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z' }] };
+  alternates: [{ id: 'b', source: 'Other', title:'Data Analyst', company:'Acme', field:'Technology',
+    skills:['SQL'], location:'India', feedState: 'seen', lastSeenAt: '2026-12-20T11:00:00Z' }] };
 const criteria = { query: 'SQL', country: 'India', source: 'Other', field: 'Technology' };
 describe('saved searches', () => {
+  it('does not match primary skills against a link-only alternate', () => {
+    const legacy = { ...job, alternates:[{ id:'b', source:'Other', feedState:'seen', lastSeenAt:job.lastSeenAt }] };
+    expect(matchesSearch(legacy, criteria, now)).toBe(false);
+  });
   it('uses the same location, freshness, field and alternate source filters', () => {
     expect(matchesSearch(job, criteria, now)).toBe(true);
     expect(matchesSearch(job, { ...criteria, country: 'United States' }, now)).toBe(false);
@@ -49,7 +54,8 @@ describe('saved searches', () => {
     expect(matchesSearch(job, { ...criteria, query: ' SQL ' }, now)).toBe(matchesSearch(job, criteria, now));
   });
   it('matches all search words across indexed fields regardless of order and accents', () => {
-    const role = { ...job, title:'Senior Developer', company:'Montréal Labs', skills:['Python', 'Node.js', 'C++'] };
+    const role = { ...job, title:'Senior Developer', company:'Montréal Labs', skills:['Python', 'Node.js', 'C++'], alternates:[] };
+    const criteria = { query:'', country:'India', source:'Feed', field:'Technology' };
     expect(matchesSearch(role, { ...criteria, query:'python developer' }, now)).toBe(true);
     expect(matchesSearch(role, { ...criteria, query:'montreal node.js' }, now)).toBe(true);
     expect(matchesSearch(role, { ...criteria, query:'C++ senior-developer' }, now)).toBe(true);
@@ -57,7 +63,8 @@ describe('saved searches', () => {
     expect(searchKey({ ...criteria, query:'developer Python' })).toBe(searchKey({ ...criteria, query:'PYTHON  developer' }));
   });
   it('keeps recognized skill names distinct from longer words', () => {
-    const role = { ...job, title:'JavaScript developer', company:'Google', skills:['PostgreSQL', 'C++'] };
+    const role = { ...job, title:'JavaScript developer', company:'Google', skills:['PostgreSQL', 'C++'], alternates:[] };
+    const criteria = { query:'', country:'India', source:'Feed', field:'Technology' };
     for (const query of ['Java', 'Go', 'SQL']) expect(matchesSearch(role, { ...criteria, query }, now)).toBe(false);
     for (const query of ['JavaScript', 'PostgreSQL', 'C++', 'develop']) expect(matchesSearch(role, { ...criteria, query }, now)).toBe(true);
     expect(matchesSearch({ ...role, title:'Java / SQL developer' }, { ...criteria, query:'Java SQL' }, now)).toBe(true);

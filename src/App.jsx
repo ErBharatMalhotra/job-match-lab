@@ -316,7 +316,8 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
       <p className="fine">{observation.source} · Last observed {observedDate(observation)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
     <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3>
-      {!profile.isSample && <span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span>}</div>
+      {!profile.isSample && !!coverage.total && <span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span>}</div>
+      {job.sourceMetadataIncomplete && <p className="notice">This source has link-only metadata in this snapshot. Skills from other sources are excluded.</p>}
       {profile.isSample ? <>
         <p className="fine">Set your profile to compare confirmed skills with this listing.</p>
         <div className="skill-picker compact">{job.skills?.map(s => <Pill key={s}>{s}</Pill>)}</div>
@@ -336,7 +337,7 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
         <p className="fine">Source cues are heuristic. Your local corrections are marked as your review. Verify requirements on the original listing.</p>
       </> : <p className="fine">Requirement cues are unavailable for this indexed listing.</p>}
     </div>
-    <ListingSkillReview job={job} onChange={onReview} onReset={onResetReview}/>
+    {!job.sourceMetadataIncomplete && <ListingSkillReview job={job} onChange={onReview} onReset={onResetReview}/>}
     <div className="detail-section"><h3>Location evidence</h3><Pill tone={location === 'supported' ? 'green' : 'amber'}>{statusNames[location]}</Pill><p className="fine">Source says “{job.location}”. Work authorization and time zone still need review.</p></div>
     {!!job.changes?.length && <div className="detail-section"><h3>Posting changes</h3>{job.changes.map((change, i) => <p className="fine" key={i}>
       {new Date(change.detectedAt).toLocaleDateString()} · {[
