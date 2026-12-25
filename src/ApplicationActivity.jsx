@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { addApplicationNote, followUpState, removeApplicationNote, updateApplicationDetails, validDay } from './lib/application-activity.js';
 
-export default function ApplicationActivity({ entry, onUpdate, today }) {
+export default function ApplicationActivity({ entry, onUpdate, today, storageProblem = false }) {
   const [details, setDetails] = useState(() => ({
     date: entry?.followUp?.date || '', action: entry?.followUp?.action || '',
     name: entry?.contact?.name || '', email: entry?.contact?.email || ''
@@ -47,6 +47,6 @@ export default function ApplicationActivity({ entry, onUpdate, today }) {
         onUpdate(old => removeApplicationNote(old, item.id)); setNotice('Note removed.');
       }}>Remove note</button>}
     </li>)}</ol>
-    <p className="fine" role="status">{notice}</p>
+    <p className="fine" role="status">{notice && storageProblem ? 'Updated in memory only. Resolve the browser storage warning before leaving.' : notice}</p>
   </section>;
 }

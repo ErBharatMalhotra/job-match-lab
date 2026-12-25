@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T06:30:51.419Z",
+  "generatedAt": "2026-12-25T06:47:00.256Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5539,6 +5539,72 @@
       "responseSummary": "Applications now presents one actionable item per open application and opens the relevant control.",
       "acceptance": "365 tests, production build and the workspace browser check passed. Human usefulness has not been measured.",
       "file": "sessions/161-application-action-queue.json"
+    },
+    {
+      "id": "162-queue-review-low",
+      "stage": "Review / Test",
+      "task": "Read-only low effort review of application queue and related persistence.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-25T06:39:18.4446693Z",
+      "endedAt": "2026-12-25T06:40:02.5745200Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tokens": {
+        "input_tokens": 214507,
+        "cached_input_tokens": 184689,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1182,
+        "reasoning_output_tokens": 273
+      },
+      "requestedModel": "gpt-6-luna",
+      "configuredEffort": "low",
+      "telemetrySource": "CLI completed usage matched to a unique local completed turn.",
+      "telemetryScope": "One completed read-only CLI review.",
+      "effortDecision": "Compare bounded triage with deeper cross-module review on the same revision and prompt.",
+      "capabilityFit": "Read-only repository inspection identified issues for separate regression checks.",
+      "capabilities": [
+        "Codex CLI read-only review"
+      ],
+      "responseSummary": "Flagged ambiguous action labels and an extra activation for preparation.",
+      "acceptance": "Findings were assessed separately. One run per effort cannot establish general superiority.",
+      "artifacts": [
+        "docs/QUEUE-REVIEW.md",
+        "evidence/benchmarks/queue-review-effort.json"
+      ],
+      "file": "sessions/162-queue-review-low.json"
+    },
+    {
+      "id": "163-queue-review-high",
+      "stage": "Review / Test",
+      "task": "Read-only high effort review of application queue and related persistence.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-25T06:40:02.5827277Z",
+      "endedAt": "2026-12-25T06:41:11.8142183Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "high",
+      "tokens": {
+        "input_tokens": 296325,
+        "cached_input_tokens": 252233,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2146,
+        "reasoning_output_tokens": 768
+      },
+      "requestedModel": "gpt-6-luna",
+      "configuredEffort": "high",
+      "telemetrySource": "CLI completed usage matched to a unique local completed turn.",
+      "telemetryScope": "One completed read-only CLI review.",
+      "effortDecision": "Compare bounded triage with deeper cross-module review on the same revision and prompt.",
+      "capabilityFit": "Read-only repository inspection identified issues for separate regression checks.",
+      "capabilities": [
+        "Codex CLI read-only review"
+      ],
+      "responseSummary": "Flagged silent snapshot adoption, raw-versus-reviewed cue comparisons and unsaved activity drafts.",
+      "acceptance": "Findings were assessed separately. One run per effort cannot establish general superiority.",
+      "artifacts": [
+        "docs/QUEUE-REVIEW.md",
+        "evidence/benchmarks/queue-review-effort.json"
+      ],
+      "file": "sessions/163-queue-review-high.json"
     }
   ]
 }

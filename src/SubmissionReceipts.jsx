@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { addSubmissionReceipt, compareReceiptResume, MAX_SUBMISSION_RECEIPTS, removeSubmissionReceipt, savedResumeStartingText } from './lib/submission-receipts.js';
 
-export default function SubmissionReceipts({ entry, profile, versions, onUpdate }) {
+export default function SubmissionReceipts({ entry, profile, versions, onUpdate, storageProblem = false }) {
   const [resume, setResume] = useState('');
   const [letter, setLetter] = useState('');
   const [confirmed, setConfirmed] = useState(false);
@@ -45,7 +45,7 @@ export default function SubmissionReceipts({ entry, profile, versions, onUpdate 
         <button className="button secondary" disabled={!confirmed || !resume.trim()}>Save submission receipt</button>
       </form>}
       {receipts.length >= MAX_SUBMISSION_RECEIPTS && <p className="fine">Receipt limit reached. Remove a receipt to add another.</p>}
-      <p className="fine" role="status">{notice}</p>
+      <p className="fine" role="status">{notice && storageProblem ? 'Updated in memory only. Resolve the browser storage warning before leaving.' : notice}</p>
     </section>
   </details>;
 }

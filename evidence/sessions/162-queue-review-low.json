@@ -1,0 +1,32 @@
+{
+  "id": "162-queue-review-low",
+  "stage": "Review / Test",
+  "task": "Read-only low effort review of application queue and related persistence.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-25T06:39:18.4446693Z",
+  "endedAt": "2026-12-25T06:40:02.5745200Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "tokens": {
+    "input_tokens": 214507,
+    "cached_input_tokens": 184689,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1182,
+    "reasoning_output_tokens": 273
+  },
+  "requestedModel": "gpt-6-luna",
+  "configuredEffort": "low",
+  "telemetrySource": "CLI completed usage matched to a unique local completed turn.",
+  "telemetryScope": "One completed read-only CLI review.",
+  "effortDecision": "Compare bounded triage with deeper cross-module review on the same revision and prompt.",
+  "capabilityFit": "Read-only repository inspection identified issues for separate regression checks.",
+  "capabilities": [
+    "Codex CLI read-only review"
+  ],
+  "responseSummary": "Flagged ambiguous action labels and an extra activation for preparation.",
+  "acceptance": "Findings were assessed separately. One run per effort cannot establish general superiority.",
+  "artifacts": [
+    "docs/QUEUE-REVIEW.md",
+    "evidence/benchmarks/queue-review-effort.json"
+  ]
+}
