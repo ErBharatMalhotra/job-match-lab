@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T09:52:27.943Z",
+  "generatedAt": "2026-12-25T10:00:16.755Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6096,6 +6096,33 @@
       "responseSummary": "Linked the latest claim-context comparison and legacy restore checks, preserving the limitations of each.",
       "acceptance": "The guide distinguishes curated regression results from general accuracy and human outcomes.",
       "file": "sessions/181-rubric-review-refresh.json"
+    },
+    {
+      "id": "182-live-release-audit",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify current production ATS and backup workflows against a pinned revision.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata not recorded for this work record.",
+      "effortDecision": "Reuse isolated browser checks and verify deployed asset hashes before and after them.",
+      "capabilityFit": "A repeatable release audit records the exact deployed revision and checks synthetic workflows without submitting applications.",
+      "capabilities": [
+        "Browser automation",
+        "Production asset verification",
+        "Release audit"
+      ],
+      "artifacts": [
+        "scripts/audit-live-release.mjs",
+        "evidence/benchmarks/live-release-flow-20261225.json",
+        "docs/USER-STUDY.md"
+      ],
+      "responseSummary": "Recorded a revision-pinned production check for ATS, practice and backup restore workflows.",
+      "acceptance": "All four checks passed against the same deployed revision. No human outcomes were measured.",
+      "file": "sessions/182-live-release-audit.json"
     }
   ]
 }

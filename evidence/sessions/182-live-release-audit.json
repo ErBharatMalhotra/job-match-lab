@@ -1,0 +1,18 @@
+{
+  "id": "182-live-release-audit",
+  "stage": "Test / Review / Document / Ship / Automate",
+  "task": "Verify current production ATS and backup workflows against a pinned revision.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "Reuse isolated browser checks and verify deployed asset hashes before and after them.",
+  "capabilityFit": "A repeatable release audit records the exact deployed revision and checks synthetic workflows without submitting applications.",
+  "capabilities": ["Browser automation", "Production asset verification", "Release audit"],
+  "artifacts": ["scripts/audit-live-release.mjs", "evidence/benchmarks/live-release-flow-20261225.json", "docs/USER-STUDY.md"],
+  "responseSummary": "Recorded a revision-pinned production check for ATS, practice and backup restore workflows.",
+  "acceptance": "All four checks passed against the same deployed revision. No human outcomes were measured."
+}

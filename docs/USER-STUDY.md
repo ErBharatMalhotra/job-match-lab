@@ -67,3 +67,15 @@ The [live accessibility audit](../evidence/benchmarks/live-accessibility-audit-2
 scanned 22 selected desktop and mobile states with axe-core and reported no
 violations. The deployed revision was checked separately. Automated rule passes
 do not establish WCAG conformance or verify spoken announcements.
+
+## Release workflow audit
+
+The [live release audit](../evidence/benchmarks/live-release-flow-20261225.json)
+verified the deployed revision and all 34 assets before and after the ATS,
+practice and backup browser checks. The tests use isolated synthetic browser
+data. They do not submit applications or measure human usability.
+
+To check a deployment, run `node scripts/audit-live-release.mjs --revision
+<full-commit-sha> --output <report-path>`. The revision must be deployed.
+Set `APP_URL` to another public HTTPS deployment if needed. The script fails
+if the deployed revision differs before or after the browser checks.

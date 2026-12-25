@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-25T10:00:00.650Z",
+  "revision": "1b1079ea7e398f60362d0a408f5e43802a48c8af",
+  "target": "https://job-match-lab.pages.dev/",
+  "method": "Production asset hashes and isolated synthetic browser workflows",
+  "limitation": "No human participants, real applications or hiring outcomes. Browser checks use local synthetic data.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "deployed revision and assets",
+      "status": "passed",
+      "durationMs": 1471,
+      "verifiedAssets": 34,
+      "sha256": "640636df6c86e92088dbe0ced9b3c6f3495040cdc922abc0785e5e2168dc70ea"
+    },
+    {
+      "name": "ATS, practice and executable lab",
+      "status": "passed",
+      "durationMs": 7491
+    },
+    {
+      "name": "private backup and restore",
+      "status": "passed",
+      "durationMs": 6754
+    },
+    {
+      "name": "deployed revision and assets after browser checks",
+      "status": "passed",
+      "durationMs": 1683,
+      "verifiedAssets": 34,
+      "sha256": "640636df6c86e92088dbe0ced9b3c6f3495040cdc922abc0785e5e2168dc70ea"
+    }
+  ]
+}
