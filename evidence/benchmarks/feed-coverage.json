@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T13:10:48.870Z",
-  "totalIndexed": 4251,
+  "generatedAt": "2026-12-25T14:14:49.890Z",
+  "totalIndexed": 4257,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
     "Himalayas": {
@@ -33,12 +33,6 @@
       "indexed": 176,
       "recent": 28
     },
-    "Arbeitnow UK": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 4,
-      "recent": 0
-    },
     "We Work Remotely": {
       "state": "ok",
       "fetched": 100,
@@ -50,12 +44,6 @@
       "fetched": 150,
       "indexed": 845,
       "recent": 150
-    },
-    "RemoShift": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 120,
-      "recent": 0
     },
     "Remote First Jobs": {
       "state": "ok",
@@ -74,24 +62,36 @@
       "fetched": 100,
       "indexed": 111,
       "recent": 100
+    },
+    "Arbeitnow UK": {
+      "state": "ok",
+      "fetched": 6,
+      "indexed": 10,
+      "recent": 6
+    },
+    "RemoShift": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 120,
+      "recent": 0
     }
   },
   "fields": {
     "Technology": {
-      "total": 793,
-      "recent": 168
+      "total": 794,
+      "recent": 169
     },
     "Design & Creative": {
-      "total": 112,
-      "recent": 33
+      "total": 114,
+      "recent": 35
     },
     "Marketing & Content": {
       "total": 314,
       "recent": 82
     },
     "Sales & Business Development": {
-      "total": 607,
-      "recent": 114
+      "total": 608,
+      "recent": 115
     },
     "Customer Support": {
       "total": 243,
@@ -122,12 +122,12 @@
       "recent": 18
     },
     "Legal & Compliance": {
-      "total": 135,
-      "recent": 38
+      "total": 136,
+      "recent": 39
     },
     "Engineering & Manufacturing": {
-      "total": 332,
-      "recent": 62
+      "total": 333,
+      "recent": 63
     },
     "Logistics & Supply Chain": {
       "total": 28,
