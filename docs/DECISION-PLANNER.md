@@ -100,6 +100,10 @@ frequency-first and cheapest-first choices using the same scope, budget and
 hour estimates. The comparison shows listings covered by only one strategy,
 with provider links. Greedy strategies rank all detected missing skills while
 the planner searches up to 16. Results can differ because of that limit.
+Each strategy can be selected for the current session. Its comparison also
+shows coverage after removing the largest known provider when assessable.
+Selection changes the hypothetical plan only. Restore the standard plan to undo
+it. Scope or estimate changes reset the selection.
 
 ~~~powershell
 npm test

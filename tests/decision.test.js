@@ -148,6 +148,20 @@ describe('apply or learn decisions', () => {
     const priced = buildDecision(rows, profile, { now, budget: 10, costs: { SQL: 50, Python: 50, Git: 10 } });
     expect(priced.strategyComparisons.cheapest).toMatchObject({ skills: ['Git'], hours: 10, covered: 2 });
   });
+  it('reports source sensitivity for an adoptable strategy under the same scope', () => {
+    const rows = [job('a', ['SQL'], { source:'A' }), job('b', ['SQL'], { source:'A' }),
+      job('c', ['Python'], { source:'B' }), job('d', ['Python'], { source:'C' })];
+    const options = { now, budget:20, goal:'resilient' };
+    const result = buildDecision(rows, profile, options);
+    for (const comparison of Object.values(result.strategyComparisons)) {
+      const adopted = buildDecision(rows, profile, { ...options, selectedSkills:comparison.skills });
+      expect(adopted.newly).toHaveLength(comparison.covered);
+      expect(adopted.hours).toBe(comparison.hours);
+      expect(adopted.sourceSensitivity.remainingWithoutLargest).toBe(comparison.remainingWithoutLargest);
+    }
+    expect(buildDecision([job('unknown', ['SQL'])], profile, options)
+      .strategyComparisons.frequency.remainingWithoutLargest).toBeNull();
+  });
   it('compares fractional costs and budgets without a tolerance that changes the result', () => {
     const rows = [job('a', ['Docker']), job('b', ['SQL'])];
     const result = buildDecision(rows, profile, { now, budget: 2, costs: { Docker: 1.0000000005, SQL: 1 } });

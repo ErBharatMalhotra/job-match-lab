@@ -640,14 +640,21 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         {Object.entries(result.strategyComparisons).map(([key, comparison]) => <div key={key}>
           <h4>{key === 'frequency' ? 'Frequency first' : 'Cheapest first'}</h4>
           <p>{comparison.covered} additional listings · {comparison.hours}h</p>
+          {comparison.remainingWithoutLargest !== null && <p className="fine">{comparison.remainingWithoutLargest} remain after removing the largest provider.</p>}
           <p className="fine">Skills · {comparison.skills.join(', ') || 'None'}</p>
           <p className="fine">Planner only · {comparison.plannerOnly.length} · Strategy only · {comparison.baselineOnly.length}</p>
+          <button className="button secondary" disabled={!comparison.covered ||
+            [...comparison.skills].sort().join('|') === [...result.selected].sort().join('|')}
+            onClick={() => {
+              setExtraSkills(comparison.skills); setAdopted({ scope, dataKey, skills:comparison.skills });
+              setNotice((key === 'frequency' ? 'Frequency-first' : 'Cheapest-first') + ' plan selected for this session.');
+            }}>Use {key === 'frequency' ? 'frequency-first' : 'cheapest-first'} plan</button>
           {[['Planner only', comparison.plannerOnly], ['Strategy only', comparison.baselineOnly]].map(([label, rows]) =>
             rows.length > 0 && <ul key={label}>{rows.slice(0, 3).map(job => <li key={job.id}>
               {label} · <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.title} · {job.company} ↗</a> · {job.source}
             </li>)}</ul>)}
         </div>)}
-        <p className="fine">The standard planner searches up to 16 candidates. The active plan and baselines are compared on this index.</p>
+        <p className="fine">The standard planner searches up to 16 candidates. You can use either strategy for this session. Compare source coverage before choosing, especially when the planning goal is source resilience.</p>
       </details>}
       {result.nextStep && <div className="plan-explanation">
         <h3>Cheapest next step</h3>

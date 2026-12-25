@@ -101,6 +101,11 @@ try {
   assert.match(await sensitivity.innerText(), /1 of 2 additional listings remain/);
   await sensitivity.getByText('Inspect provider counts').click();
   assert.match(await sensitivity.innerText(), /Provider B/);
+  await comparison.getByRole('button', { name: 'Use frequency-first plan' }).click();
+  await comparison.getByRole('button', { name: 'Restore standard plan' }).waitFor();
+  assert.match(await sensitivity.innerText(), /0 of 3 additional listings remain/);
+  await comparison.getByRole('button', { name: 'Restore standard plan' }).click();
+  assert.match(await sensitivity.innerText(), /1 of 2 additional listings remain/);
   await comparison.reload({ waitUntil: 'networkidle' });
   assert.equal(await comparison.getByLabel('Planning goal').inputValue(), 'resilient');
   await comparison.getByLabel('Planning goal').selectOption('coverage');
