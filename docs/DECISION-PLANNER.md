@@ -155,3 +155,20 @@ current session. The decision brief includes explicitly saved bounds.
 This is a scenario calculation using additive user estimates, not a prediction
 of learning time. It assumes all upper bounds occur together and does not
 establish that the alternative is globally optimal outside the candidate pool.
+
+## Employer concentration
+
+The dashboard compares the active plan's additional listings by employer name
+as supplied by the source. It shows how many named listings remain after
+removing the largest named group, links examples and compares the same metric
+with the frequency-first and cheapest-first strategies. Unnamed listings are
+reported separately and excluded from the removal calculation. Names can
+represent agencies, subsidiaries or spelling variants.
+
+The [frozen evaluation](../evidence/benchmarks/employer-concentration.json)
+uses six synthetic profiles on a recorded index revision. Two scenarios had
+at least two named employers in the selected plan. One had a single named
+employer and three had no additional listings. The comparison does not
+establish hiring outcomes or market-wide usefulness. Reproduce it with
+`node scripts/evaluate-employer-concentration.mjs --check` using a checkout
+that includes the recorded source revision.

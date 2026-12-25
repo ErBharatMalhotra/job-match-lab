@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:51:16.669Z",
+  "generatedAt": "2026-12-25T06:00:31.940Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5437,6 +5437,29 @@
       "responseSummary": "Added revision and asset hashes to the build and automated checks for production deployment. Feed publishing workflows also check the deployed revision.",
       "acceptance": "Unit tests and production build passed. Local preview verified the manifest and all listed asset hashes. Production verification requires the new deployment.",
       "file": "sessions/157-production-build-verification.json"
+    },
+    {
+      "id": "158-employer-concentration",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Expose employer-name concentration alongside provider sensitivity in the learning plan.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Compare fixed-plan listing sets and existing baseline differences without changing the optimization objective.",
+      "capabilityFit": "Unit and browser fixtures cover unknown names, duplicate IDs, safe links and mobile layout. A frozen index evaluation reports limited coverage across six synthetic profiles.",
+      "capabilities": [
+        "Unit tests",
+        "Browser automation",
+        "Snapshot evaluation",
+        "Production build"
+      ],
+      "responseSummary": "The dashboard shows concentration by source-provided employer names and compares the same measure with two baseline strategies.",
+      "acceptance": "Tests, build, browser checks and report reproduction passed. Only two of six synthetic scenarios had at least two named employers. Employer identities and hiring outcomes are unverified.",
+      "file": "sessions/158-employer-concentration.json"
     }
   ]
 }

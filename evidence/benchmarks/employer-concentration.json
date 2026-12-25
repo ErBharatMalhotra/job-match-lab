@@ -1,0 +1,211 @@
+{
+  "sourceRevision": "0d3cc409717370082640e83fea556822117c7e78",
+  "indexSha256": "1b2652a293bc2940bb5e1fed81eb9ac94eb08f13a5eb680a2dee56b14e20784a",
+  "indexGeneratedAt": "2026-12-25T04:53:39.320Z",
+  "method": "Six fixed synthetic profiles, required cues, 40-hour budget and default 20-hour estimates. Names are source labels. No hiring outcomes or user study.",
+  "scenarios": [
+    {
+      "country": "India",
+      "field": "Technology",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Git"
+      ],
+      "planner": {
+        "covered": 1,
+        "named": 1,
+        "unknown": 0,
+        "names": 1,
+        "largest": 1,
+        "remainingNamed": null
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        },
+        "cheapest": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        }
+      }
+    },
+    {
+      "country": "United States",
+      "field": "Marketing & Content",
+      "skills": [
+        "Copywriting",
+        "SEO"
+      ],
+      "planner": {
+        "covered": 8,
+        "named": 8,
+        "unknown": 0,
+        "names": 7,
+        "largest": 2,
+        "remainingNamed": 6
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 8,
+          "named": 8,
+          "unknown": 0,
+          "names": 7,
+          "largest": 2,
+          "remainingNamed": 6
+        },
+        "cheapest": {
+          "covered": 8,
+          "named": 8,
+          "unknown": 0,
+          "names": 7,
+          "largest": 2,
+          "remainingNamed": 6
+        }
+      }
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "skills": [
+        "Excel",
+        "Accounting"
+      ],
+      "planner": {
+        "covered": 0,
+        "named": 0,
+        "unknown": 0,
+        "names": 0,
+        "largest": 0,
+        "remainingNamed": null
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        },
+        "cheapest": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        }
+      }
+    },
+    {
+      "country": "India",
+      "field": "Customer Support",
+      "skills": [
+        "Customer service"
+      ],
+      "planner": {
+        "covered": 0,
+        "named": 0,
+        "unknown": 0,
+        "names": 0,
+        "largest": 0,
+        "remainingNamed": null
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        },
+        "cheapest": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        }
+      }
+    },
+    {
+      "country": "United States",
+      "field": "Technology",
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "planner": {
+        "covered": 3,
+        "named": 3,
+        "unknown": 0,
+        "names": 3,
+        "largest": 1,
+        "remainingNamed": 2
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 2,
+          "named": 2,
+          "unknown": 0,
+          "names": 2,
+          "largest": 1,
+          "remainingNamed": 1
+        },
+        "cheapest": {
+          "covered": 2,
+          "named": 2,
+          "unknown": 0,
+          "names": 2,
+          "largest": 1,
+          "remainingNamed": 1
+        }
+      }
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Design & Creative",
+      "skills": [
+        "Figma"
+      ],
+      "planner": {
+        "covered": 0,
+        "named": 0,
+        "unknown": 0,
+        "names": 0,
+        "largest": 0,
+        "remainingNamed": null
+      },
+      "baselines": {
+        "frequency": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        },
+        "cheapest": {
+          "covered": 0,
+          "named": 0,
+          "unknown": 0,
+          "names": 0,
+          "largest": 0,
+          "remainingNamed": null
+        }
+      }
+    }
+  ]
+}

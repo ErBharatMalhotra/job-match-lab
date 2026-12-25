@@ -16,6 +16,7 @@ import SkillPlanStability from './SkillPlanStability.jsx';
 import EstimateRisk from './EstimateRisk.jsx';
 import PlanEvidence from './PlanEvidence.jsx';
 import ProviderContinuity from './ProviderContinuity.jsx';
+import EmployerConcentration from './EmployerConcentration.jsx';
 import RefinedPlan from './RefinedPlan.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
 import { indexFreshness, sourceHealth } from './lib/feed-audit.js';
@@ -613,6 +614,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">Counts use the primary provider for each listing. Providers may share listings. This measures sensitivity in the current index.</p>
       </div>
       <ProviderContinuity jobs={result.newly} profile={profile} selected={result.selected} basis={basis} now={now}/>
+      <EmployerConcentration jobs={result.newly} comparisons={result.strategyComparisons}/>
       {!!editableCandidates.length && <div className="cost-grid">{editableCandidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"
           value={costs[candidate.skill] ?? 20} onChange={e => setCosts(old => ({ ...old, [candidate.skill]: e.target.value === '' ? '' : Math.max(1, Math.min(1000, Number(e.target.value))) }))}
