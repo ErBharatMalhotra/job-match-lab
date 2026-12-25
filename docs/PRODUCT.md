@@ -280,3 +280,7 @@ snapshot and does not update when the index changes.
 The explorer suppresses personal overlap scores and profile-based ranking while
 the sample profile is active. Starting profile editing clears example claims.
 Select a country and confirm your own skills, or review a local resume import.
+
+Legacy saved listings may lack extracted skill metadata. Resume studio
+shows no recognized skills for these snapshots and preserves the saved
+application. The backup browser check covers restoring and opening such a role.

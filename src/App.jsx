@@ -931,7 +931,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
     <div className="sim-grid"><section className="panel content-panel no-print"><h2>Resume details</h2>
       {profile.isSample && <div className="notice"><p>This is a sample profile. Set up your own profile before exporting or saving a resume.</p><button className="button secondary" onClick={onEdit}>Set up profile</button></div>}
       <label className="field-label">Target job<select value={resumeJob || ''} onChange={e => switchTarget(e.target.value)}><option value="">General resume</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title} · {j.company}</option>)}</select></label>
-      {job && <p className="fine">Target skills · {job.skills.join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
+      {job && <p className="fine">Target skills · {(job.skills || []).join(', ') || 'No recognized skills'}. Review the source before tailoring.</p>}
       <ResumeEvidenceCheck job={job} profile={profile} selected={selected} overrides={overrides}/>
       <button className="button secondary" disabled={profile.isSample} onClick={() => onAts([
         profile.name, profile.headline, profile.contact, 'Experience',
@@ -964,7 +964,7 @@ function ResumeStudio({ profile, setProfile, jobs, resumeJob, setResumeJob, vers
           </details>
         </div>;
       })}
-      <h3>Skills</h3><p>{[...profile.skills].sort((a, b) => Number(job?.skills.includes(b) || false) - Number(job?.skills.includes(a) || false)).join(' · ')}</p>
+      <h3>Skills</h3><p>{[...profile.skills].sort((a, b) => Number(job?.skills?.includes(b) || false) - Number(job?.skills?.includes(a) || false)).join(' · ')}</p>
       {profile.education && <><h3>Education</h3><p>{profile.education}</p></>}</div>
       <div className="modal-actions no-print"><button className="button primary" disabled={profile.isSample} onClick={save}>Save tailored version</button></div>
       {savedNotice && <p className="fine no-print" role="status">{storageWarning ? 'Changes are only in memory until browser storage is available.' : savedNotice}</p>}
