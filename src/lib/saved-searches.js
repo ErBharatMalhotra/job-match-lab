@@ -16,7 +16,7 @@ export function matchesSearch(job, criteria, now, includeOlder = false) {
   const { query = '', country = '', source = 'all', field = 'all' } = criteria;
   const words = searchWords(query);
   const observation = sourceObservation(job, source);
-  const selected = listingForSource(job, source) || job;
+  const selected = listingForSource(job, source, false) || job;
   const text = words.length ? searchText([selected.title, selected.company, jobField(selected), ...(selected.skills || [])].join(' ')) : '';
   return !!observation && (includeOlder || postingFreshness(observation, now) === 'recent') &&
     words.every(word => matchesWord(text, word)) &&
@@ -24,15 +24,21 @@ export function matchesSearch(job, criteria, now, includeOlder = false) {
     (field === 'all' || jobField(selected) === field);
 }
 
-// Rank the same provider observation that the result row and detail display.
+function searchRank(job, source, profile, now) {
+  const selected = listingForSource(job, source, false);
+  const recent = Number(postingFreshness(selected, now) === 'recent');
+  return [recent, profile.isSample ? 0 : Number(locationStatus(selected.location, profile.country) === 'supported'),
+    profile.isSample ? 0 : skillCoverage(selected, profile.skills).ratio];
+}
+const compareRanks = (a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
+
+// Compute each selected provider's rank once, keeping equal ranks in input order.
+export function rankSearchResults(jobs, source, profile, now) {
+  return jobs.map(job => ({ job, rank:searchRank(job, source, profile, now) }))
+    .sort((a, b) => compareRanks(a.rank, b.rank)).map(item => item.job);
+}
 export function compareSearchResults(a, b, source, profile, now) {
-  const selectedA = listingForSource(a, source), selectedB = listingForSource(b, source);
-  const recent = Number(postingFreshness(selectedB, now) === 'recent') -
-    Number(postingFreshness(selectedA, now) === 'recent');
-  if (recent || profile.isSample) return recent;
-  const location = Number(locationStatus(selectedB.location, profile.country) === 'supported') -
-    Number(locationStatus(selectedA.location, profile.country) === 'supported');
-  return location || skillCoverage(selectedB, profile.skills).ratio - skillCoverage(selectedA, profile.skills).ratio;
+  return compareRanks(searchRank(a, source, profile, now), searchRank(b, source, profile, now));
 }
 
 export function searchListingIds(job) {
