@@ -118,8 +118,12 @@ function validWorkspace(data) {
 export function createWorkspaceBackup(workspace, now = new Date().toISOString()) {
   const data = Object.fromEntries(BACKUP_KEYS.map(key => [key, workspace[key] ?? (key === 'jml-listing-reviews' ? {} : undefined)]));
   if (!validWorkspace(data)) throw new Error('This workspace contains data that cannot be backed up safely.');
-  const text = JSON.stringify({ format: 'job-match-lab-workspace', version: 1, createdAt: now, data }, null, 2);
-  if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES) throw new Error('Workspace backup exceeds 4 MB.');
+  const backup = { format: 'job-match-lab-workspace', version: 1, createdAt: now, data };
+  const encoder = new TextEncoder();
+  let text = JSON.stringify(backup, null, 2);
+  // Formatting can push an otherwise valid workspace over the import limit.
+  if (encoder.encode(text).byteLength > MAX_BACKUP_BYTES) text = JSON.stringify(backup);
+  if (encoder.encode(text).byteLength > MAX_BACKUP_BYTES) throw new Error('Workspace backup exceeds 4 MB.');
   return text;
 }
 

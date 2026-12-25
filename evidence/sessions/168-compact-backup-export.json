@@ -1,0 +1,18 @@
+{
+  "id": "168-compact-backup-export",
+  "stage": "Understand / Build / Test / Review / Document",
+  "task": "Preserve exportability when JSON indentation alone exceeds the backup import limit.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Keep the existing validation and byte limit while testing a compact fallback.",
+  "capabilityFit": "Boundary fixtures check both formatting overhead and multibyte UTF-8 size.",
+  "capabilities": ["Code inspection", "Unit tests", "Production build"],
+  "artifacts": ["src/lib/workspace-backup.js", "tests/workspace-backup.test.js", "docs/WORKSPACE-BACKUP.md"],
+  "responseSummary": "Exports fall back to compact JSON only when readable formatting exceeds the limit.",
+  "acceptance": "373 tests and the production build passed. Oversized compact exports still fail."
+}
