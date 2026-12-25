@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:08:56.676Z",
+  "generatedAt": "2026-12-25T10:15:09.192Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6151,6 +6151,32 @@
       "responseSummary": "Added explicit save retry and unload warning for unsaved workspace changes. A matching external write resolves a conflict.",
       "acceptance": "397 unit tests, production build and UX browser checks passed. LocalStorage does not provide atomic cross-tab writes.",
       "file": "sessions/183-storage-recovery.json"
+    },
+    {
+      "id": "184-conflict-return",
+      "stage": "Understand / Build / Test / Review / Document / Ship",
+      "task": "Preserve the unsaved-change warning when a cross-tab value returns to baseline.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Trace the writer state transitions and add a targeted regression before release.",
+      "capabilityFit": "Code inspection and a deterministic two-writer test expose the pending-edit transition.",
+      "capabilities": [
+        "Code review",
+        "Implementation",
+        "Unit testing"
+      ],
+      "artifacts": [
+        "src/lib/workspace-persistence.js",
+        "tests/workspace-persistence.test.js"
+      ],
+      "responseSummary": "Keep conflicts visible until the pending value is saved or matches storage, and offer a safe retry.",
+      "acceptance": "398 unit tests and the production build passed. LocalStorage remains non-atomic across tabs.",
+      "file": "sessions/184-conflict-return.json"
     }
   ]
 }

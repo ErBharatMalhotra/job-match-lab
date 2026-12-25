@@ -76,4 +76,19 @@ describe('workspace cross-tab persistence', () => {
     expect(a.write({ profile: { name:'Pending' }, saved: {} }).conflicts).toEqual(['profile']);
     expect(JSON.parse(store.getItem(keyFor('profile'))).name).toBe('Other tab');
   });
+  it('keeps a pending edit visible when the other tab returns to baseline', () => {
+    const store = storage(), a = writer(store), initial = { profile:{ name:'Original' }, saved:{} };
+    a.write(initial);
+    const b = writer(store);
+    b.write(initial);
+    a.write({ ...initial, profile:{ name:'Other' } });
+    b.observe(keyFor('profile'));
+    const pending = { ...initial, profile:{ name:'Pending' } };
+    expect(b.write(pending).conflicts).toEqual(['profile']);
+    a.write(initial);
+    expect(b.observe(keyFor('profile')).conflicts).toEqual(['profile']);
+    expect(JSON.parse(store.getItem(keyFor('profile'))).name).toBe('Original');
+    expect(b.write(pending).conflicts).toEqual([]);
+    expect(JSON.parse(store.getItem(keyFor('profile'))).name).toBe('Pending');
+  });
 });
