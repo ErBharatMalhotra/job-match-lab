@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:29:10.188Z",
+  "generatedAt": "2026-12-25T04:20:16.942Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5159,6 +5159,31 @@
         "docs/EVIDENCE.md"
       ],
       "file": "sessions/146-submission-evidence-audit.json"
+    },
+    {
+      "id": "147-live-journey",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify the production judge walkthrough and include the estimate stress test in its automated checks.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Exercise the deployed journey using a synthetic browser profile.",
+      "capabilityFit": "Browser automation checked live navigation, source sensitivity, budget comparisons and reversible plan adoption.",
+      "capabilities": [
+        "Browser automation",
+        "Production verification",
+        "CI automation"
+      ],
+      "responseSummary": "The live walkthrough passed. Added a check for the new learning estimate stress test.",
+      "acceptance": "Live judge walkthrough passed against the production site. This synthetic check does not establish human usability.",
+      "artifacts": [
+        "scripts/judge-demo.mjs"
+      ],
+      "file": "sessions/147-live-journey.json"
     }
   ]
 }

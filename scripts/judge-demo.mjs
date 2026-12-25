@@ -45,6 +45,14 @@ try {
     await shot('03-skill-stability');
     await stability.click();
   }
+  const risk = page.getByText('Stress-test learning estimates', { exact: true });
+  if (await risk.count()) {
+    await risk.click();
+    await page.getByText(/Current plan at upper estimates/).waitFor();
+    await page.getByText(/Plan using upper estimates/).waitFor();
+    await shot('03-estimate-risk');
+    await risk.click();
+  }
   const strategies = page.getByText('Compare planning strategies', { exact: true });
   await strategies.click();
   await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
