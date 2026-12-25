@@ -87,3 +87,8 @@ excluded and reported separately. This display does not change the primary-only
 optimization objective or the benchmark results. Check the original links
 before applying. Regression coverage includes stale, restricted, mismatched,
 incomplete and uncovered observations and a production browser fixture.
+
+The optional continuity comparison runs in a dedicated browser worker.
+Users can cancel it, and it times out after 15 seconds without changing the
+active plan. Changing the planning scope or indexed data discards stale results.
+The production browser check covers successful adoption, cancellation and timeout.

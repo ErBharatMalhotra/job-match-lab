@@ -61,5 +61,34 @@ try {
   await proposal.getByRole('button', { name: 'Use continuity plan' }).click();
   await expect(adoption.getByText('Observed continuity plan selected.')).toBeVisible();
   await adoption.close();
+  // Hold only the continuity worker to exercise cancellation and timeout
+  // without depending on the speed of the test machine.
+  const interrupted = await browser.newPage();
+  await interrupted.clock.install({ time: now });
+  await interrupted.addInitScript(() => {
+    localStorage.setItem('jml-profile', JSON.stringify({ name: 'Example', country: 'India', skills: ['SQL'], bullets: [], isSample: false }));
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      constructor(url, options) {
+        super(url, options);
+        if (String(url).includes('continuity-worker')) this.postMessage = () => {};
+      }
+    };
+  });
+  await interrupted.route('**/assets/jobs-*.json', route => route.fulfill({
+    json: { generatedAt: now.toISOString(), sourceStatus: [], jobs: choices }
+  }));
+  await interrupted.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
+  const pending = interrupted.getByRole('region', { name: 'Optimize observed continuity' });
+  await pending.getByRole('button', { name: 'Compare continuity plan' }).click();
+  await expect(pending).toContainText('Searching continuity combinations');
+  await pending.getByRole('button', { name: 'Cancel continuity search' }).click();
+  await expect(pending).toContainText('cancelled');
+  await expect(pending.getByRole('button', { name: 'Compare continuity plan' })).toBeFocused();
+  await pending.getByRole('button', { name: 'Compare continuity plan' }).click();
+  await interrupted.clock.fastForward(16000);
+  await expect(pending).toContainText('timed out');
+  await expect(pending.getByRole('button', { name: 'Compare continuity plan' })).toBeEnabled();
+  await interrupted.close();
   console.log('Provider continuity browser check passed.');
 } finally { await browser.close(); }
