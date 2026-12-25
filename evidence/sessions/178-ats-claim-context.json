@@ -1,0 +1,29 @@
+{
+  "id": "178-ats-claim-context",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Prevent explicit resume denials and learning goals from inflating local skill coverage.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "Use bounded English context cues and preserve separate positive mentions. The desktop setting was inherited.",
+  "capabilityFit": "Code inspection identified keyword-only matches in negative claims. Unit and browser checks verify exclusion and explicit confirmation.",
+  "capabilities": [
+    "Code inspection",
+    "Unit tests",
+    "Browser automation",
+    "Production build"
+  ],
+  "artifacts": [
+    "src/lib/ats-check.js",
+    "src/AtsChecker.jsx",
+    "tests/ats-check.test.js",
+    "scripts/bank-ats-check.mjs",
+    "docs/QUESTION-BANK-ATS.md"
+  ],
+  "responseSummary": "Exclude common denials and learning goals from coverage, explain the exclusion and allow a confirmed skill to be added.",
+  "acceptance": "386 unit tests, production build and browser ATS confirmation and accessibility checks passed. Language coverage remains heuristic."
+}

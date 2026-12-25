@@ -74,13 +74,14 @@ export default function AtsChecker({ profile, jobs, initialJobId, initialResume 
       <div className="practice-meta"><b>Current · {report.score === null ? 'Unavailable' : report.score + '%'}</b>
         <span>Baseline · {baseline.score === null ? 'Unavailable' : baseline.score + '%'}
           {baseline.score !== null && report.score !== null ? ' · Change ' + (report.score - baseline.score > 0 ? '+' : '') + (report.score - baseline.score) + ' points' : ''}</span></div>
-      <p className="fine">Required cues weigh 3, preferred 2 and other mentions 1. Optional cues are excluded. Recognized skills only. Review the original requirements.</p>
+      <p className="fine">Required cues weigh 3, preferred 2 and other mentions 1. Optional cues are excluded. Explicit learning goals and denials do not count as resume matches. Review the original requirements.</p>
       {!report.rows.length && <p className="notice">No supported skills detected. Add the relevant requirements to the description.</p>}
       <div className="company-stage-list">{report.checks.map(check => <span className="button secondary" key={check.label}>{check.pass ? '✓' : 'Review'} · {check.label}</span>)}</div>
       <h3>Skill evidence</h3>
       {report.rows.map(row => <div className="practice-history" key={row.skill}>
         <span><b>{row.skill}</b> · {row.kind} · {row.present ? 'Found in text' : 'Missing from text'}</span>
         {row.excerpt && <span className="fine">Text evidence · {row.excerpt}</span>}
+          {row.qualifiedOnly && <span className="fine">Mentioned as a learning goal or in a denial · excluded from coverage. Review the wording.</span>}
         {!row.present && <div className="ats-confirm">
           <label><input type="checkbox" checked={confirmed.includes(row.skill)} onChange={event => setConfirmed(old =>
             event.target.checked ? [...old, row.skill] : old.filter(skill => skill !== row.skill))}/> I have this skill</label>
