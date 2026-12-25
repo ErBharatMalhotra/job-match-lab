@@ -64,6 +64,10 @@ jobs:
         if: steps.publish.outputs.published == 'true'
         timeout-minutes: 16
         run: node scripts/verify-live-index.mjs
+      - name: Verify production build revision
+        if: steps.publish.outputs.published == 'true'
+        timeout-minutes: 8
+        run: node scripts/verify-live-build.mjs
       - name: Report unhealthy snapshot
         if: always() && steps.audit.outcome == 'failure'
         run: exit 1
