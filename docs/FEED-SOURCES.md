@@ -115,6 +115,12 @@ scheduled sync's budgets and backoff. Review the index and regenerate coverage
 reports before publishing. Partial repair leaves the full-sync clock unchanged
 so scheduled recovery still runs on time.
 
+The scheduled source-recovery workflow checks the same eligible providers every
+six hours. It respects persisted source and host cooldowns and shares the
+index-sync concurrency group. Manual dispatch defaults to a dry run. A
+published recovery verifies the index and production hash. A retry can still
+fail, and a partial recovery never advances the full-sync clock.
+
 ## Source health diagnostics
 
 The source-health panel separates records absent from the latest rolling feed,
