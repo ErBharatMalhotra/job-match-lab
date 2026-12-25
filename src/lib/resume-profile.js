@@ -64,6 +64,12 @@ export function parseResumeProfile(text = '') {
   return { name, headline, contact, education, country, bullets, skills };
 }
 
+// Example claims must never become confirmed through an ordinary profile save.
+export function profileEditDraft(profile) {
+  if (!profile.isSample) return { ...profile, skills: [...(profile.skills || [])], bullets: [...(profile.bullets || [])] };
+  return { name: '', country: '', skills: [], bullets: [], isSample: true };
+}
+
 export function mergeImportedProfile(current, parsed) {
   const base = current.isSample ? {
     ...current, name: 'Your workspace', headline: '', contact: '', education: '', bullets: [], skills: []

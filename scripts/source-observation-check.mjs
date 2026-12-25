@@ -115,10 +115,20 @@ try {
   }));
   await expiryPage.goto(base, { waitUntil:'networkidle' });
   await expect(expiryPage.locator('.job-row')).toHaveCount(2);
+  await expect(expiryPage.locator('.job-row').first()).toContainText('Set profile');
+  await expect(expiryPage.getByText('Set your profile to compare confirmed skills with this listing.')).toBeVisible();
   await expect(expiryPage.getByText('Expired fixture')).toHaveCount(0);
   await expiryPage.clock.fastForward(61000);
   await expect(expiryPage.locator('.job-row')).toHaveCount(1);
   await expect(expiryPage.locator('.job-row')).toContainText('Unknown expiry fixture');
+  await expiryPage.getByRole('button', { name:'Set your profile', exact:true }).click();
+  const profileDialog = expiryPage.getByRole('dialog', { name:'Edit your profile' });
+  await expect(profileDialog.getByRole('button', { name:'React', exact:true })).toHaveAttribute('aria-pressed', 'false');
+  await profileDialog.getByLabel('Country', { exact:true }).selectOption('India');
+  await profileDialog.getByLabel('Filter confirmed skills').fill('SQL');
+  await profileDialog.getByRole('button', { name:'SQL', exact:true }).click();
+  await profileDialog.getByRole('button', { name:'Save profile' }).click();
+  await expect(expiryPage.locator('.job-row')).toContainText('100%');
   await expiryPage.close();
   console.log('Source attribution, freshness and whole-word skill search remain consistent.');
 } finally {

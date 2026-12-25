@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:24:29.424Z",
+  "generatedAt": "2026-12-25T05:40:40.461Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5391,6 +5391,29 @@
       "responseSummary": "Added a hash-bound review checklist and an optional reviewed appendix render path. Private transcripts remain outside Git.",
       "acceptance": "Three review tests, 353 JavaScript tests and the production build passed. Synthetic reviewed PDF rendering and stale-review rejection passed. The real candidate still needs relevance and privacy review.",
       "file": "sessions/155-private-transcript-review.json"
+    },
+    {
+      "id": "156-sample-profile-clarity",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Prevent sample profile claims from appearing as personal job matches.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Inspect the rendered default explorer and trace the profile save path before changing the UI.",
+      "capabilityFit": "A live screenshot revealed prominent sample overlap percentages. Browser fixtures verify the transition to confirmed skills.",
+      "capabilities": [
+        "Visual browser inspection",
+        "Unit tests",
+        "Browser automation",
+        "Production build"
+      ],
+      "responseSummary": "Sample profiles no longer display personal overlap scores or influence ranking. Profile editing starts without example claims and requires a country.",
+      "acceptance": "354 unit tests, build, source observation, UX, LinkedIn PDF, cross-tab and synthetic persona checks passed. CI initially exposed test fixtures relying on sample claims; those fixtures now enter their own country and experience. Human usability remains unmeasured.",
+      "file": "sessions/156-sample-profile-clarity.json"
     }
   ]
 }

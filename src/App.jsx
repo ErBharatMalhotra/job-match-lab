@@ -30,7 +30,7 @@ import { deferredWorkspace } from './deferredWorkspace.jsx';
 import ResumeEvidenceCheck from './ResumeEvidenceCheck.jsx';
 import SkillGapActions from './SkillGapActions.jsx';
 import { skillGapAction } from './lib/skill-gap-action.js';
-import { mergeImportedProfile } from './lib/resume-profile.js';
+import { mergeImportedProfile, profileEditDraft } from './lib/resume-profile.js';
 import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
@@ -154,7 +154,7 @@ function WorkspaceMark() {
   </svg>;
 }
 function ProfileModal({ profile, onClose, onSave }) {
-  const [draft, setDraft] = useState(profile);
+  const [draft, setDraft] = useState(() => profileEditDraft(profile));
   const [skillQuery, setSkillQuery] = useState('');
   const dialogRef = useRef(null);
   useDialogFocus(dialogRef, onClose);
@@ -163,13 +163,19 @@ function ProfileModal({ profile, onClose, onSave }) {
     <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={e => e.stopPropagation()}>
       <div className="modal-head"><div><div className="eyebrow">YOUR PROFILE</div><h2 id="profile-title">Edit your profile</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>
       <p className="muted">Changes stay in this browser until you choose to save profile settings to your account. Confirm only skills you actually have.</p>
-      <ResumeProfileImport currentProfile={draft} onApply={parsed => onSave(mergeImportedProfile(draft, parsed))}/>
+      {profile.isSample && <p className="fine">Example skills and experience are cleared for your new profile.</p>}
+      <ResumeProfileImport currentProfile={draft} onApply={parsed => {
+        const next = mergeImportedProfile(draft, parsed);
+        if (next.country) onSave(next);
+        else setDraft(next);
+      }}/>
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
-      <label>Country<select value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
+      <label>Country<select aria-label="Country" value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>
+        <option value="" disabled>Select country</option>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>
       <label className="field-label">Confirmed skills</label>
       <input className="skill-search" aria-label="Filter confirmed skills" placeholder="Filter skills" value={skillQuery} onChange={e => setSkillQuery(e.target.value)}/>
       <div className="skill-picker">{SKILLS.filter(skill => skill.toLowerCase().includes(skillQuery.toLowerCase())).map(skill => <button key={skill} aria-pressed={draft.skills.includes(skill)} className={'skill-chip ' + (draft.skills.includes(skill) ? 'active' : '')} onClick={() => toggle(skill)}>{draft.skills.includes(skill) && <Check size={13}/>} {skill}</button>)}</div>
-      <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
+      <div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" disabled={!draft.country} onClick={() => onSave({ ...draft, isSample: false, name: draft.name.trim() || 'Your workspace' })}>Save profile</button></div>
     </section>
   </div>;
 }
@@ -273,7 +279,9 @@ function JobRow({ job, profile, selected, onSelect, saved, now, source = 'all' }
       <span className="row-meta"><span><MapPin size={13}/> {selectedJob.location}</span><span><Globe2 size={13}/> {observation.source}</span><span>{jobField(selectedJob)}</span></span>
       {freshness !== 'recent' && <span className="freshness-note">{freshnessNames[freshness]}</span>}
     </span>
-    <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}<span className="match-number">{coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span><small>skill overlap</small></span>
+    <span className="row-right">{saved && <Bookmark size={15} fill="currentColor"/>}
+      <span className="match-number">{profile.isSample ? '—' : coverage.total ? Math.round(coverage.ratio * 100) + '%' : '—'}</span>
+      <small>{profile.isSample ? 'Set profile' : 'skill overlap'}</small></span>
   </button>;
 }
 function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onEdit, onReview, onResetReview }) {
@@ -304,9 +312,16 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
     {observation.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
       <p className="fine">{observation.source} · Last observed {observedDate(observation)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
-    <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3><span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span></div>
+    <div className="detail-section"><div className="section-heading"><h3>Skill breakdown</h3>
+      {!profile.isSample && <span className="tiny-label">{coverage.matched.length}/{coverage.total} matched</span>}</div>
+      {profile.isSample ? <>
+        <p className="fine">Set your profile to compare confirmed skills with this listing.</p>
+        <div className="skill-picker compact">{job.skills?.map(s => <Pill key={s}>{s}</Pill>)}</div>
+        <button className="text-button" onClick={onEdit}>Set your profile</button>
+      </> : <>
       <div className="progress"><span style={{ width: Math.round(coverage.ratio * 100) + '%' }}/></div>
       <div className="skill-picker compact">{coverage.matched.map(s => <Pill key={s} tone="green"><Check size={12}/> {s}</Pill>)}{coverage.missing.map(s => <Pill key={s} tone="amber">{s}</Pill>)}</div>
+      </>}
       {!coverage.total && <p className="muted">No recognized skills in this posting.</p>}
       <p className="fine">Based on the indexed {job.source} listing and any local corrections.</p>
     </div>
@@ -359,8 +374,8 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     const aLocation = Number(locationStatus(selectedA.location, profile.country) === 'supported');
     const bLocation = Number(locationStatus(selectedB.location, profile.country) === 'supported');
     return Number(postingFreshness(b, now) === 'recent') - Number(postingFreshness(a, now) === 'recent') ||
-      bLocation - aLocation || skillCoverage(selectedB, profile.skills).ratio - skillCoverage(selectedA, profile.skills).ratio;
-  }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, now]);
+      (profile.isSample ? 0 : bLocation - aLocation || skillCoverage(selectedB, profile.skills).ratio - skillCoverage(selectedA, profile.skills).ratio);
+  }), [jobs, query, locationFilter, source, field, includeUnverified, profile.country, profile.skills, profile.isSample, now]);
   const worldJobs = useMemo(() => jobs.filter(j => matchesSearch(j, { query, country: '', source, field }, now)),
     [jobs, query, source, field, now]);
   const recentCount = jobs.filter(j => postingFreshness(j, now) === 'recent').length;
@@ -400,7 +415,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     </section>
     <div className="index-summary" aria-label="Job index summary">
       <div><strong>{recentCount.toLocaleString()}</strong><span>Recently observed</span></div>
-      <div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length.toLocaleString()}</strong><span>Location supported · {profile.country}</span></div>
+      <div><strong>{jobs.filter(j => postingFreshness(j, now) === 'recent' && locationStatus(j.location, profile.country) === 'supported').length.toLocaleString()}</strong><span>{profile.isSample ? 'Sample location' : 'Location supported'} · {profile.country}</span></div>
       <div><strong>{sources.length}</strong><span>Sources</span></div>
       <div><strong>{Object.keys(saved).length}</strong><span>Saved</span></div>
       {profile.isSample && <button className="text-button summary-profile" onClick={onEdit}>Using sample profile · Edit</button>}

@@ -272,3 +272,7 @@ current scope, confirmed skills, hypothetical plan, observed listing links and
 limitations. Names, resumes and experience bullets are excluded. Review the
 country, role filter and skills before sharing the file. The download is a
 snapshot and does not update when the index changes.
+
+The explorer suppresses personal overlap scores and profile-based ranking while
+the sample profile is active. Starting profile editing clears example claims.
+Select a country and confirm your own skills, or review a local resume import.

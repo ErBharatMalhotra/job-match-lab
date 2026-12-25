@@ -33,6 +33,7 @@ try {
   await dialog.getByLabel('Filter confirmed skills').fill('Accounting');
   await dialog.getByRole('button', { name: 'Accounting', exact: true }).waitFor();
   await dialog.getByLabel('Filter confirmed skills').fill('');
+  await dialog.getByLabel('Country', { exact:true }).selectOption('India');
   assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'INPUT');
   await dialog.getByRole('button', { name: 'Save profile' }).focus();
   await page.keyboard.press('Tab');

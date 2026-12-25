@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { parseResumeProfile, mergeImportedProfile } from '../src/lib/resume-profile.js';
+import { parseResumeProfile, mergeImportedProfile, profileEditDraft } from '../src/lib/resume-profile.js';
 import { pdfPageText } from '../src/lib/pdf-layout.js';
 
 describe('local resume profile import', () => {
+  it('never promotes sample claims when opening profile editing', () => {
+    const sample = { name:'Sample', country:'India', isSample:true, skills:['React'], bullets:['Example'], skillProofs:{ React:{} } };
+    expect(profileEditDraft(sample)).toEqual({ name:'', country:'', isSample:true, skills:[], bullets:[] });
+    const real = { name:'Real', country:'India', isSample:false, skills:['SQL'], bullets:['Built reports'] };
+    const draft = profileEditDraft(real);
+    draft.skills.push('Python');
+    expect(real.skills).toEqual(['SQL']);
+    expect(draft.bullets).toEqual(real.bullets);
+  });
   it('maps LinkedIn sidebar and main sections into editable fields', () => {
     const parsed = parseResumeProfile(`Contact
 https://www.linkedin.com/in/example
