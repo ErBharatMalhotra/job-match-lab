@@ -1,0 +1,18 @@
+{
+  "id": "167-provider-search-ranking",
+  "stage": "Understand / Build / Test / Review / Document",
+  "task": "Align source-filtered result ranking with the selected provider's freshness.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Use a bounded comparator regression because grouped observations can disagree about freshness.",
+  "capabilityFit": "Source inspection identified the mismatch and unit tests exercise both provider orderings.",
+  "capabilities": ["Code inspection", "Refactoring", "Unit tests", "Production build"],
+  "artifacts": ["src/lib/search-ranking.test.js", "src/lib/saved-searches.js"],
+  "responseSummary": "Ranking now uses the selected observation for freshness, location and skill coverage.",
+  "acceptance": "371 unit tests and production build passed. Sample profiles remain independent of personal skill ranking."
+}
