@@ -19,7 +19,7 @@ attribution. Field labels are inferred from titles and available categories.
 
 | Feed | Documentation | Collection and conditions |
 | --- | --- | --- |
-| Himalayas | [API](https://himalayas.app/docs/remote-jobs-api) | Search across fields, bounded results. Link to original listing. |
+| Himalayas | [API](https://himalayas.app/docs/remote-jobs-api) | Search across fields, bounded results. Link to original listing. Respect the explicit `expiryDate` when provided and exclude expired listings. A missing feed item alone does not establish closure. |
 | Jobicy | [RSS and API](https://jobicy.com/jobs-rss-feed) | Public feed, attribution and original links. Respect the provider's hourly refresh guidance. |
 | Remotive | [API](https://github.com/remotive-com/remote-jobs-api) | Public API with delayed listings. Attribute Remotive and link to originals. Maximum four requests per day. |
 | Remote OK | [FAQ](https://www.remoteok.com/faq) | Public API with attribution and original listing links. |

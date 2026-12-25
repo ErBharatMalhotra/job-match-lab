@@ -24,7 +24,7 @@ import { OpportunityScenarios, SkillEvidence } from './OpportunityScenarios.jsx'
 import { COUNTRIES as countries } from './lib/scenarios.js';
 import indexUrl from './data/jobs.json?url';
 import { SKILLS, candidateSkills, compareLearningBudgets, extractSkills, locationStatus, safeUrl, simulate, simulationSkills, skillCoverage } from './lib/matching.js';
-import { postingFreshness } from './lib/freshness.js';
+import { isExplicitlyExpired, postingFreshness } from './lib/freshness.js';
 import { suggestWording } from './lib/resume.js';
 import { deferredWorkspace } from './deferredWorkspace.jsx';
 import ResumeEvidenceCheck from './ResumeEvidenceCheck.jsx';
@@ -1018,7 +1018,7 @@ export default function App({ initialAccount = null }) {
   const [storedReviews, setStoredReviews] = useState(() => readLocal('jml-listing-reviews', {}));
   const listingReviews = useMemo(() => validListingReviews(storedReviews) ? storedReviews : {}, [storedReviews]);
   // Group on source data so local edits cannot change the canonical role ID.
-  const displayJobs = useMemo(() => groupListings(index.jobs, now).map(job => ({
+  const displayJobs = useMemo(() => groupListings(index.jobs.filter(job => !isExplicitlyExpired(job, now)), now).map(job => ({
     ...applyListingReview(job, listingReviews),
     ...(job.alternates ? { alternates:job.alternates.map(item => applyListingReview(item, listingReviews)) } : {})
   })), [index.jobs, listingReviews, now]);
