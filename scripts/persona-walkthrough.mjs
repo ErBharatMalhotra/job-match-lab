@@ -58,6 +58,9 @@ try {
     if (saved) {
       await step('Edit and save a tailored resume', async () => {
         await page.getByRole('button', { name: 'Tailor resume' }).click();
+        await page.getByLabel('Confirmed experience, one bullet per line').fill(
+          'Built and tested a sample feature using ' + persona.skills[0] + '.');
+        await page.getByRole('button', { name: 'Update evidence' }).click();
         await page.getByText('Review wording').first().click();
         await page.getByLabel('Edit resume bullet').first().fill('Built and tested a sample software feature.');
         await page.getByRole('button', { name: 'Save tailored version' }).click();

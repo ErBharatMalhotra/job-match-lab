@@ -17,6 +17,8 @@ try {
     await page.locator('.profile-button').click();
     const dialog = page.getByRole('dialog', { name:'Edit your profile' });
     await dialog.getByLabel('Display name').fill(name);
+    const country = dialog.getByLabel('Country', { exact:true });
+    if (!await country.inputValue()) await country.selectOption('India');
     await dialog.getByRole('button', { name:'Save profile' }).click();
   };
   await edit(a, 'First tab');

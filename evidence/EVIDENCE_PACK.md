@@ -3435,7 +3435,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Inspect the rendered default explorer and trace the profile save path before changing the UI.
-**Acceptance check** 354 unit tests, build, source observation, UX and LinkedIn PDF browser checks passed. Human usability remains unmeasured.
+**Acceptance check** 354 unit tests, build, source observation, UX, LinkedIn PDF, cross-tab and synthetic persona checks passed. CI initially exposed test fixtures relying on sample claims; those fixtures now enter their own country and experience. Human usability remains unmeasured.
 **Capability fit** A live screenshot revealed prominent sample overlap percentages. Browser fixtures verify the transition to confirmed skills.
 **Token usage** Unavailable
 **Telemetry source** Desktop metadata unavailable for this record.
@@ -3449,6 +3449,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 ## Recent commits
 
 ~~~text
+280c6cd Separate sample profile from confirmed job matches
 65c5b3b Merge pull request #135 from ErBharatMalhotra/codex/evidence-review-gate-20261225
 1a40bd4 Add private hash-bound transcript review workflow
 ba1785f Merge pull request #134 from ErBharatMalhotra/codex/expiry-browser-regression-20261225
@@ -3460,5 +3461,4 @@ f428e21 Merge pull request #133 from ErBharatMalhotra/codex/himalayas-expiry-202
 a7482c1 Merge pull request #131 from ErBharatMalhotra/codex/feed-audit-20261224
 b478396 Recover eligible Arbeitnow UK listings and retain source backoff
 8d56d06 Merge pull request #130 from ErBharatMalhotra/codex/pdf-cleanup-20261224
-62ea737 Release PDF loading tasks after failed imports
 ~~~

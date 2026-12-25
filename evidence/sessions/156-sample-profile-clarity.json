@@ -13,5 +13,5 @@
   "capabilityFit": "A live screenshot revealed prominent sample overlap percentages. Browser fixtures verify the transition to confirmed skills.",
   "capabilities": ["Visual browser inspection", "Unit tests", "Browser automation", "Production build"],
   "responseSummary": "Sample profiles no longer display personal overlap scores or influence ranking. Profile editing starts without example claims and requires a country.",
-  "acceptance": "354 unit tests, build, source observation, UX and LinkedIn PDF browser checks passed. Human usability remains unmeasured."
+  "acceptance": "354 unit tests, build, source observation, UX, LinkedIn PDF, cross-tab and synthetic persona checks passed. CI initially exposed test fixtures relying on sample claims; those fixtures now enter their own country and experience. Human usability remains unmeasured."
 }
