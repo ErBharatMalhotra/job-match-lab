@@ -1,0 +1,30 @@
+{
+  "id": "151-targeted-feed-recovery",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Recover eligible failed public feeds while preserving the full-sync clock.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop task metadata unavailable in this record.",
+  "effortDecision": "Check the deployed index hash and source statuses before retrying only eligible providers through the existing bounded recovery tool.",
+  "capabilityFit": "Read-only live verification identified two failed sources. Targeted recovery and index validation preserved other source observations.",
+  "capabilities": [
+    "Live HTTP verification",
+    "Bounded feed recovery",
+    "Index validation",
+    "Unit tests",
+    "Production build",
+    "CI automation"
+  ],
+  "responseSummary": "Arbeitnow UK recovered six listings. RemoShift returned HTTP 503 and remains unavailable with a retry time. The full-sync timestamp was preserved.",
+  "acceptance": "Index validation, unit tests, build, field reviews and selected benchmark checks passed. Recovery does not establish vacancy status.",
+  "artifacts": [
+    "src/data/jobs.json",
+    "evidence/benchmarks/field-coverage.json",
+    "scripts/repair-failed-feeds.mjs",
+    "src/lib/targeted-feed-recovery.js"
+  ]
+}

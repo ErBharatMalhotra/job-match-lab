@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:10:48.870Z",
+  "generatedAt": "2026-12-25T04:53:39.320Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -42,16 +42,6 @@
       "lastSuccessAt": "2026-12-24T13:10:41.620Z"
     },
     {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "requests": 1,
-      "error": "HTTP 403",
-      "checkedAt": "2026-12-24T13:10:41.701Z",
-      "consecutiveFailures": 2,
-      "retryAt": "2026-12-24T15:10:41.701Z",
-      "lastSuccessAt": "2026-12-23T06:36:00.611Z"
-    },
-    {
       "source": "We Work Remotely",
       "state": "ok",
       "records": 100,
@@ -66,16 +56,6 @@
       "requests": 3,
       "checkedAt": "2026-12-24T13:10:45.939Z",
       "lastSuccessAt": "2026-12-24T13:10:45.939Z"
-    },
-    {
-      "source": "RemoShift",
-      "state": "failed",
-      "requests": 1,
-      "error": "HTTP 403",
-      "checkedAt": "2026-12-24T13:10:46.046Z",
-      "consecutiveFailures": 2,
-      "retryAt": "2026-12-24T15:10:46.047Z",
-      "lastSuccessAt": "2026-12-23T06:36:04.425Z"
     },
     {
       "source": "Remote First Jobs",
@@ -100,6 +80,24 @@
       "requests": 2,
       "checkedAt": "2026-12-24T13:10:48.860Z",
       "lastSuccessAt": "2026-12-24T13:10:48.860Z"
+    },
+    {
+      "source": "Arbeitnow UK",
+      "state": "ok",
+      "records": 6,
+      "requests": 2,
+      "checkedAt": "2026-12-25T04:53:21.681Z",
+      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
+    },
+    {
+      "source": "RemoShift",
+      "state": "failed",
+      "error": "HTTP 503",
+      "requests": 1,
+      "checkedAt": "2026-12-25T04:53:39.320Z",
+      "consecutiveFailures": 3,
+      "retryAt": "2026-12-25T08:53:39.320Z",
+      "lastSuccessAt": "2026-12-23T06:36:04.425Z"
     }
   ],
   "jobs": [
@@ -10162,6 +10160,202 @@
       "firstSeenAt": "2026-12-24T13:10:41.620Z",
       "lastSeenAt": "2026-12-24T13:10:41.620Z",
       "lastCheckedAt": "2026-12-24T13:10:41.620Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-strategic-pursuits-account-executive-uki-362684",
+      "source": "Arbeitnow UK",
+      "title": "Strategic Pursuits Account Executive, UKI",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-strategic-pursuits-account-executive-uki-362684",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Sales & Business Development",
+      "category": "EMEA - Enterprise",
+      "skills": [
+        "Git",
+        "Sales",
+        "Recruiting",
+        "Procurement",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Git": "required",
+        "Sales": "required",
+        "Recruiting": "required",
+        "Procurement": "required",
+        "Compliance": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "7d727230489cbf725f8502c2bb72e146710fa02b2404f26ab5b32661c1308409",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-staff-product-designer-ai-models-304375",
+      "source": "Arbeitnow UK",
+      "title": "Staff Product Designer, AI Models",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-product-designer-ai-models-304375",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Design & Creative",
+      "category": "Product Design",
+      "skills": [
+        "Figma",
+        "Product management",
+        "Recruiting",
+        "Compliance",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "mentioned",
+        "Product management": "mentioned",
+        "Recruiting": "mentioned",
+        "Compliance": "mentioned",
+        "Research": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "e5a6dacc7272e24d0b58b1ea615d38b8eca0da08a951ed5b4ef11890fa777e0d",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-staff-product-designer-ai-automations-and-events-190417",
+      "source": "Arbeitnow UK",
+      "title": "Staff Product Designer, AI Automations and Events",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-product-designer-ai-automations-and-events-190417",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Design & Creative",
+      "category": "Product Design",
+      "skills": [
+        "Figma",
+        "Product management",
+        "Recruiting",
+        "Compliance",
+        "Research"
+      ],
+      "skillEvidence": {
+        "Figma": "mentioned",
+        "Product management": "mentioned",
+        "Recruiting": "mentioned",
+        "Compliance": "mentioned",
+        "Research": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "59426539241aebc3a15c01448f0d06d9ae8dd328e7af4d95b5428da7b3792dc0",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-staff-backend-engineer-go-async-137904",
+      "source": "Arbeitnow UK",
+      "title": "Staff Backend Engineer (Go), Async",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-backend-engineer-go-async-137904",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Technology",
+      "category": "Architecture Engineering",
+      "skills": [
+        "Go",
+        "Redis",
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Go": "required",
+        "Redis": "required",
+        "Recruiting": "required",
+        "Compliance": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "1e648097d0688385e4656e1789dc5b9775e479bc3dae28294fdeedf53e621816",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-engineering-manager-trigger-and-catalogue-284809",
+      "source": "Arbeitnow UK",
+      "title": "Engineering Manager, Trigger and Catalogue",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-engineering-manager-trigger-and-catalogue-284809",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Engineering & Manufacturing",
+      "category": "Architecture Engineering",
+      "skills": [
+        "Go",
+        "PostgreSQL",
+        "Kubernetes",
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Go": "required",
+        "PostgreSQL": "required",
+        "Kubernetes": "required",
+        "Recruiting": "required",
+        "Compliance": "mentioned"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "c81ffad202af74101a4cee9ccd0a8ee8749989f26d5a912bd410efd6f6cb4baa",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "arbeitnow uk:remote-counsel-senior-compliance-specialist-376527",
+      "source": "Arbeitnow UK",
+      "title": "Counsel, Senior Compliance Specialist",
+      "company": "gitlab",
+      "location": "Remote",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-counsel-senior-compliance-specialist-376527",
+      "publishedAt": "2026-12-24T00:55:26.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Legal & Compliance",
+      "category": "Legal",
+      "skills": [
+        "Recruiting",
+        "Compliance"
+      ],
+      "skillEvidence": {
+        "Recruiting": "required",
+        "Compliance": "required"
+      },
+      "sourceKey": "arbeitnow uk",
+      "descriptionHash": "fa9fde8c77dc4d7b27d5ff8c1716a50d132e10e14e9fcd9fd30268423e1698b6",
+      "firstSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastSeenAt": "2026-12-25T04:53:21.681Z",
+      "lastCheckedAt": "2026-12-25T04:53:21.681Z",
       "feedState": "seen",
       "changes": []
     },
@@ -27985,7 +28179,7 @@
       "firstSeenAt": "2026-12-23T06:36:00.611Z",
       "lastSeenAt": "2026-12-23T06:36:00.611Z",
       "lastCheckedAt": "2026-12-23T06:36:00.611Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -29254,7 +29448,7 @@
       "firstSeenAt": "2026-12-23T06:36:00.611Z",
       "lastSeenAt": "2026-12-23T06:36:00.611Z",
       "lastCheckedAt": "2026-12-23T06:36:00.611Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -104104,7 +104298,7 @@
       "firstSeenAt": "2026-12-20T11:23:48.803Z",
       "lastSeenAt": "2026-12-20T11:23:48.803Z",
       "lastCheckedAt": "2026-12-20T11:23:48.803Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -104133,7 +104327,7 @@
       "firstSeenAt": "2026-12-20T11:23:48.803Z",
       "lastSeenAt": "2026-12-20T11:23:48.803Z",
       "lastCheckedAt": "2026-12-20T11:23:48.803Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -138629,5 +138823,6 @@
       "changes": []
     }
   ],
-  "lastFeedAttemptAt": "2026-12-24T13:10:18.506Z"
+  "lastFeedAttemptAt": "2026-12-24T13:10:18.506Z",
+  "lastPartialRepairAt": "2026-12-25T04:53:39.320Z"
 }
