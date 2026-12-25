@@ -181,3 +181,9 @@ python scripts/check-submission-pdf.py .evidence-private/Codex-Evidence-Pack-rev
 
 The checklist records decisions, not independent proof of privacy. Inspect the
 rendered file before uploading. Keep all review files and PDFs private.
+
+The PDF opens with a five-criterion judging guide linking to reviewed milestone
+records. The renderer rejects missing references. The PDF preflight checks for
+the guide and broken named internal links. The reviewed appendix may contain a
+selected subset of visible turns. State its scope and cutoff when sharing it.
+The full private candidate remains separate and is not automatically approved.

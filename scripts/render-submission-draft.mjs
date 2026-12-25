@@ -6,6 +6,7 @@ import { chromium } from '@playwright/test';
 import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 import { redactPrivateTerms } from './lib/submission-redaction.mjs';
 import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs';
+import { validateJudgingGuide } from './lib/judging-guide.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
@@ -31,8 +32,14 @@ const format = value => value && typeof value === 'object' ? JSON.stringify(valu
 const stages = ['Understand', 'Plan', 'Build', 'Test', 'Review', 'Document', 'Ship', 'Automate'];
 let html = '<h1>Job Match Lab</h1><h2>Codex Evidence Pack</h2>' +
   detail('Generated', manifest.generatedAt) +
-  '<p>Reviewed milestone summaries. Usage may describe a single request or a shared turn. Unavailable values are marked.</p>' +
-  '<h2>Lifecycle coverage</h2><table><thead><tr><th>Stage</th><th>Reviewed records</th></tr></thead><tbody>';
+  '<p>Reviewed milestone summaries. Usage may describe a single request or a shared turn. Unavailable values are marked.</p>';
+html += '<h2>Judging guide</h2><p>Use these links to jump to supporting milestone records. The weights come from the challenge rubric.</p>';
+for (const row of validateJudgingGuide(records)) {
+  html += '<section class="guide-row"><h3>' + escape(row.criterion + ' · ' + row.weight + ' points') + '</h3>' +
+    '<p>' + escape(row.note) + '</p><p>' + row.evidence.map(id =>
+      '<a href="#' + id + '">' + escape(id) + '</a>').join(' · ') + '</p></section>';
+}
+html += '<h2 class="new-page">Lifecycle coverage</h2><table><thead><tr><th>Stage</th><th>Reviewed records</th></tr></thead><tbody>';
 for (const stage of stages) {
   const count = records.filter(s => s.stage.split(' / ').includes(stage)).length;
   html += '<tr><td>' + escape(stage) + '</td><td>' + count + '</td></tr>';
@@ -53,7 +60,7 @@ html += '<h2>Model and effort</h2>' +
   '<p>CLI reviews are separate from the desktop totals. Recorded settings describe the observed turn context. Missing metadata remains unavailable.</p>';
 html += '<h2 class="new-page">Milestone records</h2>';
 for (const record of records) {
-  html += '<section><h3>' + escape(record.id + ' | ' + record.stage) + '</h3>';
+  html += '<section id="' + escape(record.id) + '"><h3>' + escape(record.id + ' | ' + record.stage) + '</h3>';
   if (record.turnStartedAt) html += detail('Turn start', record.turnStartedAt);
   if (record.acceptance) html += detail('Acceptance check', record.acceptance);
   for (const [label, key] of [
@@ -96,6 +103,9 @@ if (includeTranscript || expandedTranscript || contextTranscript || reviewedTran
   }
   html += '<article><h2>Available conversation appendix</h2><p>' + escape(transcript.warning) +
     '</p><p>This appendix contains available visible messages from matched project turns. Tool output, images and internal reasoning are excluded.</p>';
+  if (reviewedTranscript) html += detail('Turns selected for this appendix', transcript.turns.length) +
+    detail('Other candidate turns excluded', transcript.excludedTurns) +
+    '<p>This is a reviewed selection from a private snapshot. Later work is represented by the milestone records above.</p>';
   if (transcript.unmatchedMilestones?.length) {
     html += detail('Milestones without a matching turn in the supplied log', transcript.unmatchedMilestones.join(', '));
   }
@@ -129,7 +139,7 @@ const document = '<!doctype html><html><head><meta charset="utf-8"><style>' +
   'h1{font-size:28pt;color:#17385a;margin:0}h2{font-size:17pt;color:#245781;margin:16pt 0 7pt}' +
   'h3{font-size:12pt;color:#265a78;border-bottom:1px solid #b9cddd;padding-bottom:4pt;margin:12pt 0 5pt}' +
   'h4{font-size:9pt;color:#365e78;margin:8pt 0 2pt}h2,h3,h4{break-after:avoid}' +
-  'p{margin:3pt 0;overflow-wrap:anywhere}b{color:#294763}section{margin-bottom:9pt}' +
+  'p{margin:3pt 0;overflow-wrap:anywhere}b{color:#294763}section{margin-bottom:9pt}.guide-row{break-inside:avoid}.guide-row h3{margin-top:7pt}a{color:#245781}' +
   'table{border-collapse:collapse;width:100%;margin:8pt 0}th,td{padding:4pt 7pt;text-align:left;border-bottom:1px solid #d4e0ea}th{background:#eaf1f7;color:#245781}.new-page{break-before:page}' +
   'article{break-before:page}.message{white-space:pre-wrap;overflow-wrap:anywhere;orphans:3;widows:3}' +
   '</style></head><body>' + html + '</body></html>';
