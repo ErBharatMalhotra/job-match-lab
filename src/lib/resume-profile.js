@@ -87,5 +87,13 @@ export function mergeImportedProfile(current, parsed) {
     if (parsed.replaceBullets || parsed.bullets.length) base.bullets = [...parsed.bullets];
     if (parsed.replaceSkills || parsed.skills.length) base.skills = [...parsed.skills];
   }
+  // A removed skill must not silently regain old evidence if it is added later.
+  if (current.isSample) {
+    delete base.skillProofs;
+  } else if (base.skillProofs) {
+    const retained = new Set((base.skills || []).map(skill => skill.trim().toLowerCase()));
+    base.skillProofs = Object.fromEntries(Object.entries(base.skillProofs)
+      .filter(([skill]) => retained.has(skill.trim().toLowerCase())));
+  }
   return { ...base, isSample: false };
 }

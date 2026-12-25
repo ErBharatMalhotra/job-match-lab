@@ -1,0 +1,26 @@
+{
+  "id": "149-import-proof-cleanup",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Remove stale skill evidence when a reviewed resume import replaces skills.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Bound the change to evidence retention during reviewed import.",
+  "capabilityFit": "Unit tests verify removed skills lose their evidence and original profiles remain unchanged. A browser check exercises a synthetic LinkedIn-style PDF.",
+  "capabilities": [
+    "Unit tests",
+    "Browser automation",
+    "Production build",
+    "CI automation"
+  ],
+  "responseSummary": "Imported profiles retain evidence only for skills still present. Sample evidence is cleared.",
+  "acceptance": "Unit tests, production build and synthetic PDF import passed.",
+  "artifacts": [
+    "src/lib/resume-profile.js",
+    "tests/resume-profile.test.js"
+  ]
+}
