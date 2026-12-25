@@ -54,6 +54,9 @@ try {
   });
   await dialog.getByText(/Imported locally/).waitFor();
   await dialog.getByRole('button', { name: 'Apply imported profile' }).click();
+  await dialog.getByText('Import added to this draft.', { exact:false }).waitFor();
+  assert.doesNotMatch(await page.locator('.profile-button').innerText(), /Jordan Lee/);
+  await dialog.getByRole('button', { name: 'Save profile' }).click();
   await dialog.waitFor({ state:'hidden' });
   assert.match(await page.locator('.profile-button').innerText(), /Jordan Lee/);
   assert.deepEqual(errors, []);
