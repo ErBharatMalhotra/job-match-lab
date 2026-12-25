@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-25T08:20:38.195Z",
+  "tool": "axe-core",
+  "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
+  "results": [
+    {
+      "page": "Explorer desktop",
+      "passedRules": 28,
+      "violations": []
+    },
+    {
+      "page": "Application kit",
+      "passedRules": 26,
+      "violations": []
+    },
+    {
+      "page": "Saved searches",
+      "passedRules": 18,
+      "violations": []
+    },
+    {
+      "page": "Profile dialog",
+      "passedRules": 28,
+      "violations": []
+    },
+    {
+      "page": "Apply or learn",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Source sensitivity",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Skill plan stability",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Learning estimate stress test",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Planning strategy comparison",
+      "passedRules": 32,
+      "violations": []
+    },
+    {
+      "page": "Opportunity scenarios",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Budget trade-offs",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Mobile apply or learn",
+      "passedRules": 31,
+      "violations": []
+    },
+    {
+      "page": "Resume studio",
+      "passedRules": 25,
+      "violations": []
+    },
+    {
+      "page": "Expanded resume evidence",
+      "passedRules": 25,
+      "violations": []
+    },
+    {
+      "page": "Mobile expanded resume evidence",
+      "passedRules": 24,
+      "violations": []
+    },
+    {
+      "page": "Applications",
+      "passedRules": 27,
+      "violations": []
+    },
+    {
+      "page": "Skill simulator",
+      "passedRules": 21,
+      "violations": []
+    },
+    {
+      "page": "Learning budget comparison",
+      "passedRules": 27,
+      "violations": []
+    },
+    {
+      "page": "Mobile learning budget comparison",
+      "passedRules": 26,
+      "violations": []
+    },
+    {
+      "page": "Mobile navigation",
+      "passedRules": 26,
+      "violations": []
+    },
+    {
+      "page": "Mobile job details",
+      "passedRules": 22,
+      "violations": []
+    },
+    {
+      "page": "Mobile plan explanation with listing",
+      "passedRules": 31,
+      "violations": []
+    }
+  ],
+  "verifiedRevision": "b886d2df7c59c6c1a1a822065ccb1e9fa9bb7e11",
+  "scope": "Selected desktop and mobile rendered states on the live site. Production revision verified separately."
+}

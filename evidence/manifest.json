@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:14:34.888Z",
+  "generatedAt": "2026-12-25T08:21:18.359Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5819,6 +5819,32 @@
       "responseSummary": "Continuity can use a verified matching alternate when the primary link or evidence is unusable.",
       "acceptance": "377 tests and build passed. Matching listing keys do not prove identical requisitions.",
       "file": "sessions/171-continuity-observation-fallback.json"
+    },
+    {
+      "id": "172-live-accessibility-audit",
+      "stage": "Test / Review / Document",
+      "task": "Run the automated accessibility audit against the deployed application.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Use axe-core on the existing selected desktop and mobile states without starting a screen reader.",
+      "capabilityFit": "Live browser scans complement keyboard checks and production asset verification.",
+      "capabilities": [
+        "Browser automation",
+        "Accessibility scanning",
+        "Production revision verification"
+      ],
+      "artifacts": [
+        "evidence/benchmarks/live-accessibility-audit-20261225.json",
+        "docs/USER-STUDY.md"
+      ],
+      "responseSummary": "The live scan reported no violations in 22 selected rendered states.",
+      "acceptance": "Automated scans do not establish WCAG conformance or spoken announcement coverage.",
+      "file": "sessions/172-live-accessibility-audit.json"
     }
   ]
 }
