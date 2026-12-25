@@ -15,4 +15,17 @@ describe('public index cache', () => {
     expect(newerPublicIndex(newer, newer)).toBe(true);
     expect(newerPublicIndex({}, older)).toBe(false);
   });
+  it('rejects malformed listings, unsafe links and duplicate IDs before replacing a good cache', () => {
+    const job = { id:'one', title:'Engineer', company:'Example', url:'https://example.com/job',
+      skills:['SQL'], skillEvidence:{ SQL:'required' } };
+    const good = { ...snapshot('2026-12-24T12:00:00Z'), jobs:[job] };
+    expect(validPublicIndex(good)).toBe(true);
+    for (const jobs of [[null], [job, job], [{ ...job, url:'javascript:alert(1)' }],
+      [{ ...job, skills:[null] }], [{ ...job, skillEvidence:[] }]]) {
+      const bad = { ...good, generatedAt:'2026-12-25T12:00:00Z', jobs };
+      expect(validPublicIndex(bad)).toBe(false);
+      expect(newerPublicIndex(bad, good)).toBe(false);
+    }
+    expect(validPublicIndex({ ...good, sourceStatus:[null] })).toBe(false);
+  });
 });

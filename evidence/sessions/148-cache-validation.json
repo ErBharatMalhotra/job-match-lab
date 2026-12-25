@@ -1,0 +1,26 @@
+{
+  "id": "148-cache-validation",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Reject corrupt public job snapshots before they replace a valid cached index.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Validate listing identity, links and skill metadata at the shared cache boundary.",
+  "capabilityFit": "Unit tests cover malformed records and duplicate IDs. The current production index was checked against the validator.",
+  "capabilities": [
+    "Unit testing",
+    "Production build",
+    "Index validation",
+    "CI automation"
+  ],
+  "responseSummary": "Invalid snapshots are rejected before use or cache replacement. The current index passes validation.",
+  "acceptance": "349 tests and the production build passed. Validation of the current 4251-record index took approximately 36 ms in one local Node run.",
+  "artifacts": [
+    "src/lib/public-index-cache.js",
+    "tests/public-index-cache.test.js"
+  ]
+}
