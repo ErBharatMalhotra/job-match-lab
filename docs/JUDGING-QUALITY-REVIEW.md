@@ -10,7 +10,7 @@ judges may score differently. The previous 86-point estimate remains in
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 28/30 | All eight stages have reviewed records. Fresh validation, release checks and accessibility results are traceable. Some early records are retrospective. |
 | Codex capability use and fit | 23/25 | Repository guidance, CLI reviews, browser checks and CI each have a concrete role. An earlier bot review had no observed response. |
-| Model and reasoning-effort discipline | 18/20 | Two models reviewed the same frozen revision at medium effort twice each with the same prompt. Model, effort and usage were locally reconciled, and findings were independently checked. This is one review task and does not establish model superiority or effort effects. |
+| Model and reasoning-effort discipline | 18/20 | Two models reviewed one frozen revision at medium effort twice each. A separate continuity review repeated low and high effort on another fixed revision. Observed settings and usage were reconciled. These task-specific runs do not establish general model or effort superiority. |
 | Working result and engineering craft | 15/15 | Unit, build, browser and production checks passed. Regression coverage includes simulator state, skill signals, source-specific freshness through job details and saved application actions, geography, decimal budgets, search normalization and field classification. Narrator Speech recap verified selected announcements. Broader screen-reader and human usability evidence remains open. |
 | Problem worth solving and originality | 8/10 | The product now supports version-aware local listing corrections and a reproducible source-versus-review coverage comparison. Jobscan, Teal, and Huntr document per-job keyword exclusion or ignores. The multi-listing workflow is a feature-combination distinction, not proven uniqueness. Human usefulness remains untested. |
 | **Total** | **92/100** | Estimate only, with no placement or score guarantee. |
@@ -98,17 +98,14 @@ project still lacks human usability evidence. Free tiers from Teal, Jobscan and 
   completed-turn model, effort and usage records. Both used inherited medium
   effort. This does not establish the effect of changing effort.
 - [Fresh validation](FRESH-QUALITY-VALIDATION.md) includes losses and ties.
-- The private PDF review draft is generated using
-  `node scripts/render-submission-draft.mjs --expanded-transcript` after
-  exporting the available transcript. Review it for privacy and the 10 MB limit
+- The private PDF review draft uses the reviewed appendix and candidate metadata inventory, as described in [evidence collection](EVIDENCE.md). Review it for privacy and the 10 MB limit
   before upload. Unmatched turns and missing metadata remain explicit.
 
 ## Open items
 
 Broader screen-reader coverage and a consent-based human walkthrough remain
 open. The synthetic and keyboard checks do not establish user satisfaction.
-The model review is one task at one effort and cannot establish which model is
-best. The final submission needs a fresh evidence export and manual privacy
+The model and effort comparisons cover small sets of runs on specific tasks and cannot establish which model is best. The final submission needs a fresh evidence export and manual privacy
 review near the deadline.
 
 The decision dashboard also compares the current plan with a plan optimized
@@ -116,3 +113,18 @@ under simultaneous upper learning-hour estimates. The browser saves explicit
 bounds and shows gained and lost listings. Independent enumeration checks
 synthetic fixtures. This adds a decision aid with explicit assumptions and
 does not establish a unique market feature or measured learning outcomes.
+
+
+## Continuity and release evidence, 25 December
+
+The [observed continuity audit](../evidence/benchmarks/observed-resilience-audit.json)
+compared 18 indexed scenarios. Twelve had sufficient provider evidence and
+none improved the worst-provider-loss count over the primary-provider plan.
+This does not establish a user benefit. The optional comparison remains
+explicit and does not change the default plan.
+
+The [source resilience notes](SOURCE-RESILIENCE.md) describe the cancellable
+browser worker. The production browser check exercises successful adoption,
+cancellation and timeout. The release passed 384 unit tests, a production
+build and deployed asset verification. These checks support engineering craft
+and lifecycle evidence. They do not justify an originality score increase.
