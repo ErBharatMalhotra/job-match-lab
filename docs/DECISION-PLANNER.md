@@ -20,6 +20,16 @@ primary-provider planning goal and source sensitivity retain their own counts.
 The comparison is unavailable when fewer than two providers have usable evidence
 in the candidate pool.
 
+The [frozen index audit](../evidence/benchmarks/observed-resilience-audit.json)
+compares the continuity plan with the primary-provider plan on 18 illustrative
+country, field and cue-basis scenarios. Twelve had sufficient provider evidence
+for comparison. None improved the worst-loss count in this sample. Eight of the
+compared scenarios had at most two additional listings. The result does not establish
+a general benefit. The report also checks the optimizer against direct scoring
+and exhaustive search over up to eight candidates. Reproduce it with
+`node scripts/evaluate-observed-resilience.mjs --check` using the recorded Git
+revision. CI fetches that revision when needed.
+
 The cheapest next step keeps the selected skills fixed and checks all
 comparable postings for the lowest incremental learning cost. When provider
 data permits, its explanation also shows the change in coverage after removing

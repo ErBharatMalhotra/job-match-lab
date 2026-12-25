@@ -1,0 +1,18 @@
+{
+  "id": "175-observed-resilience-index-audit",
+  "stage": "Understand / Test / Review / Document",
+  "task": "Validate observed continuity optimization against a frozen indexed snapshot.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Compare the new objective with direct role scoring and bounded exhaustive enumeration on a fixed Git snapshot.",
+  "capabilityFit": "A revision-pinned audit distinguishes synthetic algorithm gains from observed indexed scenarios.",
+  "capabilities": ["Snapshot validation", "Independent enumeration", "CI automation"],
+  "artifacts": ["scripts/evaluate-observed-resilience.mjs", "evidence/benchmarks/observed-resilience-audit.json"],
+  "responseSummary": "Twelve of eighteen scenarios had sufficient provider evidence. None improved the worst-loss count over the primary-provider plan.",
+  "acceptance": "Direct scoring and top-eight exhaustive checks passed. The sample does not establish user benefit."
+}
