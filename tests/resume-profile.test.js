@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { parseResumeProfile, mergeImportedProfile, profileEditDraft } from '../src/lib/resume-profile.js';
+import { parseResumeProfile, mergeImportedProfile, profileEditDraft, finalizeProfileEdit } from '../src/lib/resume-profile.js';
 import { pdfPageText } from '../src/lib/pdf-layout.js';
 
 describe('local resume profile import', () => {
+  it('drops removed skill evidence on manual save and never promotes sample proofs', () => {
+    const draft = { name:' Alex ', isSample:false, skills:['SQL'], bullets:[],
+      skillProofs:{ SQL:{ note:'SQL project' }, React:{ note:'React project' } } };
+    const saved = finalizeProfileEdit(draft);
+    expect(saved).toMatchObject({ name:'Alex', skills:['SQL'], skillProofs:{ SQL:{ note:'SQL project' } } });
+    expect(finalizeProfileEdit({ ...saved, skills:['SQL','React'] }).skillProofs.React).toBeUndefined();
+    expect(finalizeProfileEdit({ ...draft, isSample:true }).skillProofs).toBeUndefined();
+    expect(draft.skillProofs.React).toBeDefined();
+  });
   it('never promotes sample claims when opening profile editing', () => {
     const sample = { name:'Sample', country:'India', isSample:true, skills:['React'], bullets:['Example'], skillProofs:{ React:{} } };
     expect(profileEditDraft(sample)).toEqual({ name:'', country:'', isSample:true, skills:[], bullets:[] });

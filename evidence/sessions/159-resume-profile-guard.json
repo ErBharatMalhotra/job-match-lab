@@ -1,0 +1,18 @@
+{
+  "id": "159-resume-profile-guard",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Prevent sample resumes from being exported and remove stale proof when a skill is removed manually.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Review the profile and resume paths together because sample claims and stale evidence can affect applications.",
+  "capabilityFit": "Unit tests cover proof retention and removal. Browser smoke checks cover disabled export actions, print media and the import-to-resume flow.",
+  "capabilities": ["Code review", "Unit tests", "Browser automation", "Production build"],
+  "artifacts": ["tests/resume-profile.test.js", "scripts/smoke.mjs"],
+  "responseSummary": "Sample previews cannot print, save or open the ATS checker. Manual profile saves discard proofs for removed skills.",
+  "acceptance": "362 unit tests, production build and browser smoke passed. This does not establish a human usability study."
+}

@@ -16,6 +16,10 @@ Remote job seekers across disciplines, with field and country filters and explic
 3. Inspect skill mentions and location evidence on each posting.
 4. Simulate additional skills and inspect the postings whose skill coverage changes.
 5. Create a tailored resume from user-confirmed facts, print to PDF, and track an application.
+
+Sample resume previews cannot be saved, sent to the ATS checker or printed.
+Browser print also hides sample claims. Removing a skill during manual profile
+editing removes its associated proof so re-adding it requires a fresh review.
 6. Compare skill combinations under an editable learning-hour budget.
 
 Explorer and saved searches match every query word across the indexed title,

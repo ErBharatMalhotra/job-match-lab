@@ -23,6 +23,12 @@ try {
   await page.getByRole('button', { name: 'Save application' }).click();
   await page.getByRole('button', { name: 'Tailor resume' }).click();
   await page.getByRole('heading', { name: 'Resume studio' }).waitFor();
+  for (const name of ['Print / PDF', 'Save tailored version', 'Open ATS checker'])
+    assert.ok(await page.getByRole('button', { name, exact: true }).isDisabled(), name + ' must reject sample data');
+  await page.emulateMedia({ media: 'print' });
+  assert.ok(await page.locator('.sample-resume-paper').isHidden(), 'Browser printing must hide sample claims');
+  assert.ok(await page.getByText('Set up your profile before printing a resume.').isVisible());
+  await page.emulateMedia({ media: 'screen' });
   const fixture = await browser.newPage();
   await fixture.setContent('<h1>Example resume</h1><p>Built a React dashboard.</p>');
   const pdf = await fixture.pdf();
@@ -31,6 +37,7 @@ try {
   await page.waitForFunction(() => document.querySelector('[role=status]')?.textContent !== 'Reading locally…');
   assert.match(await page.locator('.resume-import-panel').getByRole('status').textContent(), /Imported locally/);
   await page.getByRole('button', { name: 'Apply imported profile' }).click();
+  assert.ok(await page.getByRole('button', { name: 'Print / PDF' }).isEnabled());
   assert.match(await page.getByLabel('Confirmed experience, one bullet per line').inputValue(), /React dashboard/);
   await page.getByText('Review wording').first().click();
   await page.getByRole('button', { name: /Use suggestion:/ }).first().click();
