@@ -1,0 +1,18 @@
+{
+  "id": "160-backup-integrity",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Validate restored resume references and alternate listing metadata before writing workspace storage.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Review the backup schema against the resume and listing consumers because invalid restores can overwrite local workspace data.",
+  "capabilityFit": "Unit tests reproduce invalid references and malformed alternate metadata, and preserve compatibility with link-only observations.",
+  "capabilities": ["Code review", "Unit tests", "Production build"],
+  "artifacts": ["tests/workspace-backup.test.js"],
+  "responseSummary": "Backup validation rejects duplicate and out-of-range bullet references and malformed alternate observation fields.",
+  "acceptance": "363 tests and production build passed. This does not establish recovery from every browser storage failure."
+}
