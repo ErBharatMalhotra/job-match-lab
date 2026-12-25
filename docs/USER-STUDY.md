@@ -56,3 +56,9 @@ Suggested improvement:
 ~~~
 
 No human sessions have been completed or claimed in the current evidence.
+
+The [25 December live audit](../evidence/benchmarks/live-journey-audit-20261225.json)
+ran all five tasks for each of three synthetic profiles against production.
+All 15 tasks passed. The deployed revision and asset hashes were verified
+separately. This is browser automation evidence and does not measure human
+usability or hiring outcomes.

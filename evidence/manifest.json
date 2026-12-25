@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:58:36.037Z",
+  "generatedAt": "2026-12-25T08:08:14.485Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5767,6 +5767,32 @@
       "responseSummary": "The optional inventory lists completed directory-matched turn metadata without message text. Relevance and privacy review remain separate.",
       "acceptance": "375 tests and build passed. Private draft preflight passed. Manual review remains required.",
       "file": "sessions/169-candidate-evidence-inventory.json"
+    },
+    {
+      "id": "170-live-journey-audit",
+      "stage": "Understand / Test / Review / Document",
+      "task": "Recheck production journeys and independent planner validation on the verified revision.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Use existing independent oracle and isolated browser scenarios to verify the deployed flow.",
+      "capabilityFit": "Browser automation exercises persisted application state and the simulator on the live site.",
+      "capabilities": [
+        "Browser automation",
+        "Independent enumeration",
+        "Production revision verification"
+      ],
+      "artifacts": [
+        "evidence/benchmarks/live-journey-audit-20261225.json",
+        "docs/USER-STUDY.md"
+      ],
+      "responseSummary": "Three synthetic profiles completed all five live tasks. Planner validation passed 40 exhaustive cases and 18 comparisons.",
+      "acceptance": "Live build hashes were checked separately. No human usability or hiring outcomes were measured.",
+      "file": "sessions/170-live-journey-audit.json"
     }
   ]
 }
