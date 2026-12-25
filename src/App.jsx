@@ -11,6 +11,7 @@ import ApplicationListingReview from './ApplicationListingReview.jsx';
 import SubmissionReceipts from './SubmissionReceipts.jsx';
 import { adoptApplicationListing, reviewApplicationListing } from './lib/application-listing-review.js';
 import { APPLICATION_STATUSES, changeApplicationStatus, createApplication, followUpState, localDay } from './lib/application-activity.js';
+import { applicationQueue } from './lib/application-queue.js';
 import BudgetFrontier from './BudgetFrontier.jsx';
 import SkillPlanStability from './SkillPlanStability.jsx';
 import EstimateRisk from './EstimateRisk.jsx';
@@ -778,11 +779,28 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
   const [dueOnly, setDueOnly] = useState(false);
   const [changedOnly, setChangedOnly] = useState(false);
   const [listingNotice, setListingNotice] = useState('');
+  const [queueTarget, setQueueTarget] = useState(null);
+  const [allActions, setAllActions] = useState(false);
   const statuses = APPLICATION_STATUSES;
   const today = localDay(now);
   const due = entry => ['today', 'overdue'].includes(followUpState(entry, today));
   const dueCount = entries.filter(([, entry]) => due(entry)).length;
   const changedCount = entries.filter(([id]) => listingReviews.get(id)?.state === 'changed').length;
+  const actions = applicationQueue(saved, listingReviews, today);
+  useEffect(() => {
+    if (!queueTarget) return;
+    const entry = document.getElementById('application-entry-' + queueTarget.id);
+    if (!entry) return;
+    const details = entry.querySelector('[data-queue-section="' + queueTarget.kind + '"]');
+    if (details) details.open = true;
+    const target = details?.querySelector('summary') || entry.querySelector('[data-queue-kit]') || entry;
+    target.focus({ preventScroll:true });
+    target.scrollIntoView({ block:'nearest' });
+  }, [queueTarget]);
+  const openAction = action => {
+    setStatusFilter('All'); setQuery(''); setDueOnly(false); setChangedOnly(false);
+    setQueueTarget({ id:action.id, kind:action.kind });
+  };
   const visible = entries.filter(([id, entry]) => {
     const job = entry.job;
     return job && (!dueOnly || due(entry)) && (!changedOnly || listingReviews.get(id)?.state === 'changed') &&
@@ -795,6 +813,15 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
     <div className="pipeline-stats">{statuses.map(status => <button className="pipeline-stat" key={status}
       aria-pressed={statusFilter === status} onClick={() => setStatusFilter(old => old === status ? 'All' : status)}>
       <strong>{entries.filter(([, entry]) => entry.status === status).length}</strong><span>{status}</span></button>)}</div>
+    {!!actions.length && <section className="panel content-panel action-queue" aria-labelledby="action-queue-title">
+      <h2 id="action-queue-title">Next actions</h2>
+      <p className="fine">One action per open application. Due follow-ups come first, then changed listings and preparation. This is a scheduling order.</p>
+      {(allActions ? actions : actions.slice(0, 5)).map(action => <div className="queue-row" key={action.id}>
+        <div className="grow"><b>{action.label} · {action.title}</b><span>{action.company} · {action.detail}{action.date ? ' · ' + action.date : ''}</span></div>
+        <button className="button secondary" onClick={() => openAction(action)} aria-label={'Open ' + action.label + ' for ' + action.title}>Open</button>
+      </div>)}
+      {actions.length > 5 && <button className="text-button" onClick={() => setAllActions(old => !old)}>{allActions ? 'Show fewer actions' : 'Show all ' + actions.length + ' actions'}</button>}
+    </section>}
     <section className="panel content-panel">
       <button className="button secondary due-filter" aria-pressed={dueOnly} onClick={() => setDueOnly(old => !old)}>
         Follow-ups due · {dueCount}</button>
@@ -809,11 +836,11 @@ function Applications({ saved, jobs, update, updateEntry, remove, onOpen, onKit,
     {visible.map(([id, entry]) => {
       const job = entry.job;
       if (!job) return null;
-      return <div className="application-entry" key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
+      return <div className="application-entry" id={'application-entry-' + id} tabIndex={-1} key={id}><div className="mini-job"><CompanyMark name={job.company}/><div className="grow"><b>{job.title}</b><span>{job.company}</span>
       {due(entry) && <span>Follow-up {followUpState(entry, today) === 'today' ? 'due today' : 'overdue'}</span>}</div>
       <select aria-label={'Status for ' + job.title} value={entry.status} onChange={e => update(id, e.target.value)}>{statuses.map(s => <option key={s}>{s}</option>)}</select>
-      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button className="icon-button" onClick={() => onKit(entry.job || job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
-      <details className="activity-details"><summary>Activity and follow-up</summary>
+      <button className="icon-button" onClick={() => onOpen(id)} aria-label={'Open resume studio for ' + job.title}><FileText size={16}/></button><button data-queue-kit className="icon-button" onClick={() => onKit(entry.job || job)} aria-label={'Open application kit for ' + job.title}><ClipboardList size={16}/></button><button className="icon-button" onClick={() => remove(id)} aria-label={'Remove application for ' + job.title}><X size={16}/></button></div>
+      <details className="activity-details" data-queue-section="followup"><summary>Activity and follow-up</summary>
         <ApplicationActivity entry={entry} today={today} onUpdate={fn => updateEntry(id, fn)}/>
       </details>
       <ApplicationListingReview entry={entry} review={listingReviews.get(id)}

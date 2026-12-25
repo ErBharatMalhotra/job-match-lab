@@ -64,3 +64,12 @@ due count. Existing applications start with their next recorded change.
 Contacts, notes and dates stay in browser storage. No messages are sent and
 no background reminders run. Removing an application removes its activity
 with it. The existing undo control can restore a recently removed application.
+
+## Next actions
+
+Applications shows one next action per open application. The queue orders overdue
+and today’s follow-ups first, then recently observed listing changes, preparation,
+interview preparation, upcoming follow-ups and unscheduled follow-ups. Closed
+applications are excluded. Open moves focus to the relevant activity, listing
+review or application kit control. This is a scheduling aid based on local status
+and observed changes. It does not infer deadlines, vacancy status or hiring odds.

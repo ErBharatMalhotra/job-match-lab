@@ -295,6 +295,10 @@ footer { color: #526079; display: flex; justify-content: space-between; gap: 10p
 .compact-review summary { cursor: pointer; color: var(--accent); font-weight: 650; }
 
 .application-entry { border-top: 1px solid var(--line); padding-bottom: 10px; min-width: 0; }
+.action-queue { margin-bottom: 14px; }
+.queue-row { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 10px 0; }
+.queue-row .grow { min-width: 0; overflow-wrap: anywhere; }
+.queue-row span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
 .application-entry .mini-job { border: 0; }
 .activity-details { margin: 0 0 4px; }
 .activity-details summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 13px;
