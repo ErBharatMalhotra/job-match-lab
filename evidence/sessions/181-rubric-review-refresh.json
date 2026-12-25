@@ -1,0 +1,18 @@
+{
+  "id": "181-rubric-review-refresh",
+  "stage": "Review / Document",
+  "task": "Reconcile the judging guide with the latest ATS and restore evidence.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "Review the existing reports without raising the subjective score.",
+  "capabilityFit": "Repository and release evidence were checked against the judging guide.",
+  "capabilities": ["Evidence review", "Documentation"],
+  "artifacts": ["docs/JUDGING-QUALITY-REVIEW.md", "evidence/benchmarks/ats-context-regression.json"],
+  "responseSummary": "Linked the latest claim-context comparison and legacy restore checks, preserving the limitations of each.",
+  "acceptance": "The guide distinguishes curated regression results from general accuracy and human outcomes."
+}

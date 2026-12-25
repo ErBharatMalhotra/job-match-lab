@@ -128,3 +128,19 @@ browser worker. The production browser check exercises successful adoption,
 cancellation and timeout. The release passed 384 unit tests, a production
 build and deployed asset verification. These checks support engineering craft
 and lifecycle evidence. They do not justify an originality score increase.
+
+## Latest review and restore checks
+
+The [ATS review](QUESTION-BANK-ATS.md#review-of-claim-context) compares low and
+high effort on one frozen revision. The [curated regression](../evidence/benchmarks/ats-context-regression.json)
+improved from 3 to 14 passing cases out of 14. Cases were selected from the
+review findings and do not estimate overall resume accuracy.
+
+The backup browser check also restores a legacy listing without skill metadata
+and opens Resume studio. The current release passed 395 unit tests, the
+production build and deployed asset verification.
+
+These checks strengthen engineering and review evidence. The 92/100 estimate
+remains subjective. The model comparison has one run per effort, and neither
+the regression suite nor synthetic walkthroughs establish human usefulness
+or market uniqueness.
