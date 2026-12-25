@@ -1,6 +1,7 @@
 // Render a private, reviewable PDF from the public evidence and optional transcript.
 import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { chromium } from '@playwright/test';
 import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 import { redactPrivateTerms } from './lib/submission-redaction.mjs';
@@ -9,11 +10,12 @@ import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs'
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
 const contextTranscript = process.argv.includes('--project-context-transcript');
+const reviewedTranscript = process.argv.includes('--reviewed-project-transcript');
 const termsFlag = process.argv.indexOf('--private-terms');
 const privateTerms = termsFlag >= 0 ? JSON.parse(await readFile(process.argv[termsFlag + 1], 'utf8')) : [];
 if (!Array.isArray(privateTerms) || !privateTerms.every(t => typeof t === 'string'))
   throw new Error('Private terms must be a JSON array of strings.');
-if ([includeTranscript, expandedTranscript, contextTranscript].filter(Boolean).length > 1) {
+if ([includeTranscript, expandedTranscript, contextTranscript, reviewedTranscript].filter(Boolean).length > 1) {
   throw new Error('Choose one transcript appendix.');
 }
 const manifest = JSON.parse(await readFile('evidence/manifest.json', 'utf8'));
@@ -74,16 +76,30 @@ for (const record of records) {
   }
   html += detail('Artifacts', (record.artifacts || []).join(', ')) + '</section>';
 }
-if (includeTranscript || expandedTranscript || contextTranscript) {
-  const transcriptPath = contextTranscript ? '.evidence-private/project-context-transcript-review.json' :
+if (includeTranscript || expandedTranscript || contextTranscript || reviewedTranscript) {
+  const transcriptPath = reviewedTranscript ? '.evidence-private/project-transcript-reviewed.json' :
+    contextTranscript ? '.evidence-private/project-context-transcript-review.json' :
     '.evidence-private/project-transcript' + (expandedTranscript ? '-expanded' : '') + '.json';
   const transcript = JSON.parse(await readFile(transcriptPath, 'utf8'));
+  if (reviewedTranscript && (transcript.reviewedForSubmission !== true ||
+      !/^[a-f0-9]{64}$/.test(transcript.sourceSha256 || '') ||
+      !Array.isArray(transcript.turns) || !transcript.turns.length ||
+      transcript.turns.some(turn => !turn.endedAt))) {
+    throw new Error('Apply the private transcript review before rendering.');
+  }
+  if (reviewedTranscript) {
+    const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
+    if (await hashFile('.evidence-private/project-context-transcript-review.json') !== transcript.sourceSha256 ||
+        await hashFile('.evidence-private/project-transcript-decisions.json') !== transcript.reviewSha256) {
+      throw new Error('The source or review changed. Apply a fresh review before rendering.');
+    }
+  }
   html += '<article><h2>Available conversation appendix</h2><p>' + escape(transcript.warning) +
     '</p><p>This appendix contains available visible messages from matched project turns. Tool output, images and internal reasoning are excluded.</p>';
   if (transcript.unmatchedMilestones?.length) {
     html += detail('Milestones without a matching turn in the supplied log', transcript.unmatchedMilestones.join(', '));
   }
-  if (contextTranscript) {
+  if (contextTranscript || reviewedTranscript) {
     const summary = summarizeTurnUsage(transcript.turns);
     html += '<h3>Private transcript telemetry</h3>' +
       detail('Matched turns', summary.turns) +
@@ -92,11 +108,11 @@ if (includeTranscript || expandedTranscript || contextTranscript) {
       detail('Invalid usage excluded', summary.invalid) +
       detail('Observed usage totals', format(summary.totals)) +
       detail('Observed context settings by turn', format(summary.settings)) +
-      '<p>These totals cover the directory-matched transcript, including turns awaiting relevance review. They overlap with milestone totals and must not be added to them. Cached inputs and reasoning outputs are subsets.</p>';
+      '<p>These totals cover the selected transcript turns. They overlap with milestone totals and must not be added to them. Cached inputs and reasoning outputs are subsets.</p>';
   }
   for (const turn of transcript.turns) {
     html += '<h3>' + escape(turn.milestones?.join(', ') || 'Project conversation') + '</h3>' + detail('Started', turn.startedAt);
-    if (contextTranscript) {
+    if (contextTranscript || reviewedTranscript) {
       html += detail('Completed', turn.endedAt) + detail('Observed model', turn.model) +
         detail('Observed effort', turn.effort) + detail('Usage', format(turn.usage)) +
         detail('Recorded tool calls', turn.toolCalls ? format(turn.toolCalls) : 'Unavailable');
@@ -127,7 +143,7 @@ try {
   await page.setContent(document);
   await page.evaluate(() => window.document.fonts.ready);
   await mkdir('.evidence-private', { recursive: true });
-  const path = '.evidence-private/Codex-Evidence-Pack-' + (contextTranscript ? 'project-context' : expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
+  const path = '.evidence-private/Codex-Evidence-Pack-' + (reviewedTranscript ? 'reviewed-project' : contextTranscript ? 'project-context' : expandedTranscript ? 'expanded-conversation' : includeTranscript ? 'with-conversation' : 'summary') + '-review.pdf';
   await page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="font:9px Arial;color:#526079;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>Job Match Lab | Codex Evidence Pack</span><span class="pageNumber"></span></div>' });

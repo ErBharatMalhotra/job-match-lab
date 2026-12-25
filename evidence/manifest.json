@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:15:28.379Z",
+  "generatedAt": "2026-12-25T05:24:29.424Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5367,6 +5367,30 @@
       "responseSummary": "Added a fixture covering already-expired, soon-expiring and unknown-expiry listings.",
       "acceptance": "353 unit tests, production build and the source observation browser suite passed.",
       "file": "sessions/154-expiry-browser-regression.json"
+    },
+    {
+      "id": "155-private-transcript-review",
+      "stage": "Plan / Build / Test / Review / Document / Automate",
+      "task": "Add a private relevance review workflow for the submission appendix.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Use explicit per-turn decisions because a shared working directory does not establish project relevance.",
+      "capabilityFit": "A private export and PDF preflight checked size and common sensitive patterns. Synthetic end-to-end rendering verified stale-review rejection.",
+      "capabilities": [
+        "Private transcript export",
+        "PDF preflight",
+        "Unit tests",
+        "Browser PDF rendering",
+        "CI automation"
+      ],
+      "responseSummary": "Added a hash-bound review checklist and an optional reviewed appendix render path. Private transcripts remain outside Git.",
+      "acceptance": "Three review tests, 353 JavaScript tests and the production build passed. Synthetic reviewed PDF rendering and stale-review rejection passed. The real candidate still needs relevance and privacy review.",
+      "file": "sessions/155-private-transcript-review.json"
     }
   ]
 }

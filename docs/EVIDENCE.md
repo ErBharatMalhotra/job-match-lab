@@ -158,3 +158,26 @@ PDF extraction can miss text, and pattern matching cannot establish relevance,
 consent or complete privacy. Review the rendered PDF before upload. The
 appendix contains available visible messages only, and excludes tool output,
 images and internal reasoning. Keep all candidates and reports private.
+
+## Reviewed project appendix
+
+Directory matching can include unrelated discussions. After exporting a private
+candidate, create a private review checklist.
+
+~~~powershell
+python scripts/review-project-transcript.py template
+~~~
+
+Inspect each turn in the candidate and enter an include or exclude decision
+and a reason in the private checklist. Include only relevant, privacy-reviewed
+turns. The source hash invalidates decisions after any new export. Apply the
+review and render the selected appendix with
+
+~~~powershell
+python scripts/review-project-transcript.py apply
+node scripts/render-submission-draft.mjs --reviewed-project-transcript --private-terms .evidence-private/terms.json
+python scripts/check-submission-pdf.py .evidence-private/Codex-Evidence-Pack-reviewed-project-review.pdf --private-terms .evidence-private/terms.json
+~~~
+
+The checklist records decisions, not independent proof of privacy. Inspect the
+rendered file before uploading. Keep all review files and PDFs private.
