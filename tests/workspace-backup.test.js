@@ -78,6 +78,21 @@ describe('private workspace backups', () => {
     expect(() => parseWorkspaceBackup(' '.repeat(MAX_BACKUP_BYTES + 1))).toThrow(/4 MB/);
   });
 
+  it('uses compact JSON when formatting alone would exceed the import limit', () => {
+    const input = workspace();
+    input['jml-profile'].bullets = Array(10000).fill('x'.repeat(412));
+    const text = createWorkspaceBackup(input, '2026-12-25T00:00:00Z');
+    expect(new TextEncoder().encode(text).byteLength).toBeLessThanOrEqual(MAX_BACKUP_BYTES);
+    expect(text).toBe(JSON.stringify(JSON.parse(text)));
+    expect(parseWorkspaceBackup(text).data['jml-profile'].bullets).toEqual(input['jml-profile'].bullets);
+  });
+
+  it('still rejects backups whose compact UTF-8 representation exceeds the limit', () => {
+    const input = workspace();
+    input['jml-profile'].bullets = Array(10000).fill('é'.repeat(220));
+    expect(() => createWorkspaceBackup(input)).toThrow(/4 MB/);
+  });
+
   it('preserves full and legacy link-only alternate observations', () => {
     const input = workspace();
     input['jml-saved']['job-1'].job.alternates = [

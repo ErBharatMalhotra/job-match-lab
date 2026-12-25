@@ -16,6 +16,8 @@ after a successful restore. Account sign-in and server profile settings remain
 unchanged.
 
 Version 1 accepts files up to 4 MB. Invalid files are rejected before writing.
+Exports use readable formatting when possible and switch to compact JSON if
+formatting alone would exceed the limit. The limit is measured in UTF-8 bytes.
 Resume version selections and wording overrides must reference existing bullets.
 Alternate listing observations must have valid link and metadata fields.
 Earlier version 1 backups without listing reviews restore with an empty review store.
