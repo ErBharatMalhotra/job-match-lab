@@ -62,3 +62,8 @@ ran all five tasks for each of three synthetic profiles against production.
 All 15 tasks passed. The deployed revision and asset hashes were verified
 separately. This is browser automation evidence and does not measure human
 usability or hiring outcomes.
+
+The [live accessibility audit](../evidence/benchmarks/live-accessibility-audit-20261225.json)
+scanned 22 selected desktop and mobile states with axe-core and reported no
+violations. The deployed revision was checked separately. Automated rule passes
+do not establish WCAG conformance or verify spoken announcements.

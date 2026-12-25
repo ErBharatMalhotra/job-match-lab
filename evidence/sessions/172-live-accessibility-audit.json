@@ -1,0 +1,18 @@
+{
+  "id": "172-live-accessibility-audit",
+  "stage": "Test / Review / Document",
+  "task": "Run the automated accessibility audit against the deployed application.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Use axe-core on the existing selected desktop and mobile states without starting a screen reader.",
+  "capabilityFit": "Live browser scans complement keyboard checks and production asset verification.",
+  "capabilities": ["Browser automation", "Accessibility scanning", "Production revision verification"],
+  "artifacts": ["evidence/benchmarks/live-accessibility-audit-20261225.json", "docs/USER-STUDY.md"],
+  "responseSummary": "The live scan reported no violations in 22 selected rendered states.",
+  "acceptance": "Automated scans do not establish WCAG conformance or spoken announcement coverage."
+}
