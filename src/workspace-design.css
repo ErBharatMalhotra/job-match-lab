@@ -64,6 +64,7 @@ nav { gap: 3px; }
 .explorer-intro h1 { font-size: clamp(30px, 3.1vw, 43px); line-height: 1.12; font-weight: 800; letter-spacing: -.055em; }
 .explorer-intro p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 6px; }
 .compare-link { flex-shrink: 0; }
+.explorer-intro-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .index-summary {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0;
   border-top: 1px solid #cddbd6; border-bottom: 1px solid #cddbd6;

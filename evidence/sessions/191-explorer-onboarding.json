@@ -1,0 +1,18 @@
+{
+  "id": "191-explorer-onboarding",
+  "stage": "Understand / Build / Test / Review / Document / Ship",
+  "task": "Expose profile setup directly in the job explorer introduction.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Inspect the landing page at desktop and mobile sizes and reuse the existing profile dialog.",
+  "capabilityFit": "Visual review identified that the sample-profile setup action was easy to miss. Browser checks verify the new entry point.",
+  "capabilities": ["Visual browser review", "Implementation", "Browser testing"],
+  "artifacts": ["src/App.jsx", "src/workspace-design.css", "scripts/ux-check.mjs"],
+  "responseSummary": "Add a prominent country-and-skills action for sample profiles and preserve the existing comparison link.",
+  "acceptance": "405 unit tests, production build and UX browser checks passed. Desktop and mobile screenshots were inspected."
+}
