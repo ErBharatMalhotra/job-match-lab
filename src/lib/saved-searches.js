@@ -1,6 +1,6 @@
 import { jobField } from './fields.js';
 import { postingFreshness } from './freshness.js';
-import { locationStatus, SKILLS } from './matching.js';
+import { locationStatus, SKILLS, skillCoverage } from './matching.js';
 import { listingForSource, sourceObservation } from './listings.js';
 
 // Keep technology punctuation such as C++, C#, Node.js and CI/CD intact.
@@ -22,6 +22,17 @@ export function matchesSearch(job, criteria, now, includeOlder = false) {
     words.every(word => matchesWord(text, word)) &&
     (!country || locationStatus(selected.location, country) === 'supported') &&
     (field === 'all' || jobField(selected) === field);
+}
+
+// Rank the same provider observation that the result row and detail display.
+export function compareSearchResults(a, b, source, profile, now) {
+  const selectedA = listingForSource(a, source), selectedB = listingForSource(b, source);
+  const recent = Number(postingFreshness(selectedB, now) === 'recent') -
+    Number(postingFreshness(selectedA, now) === 'recent');
+  if (recent || profile.isSample) return recent;
+  const location = Number(locationStatus(selectedB.location, profile.country) === 'supported') -
+    Number(locationStatus(selectedA.location, profile.country) === 'supported');
+  return location || skillCoverage(selectedB, profile.skills).ratio - skillCoverage(selectedA, profile.skills).ratio;
 }
 
 export function searchListingIds(job) {
