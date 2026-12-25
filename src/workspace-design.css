@@ -140,6 +140,9 @@ select { font-size: 13px; }
 .practice-entry-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--accent); background: var(--selected); margin-bottom: 3px; }
 .practice-disclaimer { background: #e8f1ed; color: #38574b; border-color: #cddfd4; }
 .decision-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.decision-summary { margin: 0 0 18px; }
+.decision-summary > .fine { margin: 5px 0; }
+.decision-summary .decision-stats { margin: 8px 0; }
 .impact, .decision-stat, .practice-confirm, .frontier-row, .scenario-result { background: #eaf3ee; color: var(--accent-dark); border-color: #d4e5db; }
 .decision-stat:nth-child(2), .decision-stat:nth-child(3) { background: #f1f5f2; color: var(--ink); }
 .modal { border-radius: 13px; }
@@ -190,6 +193,9 @@ footer { border-color: var(--line); color: var(--muted); }
 }
 @media (min-width: 641px) and (max-width: 850px) {
   .practice-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .decision-summary .decision-stat span { font-size: 12px; line-height: 1.35; }
 }
 
 .plan-evidence-list {
