@@ -1,0 +1,18 @@
+{
+  "id": "177-judging-evidence-refresh",
+  "stage": "Review / Document",
+  "task": "Update judging guidance to reflect current continuity and release evidence.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "Review existing evidence and correct the rubric narrative without assigning unsupported additional points.",
+  "capabilityFit": "Repository inspection linked the fixed-snapshot study, browser checks and effort comparisons to their actual limitations.",
+  "capabilities": ["Evidence review", "Documentation"],
+  "artifacts": ["docs/JUDGING-QUALITY-REVIEW.md", "docs/JUDGING.md"],
+  "responseSummary": "Refreshed the judging guide to disclose the observed continuity study's limited results and the worker release verification.",
+  "acceptance": "The guide preserves its subjective estimate and does not claim measured user benefit or a guaranteed score."
+}

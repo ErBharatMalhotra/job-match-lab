@@ -23,3 +23,7 @@ The estimate is a self-assessment. Judges determine the actual score.
   reproducible checks, including their limits.
 - [Fresh validation](FRESH-QUALITY-VALIDATION.md) reports a separate bounded
   posting sample, including baseline losses and insufficient scenarios.
+
+
+The [current quality review](JUDGING-QUALITY-REVIEW.md#continuity-and-release-evidence-25-december)
+records the observed continuity study, browser interruption checks and limits.
