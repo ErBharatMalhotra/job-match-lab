@@ -1,0 +1,27 @@
+{
+  "id": "152-source-recovery-automation",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+  "task": "Schedule bounded recovery of eligible failed sources.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Reuse the existing targeted recovery, verification and backoff logic under the shared sync concurrency group.",
+  "capabilityFit": "Unit tests and build check the existing recovery logic. YAML parsing verifies schedule and manual dry-run defaults.",
+  "capabilities": [
+    "Workflow automation",
+    "YAML validation",
+    "Unit tests",
+    "Production build"
+  ],
+  "responseSummary": "A six-hour workflow retries eligible sources and verifies published snapshots. Manual runs default to dry run.",
+  "acceptance": "Unit tests and build passed. Workflow structure was validated locally. Scheduled execution remains dependent on GitHub Actions and provider availability.",
+  "artifacts": [
+    ".github/workflows/recover-sources.yml",
+    "scripts/repair-failed-feeds.mjs",
+    "docs/FEED-SOURCES.md"
+  ]
+}
