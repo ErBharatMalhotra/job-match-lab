@@ -1,0 +1,17 @@
+{
+  "id": "156-sample-profile-clarity",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Prevent sample profile claims from appearing as personal job matches.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Inspect the rendered default explorer and trace the profile save path before changing the UI.",
+  "capabilityFit": "A live screenshot revealed prominent sample overlap percentages. Browser fixtures verify the transition to confirmed skills.",
+  "capabilities": ["Visual browser inspection", "Unit tests", "Browser automation", "Production build"],
+  "responseSummary": "Sample profiles no longer display personal overlap scores or influence ranking. Profile editing starts without example claims and requires a country.",
+  "acceptance": "354 unit tests, build, source observation, UX and LinkedIn PDF browser checks passed. Human usability remains unmeasured."
+}
