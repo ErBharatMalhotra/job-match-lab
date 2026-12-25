@@ -52,4 +52,22 @@ describe('observed provider continuity', () => {
     expect(result.rows).toEqual([]);
     expect(result.worstRemaining).toBeNull();
   });
+  it('requires each observation to match the active title and field scope', () => {
+    const primary = job('A', { title: 'Associate (Remote)', category: 'Technology', alternates: [
+      job('B', { title: 'Associate', category: 'Technology' }),
+      job('C', { title: 'Associate (Remote)', category: 'Finance & Accounting' })
+    ] });
+    const result = providerContinuity([primary], profile, ['Python'], 'required', now,
+      { field: 'Technology', query: 'remote' });
+    expect(result.rows).toHaveLength(1);
+    expect(result.withAlternates).toBe(0);
+  });
+  it('does not treat a check timestamp as a successful observation', () => {
+    const result = check([job('A', { feedState: 'source_unavailable', alternates: [
+      job('B', { feedState: undefined, lastSeenAt: null, lastCheckedAt: '2026-12-24T10:00:00Z' }),
+      job('C', { feedState: undefined })
+    ] })]);
+    expect(result.unverified).toBe(1);
+    expect(result.rows).toEqual([]);
+  });
 });

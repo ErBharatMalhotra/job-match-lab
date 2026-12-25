@@ -13,6 +13,8 @@ The estimate is a self-assessment. Judges determine the actual score.
   findings and the limits of effective-setting telemetry.
 - [Application queue review](QUEUE-REVIEW.md) compares two read-only effort
   settings on one revision and records verified fixes and limitations.
+- [Continuity review](CONTINUITY-REVIEW.md) repeats low and high effort on one
+  frozen revision and records verified findings, usage and limitations.
 - [Broad validation](BROAD-VALIDATION.md) compares two baselines on held-out postings.
 - [Source resilience](SOURCE-RESILIENCE.md) reports the source-loss study and its limits.
 - [Market review](ORIGINALITY-REVIEW.md) documents overlapping products.

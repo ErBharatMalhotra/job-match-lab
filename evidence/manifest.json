@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:21:18.359Z",
+  "generatedAt": "2026-12-25T08:35:09.737Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5845,6 +5845,34 @@
       "responseSummary": "The live scan reported no violations in 22 selected rendered states.",
       "acceptance": "Automated scans do not establish WCAG conformance or spoken announcement coverage.",
       "file": "sessions/172-live-accessibility-audit.json"
+    },
+    {
+      "id": "173-continuity-effort-comparison",
+      "stage": "Plan / Test / Review / Document",
+      "task": "Repeat low and high effort read-only reviews on the same continuity revision.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Per-run observed settings and usage are reconciled in the linked benchmark.",
+      "effortDecision": "Use the same prompt and revision in low, high, high, low order to inspect repeatability.",
+      "capabilityFit": "Read-only CLI reviews identified scope, sighting and accessible-name issues. Regression tests and a browser check validate the fixes.",
+      "capabilities": [
+        "Codex CLI read-only review",
+        "Usage reconciliation",
+        "Unit tests",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "docs/CONTINUITY-REVIEW.md",
+        "evidence/benchmarks/continuity-repeat-review.json",
+        "scripts/reconcile-continuity-reviews.py"
+      ],
+      "responseSummary": "Scoped continuity to matching observed listings and clarified primary-only optimization and alternate coverage.",
+      "acceptance": "379 tests, build and browser check passed. Four runs do not establish a general effort advantage.",
+      "file": "sessions/173-continuity-effort-comparison.json"
     }
   ]
 }

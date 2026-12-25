@@ -34,7 +34,7 @@ try {
   await expect(panel).toContainText('1 of 2 verified plan listings');
   await expect(panel).toContainText('1 of these listings retain');
   await panel.getByText('Inspect continuity evidence').click();
-  assert.equal(await panel.getByRole('link', { name: 'B' }).getAttribute('href'), 'https://example.com/B');
+  assert.equal(await panel.getByRole('link', { name: 'B · Data Analyst · Acme' }).getAttribute('href'), 'https://example.com/B');
   assert.deepEqual(errors, []);
   console.log('Provider continuity browser check passed.');
 } finally { await browser.close(); }
