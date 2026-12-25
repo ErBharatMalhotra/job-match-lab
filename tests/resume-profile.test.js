@@ -65,4 +65,15 @@ Computer Science`);
     expect(pdfPageText(items, 600)).toBe('Contact\nTop Skills\nReact\nPython\nAsha Sharma\nEngineer\nExperience\nBuilt tools');
     expect(pdfPageText(items.slice(0,1),600)).toBe('Contact\n');
   });
+  it('removes evidence for skills removed by a reviewed replacement', () => {
+    const current = { skills:['SQL','React'], bullets:[], skillProofs:{
+      SQL:{ note:'SQL project', recordedAt:'2026-01-01' },
+      React:{ note:'React project', recordedAt:'2026-01-01' }
+    } };
+    const parsed = { skills:['SQL'], bullets:[], replaceSkills:true, listMode:'replace' };
+    const next = mergeImportedProfile(current, parsed);
+    expect(Object.keys(next.skillProofs)).toEqual(['SQL']);
+    expect(Object.keys(current.skillProofs)).toEqual(['SQL','React']);
+    expect(mergeImportedProfile({ ...current, isSample:true }, parsed).skillProofs).toBeUndefined();
+  });
 });
