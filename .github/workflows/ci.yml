@@ -16,6 +16,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: python3 -m unittest discover -s tests -p "test_evidence_redaction.py"
+      - run: python3 -m unittest discover -s tests -p "test_project_transcript_review.py"
       - run: python3 -m unittest discover -s tests -p "test_project_milestones.py"
       - run: python3 -m unittest discover -s tests -p "test_submission_preflight.py"
       - run: node scripts/report-field-coverage.mjs --check
