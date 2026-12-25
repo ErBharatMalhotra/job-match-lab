@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:35:09.737Z",
+  "generatedAt": "2026-12-25T08:46:33.251Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5873,6 +5873,35 @@
       "responseSummary": "Scoped continuity to matching observed listings and clarified primary-only optimization and alternate coverage.",
       "acceptance": "379 tests, build and browser check passed. Four runs do not establish a general effort advantage.",
       "file": "sessions/173-continuity-effort-comparison.json"
+    },
+    {
+      "id": "174-observed-resilience-optimization",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Add an opt-in planner comparison that optimizes observed provider continuity.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Retain the primary-provider goal and add an explicit alternate-aware comparison with an exact bounded search.",
+      "capabilityFit": "Independent enumeration and browser adoption checks verify the new objective and scope constraints.",
+      "capabilities": [
+        "Code inspection",
+        "Algorithm implementation",
+        "Independent enumeration",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "src/lib/observed-resilience.js",
+        "src/ObservedResilience.jsx",
+        "tests/observed-resilience.test.js",
+        "docs/DECISION-PLANNER.md"
+      ],
+      "responseSummary": "The optional comparison counts newly covered primary listings surviving each provider loss using matching, verified observations.",
+      "acceptance": "Forty synthetic fixtures match direct enumeration. Browser adoption and 384 tests pass. Matching keys do not establish identical requisitions.",
+      "file": "sessions/174-observed-resilience-optimization.json"
     }
   ]
 }

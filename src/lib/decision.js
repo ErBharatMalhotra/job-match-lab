@@ -44,7 +44,9 @@ export const CANDIDATE_LIMIT = 16;
 // the freshness boundary. Clock ticks alone leave the key unchanged.
 export function planningDataKey(jobs, now) {
   return JSON.stringify(jobs.map(job => [job.id, job.title, job.company, job.url,
-    jobField(job), job.category, job.location, job.source, job.skills, job.skillEvidence, postingFreshness(job, now)]));
+    jobField(job), job.category, job.location, job.source, job.skills, job.skillEvidence, postingFreshness(job, now),
+    job.feedState, Number.isFinite(Date.parse(job.lastSeenAt || '')), (job.alternates || []).map(a => [a.title, a.company, a.url, a.category, a.field,
+      a.location, a.source, a.skills, a.skillEvidence, a.feedState, Number.isFinite(Date.parse(a.lastSeenAt || '')), postingFreshness(a, now)])]));
 }
 
 // Prepare the same candidate pool for every budget in a comparison.

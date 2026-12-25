@@ -1,0 +1,18 @@
+{
+  "id": "174-observed-resilience-optimization",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Add an opt-in planner comparison that optimizes observed provider continuity.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Retain the primary-provider goal and add an explicit alternate-aware comparison with an exact bounded search.",
+  "capabilityFit": "Independent enumeration and browser adoption checks verify the new objective and scope constraints.",
+  "capabilities": ["Code inspection", "Algorithm implementation", "Independent enumeration", "Browser automation"],
+  "artifacts": ["src/lib/observed-resilience.js", "src/ObservedResilience.jsx", "tests/observed-resilience.test.js", "docs/DECISION-PLANNER.md"],
+  "responseSummary": "The optional comparison counts newly covered primary listings surviving each provider loss using matching, verified observations.",
+  "acceptance": "Forty synthetic fixtures match direct enumeration. Browser adoption and 384 tests pass. Matching keys do not establish identical requisitions."
+}
