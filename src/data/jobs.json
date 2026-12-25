@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:59:41.651Z",
+  "generatedAt": "2026-12-25T23:10:29.696Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -42,16 +42,6 @@
       "lastSuccessAt": "2026-12-25T18:59:34.656Z"
     },
     {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "requests": 1,
-      "error": "HTTP 403",
-      "checkedAt": "2026-12-25T18:59:34.781Z",
-      "consecutiveFailures": 1,
-      "retryAt": "2026-12-25T19:59:34.781Z",
-      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
-    },
-    {
       "source": "We Work Remotely",
       "state": "ok",
       "records": 100,
@@ -66,17 +56,6 @@
       "requests": 3,
       "checkedAt": "2026-12-25T18:59:38.513Z",
       "lastSuccessAt": "2026-12-25T18:59:38.513Z"
-    },
-    {
-      "source": "RemoShift",
-      "state": "failed",
-      "error": "Source cooldown active",
-      "requests": 0,
-      "checkedAt": "2026-12-25T18:59:38.513Z",
-      "consecutiveFailures": 4,
-      "retryAt": "2026-12-25T22:14:49.890Z",
-      "lastSuccessAt": "2026-12-23T06:36:04.425Z",
-      "skipped": true
     },
     {
       "source": "Remote First Jobs",
@@ -101,6 +80,26 @@
       "requests": 2,
       "checkedAt": "2026-12-25T18:59:41.642Z",
       "lastSuccessAt": "2026-12-25T18:59:41.642Z"
+    },
+    {
+      "source": "Arbeitnow UK",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2026-12-25T23:10:29.582Z",
+      "consecutiveFailures": 2,
+      "retryAt": "2026-12-26T01:10:29.582Z",
+      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
+    },
+    {
+      "source": "RemoShift",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2026-12-25T23:10:29.696Z",
+      "consecutiveFailures": 5,
+      "retryAt": "2026-12-26T15:10:29.696Z",
+      "lastSuccessAt": "2026-12-23T06:36:04.425Z"
     }
   ],
   "jobs": [
@@ -161309,5 +161308,6 @@
       "changes": []
     }
   ],
-  "lastFeedAttemptAt": "2026-12-25T18:59:11.558Z"
+  "lastFeedAttemptAt": "2026-12-25T18:59:11.558Z",
+  "lastPartialRepairAt": "2026-12-25T23:10:29.696Z"
 }
