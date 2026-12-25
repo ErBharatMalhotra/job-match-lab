@@ -13,6 +13,8 @@ const executablePath = process.env.CHROME_PATH || [
 const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
 try {
   const page = await browser.newPage({ acceptDownloads: true });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   const account = page.getByRole('button', { name: 'Sign in / Account' });
   await account.focus();
@@ -41,6 +43,8 @@ try {
   const job = { id: 'example-restored', title: 'Example restored role', company: 'Example',
     url: 'https://example.com/job', location: 'India', source: 'Example', skills: ['SQL'] };
   backup.data['jml-saved'][job.id] = createApplication(job, 1000);
+  // Older snapshots may have no extracted skills.
+  delete backup.data['jml-saved'][job.id].job.skills;
   backup.data['jml-versions'].general = { sourceBullets: ['Built a reporting dashboard.'], selected: [0], overrides: {} };
   backup.data['jml-assessments'].active = createPracticeAttempt('shl', 'study', 1000, () => 0.5, 'example-attempt');
   const file = { name: 'workspace.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) };
@@ -64,6 +68,9 @@ try {
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
   await page.getByText('Example restored role', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Resume studio', exact: true }).click();
+  await page.getByLabel('Target job').selectOption(job.id);
+  await page.getByText(/Target skills · No recognized skills/).waitFor();
+  assert.deepEqual(errors, []);
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-versions')).general.selected[0]), 0);
   await page.getByRole('button', { name: 'Assessment practice', exact: true }).click();
   await page.getByText('Practice in progress', { exact: true }).waitFor();

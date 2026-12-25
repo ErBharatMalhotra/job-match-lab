@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T09:36:05.664Z",
+  "generatedAt": "2026-12-25T09:45:02.690Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6043,6 +6043,34 @@
       "responseSummary": "Scoped common denials and independent claims, and supported confirmed Go and Spring entries in the resume checker.",
       "acceptance": "The curated comparison improved from 3 to 14 passing cases out of 14. One review per effort does not establish superiority.",
       "file": "sessions/179-ats-context-review.json"
+    },
+    {
+      "id": "180-legacy-snapshot-guard",
+      "stage": "Understand / Build / Test / Review / Document",
+      "task": "Keep Resume studio usable for restored listings without extracted skills.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata not recorded for this work record.",
+      "effortDecision": "Use a bounded compatibility guard and exercise the actual restore-to-resume flow.",
+      "capabilityFit": "Repository inspection found an optional field used without a guard. Browser automation verifies a legacy backup with no skills.",
+      "capabilities": [
+        "Repository inspection",
+        "Browser automation",
+        "Unit tests",
+        "Production build"
+      ],
+      "artifacts": [
+        "src/App.jsx",
+        "scripts/workspace-backup-check.mjs",
+        "docs/PRODUCT.md"
+      ],
+      "responseSummary": "Guard missing skill metadata in Resume studio and show the existing no-recognized-skills message.",
+      "acceptance": "395 unit tests, production build and the backup browser flow passed.",
+      "file": "sessions/180-legacy-snapshot-guard.json"
     }
   ]
 }

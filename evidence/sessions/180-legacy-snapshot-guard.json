@@ -1,0 +1,18 @@
+{
+  "id": "180-legacy-snapshot-guard",
+  "stage": "Understand / Build / Test / Review / Document",
+  "task": "Keep Resume studio usable for restored listings without extracted skills.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata not recorded for this work record.",
+  "effortDecision": "Use a bounded compatibility guard and exercise the actual restore-to-resume flow.",
+  "capabilityFit": "Repository inspection found an optional field used without a guard. Browser automation verifies a legacy backup with no skills.",
+  "capabilities": ["Repository inspection", "Browser automation", "Unit tests", "Production build"],
+  "artifacts": ["src/App.jsx", "scripts/workspace-backup-check.mjs", "docs/PRODUCT.md"],
+  "responseSummary": "Guard missing skill metadata in Resume studio and show the existing no-recognized-skills message.",
+  "acceptance": "395 unit tests, production build and the backup browser flow passed."
+}
