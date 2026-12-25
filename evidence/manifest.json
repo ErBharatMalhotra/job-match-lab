@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T04:20:16.942Z",
+  "generatedAt": "2026-12-25T04:26:27.248Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5184,6 +5184,33 @@
         "scripts/judge-demo.mjs"
       ],
       "file": "sessions/147-live-journey.json"
+    },
+    {
+      "id": "148-cache-validation",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Reject corrupt public job snapshots before they replace a valid cached index.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Validate listing identity, links and skill metadata at the shared cache boundary.",
+      "capabilityFit": "Unit tests cover malformed records and duplicate IDs. The current production index was checked against the validator.",
+      "capabilities": [
+        "Unit testing",
+        "Production build",
+        "Index validation",
+        "CI automation"
+      ],
+      "responseSummary": "Invalid snapshots are rejected before use or cache replacement. The current index passes validation.",
+      "acceptance": "349 tests and the production build passed. Validation of the current 4251-record index took approximately 36 ms in one local Node run.",
+      "artifacts": [
+        "src/lib/public-index-cache.js",
+        "tests/public-index-cache.test.js"
+      ],
+      "file": "sessions/148-cache-validation.json"
     }
   ]
 }

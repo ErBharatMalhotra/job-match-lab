@@ -5,8 +5,21 @@ const KEY = 'latest';
 const LEGACY_KEY = 'jml-index-cache';
 
 export function validPublicIndex(value) {
-  return !!value && Array.isArray(value.jobs) && Array.isArray(value.sourceStatus) &&
-    Number.isFinite(Date.parse(value.generatedAt || ''));
+  if (!value || !Array.isArray(value.jobs) || !Array.isArray(value.sourceStatus) ||
+      !Number.isFinite(Date.parse(value.generatedAt || ''))) return false;
+  const ids = new Set();
+  for (const job of value.jobs) {
+    if (!job || !['id', 'title', 'company', 'url'].every(key =>
+      typeof job[key] === 'string' && job[key].trim()) || ids.has(job.id)) return false;
+    try {
+      if (!['http:', 'https:'].includes(new URL(job.url).protocol)) return false;
+    } catch { return false; }
+    if (job.skills !== undefined && (!Array.isArray(job.skills) || !job.skills.every(s => typeof s === 'string'))) return false;
+    if (job.skillEvidence !== undefined && (!job.skillEvidence || typeof job.skillEvidence !== 'object' ||
+        Array.isArray(job.skillEvidence) || !Object.values(job.skillEvidence).every(s => typeof s === 'string'))) return false;
+    ids.add(job.id);
+  }
+  return value.sourceStatus.every(row => row && typeof row.source === 'string' && typeof row.state === 'string');
 }
 
 export function newerPublicIndex(candidate, existing) {
