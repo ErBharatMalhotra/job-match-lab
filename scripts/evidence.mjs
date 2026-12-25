@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs';
 
 const folder = new URL('../evidence/sessions/', import.meta.url);
 const files = (await readdir(folder)).filter(name => name.endsWith('.json')).sort();
@@ -14,6 +15,10 @@ for (const file of files) {
   if (record.stage.split(' / ').some(stage => !lifecycle.includes(stage))) throw new Error('Unknown lifecycle stage: ' + file);
   if (record.reviewedForPublic !== true) throw new Error('Review for public release first: ' + file);
   if (record.prompt || record.rawTranscript) throw new Error('Remove raw chat content before publishing: ' + file);
+  if (record.cliReviewReport) {
+    const path = reviewReportPath(record.cliReviewReport);
+    reviewReportRuns(JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8')));
+  }
   sessions.push({ ...record, file: 'sessions/' + file });
 }
 const manifest = { project: 'Job Match Lab', schemaVersion: 1, generatedAt: new Date().toISOString(), sessions };
@@ -38,6 +43,7 @@ for (const s of sessions) {
     '**Capability fit** ' + (s.capabilityFit || 'Not recorded'),
     '**Token usage** ' + (s.tokens ? JSON.stringify(s.tokens) : 'Unavailable'),
     '**Telemetry source** ' + (s.telemetrySource || 'Unavailable'),
+    ...(s.cliReviewReport ? ['**CLI review report** [' + s.cliReviewReport + '](' + s.cliReviewReport.replace(/^evidence\//, '') + ')'] : []),
     '**Telemetry scope** ' + (s.telemetryScope || 'Unspecified'),
     '**Capabilities** ' + (s.capabilities || []).join(', '),
     '**Chat text** Omitted from public evidence.',

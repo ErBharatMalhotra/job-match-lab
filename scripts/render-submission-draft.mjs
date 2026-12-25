@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 import { redactPrivateTerms } from './lib/submission-redaction.mjs';
+import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
 const expandedTranscript = process.argv.includes('--expanded-transcript');
@@ -45,7 +46,7 @@ html += '<h2>Model and effort</h2>' +
   detail('Completed desktop turns counted once', turnIds.size) +
   detail('Desktop usage for those turns', JSON.stringify(usage)) +
   detail('Separately reconciled CLI reviews', cliReviews.map(r => r.id + ' · ' + r.model + ' · ' + r.reasoningEffort).join(', ') || 'None') +
-  '<p>CLI token counters and timestamps are listed in their milestone records below.</p>' +
+  '<p>CLI counters appear in their milestone records or attached review tables below.</p>' +
   '<p>Cached inputs are included in inputs. Reasoning tokens are included in outputs. Shared milestones reference the first usage record. Partial snapshots are separate.</p>' +
   '<p>CLI reviews are separate from the desktop totals. Recorded settings describe the observed turn context. Missing metadata remains unavailable.</p>';
 html += '<h2 class="new-page">Milestone records</h2>';
@@ -62,6 +63,15 @@ for (const record of records) {
     ['Outcome','responseSummary'], ['Evidence type','evidenceType']
   ]) html += detail(label, format(record[key]));
   html += detail('Capabilities', (record.capabilities || []).join(', '));
+  if (record.cliReviewReport) {
+    const report = JSON.parse(await readFile(reviewReportPath(record.cliReviewReport), 'utf8'));
+    html += detail('CLI review report', record.cliReviewReport);
+    for (const run of reviewReportRuns(report)) {
+      html += detail('Observed CLI review', run.model + ' · ' + run.effort) +
+        detail('Completed turn interval', run.startedAt + ' – ' + run.endedAt) +
+        detail('CLI token usage', format(run.usage));
+    }
+  }
   html += detail('Artifacts', (record.artifacts || []).join(', ')) + '</section>';
 }
 if (includeTranscript || expandedTranscript || contextTranscript) {
@@ -88,7 +98,8 @@ if (includeTranscript || expandedTranscript || contextTranscript) {
     html += '<h3>' + escape(turn.milestones?.join(', ') || 'Project conversation') + '</h3>' + detail('Started', turn.startedAt);
     if (contextTranscript) {
       html += detail('Completed', turn.endedAt) + detail('Observed model', turn.model) +
-        detail('Observed effort', turn.effort) + detail('Usage', format(turn.usage));
+        detail('Observed effort', turn.effort) + detail('Usage', format(turn.usage)) +
+        detail('Recorded tool calls', turn.toolCalls ? format(turn.toolCalls) : 'Unavailable');
     }
     for (const message of turn.messages) {
       html += '<h4>' + escape(message.role + ' | ' + (message.timestamp || 'Unavailable')) +

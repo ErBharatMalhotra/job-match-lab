@@ -4,6 +4,8 @@
     {
       "model": "gpt-6-luna",
       "effort": "low",
+      "startedAt": "2026-12-24T14:56:48.738Z",
+      "endedAt": "2026-12-24T14:57:52.908Z",
       "usage": {
         "input_tokens": 307715,
         "cached_input_tokens": 260787,
@@ -15,6 +17,8 @@
     {
       "model": "gpt-6-luna",
       "effort": "high",
+      "startedAt": "2026-12-24T14:57:56.667Z",
+      "endedAt": "2026-12-24T14:59:36.724Z",
       "usage": {
         "input_tokens": 450414,
         "cached_input_tokens": 395366,
