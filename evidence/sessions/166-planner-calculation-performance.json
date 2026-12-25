@@ -1,0 +1,18 @@
+{
+  "id": "166-planner-calculation-performance",
+  "stage": "Understand / Build / Test / Review / Document",
+  "task": "Reduce repeated work in the planner's subset and provider calculations.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Preserve the objective and tie ordering while reducing repeated mask checks and unused provider arrays.",
+  "capabilityFit": "Exhaustive tests, frozen validation, browser checks and local Node timings assess correctness and performance.",
+  "capabilities": ["Unit tests", "Snapshot validation", "Browser automation", "Performance measurement"],
+  "artifacts": ["scripts/benchmark-planner-performance.mjs", "docs/STARTUP-PERFORMANCE.md"],
+  "responseSummary": "Subset sums use contiguous blocks and provider arrays are allocated only for in-pool gaps.",
+  "acceptance": "369 tests and frozen checks passed. Small local timing samples do not establish browser or device latency gains."
+}
