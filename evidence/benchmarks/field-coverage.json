@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T13:10:48.870Z",
+  "generatedAt": "2026-12-25T04:53:39.320Z",
   "method": "Heuristic fields; recent means observed within 48 hours at snapshot time. Retained includes unconfirmed and older records. Counts describe indexed postings only.",
   "fields": {
     "Technology": {
-      "recent": 168,
+      "recent": 169,
       "retained": 625,
       "sources": {
         "himalayas": {
@@ -26,6 +26,10 @@
           "recent": 10,
           "retained": 41
         },
+        "arbeitnow uk": {
+          "recent": 1,
+          "retained": 1
+        },
         "remote first jobs": {
           "recent": 34,
           "retained": 62
@@ -42,10 +46,6 @@
           "recent": 22,
           "retained": 143
         },
-        "arbeitnow uk": {
-          "recent": 0,
-          "retained": 1
-        },
         "remoshift": {
           "recent": 0,
           "retained": 27
@@ -57,7 +57,7 @@
       }
     },
     "Design & Creative": {
-      "recent": 33,
+      "recent": 35,
       "retained": 79,
       "sources": {
         "himalayas": {
@@ -72,6 +72,10 @@
           "recent": 1,
           "retained": 7
         },
+        "arbeitnow uk": {
+          "recent": 2,
+          "retained": 1
+        },
         "remote first jobs": {
           "recent": 6,
           "retained": 22
@@ -82,10 +86,6 @@
         },
         "remote ok": {
           "recent": 3,
-          "retained": 1
-        },
-        "arbeitnow uk": {
-          "recent": 0,
           "retained": 1
         },
         "remotecategory": {
@@ -149,7 +149,7 @@
       }
     },
     "Sales & Business Development": {
-      "recent": 114,
+      "recent": 115,
       "retained": 493,
       "sources": {
         "himalayas": {
@@ -163,6 +163,10 @@
         "arbeitnow": {
           "recent": 1,
           "retained": 24
+        },
+        "arbeitnow uk": {
+          "recent": 1,
+          "retained": 1
         },
         "remote first jobs": {
           "recent": 5,
@@ -187,10 +191,6 @@
         "remotejobs.org": {
           "recent": 27,
           "retained": 110
-        },
-        "arbeitnow uk": {
-          "recent": 0,
-          "retained": 1
         },
         "remotive": {
           "recent": 1,
@@ -497,7 +497,7 @@
       }
     },
     "Legal & Compliance": {
-      "recent": 38,
+      "recent": 39,
       "retained": 97,
       "sources": {
         "himalayas": {
@@ -511,6 +511,10 @@
         "arbeitnow": {
           "recent": 2,
           "retained": 4
+        },
+        "arbeitnow uk": {
+          "recent": 1,
+          "retained": 0
         },
         "we work remotely": {
           "recent": 1,
@@ -543,7 +547,7 @@
       }
     },
     "Engineering & Manufacturing": {
-      "recent": 62,
+      "recent": 63,
       "retained": 270,
       "sources": {
         "himalayas": {
@@ -566,6 +570,10 @@
           "recent": 3,
           "retained": 19
         },
+        "arbeitnow uk": {
+          "recent": 1,
+          "retained": 1
+        },
         "remote first jobs": {
           "recent": 7,
           "retained": 27
@@ -573,10 +581,6 @@
         "remote ok": {
           "recent": 11,
           "retained": 7
-        },
-        "arbeitnow uk": {
-          "recent": 0,
-          "retained": 1
         },
         "remotejobs.org": {
           "recent": 12,
