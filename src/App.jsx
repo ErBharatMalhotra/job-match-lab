@@ -17,6 +17,7 @@ import SkillPlanStability from './SkillPlanStability.jsx';
 import EstimateRisk from './EstimateRisk.jsx';
 import PlanEvidence from './PlanEvidence.jsx';
 import ProviderContinuity from './ProviderContinuity.jsx';
+import ObservedResilience from './ObservedResilience.jsx';
 import EmployerConcentration from './EmployerConcentration.jsx';
 import RefinedPlan from './RefinedPlan.jsx';
 import OpportunityReview from './OpportunityReview.jsx';
@@ -611,6 +612,9 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <p className="fine">Counts use the primary provider for each listing. Providers may share listings. This measures sensitivity in the current index.</p>
       </div>
       <ProviderContinuity jobs={result.newly} profile={profile} selected={result.selected} basis={basis} now={now} field={field} query={query}/>
+      {!!result.candidates.length && <ObservedResilience jobs={jobs} profile={profile} settings={settings} now={now}
+        candidates={result.candidates} selected={result.selected} revisionKey={scope + '|' + dataKey + '|' + result.selected.join('|')}
+        onUse={skills => { setExtraSkills(skills); setAdopted({ scope, dataKey, skills }); setNotice('Observed continuity plan selected.'); }}/>} 
       <EmployerConcentration jobs={result.newly} comparisons={result.strategyComparisons}/>
       {!!editableCandidates.length && <div className="cost-grid">{editableCandidates.map(candidate =>
         <label key={candidate.skill}>{candidate.skill}<span><input aria-label={candidate.skill + ' learning hours'} type="number" min="1" max="1000"

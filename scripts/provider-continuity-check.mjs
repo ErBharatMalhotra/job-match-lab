@@ -35,6 +35,31 @@ try {
   await expect(panel).toContainText('1 of these listings retain');
   await panel.getByText('Inspect continuity evidence').click();
   assert.equal(await panel.getByRole('link', { name: 'B · Data Analyst · Acme' }).getAttribute('href'), 'https://example.com/B');
+  const comparison = page.getByRole('region', { name: 'Optimize observed continuity' });
+  await comparison.getByRole('button', { name: 'Compare continuity plan' }).click();
+  await expect(comparison).toContainText('Continuity plan');
+  await expect(comparison).toContainText('verified after the worst provider loss');
   assert.deepEqual(errors, []);
+  const adoption = await browser.newPage();
+  await adoption.clock.install({ time: now });
+  await adoption.addInitScript(() => {
+    localStorage.setItem('jml-profile', JSON.stringify({ name: 'Example', country: 'India', skills: ['SQL'], bullets: [], isSample: false }));
+    localStorage.setItem('jml-decision', JSON.stringify({ budget: 20, goal: 'resilient' }));
+  });
+  const withSkill = (source, title, skill) => ({ ...observation(source, title, 'Acme'),
+    skills: ['SQL', skill], skillEvidence: { SQL: 'required', [skill]: 'required' } });
+  const alternatives = ['One', 'Two'].map(title => ({ ...withSkill('A', title, 'Python'),
+    alternates: [withSkill('B', title, 'Python')] }));
+  const choices = [...alternatives, withSkill('A', 'Three', 'Rust'), withSkill('B', 'Four', 'Rust')];
+  await adoption.route('**/assets/jobs-*.json', route => route.fulfill({
+    json: { generatedAt: now.toISOString(), sourceStatus: [], jobs: choices }
+  }));
+  await adoption.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
+  const proposal = adoption.getByRole('region', { name: 'Optimize observed continuity' });
+  await proposal.getByRole('button', { name: 'Compare continuity plan' }).click();
+  await expect(proposal).toContainText('2 verified after the worst provider loss');
+  await proposal.getByRole('button', { name: 'Use continuity plan' }).click();
+  await expect(adoption.getByText('Observed continuity plan selected.')).toBeVisible();
+  await adoption.close();
   console.log('Provider continuity browser check passed.');
 } finally { await browser.close(); }

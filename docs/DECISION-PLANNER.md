@@ -1,5 +1,25 @@
 # Apply now or learn first
 
+## Observed continuity comparison
+
+The optional **Compare continuity plan** action searches the same top-16 skill
+pool for the greatest number of newly covered primary listings that retain a
+matching, covered observation after any single provider is removed. Ties favor
+more newly covered primary listings, then fewer estimated hours. The search
+uses the same budget and title, field and country scope as the dashboard.
+
+Each observation needs a successful recent sighting, a safe link, supported
+location and covered cues. Alternates must share the normalized listing key.
+An alternate may already have been covered before learning. Unverified
+observations do not contribute to survival counts. The comparison can be
+adopted as a hypothetical plan without changing confirmed skills.
+
+The result is exact within the candidate pool for this definition. Matching keys
+do not establish identical requisitions or independent providers. The existing
+primary-provider planning goal and source sensitivity retain their own counts.
+The comparison is unavailable when fewer than two providers have usable evidence
+in the candidate pool.
+
 The cheapest next step keeps the selected skills fixed and checks all
 comparable postings for the lowest incremental learning cost. When provider
 data permits, its explanation also shows the change in coverage after removing
