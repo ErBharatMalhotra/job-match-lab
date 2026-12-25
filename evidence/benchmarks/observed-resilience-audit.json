@@ -1,0 +1,249 @@
+{
+  "revision": "bfba9cce1a2d11c07ad0f45c5732bdc529d1d8c4",
+  "snapshotSha256": "1b2652a293bc2940bb5e1fed81eb9ac94eb08f13a5eb680a2dee56b14e20784a",
+  "snapshotAt": "2026-12-25T04:53:39.320Z",
+  "method": "Grouped indexed postings, illustrative profiles and costs, 40h budget. Direct scoring and top-eight exhaustive checks.",
+  "limitations": "Source matching does not establish identical requisitions, provider independence or user outcomes. No human study.",
+  "results": [
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      },
+      "observed": {
+        "count": 0,
+        "floor": 0
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "India",
+      "field": "Technology",
+      "basis": "mentions",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 1,
+        "floor": 0
+      }
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 1,
+        "floor": 0
+      },
+      "observed": {
+        "count": 1,
+        "floor": 0
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United States",
+      "field": "Design & Creative",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 2,
+        "floor": 0
+      },
+      "observed": {
+        "count": 2,
+        "floor": 0
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "required",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      }
+    },
+    {
+      "country": "United Kingdom",
+      "field": "Finance & Accounting",
+      "basis": "mentions",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 3,
+        "floor": 0
+      }
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "required",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      }
+    },
+    {
+      "country": "Canada",
+      "field": "Customer Support",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 2,
+        "floor": 1
+      },
+      "observed": {
+        "count": 2,
+        "floor": 1
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "required",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      }
+    },
+    {
+      "country": "India",
+      "field": "Education",
+      "basis": "mentions",
+      "status": "insufficient providers",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      }
+    },
+    {
+      "country": "India",
+      "field": "People & HR",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 1,
+        "floor": 1
+      },
+      "observed": {
+        "count": 1,
+        "floor": 1
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "India",
+      "field": "People & HR",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 0,
+        "floor": 0
+      },
+      "observed": {
+        "count": 0,
+        "floor": 0
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United States",
+      "field": "People & HR",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 1,
+        "floor": 1
+      },
+      "observed": {
+        "count": 1,
+        "floor": 1
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United States",
+      "field": "People & HR",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 3,
+        "floor": 2
+      },
+      "observed": {
+        "count": 3,
+        "floor": 2
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "India",
+      "field": "all",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 2,
+        "floor": 0
+      },
+      "observed": {
+        "count": 2,
+        "floor": 0
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "India",
+      "field": "all",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 7,
+        "floor": 3
+      },
+      "observed": {
+        "count": 7,
+        "floor": 3
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United States",
+      "field": "all",
+      "basis": "required",
+      "status": "compared",
+      "baseline": {
+        "count": 24,
+        "floor": 16
+      },
+      "observed": {
+        "count": 24,
+        "floor": 16
+      },
+      "independentTopEight": "passed"
+    },
+    {
+      "country": "United States",
+      "field": "all",
+      "basis": "mentions",
+      "status": "compared",
+      "baseline": {
+        "count": 30,
+        "floor": 20
+      },
+      "observed": {
+        "count": 30,
+        "floor": 20
+      },
+      "independentTopEight": "passed"
+    }
+  ]
+}

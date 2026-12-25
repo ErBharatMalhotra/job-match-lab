@@ -43,6 +43,11 @@ jobs:
       - run: node scripts/check-quality-cue-report.mjs --confirmation
       - run: node scripts/check-quality-cue-report.mjs --verification
       - run: node scripts/evaluate-resilience.mjs --check
+      - name: Check frozen observed-continuity audit
+        run: |
+          revision=$(node -p "require('./evidence/benchmarks/observed-resilience-audit.json').revision")
+          git fetch --no-tags origin "$revision"
+          node scripts/evaluate-observed-resilience.mjs --check
       - run: node scripts/evaluate-opportunity-review.mjs
       - run: node scripts/validate-listing-review.mjs --check
       - run: npm run build

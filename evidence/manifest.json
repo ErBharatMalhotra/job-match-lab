@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:46:33.251Z",
+  "generatedAt": "2026-12-25T08:55:22.247Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5902,6 +5902,32 @@
       "responseSummary": "The optional comparison counts newly covered primary listings surviving each provider loss using matching, verified observations.",
       "acceptance": "Forty synthetic fixtures match direct enumeration. Browser adoption and 384 tests pass. Matching keys do not establish identical requisitions.",
       "file": "sessions/174-observed-resilience-optimization.json"
+    },
+    {
+      "id": "175-observed-resilience-index-audit",
+      "stage": "Understand / Test / Review / Document",
+      "task": "Validate observed continuity optimization against a frozen indexed snapshot.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Compare the new objective with direct role scoring and bounded exhaustive enumeration on a fixed Git snapshot.",
+      "capabilityFit": "A revision-pinned audit distinguishes synthetic algorithm gains from observed indexed scenarios.",
+      "capabilities": [
+        "Snapshot validation",
+        "Independent enumeration",
+        "CI automation"
+      ],
+      "artifacts": [
+        "scripts/evaluate-observed-resilience.mjs",
+        "evidence/benchmarks/observed-resilience-audit.json"
+      ],
+      "responseSummary": "Twelve of eighteen scenarios had sufficient provider evidence. None improved the worst-loss count over the primary-provider plan.",
+      "acceptance": "Direct scoring and top-eight exhaustive checks passed. The sample does not establish user benefit.",
+      "file": "sessions/175-observed-resilience-index-audit.json"
     }
   ]
 }
