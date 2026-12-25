@@ -1,0 +1,17 @@
+{
+  "id": "154-expiry-browser-regression",
+  "stage": "Test / Review / Document",
+  "task": "Verify explicit expiry in the rendered explorer as the browser clock advances.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Reuse the existing source observation browser suite for a bounded regression.",
+  "capabilityFit": "A headless browser clock verifies the periodic UI refresh without interacting with the desktop.",
+  "capabilities": ["Browser automation", "Unit tests", "Production build"],
+  "responseSummary": "Added a fixture covering already-expired, soon-expiring and unknown-expiry listings.",
+  "acceptance": "353 unit tests, production build and the source observation browser suite passed."
+}
