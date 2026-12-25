@@ -3,7 +3,7 @@ import { safeUrl } from './lib/matching.js';
 
 export default function ApplicationListingReview({ entry, review, onAdopt }) {
   const url = safeUrl(review.current?.url || entry.job?.url);
-  return <details className="activity-details"><summary>Review listing update</summary>
+  return <details className="activity-details" data-queue-section="listing"><summary>Review listing update</summary>
     <section className="application-activity" aria-label="Saved listing comparison">
       {review.state === 'unmatched' && <p className="fine">This provider listing is not in the current index. Its vacancy status is unknown.</p>}
       {review.state === 'unverified' && <p className="fine">A recent observation is unavailable. Check the original listing before acting. Vacancy status is unknown.</p>}

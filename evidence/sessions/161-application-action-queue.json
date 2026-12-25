@@ -1,0 +1,18 @@
+{
+  "id": "161-application-action-queue",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Add a transparent next-action queue to the application workspace.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "Desktop metadata unavailable for this record.",
+  "effortDecision": "Use deterministic scheduling rules based on existing follow-ups, listing reviews and application status. Avoid inferring deadlines or hiring odds.",
+  "capabilityFit": "Unit tests verify ordering and exclusions. Browser automation checks focus transfer and follow-up editing in the production preview.",
+  "capabilities": ["Code review", "Unit tests", "Browser automation", "Production build"],
+  "artifacts": ["tests/application-queue.test.js", "scripts/workspace-tools-check.mjs"],
+  "responseSummary": "Applications now presents one actionable item per open application and opens the relevant control.",
+  "acceptance": "365 tests, production build and the workspace browser check passed. Human usefulness has not been measured."
+}
