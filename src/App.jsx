@@ -159,6 +159,7 @@ function WorkspaceMark() {
 function ProfileModal({ profile, onClose, onSave }) {
   const [draft, setDraft] = useState(() => profileEditDraft(profile));
   const [skillQuery, setSkillQuery] = useState('');
+  const [importNotice, setImportNotice] = useState(false);
   const dialogRef = useRef(null);
   useDialogFocus(dialogRef, onClose);
   const toggle = skill => setDraft(d => ({ ...d, skills: d.skills.includes(skill) ? d.skills.filter(x => x !== skill) : [...d.skills, skill] }));
@@ -169,9 +170,10 @@ function ProfileModal({ profile, onClose, onSave }) {
       {profile.isSample && <p className="fine">Example skills and experience are cleared for your new profile.</p>}
       <ResumeProfileImport currentProfile={draft} onApply={parsed => {
         const next = mergeImportedProfile(draft, parsed);
-        if (next.country) onSave(next);
-        else setDraft(next);
+        setDraft(next);
+        setImportNotice(true);
       }}/>
+      {importNotice && <p className="notice" role="status">Import added to this draft. Review the country and confirmed skills, then select Save profile to keep your changes.</p>}
       <div className="form-grid"><label>Display name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })}/></label>
       <label>Country<select aria-label="Country" value={draft.country} onChange={e => setDraft({ ...draft, country: e.target.value })}>
         <option value="" disabled>Select country</option>{countries.map(c => <option key={c}>{c}</option>)}</select></label></div>

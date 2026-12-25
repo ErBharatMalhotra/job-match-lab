@@ -1,0 +1,18 @@
+{
+  "id": "192-profile-import-review",
+  "stage": "Understand / Build / Test / Review / Document / Ship",
+  "task": "Require an explicit profile save after applying an imported resume to the profile draft.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Trace the import and save paths, then exercise cancel and save in isolated browser contexts.",
+  "capabilityFit": "Code inspection identified an implicit save when a country was detected. Browser tests verify the revised persistence boundary.",
+  "capabilities": ["Code inspection", "Implementation", "Browser testing"],
+  "artifacts": ["src/App.jsx", "scripts/ux-check.mjs"],
+  "responseSummary": "Stage imported values in the profile editor until the user explicitly saves.",
+  "acceptance": "405 unit tests, production build and browser checks passed, including cancel and save with reload."
+}

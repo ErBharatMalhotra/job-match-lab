@@ -15,7 +15,17 @@ try {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await page.getByRole('button', { name:'Set country and skills' }).click();
-  await page.getByRole('dialog', { name:'Edit your profile' }).waitFor();
+  const setup = page.getByRole('dialog', { name:'Edit your profile' });
+  await setup.waitFor();
+  await setup.getByLabel('Import resume locally').setInputFiles({ name:'sample.txt', mimeType:'text/plain',
+    buffer:Buffer.from('Jordan Lee\nData Analyst\nIndia\nSkills\nSQL, Excel\nExperience\nBuilt SQL reports for sales.') });
+  await setup.getByRole('button', { name:'Apply imported profile' }).click();
+  await setup.getByText('Import added to this draft.', { exact:false }).waitFor();
+  assert.equal(await setup.getByLabel('Country', { exact:true }).inputValue(), 'India');
+  await setup.getByRole('button', { name:'Cancel', exact:true }).click();
+  await setup.waitFor({ state:'hidden' });
+  await page.getByRole('button', { name:'Set country and skills' }).click();
+  assert.equal(await setup.getByLabel('Country', { exact:true }).inputValue(), '');
   await page.keyboard.press('Escape');
   await page.getByRole('dialog', { name:'Edit your profile' }).waitFor({ state:'hidden' });
   await page.getByText('Explore startup job boards externally').click();
@@ -44,6 +54,20 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Close');
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
+
+  const importPage = await browser.newPage();
+  await setReferenceTime(importPage);
+  await importPage.goto(url, { waitUntil:'networkidle' });
+  await importPage.getByRole('button', { name:'Set country and skills' }).click();
+  const importDialog = importPage.getByRole('dialog', { name:'Edit your profile' });
+  await importDialog.getByLabel('Import resume locally').setInputFiles({ name:'sample.txt', mimeType:'text/plain',
+    buffer:Buffer.from('Jordan Lee\nData Analyst\nIndia\nSkills\nSQL, Excel\nExperience\nBuilt SQL reports for sales.') });
+  await importDialog.getByRole('button', { name:'Apply imported profile' }).click();
+  await importDialog.getByRole('button', { name:'Save profile' }).click();
+  await importDialog.waitFor({ state:'hidden' });
+  await importPage.reload({ waitUntil:'networkidle' });
+  assert.equal(await importPage.getByRole('button', { name:'Set country and skills' }).count(), 0);
+  await importPage.close();
 
   await page.getByRole('button', { name: 'Save application' }).click();
   await page.getByRole('button', { name: 'Applications', exact: true }).click();
