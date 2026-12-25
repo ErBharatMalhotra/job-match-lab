@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:15:09.192Z",
+  "generatedAt": "2026-12-25T10:22:46.985Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6177,6 +6177,31 @@
       "responseSummary": "Keep conflicts visible until the pending value is saved or matches storage, and offer a safe retry.",
       "acceptance": "398 unit tests and the production build passed. LocalStorage remains non-atomic across tabs.",
       "file": "sessions/184-conflict-return.json"
+    },
+    {
+      "id": "185-market-refresh",
+      "stage": "Understand / Review / Document",
+      "task": "Refresh the market comparison and submission draft against current evidence.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Check primary product documentation and preserve overlap and uncertainty.",
+      "capabilityFit": "Web research checks competitor claims and local rendering verifies the private submission draft.",
+      "capabilities": [
+        "Web research",
+        "Evidence rendering",
+        "PDF preflight"
+      ],
+      "artifacts": [
+        "docs/ORIGINALITY-REVIEW.md"
+      ],
+      "responseSummary": "Recorded overlapping multi-job preparation features. Refreshed the private metadata inventory and verified the draft includes recent milestones.",
+      "acceptance": "The private PDF passed automated preflight within 10 MB. Manual privacy review remains required. No human outcomes or exclusive feature claim established.",
+      "file": "sessions/185-market-refresh.json"
     }
   ]
 }
