@@ -1234,6 +1234,7 @@ export default function App({ initialAccount = null }) {
       {!!storageConflicts.length && <div className="notice" role="alert">
         Another tab changed this workspace. Conflicting changes in this tab are held in memory.
         Download a workspace backup before reloading to keep this tab's version.
+        <button className="button secondary" onClick={persistWorkspace}>Retry saving changes</button>
         <button className="button secondary" onClick={() => setAccountOpen(true)}>Open backup options</button>
         <button className="button secondary" onClick={() => {
           if (window.confirm('Reload the saved workspace? Download a backup first to keep changes held in this tab.')) window.location.reload();
