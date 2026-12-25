@@ -553,6 +553,15 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
   return <div className="subpage decision-page">
     <div className="page-intro"><div className="eyebrow">CAREER DECISIONS</div><h1>Apply now or learn first</h1>
       <p>Compare your current skills with recent remote listings and plan your learning time.</p></div>
+    <section className="decision-summary" aria-label="Current plan summary">
+      <p className="fine">{profile.isSample ? 'Sample profile' : 'Your profile'} · {profile.country || 'Country unset'} · {field === 'all' ? 'All fields' : field}{query ? ' · ' + query : ''} · {budget || 0}h budget</p>
+      <div className="decision-stats" aria-live="polite">
+        <div className="decision-stat"><strong>{result.apply.length}</strong><span>{basis === 'required' ? 'Listings covered now' : 'Listings with mentions covered'}</span></div>
+        <div className="decision-stat"><strong>+{result.newly.length}</strong><span>Additional listings with plan</span></div>
+        <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
+      </div>
+      {profile.isSample && <p className="fine">Illustrative results. Edit your profile to compare your own skills.</p>}
+    </section>
     <section className="panel content-panel decision-controls" aria-label="Decision settings">
       <div className="section-heading"><h2>Your scope</h2><div className="decision-actions">
         <button className="button secondary" onClick={() => { setAdopted(null); setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>
@@ -565,24 +574,20 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
         <label className="field-label">Role title<input value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. Data Analyst"/></label>
         <label className="field-label">Learning hours<input type="number" min="0" max="1000" value={budget} onChange={e => setBudget(e.target.value === '' ? '' : Math.max(0, Math.min(1000, Number(e.target.value))))} onBlur={() => setBudget(budget === '' ? 0 : budget)}/></label>
         <label className="field-label">Coverage basis<select value={basis} onChange={e => update('basis', e.target.value)}>
-          <option value="required">Required cues and local reviews</option><option value="mentions">All mentions and local reviews</option></select></label>
+          <option value="required">Required cues + reviews</option><option value="mentions">All mentions + reviews</option></select></label>
         <label className="field-label">Planning goal<select value={goal} onChange={e => update('goal', e.target.value)}>
           <option value="coverage">Most additional listings</option>
-          <option value="resilient">Keep primary-provider coverage after one source is removed</option></select></label>
+          <option value="resilient">Source-loss resilience</option></select></label>
       </div>
-      <p className="fine">Country: {profile.country} · {profile.skills.length} confirmed skills · Only recently observed listings are compared.</p>
+      <p className="fine">Country: {profile.country || 'Unset'} · {profile.skills.length} {profile.isSample ? 'example' : 'confirmed'} skills · Only recently observed listings are compared.</p>
       <div className="decision-actions">
         <button className="button secondary" onClick={() => jumpTo('scenario-title')}>Jump to scenarios</button>
         <button className="button secondary" onClick={() => jumpTo('skill-evidence-title')}>Jump to skill evidence</button>
       </div>
       {field === 'all' && !query && <p className="fine">Choose a field or role title for a focused plan. All fields can mix unrelated careers.</p>}
       {basis === 'mentions' && <p className="notice">Mentions can be optional. Review each original listing before making a decision.</p>}
+      {goal === 'resilient' && <p className="fine">Favor coverage that remains after removing the largest primary provider.</p>}
     </section>
-    <div className="decision-stats" aria-live="polite">
-      <div className="decision-stat"><strong>{result.apply.length}</strong><span>{profile.isSample ? 'Sample profile · cues covered' : basis === 'required' ? 'Apply now · cues covered' : 'Review now · mentions covered'}</span></div>
-      <div className="decision-stat"><strong>+{result.newly.length}</strong><span>With selected skills</span></div>
-      <div className="decision-stat"><strong>{result.hours}h</strong><span>Estimated learning time</span></div>
-    </div>
     <section className="panel content-panel" aria-label="Download decision brief">
       <div className="section-heading"><h2>Take your plan offline</h2>
         <button className="button secondary" disabled={!result.apply.length && !result.newly.length} onClick={downloadBrief}>Download decision brief</button></div>
@@ -678,7 +683,7 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       <p>Verify experience, credentials, work authorization and the original listing before applying.</p></div>
     <p role="status" className="fine">{notice}</p>
     <div className="decision-columns" key={scopeKey}>
-      <DecisionJobs title={basis === 'required' ? 'Apply now' : 'Review now'} description={basis === 'required' ? 'Your confirmed skills cover all detected required cues.' : 'Your profile covers the detected mentions. Some may be optional.'} jobs={result.apply} skills={profile.skills} profile={profile} now={now} onEdit={onEdit} basis={basis} saved={saved} onSave={save} onResume={onResume}
+      <DecisionJobs title={basis === 'required' ? 'Apply now' : 'Review now'} description={profile.isSample ? 'These listings match the example profile. Set your own profile before using this advice.' : basis === 'required' ? 'Your confirmed skills cover all detected required cues.' : 'Your profile covers the detected mentions. Some may be optional.'} jobs={result.apply} skills={profile.skills} profile={profile} now={now} onEdit={onEdit} basis={basis} saved={saved} onSave={save} onResume={onResume}
         empty={basis === 'required' ? 'No listings with all detected required cues covered in this scope.' : 'No listings with all detected mentions covered in this scope.'}/>
       <DecisionJobs title="Learn first" description="These postings gain coverage if you learn the selected skills." jobs={result.newly} skills={profile.skills} profile={profile} now={now} onEdit={onEdit} basis={basis} saved={saved} onSave={save} onResume={onResume}
         empty="No additional postings are covered by the current plan."/>

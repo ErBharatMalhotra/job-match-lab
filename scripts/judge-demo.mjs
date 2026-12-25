@@ -25,6 +25,12 @@ try {
   const response = await page.goto(url.replace(/#.*$/, '') + '#decision', { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  const summary = page.getByRole('region', { name:'Current plan summary' });
+  await summary.getByText(/Sample profile/).waitFor();
+  await summary.getByText('Additional listings with plan').waitFor();
+  const summaryBox = await summary.boundingBox();
+  const settingsBox = await page.getByRole('region', { name:'Decision settings' }).boundingBox();
+  assert.ok(summaryBox && settingsBox && summaryBox.y < settingsBox.y, 'Plan summary precedes settings');
   const proof = page.getByRole('region', { name: 'Why this plan changes coverage' });
   await proof.waitFor();
   const examples = await proof.locator('article').count();
@@ -76,5 +82,15 @@ try {
   await shot('05-selected-plan');
   await page.getByRole('button', { name: 'Restore standard plan' }).click();
   await broader.getByRole('button', { name: 'Use this plan in the dashboard' }).waitFor();
+  const mobile = await browser.newPage({ viewport:{ width:390, height:844 } });
+  await setReferenceTime(mobile);
+  await mobile.goto(url.replace(/#.*$/, '') + '#decision', { waitUntil:'networkidle' });
+  const mobileSummary = mobile.getByRole('region', { name:'Current plan summary' });
+  await mobileSummary.getByText(/Sample profile/).waitFor();
+  const mobileSummaryBox = await mobileSummary.boundingBox();
+  const mobileSettingsBox = await mobile.getByRole('region', { name:'Decision settings' }).boundingBox();
+  assert.ok(mobileSummaryBox && mobileSettingsBox && mobileSummaryBox.y < mobileSettingsBox.y,
+    'Mobile plan summary precedes settings');
+  await mobile.close();
   console.log('Judge walkthrough passed: source sensitivity, budget comparison, source inspection and reversible plan adoption.');
 } finally { await browser.close(); }

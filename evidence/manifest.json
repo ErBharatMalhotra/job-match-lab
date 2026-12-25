@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:56:26.671Z",
+  "generatedAt": "2026-12-25T11:09:12.455Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6310,6 +6310,34 @@
       "responseSummary": "Comma, semicolon and pipe separators now match the same words and deduplicate saved searches.",
       "acceptance": "405 unit tests and production build passed. Twelve local browser interactions had a 73.6 ms median to the second animation frame. This is a local harness measurement.",
       "file": "sessions/189-search-input.json"
+    },
+    {
+      "id": "190-decision-summary",
+      "stage": "Understand / Build / Test / Review / Document / Ship",
+      "task": "Make the decision summary visible before the long settings form on mobile.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Inspect desktop and mobile screenshots, then improve the existing dashboard hierarchy and wording.",
+      "capabilityFit": "Browser screenshots exposed a mobile summary below the fold and sample skills labeled as confirmed.",
+      "capabilities": [
+        "Visual browser review",
+        "Implementation",
+        "Accessibility checks",
+        "Browser testing"
+      ],
+      "artifacts": [
+        "src/App.jsx",
+        "src/workspace-design.css",
+        "scripts/judge-demo.mjs"
+      ],
+      "responseSummary": "Show the scoped plan summary first, label example profiles explicitly and shorten clipped select labels.",
+      "acceptance": "Desktop and mobile summary ordering, judge walkthrough, axe checks, unit tests and build passed. Human usability remains unmeasured.",
+      "file": "sessions/190-decision-summary.json"
     }
   ]
 }

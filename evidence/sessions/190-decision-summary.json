@@ -1,0 +1,18 @@
+{
+  "id": "190-decision-summary",
+  "stage": "Understand / Build / Test / Review / Document / Ship",
+  "task": "Make the decision summary visible before the long settings form on mobile.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Inspect desktop and mobile screenshots, then improve the existing dashboard hierarchy and wording.",
+  "capabilityFit": "Browser screenshots exposed a mobile summary below the fold and sample skills labeled as confirmed.",
+  "capabilities": ["Visual browser review", "Implementation", "Accessibility checks", "Browser testing"],
+  "artifacts": ["src/App.jsx", "src/workspace-design.css", "scripts/judge-demo.mjs"],
+  "responseSummary": "Show the scoped plan summary first, label example profiles explicitly and shorten clipped select labels.",
+  "acceptance": "Desktop and mobile summary ordering, judge walkthrough, axe checks, unit tests and build passed. Human usability remains unmeasured."
+}
