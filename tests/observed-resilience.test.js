@@ -69,6 +69,71 @@ describe('observed continuity optimization', () => {
       options, [{ skill: 'Python', hours: 20 }], []);
     expect(result.available).toBe(false);
   });
+  it('matches direct scoring with mixed observation quality and incomplete candidate coverage', () => {
+    let seed = 153;
+    const random = n => {
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+      return (seed >>> 0) % n;
+    };
+    const skills = ['Python', 'Rust', 'React'];
+    const candidates = skills.map((skill, i) => ({ skill, hours: i + 1 }));
+    const recent = Date.parse('2026-12-25T11:00:00Z');
+    const fresh = o => {
+      const seen = Date.parse(o.lastSeenAt || o.lastCheckedAt || '');
+      return Number.isFinite(seen) && seen <= now + 300000 && now - seen <= 172800000 &&
+        (!o.feedState || o.feedState === 'seen') && !(Date.parse(o.expiresAt || '') <= now);
+    };
+    const validObservation = o => fresh(o) && o.feedState === 'seen' &&
+      Number.isFinite(Date.parse(o.lastSeenAt || '')) && !!o.source?.trim() &&
+      o.url.startsWith('https://') && o.location === 'India' && o.skills.length > 0;
+    let compared = 0;
+    for (let trial = 0; trial < 80; trial++) {
+      const make = (source, title) => {
+        const cues = ['SQL', ...[...skills, 'Docker'].filter(() => random(3) === 0)];
+        const item = observation(source, title, cues);
+        const variant = random(18);
+        if (variant === 1) item.lastSeenAt = new Date(now - 200000000).toISOString();
+        if (variant === 2) item.lastSeenAt = new Date(now + 600000).toISOString();
+        if (variant === 3) item.feedState = 'source_unavailable';
+        if (variant === 4) item.url = 'javascript:alert(1)';
+        if (variant === 5) item.expiresAt = new Date(now - 1).toISOString();
+        if (variant === 6) item.location = 'Canada';
+        if (variant === 7) { item.lastSeenAt = null; item.lastCheckedAt = new Date(recent).toISOString(); }
+        if (variant === 8) item.source = ' ';
+        return item;
+      };
+      const jobs = Array.from({ length: 12 }, (_, i) => {
+        const title = 'Role ' + i, job = make(['A', 'B', 'C'][random(3)], title);
+        job.alternates = Array.from({ length: 2 }, () => make(['A', 'B', 'C'][random(3)], random(5) ? title : 'Other'));
+        return job;
+      });
+      const eligible = jobs.filter(j => fresh(j) && j.location === 'India' && j.skills.some(s => s !== 'SQL') &&
+        j.skills.every(s => s === 'SQL' || skills.includes(s)));
+      const observations = j => [j, ...j.alternates].filter(o => validObservation(o) &&
+        o.title === j.title && o.company === j.company && o.location === j.location &&
+        o.skills.every(s => s === 'SQL' || skills.includes(s)));
+      const sources = new Set(eligible.flatMap(j => observations(j).map(o => o.source.trim().toLowerCase())));
+      const result = optimizeObservedResilience(jobs, profile, { ...options, budget: 3 }, candidates, []);
+      if (sources.size < 2) { expect(result.available).toBe(false); continue; }
+      compared++;
+      let best = { floor: 0, count: 0, hours: 0, mask: 0 };
+      for (let mask = 1; mask < 8; mask++) {
+        const chosen = candidates.filter((_, i) => mask & (1 << i));
+        const hours = chosen.reduce((n, c) => n + c.hours, 0);
+        if (hours > 3) continue;
+        const known = new Set(['SQL', ...chosen.map(c => c.skill)]);
+        const covered = eligible.filter(j => j.skills.every(s => known.has(s)));
+        const floor = Math.min(...[...sources].map(removed => covered.filter(j => observations(j)
+          .some(o => o.source.trim().toLowerCase() !== removed && o.skills.every(s => known.has(s)))).length));
+        const value = { floor, count: covered.length, hours, mask };
+        if (floor > best.floor || floor === best.floor && (value.count > best.count ||
+          value.count === best.count && hours < best.hours)) best = value;
+      }
+      expect(result).toMatchObject({ available: true, floor: best.floor, count: best.count, hours: best.hours,
+        skills: skills.filter((_, i) => best.mask & (1 << i)) });
+    }
+    expect(compared).toBeGreaterThan(40);
+  });
   it('invalidates a plan when alternate evidence changes', () => {
     const job = { ...observation('A', 'Role', ['SQL', 'Python']), alternates: [observation('B', 'Role', ['SQL'])] };
     const changed = structuredClone(job);
