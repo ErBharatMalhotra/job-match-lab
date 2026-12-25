@@ -14,6 +14,10 @@ try {
   await setReferenceTime(page);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
+  await page.getByRole('button', { name:'Set country and skills' }).click();
+  await page.getByRole('dialog', { name:'Edit your profile' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog', { name:'Edit your profile' }).waitFor({ state:'hidden' });
   await page.getByText('Explore startup job boards externally').click();
   assert.equal(await page.getByRole('link', { name:/Wellfound/ }).getAttribute('href'), 'https://wellfound.com/jobs');
   assert.equal(await page.getByRole('link', { name:/Y Combinator/ }).getAttribute('href'), 'https://www.ycombinator.com/jobs');

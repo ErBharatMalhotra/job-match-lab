@@ -411,7 +411,10 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   return <>
     <section className="explorer-intro">
       <div><h1>Explore remote jobs</h1><p>Search indexed roles, review skill evidence and plan your next application.</p></div>
-      <button className="button secondary compare-link" onClick={() => setPage('decision')}>Compare apply and learn <ArrowRight size={16}/></button>
+      <div className="explorer-intro-actions">
+        {profile.isSample && <button className="button primary" onClick={onEdit}>Set country and skills</button>}
+        <button className="button secondary compare-link" onClick={() => setPage('decision')}>Compare apply and learn <ArrowRight size={16}/></button>
+      </div>
     </section>
     <div className="index-summary" aria-label="Job index summary">
       <div><strong>{recentCount.toLocaleString()}</strong><span>Recently observed</span></div>
