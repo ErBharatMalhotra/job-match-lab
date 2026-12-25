@@ -130,6 +130,26 @@ try {
   await profileDialog.getByRole('button', { name:'Save profile' }).click();
   await expect(expiryPage.locator('.job-row')).toContainText('100%');
   await expiryPage.close();
+  const legacyPage = await browser.newPage();
+  await legacyPage.clock.install({ time:now });
+  await legacyPage.route('**/assets/jobs-*.json', route => route.fulfill({ json:{
+    generatedAt:now.toISOString(), sourceStatus:[], jobs:[{
+      id:'primary', title:'Analyst', company:'Example', source:'Primary',
+      url:'https://example.com/primary', location:'India', skills:['SQL'],
+      skillEvidence:{ SQL:'required' }, feedState:'seen', lastSeenAt:now.toISOString(),
+      alternates:[{ id:'legacy', source:'Legacy', url:'https://example.com/legacy',
+        feedState:'seen', lastSeenAt:now.toISOString() }]
+    }]
+  } }));
+  await legacyPage.goto(base, { waitUntil:'networkidle' });
+  await legacyPage.getByLabel('Source filter').selectOption('Legacy');
+  await legacyPage.locator('.job-row').first().click();
+  const legacyDetail = legacyPage.getByLabel('Job details');
+  await expect(legacyDetail.getByText(/link-only metadata/)).toBeVisible();
+  await expect(legacyDetail.getByRole('link', { name:/View source/ })).toHaveAttribute('href', 'https://example.com/legacy');
+  await expect(legacyDetail.getByText('SQL', { exact:true })).toHaveCount(0);
+  await expect(legacyDetail.getByRole('button', { name:'Review or correct signals' })).toHaveCount(0);
+  await legacyPage.close();
   console.log('Source attribution, freshness and whole-word skill search remain consistent.');
 } finally {
   await browser.close();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupListings, listingForSource } from '../src/lib/listings.js';
+import { groupListings, listingForApplication, listingForSource } from '../src/lib/listings.js';
 import { matchesSearch } from '../src/lib/saved-searches.js';
 import { applyListingReview, updateListingReview } from '../src/lib/listing-skill-review.js';
 
@@ -10,6 +10,35 @@ const a = { ...base, id:'a', source:'A', url:'https://example.com/a', skills:['S
 const b = { ...base, id:'b', source:'B', url:'https://example.com/b', skills:['Python'], skillEvidence:{ Python:'preferred' }, descriptionHash:'b' };
 
 describe('provider-specific evidence', () => {
+  it('preserves each provider’s evidence when switching sources and saving', () => {
+    const grouped = groupListings([a, b], now)[0];
+    const selected = listingForSource(grouped, 'B');
+    const saved = listingForApplication(selected, null, grouped.id);
+    expect(saved.alternates[0]).toMatchObject({ id:'a', source:'A', skills:['SQL'], descriptionHash:'a' });
+    expect(listingForSource(saved, 'A')).toMatchObject({ selectedSourceId:'a', source:'A',
+      skills:['SQL'], skillEvidence:{ SQL:'required' }, descriptionHash:'a' });
+    expect(listingForSource(saved, 'A').alternates[0]).toMatchObject({ id:'b', skills:['Python'] });
+  });
+
+  it('never copies primary skills or fingerprints onto a link-only alternate', () => {
+    const legacy = { ...a, alternates:[{ id:'b', source:'B', url:b.url,
+      feedState:'seen', lastSeenAt:base.lastSeenAt }] };
+    const selected = listingForSource(legacy, 'B');
+    expect(selected).toMatchObject({ source:'B', url:b.url, skills:[], location:'Unknown', sourceMetadataIncomplete:true });
+    expect(selected.skillEvidence).toBeUndefined();
+    expect(selected.descriptionHash).toBeUndefined();
+    const saved = listingForApplication(selected, legacy, legacy.id);
+    expect(saved.skills).toEqual([]);
+    expect(saved.descriptionHash).toBeUndefined();
+  });
+
+  it('does not combine old full metadata with a newer link-only observation', () => {
+    const saved = listingForApplication({ ...a, alternates:[{ id:'b', source:'B', url:b.url }] },
+      { ...a, alternates:[b] }, a.id);
+    expect(saved.alternates[0].skills).toBeUndefined();
+    expect(listingForSource(saved, 'B')).toMatchObject({ skills:[], sourceMetadataIncomplete:true });
+  });
+
   it('uses selected source cues, URL and fingerprint while retaining the role ID', () => {
     const grouped = groupListings([a, b], now)[0];
     const selected = listingForSource(grouped, 'B');

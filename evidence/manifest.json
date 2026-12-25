@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:30:02.383Z",
+  "generatedAt": "2026-12-25T10:39:24.414Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6227,6 +6227,35 @@
       "responseSummary": "Added 80 deterministic mixed-quality scenarios with an assertion that enough cases reach the independent comparison.",
       "acceptance": "Direct scoring checks the chosen plan within the fixture pool. This is implementation validation and does not establish user outcomes.",
       "file": "sessions/186-continuity-mixed-fixtures.json"
+    },
+    {
+      "id": "187-provider-attribution",
+      "stage": "Understand / Build / Test / Review / Document / Ship",
+      "task": "Prevent primary-provider skills from being attributed to a link-only alternate.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Trace source selection through search, saved applications and the detail view.",
+      "capabilityFit": "Unit and browser checks verify provider-specific evidence and incomplete legacy snapshots.",
+      "capabilities": [
+        "Code review",
+        "Implementation",
+        "Unit testing",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "src/lib/listings.js",
+        "tests/provider-evidence.test.js",
+        "tests/saved-searches.test.js",
+        "scripts/source-observation-check.mjs"
+      ],
+      "responseSummary": "Preserve full alternate evidence when available. Exclude inherited skills and label link-only metadata as incomplete.",
+      "acceptance": "The production-preview browser check covers the legacy detail view. Full unit tests and build passed before release.",
+      "file": "sessions/187-provider-attribution.json"
     }
   ]
 }

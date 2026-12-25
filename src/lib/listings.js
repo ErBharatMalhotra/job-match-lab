@@ -29,13 +29,17 @@ export function listingForSource(job, source = 'all') {
   const observation = sourceObservation(job, source);
   if (!job || !observation || observation === job) return job;
   const observations = [job, ...(job.alternates || [])];
-  const alternates = observations.filter(candidate => candidate !== observation).map((candidate) => ({
-    id: candidate.id, source: candidate.source, url: candidate.url,
-    feedState: candidate.feedState, lastSeenAt: candidate.lastSeenAt,
-    lastCheckedAt: candidate.lastCheckedAt
-  }));
-  // Older saved snapshots may contain only link metadata.
-  const selected = observation.title && Array.isArray(observation.skills) ? observation : job;
+  const alternates = observations.filter(candidate => candidate !== observation).map(candidate => {
+    const { alternates: nested, selectedSourceId, ...metadata } = candidate;
+    return { ...metadata, id:selectedSourceId || candidate.id };
+  });
+  // Never attribute the primary provider's skills to a link-only alternate.
+  const complete = !observation.sourceMetadataIncomplete && observation.title && observation.company &&
+    typeof observation.location === 'string' && Array.isArray(observation.skills);
+  const selected = complete ? observation : { ...observation,
+    title:observation.title || job.title, company:observation.company || job.company,
+    location:observation.location || 'Unknown', skills:[], skillEvidence:undefined,
+    sourceMetadataIncomplete:true };
   return { ...selected, id:job.id, source: observation.source, url: observation.url, selectedSourceId: observation.id,
     feedState: observation.feedState, lastSeenAt: observation.lastSeenAt,
     lastCheckedAt: observation.lastCheckedAt, alternates };
@@ -45,12 +49,12 @@ export function listingForApplication(job, existingJob, applicationId) {
   if (!job) return job;
   const observations = new Map();
   for (const item of [existingJob, job].filter(Boolean)) {
-    const primary = { id: item.selectedSourceId || item.id, source: item.source, url: item.url,
-      feedState: item.feedState, lastSeenAt: item.lastSeenAt, lastCheckedAt: item.lastCheckedAt };
+    const { alternates: nested, selectedSourceId, ...metadata } = item;
+    const primary = { ...metadata, id:selectedSourceId || item.id };
     for (const observation of [primary, ...(item.alternates || [])]) {
       if (!observation.id || !observation.source) continue;
       const key = observation.source + '|' + observation.id;
-      observations.set(key, { ...observations.get(key), ...observation });
+      observations.set(key, { ...observation });
     }
   }
   const selectedId = job.selectedSourceId || job.id;
