@@ -3,9 +3,9 @@ import { postingFreshness } from './freshness.js';
 import { locationStatus, SKILLS, skillCoverage } from './matching.js';
 import { listingForSource, sourceObservation } from './listings.js';
 
-// Keep technology punctuation such as C++, C#, Node.js and CI/CD intact.
+// Separate pasted skill lists while preserving C++, C#, Node.js and CI/CD.
 const searchText = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu, '')
-  .toLowerCase().replace(/[\s\p{Pd}_]+/gu, ' ').trim();
+  .toLowerCase().replace(/[\s\p{Pd}_,;|]+/gu, ' ').trim();
 const searchWords = value => [...new Set(searchText(value).split(' ').filter(Boolean))];
 const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const skillPatterns = new Map(SKILLS.map(searchText).filter(skill => !skill.includes(' ')).map(skill =>

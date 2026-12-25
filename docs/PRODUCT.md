@@ -284,3 +284,15 @@ Select a country and confirm your own skills, or review a local resume import.
 Legacy saved listings may lack extracted skill metadata. Resume studio
 shows no recognized skills for these snapshots and preserves the saved
 application. The backup browser check covers restoring and opening such a role.
+
+## Search input and browser timing
+
+Search accepts comma, semicolon and pipe separated terms as well as spaces.
+All terms still need to match. Technical punctuation in C++, C#, Node.js and
+CI/CD is preserved. Equivalent saved searches are deduplicated.
+
+After building and starting the preview, run
+`node scripts/search-browser-check.mjs`. Set `APP_URL` to check another
+deployment. The script checks separator equivalence and measures the interval
+from an input event to the second animation frame in a local browser. This
+measurement includes the harness and is not a field performance metric.

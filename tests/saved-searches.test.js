@@ -53,6 +53,13 @@ describe('saved searches', () => {
     expect(searchKey(criteria)).toBe(searchKey({ ...criteria, query: ' sql ' }));
     expect(matchesSearch(job, { ...criteria, query: ' SQL ' }, now)).toBe(matchesSearch(job, criteria, now));
   });
+  it('matches pasted skill lists and deduplicates separator variants', () => {
+    const role = { ...job, skills:['Python', 'SQL', 'C++', 'Node.js'], alternates:[] };
+    const search = { ...criteria, source:'Feed', query:'Python, SQL; C++ | Node.js' };
+    expect(matchesSearch(role, search, now)).toBe(true);
+    expect(searchKey(search)).toBe(searchKey({ ...search, query:'Node.js C++ SQL Python' }));
+    expect(matchesSearch(role, { ...search, query:'Python, Java' }, now)).toBe(false);
+  });
   it('matches all search words across indexed fields regardless of order and accents', () => {
     const role = { ...job, title:'Senior Developer', company:'Montréal Labs', skills:['Python', 'Node.js', 'C++'], alternates:[] };
     const criteria = { query:'', country:'India', source:'Feed', field:'Technology' };
