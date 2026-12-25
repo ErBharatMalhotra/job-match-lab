@@ -1,0 +1,18 @@
+{
+  "id": "186-continuity-mixed-fixtures",
+  "stage": "Understand / Test / Review / Document",
+  "task": "Check the signature continuity optimizer against direct scoring on mixed-quality observations.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Use deterministic adversarial fixtures and exhaustive direct scoring within a small candidate pool.",
+  "capabilityFit": "A separate fixture calculation checks the optimizer with stale, expired, unsafe, unsupported and incomplete observations.",
+  "capabilities": ["Code review", "Regression testing", "Independent fixture scoring"],
+  "artifacts": ["tests/observed-resilience.test.js"],
+  "responseSummary": "Added 80 deterministic mixed-quality scenarios with an assertion that enough cases reach the independent comparison.",
+  "acceptance": "Direct scoring checks the chosen plan within the fixture pool. This is implementation validation and does not establish user outcomes."
+}
