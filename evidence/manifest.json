@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:40:40.461Z",
+  "generatedAt": "2026-12-25T05:51:16.669Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -5414,6 +5414,29 @@
       "responseSummary": "Sample profiles no longer display personal overlap scores or influence ranking. Profile editing starts without example claims and requires a country.",
       "acceptance": "354 unit tests, build, source observation, UX, LinkedIn PDF, cross-tab and synthetic persona checks passed. CI initially exposed test fixtures relying on sample claims; those fixtures now enter their own country and experience. Human usability remains unmeasured.",
       "file": "sessions/156-sample-profile-clarity.json"
+    },
+    {
+      "id": "157-production-build-verification",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Verify the deployed application revision and built assets after publication.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "Desktop metadata unavailable for this record.",
+      "effortDecision": "Use a build manifest and bounded verification after pushes and feed publication.",
+      "capabilityFit": "The local preview verified 33 JavaScript, CSS and WebAssembly assets. A mismatched revision was rejected.",
+      "capabilities": [
+        "Build instrumentation",
+        "Unit tests",
+        "Production preview verification",
+        "GitHub Actions"
+      ],
+      "responseSummary": "Added revision and asset hashes to the build and automated checks for production deployment. Feed publishing workflows also check the deployed revision.",
+      "acceptance": "Unit tests and production build passed. Local preview verified the manifest and all listed asset hashes. Production verification requires the new deployment.",
+      "file": "sessions/157-production-build-verification.json"
     }
   ]
 }
