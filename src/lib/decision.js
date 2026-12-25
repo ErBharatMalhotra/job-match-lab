@@ -14,6 +14,15 @@ const HOUR_UNITS = 10_000_000_000;
 const hourUnits = hours => Math.round(hours * HOUR_UNITS);
 const unitHours = units => units / HOUR_UNITS;
 
+// In-place subset sums. Contiguous blocks avoid testing every mask for each bit.
+function sumSubsets(values) {
+  for (let bit = 1; bit < values.length; bit *= 2) {
+    for (let base = bit; base < values.length; base += bit * 2) {
+      for (let offset = 0; offset < bit; offset++) values[base + offset] += values[base - bit + offset];
+    }
+  }
+}
+
 export function decisionSettings(value = {}) {
   const input = value && typeof value === 'object' ? value : {};
   const costs = Object.fromEntries(Object.entries(input.costs && typeof input.costs === 'object' ? input.costs : {})
@@ -79,19 +88,16 @@ function prepareDecision(jobs, profile, options) {
   }
   const assessable = sourceCounts.size >= 2 && unknownSource === 0;
   const goal = options.goal === 'resilient' && assessable ? 'resilient' : 'coverage';
-  const sourceCoverage = goal === 'resilient'
-    ? new Map([...sourceCounts.keys()].map(source => [source, new Uint32Array(size)])) : null;
+  const sourceCoverage = goal === 'resilient' ? new Map() : null;
   for (const gap of eligible) coverage[gap.mask]++;
-  if (sourceCoverage) for (const gap of eligible) sourceCoverage.get(gap.job.source.trim())[gap.mask]++;
+  if (sourceCoverage) for (const gap of eligible) {
+    const source = gap.job.source.trim();
+    if (!sourceCoverage.has(source)) sourceCoverage.set(source, new Uint32Array(size));
+    sourceCoverage.get(source)[gap.mask]++;
+  }
   // Subset sums give the number of postings covered by each skill combination.
-  for (let bit = 1; bit < size; bit *= 2) {
-    for (let mask = 0; mask < size; mask++) if (mask & bit) coverage[mask] += coverage[mask ^ bit];
-  }
-  if (sourceCoverage) for (const countsByMask of sourceCoverage.values()) {
-    for (let bit = 1; bit < size; bit *= 2) {
-      for (let mask = 0; mask < size; mask++) if (mask & bit) countsByMask[mask] += countsByMask[mask ^ bit];
-    }
-  }
+  sumSubsets(coverage);
+  if (sourceCoverage) for (const countsByMask of sourceCoverage.values()) sumSubsets(countsByMask);
   for (let mask = 1; mask < size; mask++) {
     const bit = mask & -mask;
     usedHours[mask] = usedHours[mask ^ bit] + hourUnits(candidates[31 - Math.clz32(bit)].hours);
@@ -131,6 +137,8 @@ function solveDecision(prepared, budget, override = null) {
     if (used > budgetUnits) continue;
     const count = coverage[mask];
     maxPoolCount = Math.max(maxPoolCount, count);
+    // Masks are visited in ascending order, so equal count and hours cannot win.
+    if (prepared.goal === 'coverage' && (count < best.count || count === best.count && used >= best.hours)) continue;
     const plan = planScore(prepared, mask, used);
     if (betterPlan(plan, best, prepared.goal)) best = plan;
   }

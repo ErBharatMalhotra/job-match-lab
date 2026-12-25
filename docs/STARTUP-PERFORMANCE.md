@@ -27,3 +27,17 @@ Core Web Vitals.
 `node scripts/workspace-loading-check.mjs` verifies that optional workspace
 chunks are deferred, the workspaces open, and an interrupted chunk load exposes
 the recovery message. This check uses an isolated browser context.
+
+## Planner calculation, 25 December
+
+Subset sums now use contiguous blocks and allocate provider arrays only for
+sources with in-pool gaps. Coverage-mode selection skips masks that cannot win.
+The objective and tie ordering remain unchanged. Exhaustive fixture tests and
+frozen validation reports cover the calculation.
+
+On this Windows machine, 12 Node runs per goal against the same 4,257-posting
+snapshot and India profile gave median coverage times of 16.5 ms before and
+14 ms after, and resilience times of 24 ms before and 17 ms after. These are
+small local samples collected in separate processes. They do not establish a
+browser or device latency improvement. Run
+`node scripts/benchmark-planner-performance.mjs` for current measurements.
