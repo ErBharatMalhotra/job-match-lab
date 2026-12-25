@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:00:16.755Z",
+  "generatedAt": "2026-12-25T10:08:56.676Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6123,6 +6123,34 @@
       "responseSummary": "Recorded a revision-pinned production check for ATS, practice and backup restore workflows.",
       "acceptance": "All four checks passed against the same deployed revision. No human outcomes were measured.",
       "file": "sessions/182-live-release-audit.json"
+    },
+    {
+      "id": "183-storage-recovery",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
+      "task": "Make workspace storage failures recoverable without overwriting another tab.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Use bounded persistence changes, unit tests and a production-preview browser check.",
+      "capabilityFit": "Code inspection identified a missing retry path and a stale cross-tab conflict state. Browser automation verifies recovery after simulated storage failure.",
+      "capabilities": [
+        "Code review",
+        "Implementation",
+        "Unit testing",
+        "Browser automation"
+      ],
+      "artifacts": [
+        "src/lib/workspace-persistence.js",
+        "tests/workspace-persistence.test.js",
+        "scripts/ux-check.mjs"
+      ],
+      "responseSummary": "Added explicit save retry and unload warning for unsaved workspace changes. A matching external write resolves a conflict.",
+      "acceptance": "397 unit tests, production build and UX browser checks passed. LocalStorage does not provide atomic cross-tab writes.",
+      "file": "sessions/183-storage-recovery.json"
     }
   ]
 }

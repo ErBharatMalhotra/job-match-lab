@@ -144,10 +144,19 @@ try {
   const noStorage = await browser.newPage();
   await setReferenceTime(noStorage);
   await noStorage.addInitScript(() => {
-    Storage.prototype.setItem = () => { throw new DOMException('Storage unavailable', 'QuotaExceededError'); };
+    const original = Storage.prototype.setItem;
+    window.allowTestStorage = false;
+    Storage.prototype.setItem = function (...args) {
+      if (!window.allowTestStorage) throw new DOMException('Storage unavailable', 'QuotaExceededError');
+      return original.apply(this, args);
+    };
   });
   await noStorage.goto(url, { waitUntil: 'networkidle' });
   await noStorage.getByText(/Browser storage is unavailable or full/).waitFor();
+  await noStorage.evaluate(() => { window.allowTestStorage = true; });
+  await noStorage.getByRole('button', { name: 'Retry saving workspace' }).click();
+  await noStorage.getByText(/Browser storage is unavailable or full/).waitFor({ state: 'hidden' });
+  assert.ok(await noStorage.evaluate(() => localStorage.getItem('jml-profile')));
   console.log('UX checks passed: dialog focus, undo, resume switching, import errors, mobile details, retry, cache, freshness and storage failures.');
 } finally {
   await browser.close();
