@@ -133,3 +133,18 @@ a separate comparison against a recent observation of the same provider
 listing. Its receipt is a text copy and cannot verify the actual submission.
 The selected public pages do not establish whether competitors offer the same
 combined workflow. No exclusivity or user-outcome claim is made.
+
+## Market refresh, 25 December 2026
+
+[Huntr Application Hub](https://help.huntr.co/en/articles/14367332-application-hub-and-packets)
+describes generating packets for multiple saved jobs and comparing each
+packet with a base resume. [Teal](https://www.tealhq.com/tool/resume-job-description-match)
+recommends using posting terminology only for skills supported by experience.
+[Huntr](https://help.huntr.co/en/articles/11031087-responsibility-qualifications-matching)
+also describes qualification coverage and selecting existing achievements.
+
+These descriptions overlap with resume tailoring and multi-job preparation.
+Our defensible demonstration is the source-linked, hypothetical learning-budget
+comparison across indexed postings, with explicit uncertainty and local cue
+corrections. These public pages cannot prove competitors lack that combination.
+No comparative user outcome or exclusive feature claim is established.
