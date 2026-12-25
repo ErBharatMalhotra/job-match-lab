@@ -55,3 +55,10 @@ The browser retains up to 20 distinct passing task summaries without code.
 The practice catalog can reopen a scenario from this history. Passing visible
 checks does not certify proficiency, employment experience or hiring readiness.
 The flow never adds a skill to the confirmed profile or resume automatically.
+
+## Resume claim context
+
+The local ATS estimate excludes common explicit English denials and learning
+goals from matched skills. A separate positive mention can still count. The
+checker labels excluded mentions for review. These heuristics cannot establish
+experience and may miss other phrasing or languages.

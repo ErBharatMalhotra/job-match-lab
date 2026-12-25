@@ -33,6 +33,14 @@ try {
   });
   await page.getByText('Resume read locally. Review the extracted text.').waitFor();
   assert.match(await page.getByLabel('Resume text').inputValue(), /SQL reports/);
+  await page.getByLabel('Resume text').fill('No experience with Python\nBuilt SQL reports');
+  await page.getByRole('button', { name:'Analyze resume' }).click();
+  const python = page.locator('.practice-history').filter({ hasText:'Python · required' });
+  await python.getByText(/excluded from coverage/).waitFor();
+  await page.getByText('Current · 38%').waitFor();
+  await python.getByLabel('I have this skill').check();
+  await python.getByRole('button', { name:'Add to draft' }).click();
+  await page.getByText('Current · 75%').waitFor();
   await page.goto(base + '#practice');
   await page.getByRole('button', { name:'Explore question bank' }).click();
   await page.getByText('1450 matching exercises').waitFor();
