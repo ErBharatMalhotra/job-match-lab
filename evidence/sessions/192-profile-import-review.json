@@ -11,8 +11,16 @@
   "telemetrySource": "No separately captured turn telemetry for this record.",
   "effortDecision": "Trace the import and save paths, then exercise cancel and save in isolated browser contexts.",
   "capabilityFit": "Code inspection identified an implicit save when a country was detected. Browser tests verify the revised persistence boundary.",
-  "capabilities": ["Code inspection", "Implementation", "Browser testing"],
-  "artifacts": ["src/App.jsx", "scripts/ux-check.mjs"],
+  "capabilities": [
+    "Code inspection",
+    "Implementation",
+    "Browser testing"
+  ],
+  "artifacts": [
+    "src/App.jsx",
+    "scripts/ux-check.mjs",
+    "scripts/linkedin-pdf-check.mjs"
+  ],
   "responseSummary": "Stage imported values in the profile editor until the user explicitly saves.",
-  "acceptance": "405 unit tests, production build and browser checks passed, including cancel and save with reload."
+  "acceptance": "405 unit tests, production build and browser checks passed, including cancel and save with reload. Initial CI exposed a legacy test expecting automatic save; updated that check and verified the PDF import locally."
 }

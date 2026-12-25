@@ -4228,7 +4228,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
 **Effort decision** Trace the import and save paths, then exercise cancel and save in isolated browser contexts.
-**Acceptance check** 405 unit tests, production build and browser checks passed, including cancel and save with reload.
+**Acceptance check** 405 unit tests, production build and browser checks passed, including cancel and save with reload. Initial CI exposed a legacy test expecting automatic save; updated that check and verified the PDF import locally.
 **Capability fit** Code inspection identified an implicit save when a country was detected. Browser tests verify the revised persistence boundary.
 **Token usage** Unavailable
 **Telemetry source** No separately captured turn telemetry for this record.
@@ -4237,11 +4237,12 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Stage imported values in the profile editor until the user explicitly saves.
 **Evidence type** Unspecified
-**Artifacts** src/App.jsx, scripts/ux-check.mjs
+**Artifacts** src/App.jsx, scripts/ux-check.mjs, scripts/linkedin-pdf-check.mjs
 
 ## Recent commits
 
 ~~~text
+62e1e6c Stage imported profiles until explicit save
 f6ef973 Merge pull request #170 from ErBharatMalhotra/codex/onboarding-20261225
 b92c2c9 Make explorer profile setup prominent
 595461e Merge pull request #169 from ErBharatMalhotra/codex/decision-visual-20261225
@@ -4253,5 +4254,4 @@ b92c2c9 Make explorer profile setup prominent
 5921e6e Compute job search ranks once per result
 c11d3dc Merge pull request #166 from ErBharatMalhotra/codex/source-attribution-20261225
 c7cb367 Keep source-specific evidence intact across listing selection
-ef13907 Merge pull request #165 from ErBharatMalhotra/codex/continuity-edge-20261225
 ~~~
