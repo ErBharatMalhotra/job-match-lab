@@ -16,6 +16,12 @@ The optional career task comparison links to occupational examples and ranks
 mapped skills against matching indexed listings. See the
 [research and limitations](COMPETITOR-TASK-REVIEW.md).
 
+The AI preparation section lets a reader select a skill mentioned in recent
+location-supported ads, try a small exercise and check an AI-assisted draft.
+Exercises are editorial examples and do not certify proficiency or predict
+job security. Original ads can be inspected from the section. The exercise
+does not change the confirmed profile.
+
 ## Reproduce the example
 
 The [frozen case](../evidence/benchmarks/first-steps-case.json) records the index
@@ -43,3 +49,8 @@ each skill. Counts can be very small or zero.
 The browser check `node scripts/first-steps-check.mjs` exercises the sample,
 local import and navigation at mobile width. Automated checks cannot establish
 whether a new user understands the page without assistance.
+
+For the AI preparation walkthrough, choose a skill, open the linked job ads,
+try the exercise with fictional data and explain how you checked the result.
+Run `node scripts/ai-practice-check.mjs` against a production preview to
+verify the desktop and mobile interaction.

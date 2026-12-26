@@ -2,18 +2,24 @@ import React, { useMemo, useState } from 'react';
 import { assistedScenario, firstSteps } from './lib/first-steps.js';
 import { safeUrl } from './lib/matching.js';
 import TaskFocus from './TaskFocus.jsx';
+import { skillNextStep } from './lib/skill-next-step.js';
 
 export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate }) {
   const [example, setExample] = useState(false);
   const [step, setStep] = useState(0);
   const [simple, setSimple] = useState(true);
   const [aiSkill, setAiSkill] = useState('');
+  const [practiceSkill, setPracticeSkill] = useState('');
   const result = useMemo(() => !loading && (!profile.isSample || example)
     ? firstSteps(jobs, profile, now) : null, [jobs, profile, now, loading, example]);
   const suggestion = result?.suggestion;
   const selectedAiSkill = result?.aiSkills.includes(aiSkill) ? aiSkill : '';
   const scenario = useMemo(() => selectedAiSkill ? assistedScenario(jobs, profile, selectedAiSkill, now) : null,
     [jobs, profile, selectedAiSkill, now]);
+  const selectedPractice = result?.aiSkills.includes(practiceSkill) ? practiceSkill :
+    suggestion?.skill || result?.aiSkills[0] || '';
+  const nextStep = useMemo(() => selectedPractice ? skillNextStep(jobs, profile, selectedPractice, now) : null,
+    [jobs, profile, selectedPractice, now]);
   return <section className="first-steps" aria-labelledby="start-title">
     <div className="first-intro">
       <p className="first-kicker">JOB MATCH LAB · GET STARTED</p>
@@ -44,6 +50,27 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
         </> : <p>No single additional skill completes another listing's detected mentions in this set. Explore the full learning planner for combinations.</p>}
       </>}
       <p className="fine">Skill mentions can be incomplete. This is not an eligibility or hiring prediction. Learning is hypothetical.</p>
+      {nextStep && <section className="first-result" aria-labelledby="ai-next-step">
+        <h3 id="ai-next-step">How can I prepare for AI changing my work?</h3>
+        <p>Pick a skill from the job ads and try a small exercise. AI can help draft a solution. You still need to check it and explain your decisions.</p>
+        <label className="field-label">Skill to practise
+          <select value={selectedPractice} onChange={event => setPracticeSkill(event.target.value)}>
+            {result.aiSkills.map(skill => <option key={skill}>{skill}</option>)}
+          </select>
+        </label>
+        <p className="fine">{nextStep.matches.length} recent ads in your country scope mention {selectedPractice}. Mentions can be incomplete or optional.</p>
+        <ol>
+          <li><strong>Try it yourself.</strong> {nextStep.exercise.prompt}</li>
+          <li><strong>Use AI as a helper if you want.</strong> Ask it for a draft or a different approach using fictional data.</li>
+          <li><strong>Check the result.</strong> {nextStep.exercise.check} Explain what you would change and why.</li>
+        </ol>
+        <details><summary>See job ads mentioning this skill</summary>
+          <ul>{nextStep.matches.slice(0, 3).map(job => <li key={job.id}>{safeUrl(job.url)
+            ? <a href={safeUrl(job.url)} target="_blank" rel="noreferrer">{job.title} · {job.company}</a>
+            : job.title} · {job.source}</li>)}</ul>
+        </details>
+        <p className="fine">This exercise cannot predict job loss or guarantee job security. Your confirmed skills stay unchanged.</p>
+      </section>}
       {!!result.aiSkills.length && <details><summary>What if AI helps with a task?</summary>
         <p>Choose a skill to explore a hypothetical assumption. This does not change your profile or establish that AI can do the work.</p>
         <label className="field-label">Assume AI assists with
