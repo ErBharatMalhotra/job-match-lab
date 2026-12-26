@@ -1,7 +1,9 @@
 import { JOB_FIELDS } from './fields.js';
 import { buildDecision } from './decision.js';
 
-export const COUNTRIES = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan'];
+export const COUNTRIES = ['India', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Australia', 'France', 'Brazil', 'Japan',
+  'Belarus', 'Colombia', 'Estonia', 'Ireland', 'Italy', 'Mexico', 'Netherlands', 'New Zealand', 'Pakistan', 'Panama',
+  'Poland', 'Portugal', 'Singapore', 'Slovakia', 'Spain'];
 
 export function scenarioDefaults(settings, country) {
   return [0, 10, 40].map(hours => ({

@@ -7,7 +7,11 @@ import { postingFreshness } from './freshness.js';
 export const COUNTRY_POINTS = {
   India: [22, 79], 'United States': [39, -98], 'United Kingdom': [55, -3],
   Canada: [57, -106], Germany: [51, 10], Australia: [-25, 134],
-  France: [46, 2], Brazil: [-14, -52], Japan: [36, 138]
+  France: [46, 2], Brazil: [-14, -52], Japan: [36, 138],
+  Belarus: [53, 28], Colombia: [4, -74], Estonia: [59, 26], Ireland: [53, -8],
+  Italy: [42, 12], Mexico: [23, -102], Netherlands: [52, 5], 'New Zealand': [-41, 174],
+  Pakistan: [30, 69], Panama: [9, -80], Poland: [52, 19], Portugal: [39, -8],
+  Singapore: [1.35, 103.8], Slovakia: [48, 19], Spain: [40, -4]
 };
 
 const recent = (jobs, now) => jobs.filter(job => postingFreshness(job, now) === 'recent');

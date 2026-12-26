@@ -67,6 +67,15 @@ try {
   await importDialog.waitFor({ state:'hidden' });
   await importPage.reload({ waitUntil:'networkidle' });
   assert.equal(await importPage.getByRole('button', { name:'Set country and skills' }).count(), 0);
+  await importPage.locator('.profile-button').click();
+  await importDialog.getByLabel('Country', { exact:true }).selectOption('Singapore');
+  await importDialog.getByRole('button', { name:'Save profile' }).click();
+  await importPage.reload({ waitUntil:'networkidle' });
+  await importPage.locator('.profile-button').click();
+  assert.equal(await importDialog.getByLabel('Country', { exact:true }).inputValue(), 'Singapore');
+  await importDialog.getByRole('button', { name:'Cancel', exact:true }).click();
+  await importPage.getByLabel('Location filter').selectOption('Singapore');
+  assert.equal(await importPage.getByLabel('Location filter').inputValue(), 'Singapore');
   await importPage.close();
 
   await page.getByRole('button', { name: 'Save application' }).click();
