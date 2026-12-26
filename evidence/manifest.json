@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T09:20:18.960Z",
+  "generatedAt": "2026-12-26T09:50:16.994Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6820,6 +6820,64 @@
       "responseSummary": "Compare two assumed task priorities using editorial skill links and observed listing mentions.",
       "acceptance": "421 unit tests and desktop and mobile task checks passed. Automated accessibility findings were corrected and rechecked.",
       "file": "sessions/207-task-focus-validation.json"
+    },
+    {
+      "artifacts": [
+        "src/lib/coverage-audit.js",
+        "scripts/coverage-recommendation-audit.mjs",
+        "evidence/benchmarks/coverage-recommendation-audit.json",
+        "docs/COVERAGE-RECOMMENDATION-VALIDATION.md"
+      ],
+      "endedAt": null,
+      "startedAt": null,
+      "stage": "Understand / Plan / Review / Document",
+      "task": "Audit indexed career field and country coverage and identify gaps.",
+      "reasoningEffort": null,
+      "capabilityFit": "Reproducible audit and source inspection expose sparse fields and uncertain geography.",
+      "effortDecision": "Use a pinned index and bounded source requests; avoid inferring market coverage from index counts.",
+      "reviewedForPublic": true,
+      "capabilities": [
+        "Repository analysis",
+        "Benchmarking",
+        "Source inspection"
+      ],
+      "responseSummary": "Measured 17 fields across 24 countries and documented limitations.",
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "model": null,
+      "id": "208-coverage-audit",
+      "acceptance": "Pinned audit replay passed. Six bounded source requests matched 120 IDs, with 26 same-version descriptions.",
+      "file": "sessions/208-coverage-audit.json"
+    },
+    {
+      "artifacts": [
+        "src/TaskFocus.jsx",
+        "src/lib/task-focus.js",
+        "scripts/verify-indexed-recommendations.mjs",
+        "evidence/benchmarks/indexed-recommendation-verification.json",
+        "tests/task-focus.test.js"
+      ],
+      "endedAt": null,
+      "startedAt": null,
+      "stage": "Build / Test / Review / Document / Ship",
+      "task": "Validate indexed skill cues and improve task comparison evidence.",
+      "reasoningEffort": null,
+      "capabilityFit": "Unit and browser checks verify cue filters, sparse data and responsive flow.",
+      "effortDecision": "Review source examples and distinguish extraction consistency from semantic accuracy.",
+      "reviewedForPublic": true,
+      "capabilities": [
+        "Implementation",
+        "Testing",
+        "Browser verification",
+        "Documentation"
+      ],
+      "responseSummary": "Default task comparison to required or preferred cues and expose broader mentions on request.",
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "model": null,
+      "id": "209-recommendation-validation",
+      "acceptance": "423 tests, production build, desktop and mobile walkthroughs and automated accessibility checks passed. Same-version skill checks measure consistency only.",
+      "file": "sessions/209-recommendation-validation.json"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "artifacts": [
+    "src/lib/coverage-audit.js",
+    "scripts/coverage-recommendation-audit.mjs",
+    "evidence/benchmarks/coverage-recommendation-audit.json",
+    "docs/COVERAGE-RECOMMENDATION-VALIDATION.md"
+  ],
+  "endedAt": null,
+  "startedAt": null,
+  "stage": "Understand / Plan / Review / Document",
+  "task": "Audit indexed career field and country coverage and identify gaps.",
+  "reasoningEffort": null,
+  "capabilityFit": "Reproducible audit and source inspection expose sparse fields and uncertain geography.",
+  "effortDecision": "Use a pinned index and bounded source requests; avoid inferring market coverage from index counts.",
+  "reviewedForPublic": true,
+  "capabilities": [
+    "Repository analysis",
+    "Benchmarking",
+    "Source inspection"
+  ],
+  "responseSummary": "Measured 17 fields across 24 countries and documented limitations.",
+  "tokens": null,
+  "telemetrySource": "No separately reconciled turn telemetry for this record.",
+  "model": null,
+  "id": "208-coverage-audit",
+  "acceptance": "Pinned audit replay passed. Six bounded source requests matched 120 IDs, with 26 same-version descriptions."
+}

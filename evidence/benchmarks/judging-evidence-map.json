@@ -1,67 +1,67 @@
 {
-  "reviewedRecords": 207,
+  "reviewedRecords": 209,
   "stageCoverage": {
     "Understand": {
-      "records": 119,
+      "records": 120,
       "recent": [
-        "196-source-conflict-detection",
         "198-challenge-evidence-review",
         "204-first-steps-experience",
-        "206-task-guidance-research"
+        "206-task-guidance-research",
+        "208-coverage-audit"
       ]
     },
     "Plan": {
-      "records": 100,
+      "records": 101,
       "recent": [
-        "197-decision-replay",
         "198-challenge-evidence-review",
         "204-first-steps-experience",
-        "206-task-guidance-research"
+        "206-task-guidance-research",
+        "208-coverage-audit"
       ]
     },
     "Build": {
-      "records": 131,
+      "records": 132,
       "recent": [
-        "197-decision-replay",
         "203-conflict-review-fixes",
         "204-first-steps-experience",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "209-recommendation-validation"
       ]
     },
     "Test": {
-      "records": 191,
+      "records": 192,
       "recent": [
-        "203-conflict-review-fixes",
         "204-first-steps-experience",
         "205-first-steps-case",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "209-recommendation-validation"
       ]
     },
     "Review": {
-      "records": 204,
+      "records": 206,
       "recent": [
-        "204-first-steps-experience",
-        "205-first-steps-case",
         "206-task-guidance-research",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "208-coverage-audit",
+        "209-recommendation-validation"
       ]
     },
     "Document": {
-      "records": 180,
+      "records": 182,
       "recent": [
-        "204-first-steps-experience",
-        "205-first-steps-case",
         "206-task-guidance-research",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "208-coverage-audit",
+        "209-recommendation-validation"
       ]
     },
     "Ship": {
-      "records": 91,
+      "records": 92,
       "recent": [
-        "193-country-coverage",
         "194-location-performance",
         "195-provider-evidence-selector",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "209-recommendation-validation"
       ]
     },
     "Automate": {
@@ -76,7 +76,7 @@
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 195,
+  "recordsWithCapabilityFit": 197,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",

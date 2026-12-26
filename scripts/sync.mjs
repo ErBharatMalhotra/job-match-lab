@@ -81,7 +81,8 @@ await run('Himalayas', async () => {
     if (!cursor) break;
   }
   for (const query of ['software', 'design', 'marketing', 'sales', 'customer support', 'finance',
-    'accounting', 'operations', 'education', 'healthcare', 'human resources', 'legal']) {
+    'accounting', 'operations', 'education', 'healthcare', 'human resources', 'legal',
+    'project manager', 'management analyst', 'business intelligence']) {
     const url = new URL('https://himalayas.app/jobs/api/search');
     url.searchParams.set('q', query);
     url.searchParams.set('sort', 'recent');
