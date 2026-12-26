@@ -30,11 +30,18 @@ try {
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Compare apply and learn' }).click();
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
+  const replay = page.getByRole('region', { name:'Decision replay' });
+  await replay.getByRole('button', { name:'Save replay snapshot' }).click();
+  await replay.getByText(/Snapshot ·/).waitFor();
+  await page.waitForFunction(() => !!JSON.parse(localStorage.getItem('jml-decision') || '{}').replay);
+  await page.reload({ waitUntil:'networkidle' });
+  await replay.getByText(/Snapshot ·/).waitFor();
   await page.getByText('Compare planning strategies', { exact: true }).click();
   await page.getByRole('heading', { name: 'Frequency first' }).waitFor();
   await page.getByRole('heading', { name: 'Cheapest first' }).waitFor();
   assert.equal(await page.locator('.decision-list').nth(0).locator('article').count(), 1);
   await page.getByLabel('Learning hours', { exact: true }).fill('25');
+  await replay.getByText('Planning assumptions changed.', { exact:false }).waitFor();
   await page.getByLabel('SQL learning hours').fill('10');
   await page.getByLabel('Python learning hours').fill('15');
   assert.equal(await page.locator('.decision-list').nth(1).locator('article').count(), 3);

@@ -1,0 +1,27 @@
+{
+  "id": "197-decision-replay",
+  "task": "Save and compare a local decision snapshot with the current plan.",
+  "stage": "Plan / Build / Test / Review / Document",
+  "effortDecision": "Reuse local decision storage and validate snapshots during backup restore.",
+  "capabilityFit": "Unit tests cover gained, lost and changed listing states. Browser checks cover saving and reload.",
+  "capabilities": [
+    "Implementation",
+    "Unit testing",
+    "Browser testing"
+  ],
+  "artifacts": [
+    "src/DecisionReplay.jsx",
+    "src/lib/decision-replay.js",
+    "tests/decision-replay.test.js",
+    "scripts/decision-ui-check.mjs"
+  ],
+  "responseSummary": "Add local snapshot replay with explicit assumption and index limitations.",
+  "acceptance": "412 unit tests, build, decision, source-observation and backup browser checks passed.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record."
+}

@@ -19,7 +19,7 @@ try {
     generatedAt: now.toISOString(), sourceStatus: [], jobs: [
       { id: 'recent-provider', title: 'Agency Partner Manager-Midwest Region', company: 'Lemonade',
         source: 'Recent source', url: 'https://example.com/recent', location: 'Worldwide',
-        field: 'Sales & Business Development', skills: ['SQL'], skillEvidence: { SQL: 'required' },
+        field: 'Sales & Business Development', skills: ['SQL', 'Python'], skillEvidence: { SQL: 'required', Python:'required' },
         feedState: 'seen', lastSeenAt: new Date(now.getTime() - 60 * 60_000).toISOString() },
       { id: 'unavailable-provider', title: 'Agency Partner Manager-Midwest Region', company: 'Lemonade',
         source: 'Unavailable source', url: 'https://example.com/unavailable', location: 'Worldwide',
@@ -50,6 +50,10 @@ try {
   assert.match(await result.textContent(), /Source check failed/);
   await result.click();
   const detail = page.getByLabel('Job details');
+  const conflicts = detail.getByRole('region', { name:'Source requirement disagreements' });
+  await expect(conflicts).toContainText('Python');
+  await expect(conflicts).toContainText('required');
+  await expect(conflicts).toContainText('preferred');
   const otherSources = page.locator('.detail-section').filter({
     has: page.getByRole('heading', { name: 'Other sources for this role' })
   });
