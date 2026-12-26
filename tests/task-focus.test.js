@@ -19,6 +19,20 @@ describe('task focus evidence', () => {
     expect(taskFocusEvidence([], {}, 'unknown', now)).toBeNull();
     expect(taskFocusEvidence([], { country:'India' }, 'bi', now).tasks.every(t => !t.options.length)).toBe(true);
   });
+  it('separates explicit cues from mentions and optional skills', () => {
+    const jobs = [
+      job('a', ['SQL'], { skillEvidence:{ SQL:'required' } }),
+      job('b', ['SQL'], { skillEvidence:{ SQL:'mentioned' } }),
+      job('c', ['SQL'], { skillEvidence:{ SQL:'optional' } }),
+      job('d', ['SQL'], { skillEvidence:{ SQL:'preferred' } }),
+      job('e', ['SQL'])
+    ];
+    const profile = { country:'India', skills:[] };
+    const strict = taskFocusEvidence(jobs, profile, 'bi', now, 'explicit');
+    expect(strict.tasks[0].options[0]).toMatchObject({ skill:'SQL', matches:[{ id:'a' }, { id:'d' }],
+      cues:{ required:1, preferred:1, optional:0, mentioned:0, unknown:0 } });
+    expect(taskFocusEvidence(jobs, profile, 'bi', now).tasks[0].options[0].matches).toHaveLength(5);
+  });
   it('uses known skill names and two distinct tasks per role', () => {
     for (const role of TASK_ROLES) {
       expect(role.tasks).toHaveLength(2);

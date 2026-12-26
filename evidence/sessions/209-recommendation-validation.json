@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    "src/TaskFocus.jsx",
+    "src/lib/task-focus.js",
+    "scripts/verify-indexed-recommendations.mjs",
+    "evidence/benchmarks/indexed-recommendation-verification.json",
+    "tests/task-focus.test.js"
+  ],
+  "endedAt": null,
+  "startedAt": null,
+  "stage": "Build / Test / Review / Document / Ship",
+  "task": "Validate indexed skill cues and improve task comparison evidence.",
+  "reasoningEffort": null,
+  "capabilityFit": "Unit and browser checks verify cue filters, sparse data and responsive flow.",
+  "effortDecision": "Review source examples and distinguish extraction consistency from semantic accuracy.",
+  "reviewedForPublic": true,
+  "capabilities": [
+    "Implementation",
+    "Testing",
+    "Browser verification",
+    "Documentation"
+  ],
+  "responseSummary": "Default task comparison to required or preferred cues and expose broader mentions on request.",
+  "tokens": null,
+  "telemetrySource": "No separately reconciled turn telemetry for this record.",
+  "model": null,
+  "id": "209-recommendation-validation",
+  "acceptance": "423 tests, production build, desktop and mobile walkthroughs and automated accessibility checks passed. Same-version skill checks measure consistency only."
+}

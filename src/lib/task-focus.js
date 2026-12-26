@@ -24,7 +24,7 @@ export const TASK_ROLES = [
     ] }
 ];
 
-export function taskFocusEvidence(jobs, profile, roleId, now = Date.now()) {
+export function taskFocusEvidence(jobs, profile, roleId, now = Date.now(), mode = 'mentions') {
   const role = TASK_ROLES.find(item => item.id === roleId);
   if (!role) return null;
   const known = new Set(profile.skills || []), seen = new Set();
@@ -39,8 +39,14 @@ export function taskFocusEvidence(jobs, profile, roleId, now = Date.now()) {
   }
   const tasks = role.tasks.map(task => {
     const options = task.skills.filter(skill => !known.has(skill)).map(skill => {
-      const matches = rows.filter(row => row.skills.includes(skill)).map(row => row.job);
-      return { skill, matches };
+      const matches = rows.filter(row => row.skills.includes(skill) &&
+        (mode !== 'explicit' || ['required','preferred'].includes(row.job.skillEvidence?.[skill]))).map(row => row.job);
+      const cues = { required:0, preferred:0, optional:0, mentioned:0, unknown:0 };
+      for (const job of matches) {
+        const cue = job.skillEvidence?.[skill];
+        cues[Object.hasOwn(cues, cue) && cue !== 'unknown' ? cue : 'unknown']++;
+      }
+      return { skill, matches, cues };
     }).filter(option => option.matches.length).sort((a, b) =>
       b.matches.length - a.matches.length || a.skill.localeCompare(b.skill));
     return { ...task, options };

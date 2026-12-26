@@ -1,0 +1,3900 @@
+{
+  "revision": "144fb6cf6da5f8c497f6ab2e7f74973568e535c6",
+  "indexSha256": "f04f9673b419db786b6199dcf4a7104d4187534f55c756ace5b0351fc09af304",
+  "collectedAt": "2026-12-26T09:44:51.754Z",
+  "sources": [
+    {
+      "source": "Remote OK",
+      "returned": 100,
+      "matched": 94,
+      "status": "ok"
+    },
+    {
+      "source": "Jobicy",
+      "returned": 100,
+      "matched": 0,
+      "status": "ok"
+    },
+    {
+      "source": "Remotive",
+      "returned": 12,
+      "matched": 12,
+      "status": "ok"
+    },
+    {
+      "source": "Himalayas",
+      "returned": 20,
+      "matched": 7,
+      "status": "ok"
+    },
+    {
+      "source": "Himalayas",
+      "returned": 20,
+      "matched": 5,
+      "status": "ok"
+    },
+    {
+      "source": "Himalayas",
+      "returned": 20,
+      "matched": 2,
+      "status": "ok"
+    }
+  ],
+  "summary": {
+    "matched": 120,
+    "sameVersion": 26,
+    "changedOrUnverifiable": 94,
+    "sameVersionSkillChecks": 106,
+    "sameVersionMissing": 0,
+    "sameVersionCueDisagreements": 0
+  },
+  "rows": [
+    {
+      "id": "remote ok:1139518",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-director-account-management-digital-partnerships-fintech-mastercard-1139518",
+      "sameVersion": false,
+      "descriptionHash": "743685628bc79434ca273537c8e6ea5e9a0ea47df38305fccf0f7f4c3b8ea050",
+      "skills": []
+    },
+    {
+      "id": "remote ok:1139514",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-principal-biostatistician-biomarker-anywhere-in-europe-syneos-health-1139514",
+      "sameVersion": false,
+      "descriptionHash": "2281500dc65b8d0ae74a5d2b9d9073164df26fe38b04ba075cfcee294bd30025",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Statistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139512",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-director-sportsbook-crm-hard-rock-digital-1139512",
+      "sameVersion": false,
+      "descriptionHash": "335f88c7735bca0d003eafe5ccf7832d6b5f122f7027d99d23771f92e91b4216",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139511",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-manager-conversion-rate-optimization-hard-rock-digital-1139511",
+      "sameVersion": false,
+      "descriptionHash": "8b2e5add6b059b76233783c9790979fc07c9db63ba4806f21e34c87ff83329f1",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Google Analytics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139510",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-manager-casino-brand-marketing-hard-rock-digital-1139510",
+      "sameVersion": false,
+      "descriptionHash": "e823535aa5f8c0e46840f05899169cd503a69a51a4516d60673736411868ca41",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139509",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-program-manager-shop-builder-xsolla-1139509",
+      "sameVersion": false,
+      "descriptionHash": "307848e25c4e5654710713e00c656c714473bf9ca3d75074fa8a2ff27735ca14",
+      "skills": [
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139508",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-ai-ml-engineer-solvative-1139508",
+      "sameVersion": false,
+      "descriptionHash": "d5fa5755af94066616ac93303d724f8e4d40f0d50db8ab17150d494162cefbc2",
+      "skills": [
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "FastAPI",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139507",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-cuda-python-technical-product-manager-nvidia-1139507",
+      "sameVersion": false,
+      "descriptionHash": "0cdf3b479a63e8d15fb1c05ae8aea7897a7670e6e38b616ae4cb1f8d8024404d",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139506",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-incident-response-technical-program-manager-nvidia-1139506",
+      "sameVersion": false,
+      "descriptionHash": "5860be812be1260c74850ae393e712223888e3dca7034874fdf71320a28a0842",
+      "skills": [
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139505",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-associate-general-counsel-global-trade-nvidia-1139505",
+      "sameVersion": false,
+      "descriptionHash": "07db09c8ee57c119b0c9eb9224226df508edd18b05dbf36c6e4fd20a6e46c667",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139504",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-security-advisor-ii-falcon-complete-remote-crowdstrike-1139504",
+      "sameVersion": false,
+      "descriptionHash": "082492382448aa4dd98805257d44b0496487e34ace28cce5e1b409725e019a05",
+      "skills": [
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139502",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-intel-public-relations-specialist-remote-crowdstrike-1139502",
+      "sameVersion": false,
+      "descriptionHash": "2ef12b9bd3592c2165dd0639ffe03a3a065f2c62b63fea2362019d27ef531535",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139501",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-order-operations-analyst-juniper-square-1139501",
+      "sameVersion": false,
+      "descriptionHash": "2aaf2c49e0b67568140bd5a4f27fc99328a36129ca9c66f8db9e1ebbf663ce4e",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139500",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-customer-reliability-engineer-vultr-1139500",
+      "sameVersion": false,
+      "descriptionHash": "171041009526da7fa7c2497467c32d71c18bd902174c9caa595b0b49e3f9e76f",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139499",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499",
+      "sameVersion": false,
+      "descriptionHash": "dbceafbdd11cd6b14320546ec2d3b3a3d3060d43cb93f725e98de4d248b78b39",
+      "skills": [
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139498",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-customer-reliability-engineer-vultr-1139498",
+      "sameVersion": false,
+      "descriptionHash": "fca4a033ab9143e717b3a2704811d241c2bc9645269d706c116572bc6d42364e",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139497",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-resident-network-engineer-vultr-1139497",
+      "sameVersion": false,
+      "descriptionHash": "21802e4893e55b5063794f877280d87c52e21582970daa672c4ded1816ee0a63",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139495",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-account-executive-mixpanel-1139495",
+      "sameVersion": false,
+      "descriptionHash": "61dc210b57e530ad9a3164f53513008f0aebfeabc8635674a78d11b165bb9f00",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139494",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-account-executive-mixpanel-1139494",
+      "sameVersion": false,
+      "descriptionHash": "27fed5a97a764c70a8e1feb76d13bdea8f95fd4c7427956b3106fdd137576786",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139492",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-head-of-product-marketing-lattice-1139492",
+      "sameVersion": false,
+      "descriptionHash": "0c30f84d552c33fbb7bc149f805e601d8d1396533a269a5182267868f1b89067",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139491",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-creative-director-lattice-1139491",
+      "sameVersion": false,
+      "descriptionHash": "527a1709c9cd9f07474ff9dbdd2f90f8d149a6e92b3afe9fa6e81f0b44264c4b",
+      "skills": []
+    },
+    {
+      "id": "remote ok:1139489",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-security-engineer-think-ahead-1139489",
+      "sameVersion": false,
+      "descriptionHash": "740c8a430b4b9450c7730b5886c2294e1771510c35f144d8f200e0e9d9e2fb51",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139488",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-solution-architect-us-stardog-1139488",
+      "sameVersion": false,
+      "descriptionHash": "6601e9e97ef1b8f55b3816548f51aa2a295b2ba2c349b88103a59196cc6543c8",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139487",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-order-management-specialist-cdw-1139487",
+      "sameVersion": false,
+      "descriptionHash": "31c654721735668106fe54a75223fc595052807ce61aa7ac91ab0762ba849439",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139484",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-linux-security-engineer-ebay-1139484",
+      "sameVersion": false,
+      "descriptionHash": "04a31657301a9ac30809eaf766fbccf8a7b731afbefd6ceca58c6fd059c1d240",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139483",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-employee-relations-partner-guidewire-1139483",
+      "sameVersion": false,
+      "descriptionHash": "83e4986da1f9e893e64356562c689c8228548975e9c23f1f81880946b5d2476a",
+      "skills": [
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Localization",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139482",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-ibm-z-os-systems-administrator-unisys-1139482",
+      "sameVersion": false,
+      "descriptionHash": "8aec1b95c7d52e924d2d3212ea0776299be36217c4168f9340e44d318fafe549",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139481",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-associate-systems-admin-unisys-1139481",
+      "sameVersion": false,
+      "descriptionHash": "c2d354c2e6253fd2078243251fd6c8b551081e9086091cb2ea7f8844de89deee",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139480",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-head-of-product-and-technology-finance-zoom-1139480",
+      "sameVersion": false,
+      "descriptionHash": "05f60263f16a0f84bac94867d72d8d6cdb40ec58cc4b99062ca630e2fc049a3b",
+      "skills": [
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139479",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-associate-technical-program-manager-browserstack-1139479",
+      "sameVersion": false,
+      "descriptionHash": "a87d18158fa6c29864ec30efa6bc913c0c01f1bfc519c012779748aca405d0d9",
+      "skills": [
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139477",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-research-analyst-nielseniq-1139477",
+      "sameVersion": false,
+      "descriptionHash": "124d95891310c9510983008bacb5466b4cd988a21a826824b2ad2d11fcd45eca",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139476",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-principal-solutions-engineer-amazon-connect-cdw-1139476",
+      "sameVersion": false,
+      "descriptionHash": "f778be99f30d3fbbb58b95465e137c9ccc13dc1486862e822b4c55d96cb36069",
+      "skills": [
+        {
+          "skill": "Node.js",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Social media",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139475",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-people-operations-specialist-model-n-1139475",
+      "sameVersion": false,
+      "descriptionHash": "54e4edd7d0c56483cfc53b3a5a6c94b4479bfa6430d1db1bceacb85aa09dcde3",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Payroll",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139474",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-payroll-analyst-cdw-1139474",
+      "sameVersion": false,
+      "descriptionHash": "2bbf70580de6f5eae16883833260cc5ce3af969807bc03edea68e798c24aa424",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Payroll",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139473",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-sales-commission-analyst-sailpoint-1139473",
+      "sameVersion": false,
+      "descriptionHash": "6abc9001d31e18e9481f2c51633c20eab170ebac47f98e132d17d0269da5164c",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Financial analysis",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Payroll",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139472",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-market-unit-leader-insurance-wns-global-services-1139472",
+      "sameVersion": false,
+      "descriptionHash": "60a978082a174490015e922842ff126becd8fb78d905a44c5a29c7fbfc6a580e",
+      "skills": [
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Negotiation",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Supply chain",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139471",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-product-marketing-manager-zoom-1139471",
+      "sameVersion": false,
+      "descriptionHash": "9970b1600cdff226703dd3ee6ab9057fa8bfcfe3834f249cdcbad6bf092f48ee",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139468",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-work-from-home-csr-needed-urgently-6k-monthly-labottega-usa-1139468",
+      "sameVersion": false,
+      "descriptionHash": "f92141b86b31fec9843595b5ae854aa81b3c02abde946ea666d4961b3b044de6",
+      "skills": []
+    },
+    {
+      "id": "remote ok:1139467",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-trust-safety-legal-operations-specialist-us-remote-hugging-face-1139467",
+      "sameVersion": false,
+      "descriptionHash": "65d0f66184798ede9b3b7ae4a84ec235d9be16254315f2ee9e2ec251edee5a8d",
+      "skills": [
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139466",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-it-security-lead-opsmill-1139466",
+      "sameVersion": false,
+      "descriptionHash": "f5697892a4bce9ad9f92ce8801e74b283c9373320d4899218b120fe1335b9b21",
+      "skills": [
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Logistics",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139465",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-information-technology-services-support-specialist-petvet-care-centers-1139465",
+      "sameVersion": false,
+      "descriptionHash": "88841e357367b391f0c563964ba5404374da40479b7635de129e54de03a6b933",
+      "skills": [
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Logistics",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139464",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-corporate-account-executive-red-hat-1139464",
+      "sameVersion": false,
+      "descriptionHash": "53d4448fab2fb25b7d40de48a3b31d819ff5a62f5d935296a55ce7db6cbd9a04",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139462",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-head-of-cx-sales-apac-zoom-1139462",
+      "sameVersion": false,
+      "descriptionHash": "44924ca9dccf28b0927f426e4e80f53bba8c63380c8a1bc794d3b5f83ad9b7ec",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139461",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-pr-statistical-programmersdtm-adam-tlf-syneos-health-1139461",
+      "sameVersion": false,
+      "descriptionHash": "36a8de4bade82a5ee3f7b0aeb444fe2321dabb52014a09f3e082c3786e687889",
+      "skills": [
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139459",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-coordinator-casino-lifecycle-crm-hard-rock-digital-1139459",
+      "sameVersion": false,
+      "descriptionHash": "f1d064acee1910dd06fba5a1d769bf99347764c38a01d44d7ae20989a08f6da1",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139457",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-system-software-integration-and-ci-engineer-nvidia-1139457",
+      "sameVersion": false,
+      "descriptionHash": "7c5f7620eb5f27240d3f480364703187b2887a9d242dc16a1c42635f531df625",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "C++",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139455",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-contract-lifecycle-management-administrator-nvidia-1139455",
+      "sameVersion": false,
+      "descriptionHash": "383614c6d1b48caba37006fd467373be7c9f9dfd41150defd788f948dd64bf2d",
+      "skills": [
+        {
+          "skill": "JavaScript",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139454",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-vp-ai-safety-crowdstrike-1139454",
+      "sameVersion": false,
+      "descriptionHash": "5264a1a844f7a10fd255ab1aecabcacdf08760b96ed35b2945fe76b9421950b0",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139453",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-implementation-engineer-identity-threat-detection-response-remote-ind-crowdstrike-1139453",
+      "sameVersion": false,
+      "descriptionHash": "c8bd8f87992147da8bb750712bf7b630779654808a8a6dc7f9943b4c146b18a9",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Customer support",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139451",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-forward-deployed-engineer-vultr-1139451",
+      "sameVersion": false,
+      "descriptionHash": "59e02daea896d1f5c37c465cfa1858a0332300090e77de9e7a604cc581499341",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139450",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-principal-software-engineer-cloud-networking-vultr-1139450",
+      "sameVersion": false,
+      "descriptionHash": "3739fb03f61505934e9b00a163abf2d06cb1f9dd5133daccccbe2b892828acca",
+      "skills": [
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139449",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-fraud-ops-analyst-sardine-1139449",
+      "sameVersion": false,
+      "descriptionHash": "2f8ed371afb30637d0a50568385861009931cb605fc45ad0133953ad014c1214",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139447",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-staff-software-engineer-r14418-oportun-1139447",
+      "sameVersion": false,
+      "descriptionHash": "30f04d9e2cdc3ac2ed091539561a70a0e34604da92806c3313db4978f3196116",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "C++",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139443",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-new-business-account-executive-west-gitlab-1139443",
+      "sameVersion": false,
+      "descriptionHash": "0adff15c78c216d05ab010634994f2d6f647f4c17189f80187902f66dfde7535",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139442",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-regional-sales-manager-enterprise-install-base-remote-east-glean-1139442",
+      "sameVersion": false,
+      "descriptionHash": "6615123fd77bf1559957424e52cdd96e88e7d13e2cc83b9d019dca738729139e",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Zendesk",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139441",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-staff-software-engineer-backend-agiloft-1139441",
+      "sameVersion": false,
+      "descriptionHash": "5f1f84a23726894ff41c926e543d8dff54a0ffd6baa60f8a0a026a5d40fe6ca2",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Supply chain",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139440",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-director-corporate-strategy-lyra-health-1139440",
+      "sameVersion": false,
+      "descriptionHash": "0a573cfa2eb629aac1f7e16ce81353334661dce1fa533e05b93e3a96c6e8f8d8",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139438",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438",
+      "sameVersion": false,
+      "descriptionHash": "bd00f12439d7c317683030d70028f08c7036dca0657949e567f9cc796cb8873f",
+      "skills": [
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Supply chain",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139436",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+      "sameVersion": false,
+      "descriptionHash": "efd098f4a7619c4cdab18734232aa40b099e9e48317705cd107cf24fd17d949b",
+      "skills": []
+    },
+    {
+      "id": "remote ok:1139434",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-renewal-specialist-europe-graylog-1139434",
+      "sameVersion": false,
+      "descriptionHash": "d529883ed7b50ff39c6fa543a4bfb079bdc9c9bc2de8cc8b806b25d7092ffb1d",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139433",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-product-marketing-manager-super-dispatch-1139433",
+      "sameVersion": false,
+      "descriptionHash": "f38122da32936c22c9ded0d58a0fe6381a18d03a447feda5552be5c8a0b7a15e",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Logistics",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139432",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-renewal-specialist-north-america-graylog-1139432",
+      "sameVersion": false,
+      "descriptionHash": "2e277845f8c52ee904f4f211b791111b040488976039097f58ef4579871d99c2",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139431",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431",
+      "sameVersion": false,
+      "descriptionHash": "d0ec4bf811f04ad9dd641ad9908ec8d38127521aef7c90434390e972648fe5c5",
+      "skills": [
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139430",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-monitoring-engineer-unisys-1139430",
+      "sameVersion": false,
+      "descriptionHash": "7ddc2849f71c772d209cd4bd29aba61dc44abe1bac284389a74d31d2e3d7ab91",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139429",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-gcp-cloud-administrator-rackspace-1139429",
+      "sameVersion": false,
+      "descriptionHash": "568ff8ad81463386f377d1a2f066fa8998634cd0117e4d60dd8c16f5915bb6bc",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139426",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-job-profile-name-dir-transition-mgmt-unisys-1139426",
+      "sameVersion": false,
+      "descriptionHash": "05d45518ce48cb8c7448806cf78906b86bf4ebb887f54fbc9b56c88f90c4d278",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139424",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-go-to-market-strategy-transformation-red-hat-1139424",
+      "sameVersion": false,
+      "descriptionHash": "d587b9b26d7c4897ba10dd1401d80ee30ea0ff67b4e3a82f7cd411512cd5fdb6",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Linux",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Pandas",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Statistics",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139423",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423",
+      "sameVersion": false,
+      "descriptionHash": "af0e3c6c7220d78913924cb278e77380cdd1d9a50af230ae7e09ebf84c1e335c",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139422",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-associate-creative-director-market-access-eversana-1139422",
+      "sameVersion": false,
+      "descriptionHash": "cc0ed0e29bed1f761e7295554658b856b06b430c63baa5128f5c902d64c17378",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Copywriting",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139421",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421",
+      "sameVersion": false,
+      "descriptionHash": "c33d806d5833cb597353ffe11640198038c572f61a9e1e92567841f2bde52cf0",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139418",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-tech-solutions-specialist-ebay-1139418",
+      "sameVersion": false,
+      "descriptionHash": "e96c681b0a7c803632c76b856377d2ff04152d7b07b11e91a90751968dec657e",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139416",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-paid-search-associate-planner-eversana-1139416",
+      "sameVersion": false,
+      "descriptionHash": "e2b894f189343448db5a5946ecabc2f597e1f1b536d53ca71dbf02568ce3b40c",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Google Analytics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Data entry",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Quality assurance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139415",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-project-manager-think-ahead-1139415",
+      "sameVersion": false,
+      "descriptionHash": "9c9c8c0a6573032b3bd11d2ca7c3b8e8bab0d670bf87ec1f4f7b848d0a6b6ca1",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139413",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-solutions-architect-israel-clickhouse-1139413",
+      "sameVersion": false,
+      "descriptionHash": "4c283c841d4c92387ea09a72d4b6f2deec08913aed10048881882725d62d5e96",
+      "skills": [
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139406",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-business-finance-manager-lyzr-inc-1139406",
+      "sameVersion": false,
+      "descriptionHash": "45dccf7ef2d2fd1e1a3b61aa1def1f61cd43657c949a0d7238db706b16a333ff",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139401",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-principal-product-manager-ai-systems-remote-crowdstrike-1139401",
+      "sameVersion": false,
+      "descriptionHash": "598c8e41a733810f4a69905349bc2d8d78e825e852103c360f1e430f7c06dc88",
+      "skills": [
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139400",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-sr-data-scientist-ii-applied-ai-ml-remote-crowdstrike-1139400",
+      "sameVersion": false,
+      "descriptionHash": "b41754bf753add1a9b6f6828e08fde6b259a6046f6d06bd6254a5ec6b7fed93b",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139399",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-software-platform-safety-architect-autonomous-vehicles-nvidia-1139399",
+      "sameVersion": false,
+      "descriptionHash": "1fd03b89d943886e9056c20e770d6747a99d50ce1a92be6ad9238121e736e203",
+      "skills": [
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Statistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139397",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-product-manager-ads-ranking-reddit-1139397",
+      "sameVersion": false,
+      "descriptionHash": "53431e0e42a021ded9a8882b954e22182d5e4cc67a809174576ad90a044c6d15",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139395",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-trust-safety-policy-senior-user-rights-policy-senior-specialist-ie-reddit-1139395",
+      "sameVersion": false,
+      "descriptionHash": "4ad86130753fab0e5589abada4d219f10ba5fb658dfd5abc3c9ddb7b919f50c0",
+      "skills": []
+    },
+    {
+      "id": "remote ok:1139392",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-staff-software-engineer-go-security-platform-secrets-manager-gitlab-1139392",
+      "sameVersion": false,
+      "descriptionHash": "6201149240e5e91aa199be293a1369970a2297afbb69b308fc5223f8b50ec582",
+      "skills": [
+        {
+          "skill": "PostgreSQL",
+          "foundInCurrentText": true,
+          "indexedCue": "optional",
+          "currentCue": "optional"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "optional",
+          "currentCue": "optional"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139391",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-staff-software-engineer-procurement-integrations-agiloft-1139391",
+      "sameVersion": false,
+      "descriptionHash": "27e9dfc2d32956a5a95c69190340a1b182713f3fdc7150544ea8ee943bcd42d5",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139390",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-product-solutions-architect-events-management-veeva-systems-1139390",
+      "sameVersion": false,
+      "descriptionHash": "dcb4da1d5b4488754a5de2a6b6e3c087569fd81d08702263b8126f131685c195",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139389",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-incident-and-security-operations-lead-xsolla-1139389",
+      "sameVersion": false,
+      "descriptionHash": "90e31f941327e05ec01d981f8f18abf156cd3cd7007bcb766c4a57a9f5726b0d",
+      "skills": [
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139388",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-account-executive-asg-1139388",
+      "sameVersion": false,
+      "descriptionHash": "c267007e957f78f77b59f0d090a19debad99a01e9b7c9b5a914cc22d71af6735",
+      "skills": [
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139387",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-ux-researcher-blink-ux-1139387",
+      "sameVersion": false,
+      "descriptionHash": "b67b45969840800f45c2c0a122b209881fe024577b624f46fa2e840b6e4c8a64",
+      "skills": [
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139386",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-salesforce-administrator-absorb-1139386",
+      "sameVersion": false,
+      "descriptionHash": "b53617838bfbfae92c7d2401b735a7b86bfee973f2a44f037f27c8e95791d71e",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139385",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-account-executive-higher-education-everbridge-1139385",
+      "sameVersion": false,
+      "descriptionHash": "910aa6517db4acc529153b22a2eecdbcb63030664587613a65cf1775a6ce793b",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139384",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-expansion-account-executive-intermedia-1139384",
+      "sameVersion": false,
+      "descriptionHash": "5c513999e13e90f32f65c7dc56e1b06fe4886ceb8516929423c9e7524ee58ae3",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139383",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-product-manager-clinical-quality-reveleer-1139383",
+      "sameVersion": false,
+      "descriptionHash": "28ba239325f124389349849efb5b59dbacfe10757618545fc91f3b049cf86951",
+      "skills": [
+        {
+          "skill": "Negotiation",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Customer support",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139382",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-remote-opportunity-mind-computing-1139382",
+      "sameVersion": false,
+      "descriptionHash": "a2d9807eb9eb8879b19c9189699dae75d1d116f139a0a4411f34373f948609ba",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139381",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-aws-developer-remote-opportunity-mind-computing-1139381",
+      "sameVersion": false,
+      "descriptionHash": "04cc22e061bf26972b6f81375cd22fea4d33b2913ea79f6a4ad2fa422825aa8d",
+      "skills": [
+        {
+          "skill": "Node.js",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Terraform",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139380",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-pega-developer-remote-opportunity-mind-computing-1139380",
+      "sameVersion": false,
+      "descriptionHash": "8f72c0ca189551839b02bdd9a3377960ec7675932db49a02e9b49b892c0ce5ba",
+      "skills": [
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Agile",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remote ok:1139379",
+      "source": "Remote OK",
+      "url": "https://remoteok.com/remote-jobs/remote-principal-analyst-actuarial-services-reveleer-1139379",
+      "sameVersion": false,
+      "descriptionHash": "445eace0974daf42aecd8483d92d4c258eba3c4ed7a51b6d6df9d8881c180f8a",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Financial reporting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Statistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091138",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+      "sameVersion": true,
+      "descriptionHash": "114f860a3d09c451bcf2132038204694ef68551be0368921990b782eeaeba734",
+      "skills": [
+        {
+          "skill": "TypeScript",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "React",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Next.js",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Vue",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Angular",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Node.js",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Java",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Go",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Rust",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "C++",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091220",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220",
+      "sameVersion": true,
+      "descriptionHash": "cd90669288af92aede58d991b75249baea2fbf14d703f75b60771f928c8e4f0d",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Bookkeeping",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Financial reporting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Payroll",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Customer support",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Teaching",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2069746",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+      "sameVersion": true,
+      "descriptionHash": "e1799585dab2e436e1d54b9fe5bd2a9f6a526150dab90343d42ce3eb8096d92e",
+      "skills": [
+        {
+          "skill": "JavaScript",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "React",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "PostgreSQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Redis",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Kubernetes",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "HTML",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CSS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:1680495",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "sameVersion": true,
+      "descriptionHash": "14930b69bbb2f5a733e5606470a80ef1e82eb8d0da795a3c11f5f49a711dcb09",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Bookkeeping",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Data entry",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Quality assurance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091171",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171",
+      "sameVersion": true,
+      "descriptionHash": "65500c228bc3957b98bd9bd07dcbf8d08430e054986248afba48499b1a3daf43",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2086540",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+      "sameVersion": true,
+      "descriptionHash": "7c5a9f677a965a437291ec82a10dbec32bd1169b65ee50b9b2128d24ea4c3924",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091045",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "sameVersion": true,
+      "descriptionHash": "2a7c1062855489867485398550df0e2bfe5efce64d8a0f71c71f84dba16affc2",
+      "skills": [
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091168",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+      "sameVersion": true,
+      "descriptionHash": "9703e72d35af2581608e3d5989e033d1e2eea411da85240ad33159c20bfd5cb3",
+      "skills": [
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Patient care",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:1185979",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+      "sameVersion": true,
+      "descriptionHash": "46c1a8de21a120978136eb0e533697232aafafbaeca7f8c32d7c56d436745008",
+      "skills": [
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remotive:1749306",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+      "sameVersion": true,
+      "descriptionHash": "730ffc1803fdcd8d860c6268f95595d0ec271186d93bed26863a210a4e70ecf0",
+      "skills": [
+        {
+          "skill": "Lead generation",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Digital marketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "SEO",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091165",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "sameVersion": true,
+      "descriptionHash": "536814c76a3bffe5cb13ef4f40b9fae889cddaeda5abd9bcfaf30bea183ec947",
+      "skills": [
+        {
+          "skill": "JavaScript",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "TypeScript",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "React",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Next.js",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Docker",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "REST",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "remotive:2091179",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
+      "sameVersion": true,
+      "descriptionHash": "4e967059487edb03975fc0176f8a65ce59d501353ebb284dff909521d59713e2",
+      "skills": []
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/hargrovefirm/jobs/leader-of-erp-solutions",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/hargrovefirm/jobs/leader-of-erp-solutions?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "a44ba9cf2e8e353ea30da34aae8f98c36a874bb0e7da422aeebd3e5244f1ed6a",
+      "skills": [
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Supply chain",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Logistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/cdw/jobs/sr-partner-development-manager-frontier-labs",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/cdw/jobs/sr-partner-development-manager-frontier-labs?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "4dff918eca337df20d49265c2489baa089f5c053ad8a502e81f71c817dd9e876",
+      "skills": [
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Sales",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/soluna/jobs/senior-project-scheduler",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/soluna/jobs/senior-project-scheduler?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "81cdab7d9ff5d27528b89d579a4895fcb403cecc34c2680298b3e58b827a3646",
+      "skills": [
+        {
+          "skill": "Project management",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/dawam-business-solutions/jobs/operation-manager-egypt",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/dawam-business-solutions/jobs/operation-manager-egypt?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "2d5178fe3d40666e0f686cda36ed6cdc4e62909e044b7cd53edc435d462f1022",
+      "skills": [
+        {
+          "skill": "Financial reporting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Administration",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Procurement",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Quality assurance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/dine-development-corporation/jobs/technical-project-lead",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/dine-development-corporation/jobs/technical-project-lead?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "809052a9c04e89647bbfa679edd36a99b3e9ec4fc0c5f6f0d81b152ef97bf738",
+      "skills": [
+        {
+          "skill": "Ticketing",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Recruiting",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/ge-vernova/jobs/mea-east-sub-region-service-leader-gulf-pakistan-1127647051",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/ge-vernova/jobs/mea-east-sub-region-service-leader-gulf-pakistan-1127647051?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "25517ba7d73b18f38ecf68d6dd6ab5029a2dc5eb6ba7004f0213124227bbb792",
+      "skills": [
+        {
+          "skill": "Supply chain",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Logistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Localization",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/parexel/jobs/clinical-account-learning-lead-south-africa",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/parexel/jobs/clinical-account-learning-lead-south-africa?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "0fb8ccffe28a97ddd4a3541827c67c996c62ab69bec99033477fc4314f4f4d16",
+      "skills": [
+        {
+          "skill": "GCP",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Clinical research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Compliance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/ge-vernova/jobs/workforce-planning-analytics-manager",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/ge-vernova/jobs/workforce-planning-analytics-manager?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "f73c20b3929c2217560ec2018f140a30e2ecef44a23396dcd0c2fe1b6b7a80e7",
+      "skills": [
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/southern-new-hampshire-university/jobs/ai-solutions-partner",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/southern-new-hampshire-university/jobs/ai-solutions-partner?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "00c282d64c0b6bbc9c8be26e1e43f36be762193f7d93885b679a396fdd359cfd",
+      "skills": [
+        {
+          "skill": "Product management",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Teaching",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/parexel/jobs/feasibility-specialist-korean-speaker-fsp-contractor",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/parexel/jobs/feasibility-specialist-korean-speaker-fsp-contractor?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "0d0e7fe25e35916e6df2f64d438e9b46395469a13dd8c78535a07ee2fe7cd2a6",
+      "skills": [
+        {
+          "skill": "Research",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/lcmc-health/jobs/revenue-cycle-it-epic-application-lead-current-epic-certification-required",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/lcmc-health/jobs/revenue-cycle-it-epic-application-lead-current-epic-certification-required?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "ca38f16c87bbf3f0b20e9b71b3d73a78bf0cced89e22d8144d1005ff52e34f7d",
+      "skills": [
+        {
+          "skill": "Customer service",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Quality assurance",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/searadar/jobs/financial-business-partner",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/searadar/jobs/financial-business-partner?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "1471894dd17c5bc0455efb9941170fa2b7abee7d2c2a4a762ae7fc3a4ccf97b8",
+      "skills": [
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Accounting",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/tort-experts/jobs/data-analyst",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/tort-experts/jobs/data-analyst?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "75b3c218773d295a440f3a4d2ecd6a69ceb6efd18943a33f23b3526245a52b87",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Git",
+          "foundInCurrentText": true,
+          "indexedCue": "required",
+          "currentCue": "required"
+        },
+        {
+          "skill": "Salesforce",
+          "foundInCurrentText": true,
+          "indexedCue": "preferred",
+          "currentCue": "preferred"
+        },
+        {
+          "skill": "CRM",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Payroll",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Lead generation",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/modivcare/jobs/data-insights-analyst-ii",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/modivcare/jobs/data-insights-analyst-ii?utm_source=api",
+      "sameVersion": true,
+      "descriptionHash": "2d04b4271e4a2e3cdebf8d9806d64a5531117272b033c54edd15f90e4544eb4c",
+      "skills": [
+        {
+          "skill": "Python",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "SQL",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "AWS",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Azure",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Excel",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        },
+        {
+          "skill": "Statistics",
+          "foundInCurrentText": true,
+          "indexedCue": "mentioned",
+          "currentCue": "mentioned"
+        }
+      ]
+    }
+  ],
+  "limitation": "Machine consistency with fetched source text is not independent semantic validation. Changed versions are excluded from same-version totals. Original descriptions remain private."
+}

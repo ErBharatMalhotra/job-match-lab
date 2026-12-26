@@ -1,0 +1,5505 @@
+{
+  "revision": "144fb6cf6da5f8c497f6ab2e7f74973568e535c6",
+  "indexSha256": "f04f9673b419db786b6199dcf4a7104d4187534f55c756ace5b0351fc09af304",
+  "observedAt": "2026-12-26T06:33:09.737Z",
+  "groupedListings": 4633,
+  "fields": {
+    "Technology": {
+      "recent": 167,
+      "countries": {
+        "India": {
+          "supported": 27,
+          "unknown": 50,
+          "restricted": 90,
+          "withMentions": 19,
+          "withRequired": 9,
+          "linked": 27
+        },
+        "United States": {
+          "supported": 93,
+          "unknown": 42,
+          "restricted": 32,
+          "withMentions": 81,
+          "withRequired": 36,
+          "linked": 93
+        },
+        "United Kingdom": {
+          "supported": 29,
+          "unknown": 47,
+          "restricted": 91,
+          "withMentions": 21,
+          "withRequired": 8,
+          "linked": 29
+        },
+        "Canada": {
+          "supported": 34,
+          "unknown": 44,
+          "restricted": 89,
+          "withMentions": 24,
+          "withRequired": 13,
+          "linked": 34
+        },
+        "Germany": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Australia": {
+          "supported": 25,
+          "unknown": 48,
+          "restricted": 94,
+          "withMentions": 17,
+          "withRequired": 8,
+          "linked": 25
+        },
+        "France": {
+          "supported": 26,
+          "unknown": 46,
+          "restricted": 95,
+          "withMentions": 18,
+          "withRequired": 9,
+          "linked": 26
+        },
+        "Brazil": {
+          "supported": 31,
+          "unknown": 48,
+          "restricted": 88,
+          "withMentions": 23,
+          "withRequired": 11,
+          "linked": 31
+        },
+        "Japan": {
+          "supported": 25,
+          "unknown": 48,
+          "restricted": 94,
+          "withMentions": 17,
+          "withRequired": 8,
+          "linked": 25
+        },
+        "Belarus": {
+          "supported": 21,
+          "unknown": 51,
+          "restricted": 95,
+          "withMentions": 13,
+          "withRequired": 6,
+          "linked": 21
+        },
+        "Colombia": {
+          "supported": 25,
+          "unknown": 47,
+          "restricted": 95,
+          "withMentions": 17,
+          "withRequired": 8,
+          "linked": 25
+        },
+        "Estonia": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Ireland": {
+          "supported": 25,
+          "unknown": 47,
+          "restricted": 95,
+          "withMentions": 17,
+          "withRequired": 8,
+          "linked": 25
+        },
+        "Italy": {
+          "supported": 24,
+          "unknown": 49,
+          "restricted": 94,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Mexico": {
+          "supported": 25,
+          "unknown": 48,
+          "restricted": 94,
+          "withMentions": 17,
+          "withRequired": 7,
+          "linked": 25
+        },
+        "Netherlands": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "New Zealand": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Pakistan": {
+          "supported": 21,
+          "unknown": 51,
+          "restricted": 95,
+          "withMentions": 13,
+          "withRequired": 6,
+          "linked": 21
+        },
+        "Panama": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Poland": {
+          "supported": 32,
+          "unknown": 45,
+          "restricted": 90,
+          "withMentions": 24,
+          "withRequired": 13,
+          "linked": 32
+        },
+        "Portugal": {
+          "supported": 26,
+          "unknown": 48,
+          "restricted": 93,
+          "withMentions": 18,
+          "withRequired": 7,
+          "linked": 26
+        },
+        "Singapore": {
+          "supported": 25,
+          "unknown": 47,
+          "restricted": 95,
+          "withMentions": 17,
+          "withRequired": 8,
+          "linked": 25
+        },
+        "Slovakia": {
+          "supported": 24,
+          "unknown": 48,
+          "restricted": 95,
+          "withMentions": 16,
+          "withRequired": 7,
+          "linked": 24
+        },
+        "Spain": {
+          "supported": 26,
+          "unknown": 48,
+          "restricted": 93,
+          "withMentions": 18,
+          "withRequired": 7,
+          "linked": 26
+        }
+      }
+    },
+    "Design & Creative": {
+      "recent": 31,
+      "countries": {
+        "India": {
+          "supported": 12,
+          "unknown": 6,
+          "restricted": 13,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 12
+        },
+        "United States": {
+          "supported": 21,
+          "unknown": 6,
+          "restricted": 4,
+          "withMentions": 12,
+          "withRequired": 8,
+          "linked": 21
+        },
+        "United Kingdom": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Canada": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Germany": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Australia": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "France": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Brazil": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Japan": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Belarus": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Colombia": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Estonia": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Ireland": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Italy": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Mexico": {
+          "supported": 13,
+          "unknown": 6,
+          "restricted": 12,
+          "withMentions": 6,
+          "withRequired": 2,
+          "linked": 13
+        },
+        "Netherlands": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "New Zealand": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Pakistan": {
+          "supported": 12,
+          "unknown": 6,
+          "restricted": 13,
+          "withMentions": 5,
+          "withRequired": 3,
+          "linked": 12
+        },
+        "Panama": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Poland": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Portugal": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Singapore": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Slovakia": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        },
+        "Spain": {
+          "supported": 11,
+          "unknown": 6,
+          "restricted": 14,
+          "withMentions": 4,
+          "withRequired": 2,
+          "linked": 11
+        }
+      }
+    },
+    "Marketing & Content": {
+      "recent": 60,
+      "countries": {
+        "India": {
+          "supported": 12,
+          "unknown": 13,
+          "restricted": 35,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 12
+        },
+        "United States": {
+          "supported": 37,
+          "unknown": 12,
+          "restricted": 11,
+          "withMentions": 34,
+          "withRequired": 17,
+          "linked": 37
+        },
+        "United Kingdom": {
+          "supported": 17,
+          "unknown": 11,
+          "restricted": 32,
+          "withMentions": 15,
+          "withRequired": 8,
+          "linked": 17
+        },
+        "Canada": {
+          "supported": 13,
+          "unknown": 12,
+          "restricted": 35,
+          "withMentions": 11,
+          "withRequired": 5,
+          "linked": 13
+        },
+        "Germany": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 6,
+          "linked": 13
+        },
+        "Australia": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "France": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 7,
+          "linked": 13
+        },
+        "Brazil": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Japan": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Belarus": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Colombia": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 4,
+          "linked": 11
+        },
+        "Estonia": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Ireland": {
+          "supported": 12,
+          "unknown": 11,
+          "restricted": 37,
+          "withMentions": 10,
+          "withRequired": 6,
+          "linked": 12
+        },
+        "Italy": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 7,
+          "linked": 13
+        },
+        "Mexico": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 5,
+          "linked": 13
+        },
+        "Netherlands": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 6,
+          "linked": 13
+        },
+        "New Zealand": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Pakistan": {
+          "supported": 10,
+          "unknown": 13,
+          "restricted": 37,
+          "withMentions": 8,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Panama": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 4,
+          "linked": 11
+        },
+        "Poland": {
+          "supported": 12,
+          "unknown": 11,
+          "restricted": 37,
+          "withMentions": 10,
+          "withRequired": 6,
+          "linked": 12
+        },
+        "Portugal": {
+          "supported": 12,
+          "unknown": 11,
+          "restricted": 37,
+          "withMentions": 10,
+          "withRequired": 6,
+          "linked": 12
+        },
+        "Singapore": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Slovakia": {
+          "supported": 11,
+          "unknown": 12,
+          "restricted": 37,
+          "withMentions": 9,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Spain": {
+          "supported": 13,
+          "unknown": 11,
+          "restricted": 36,
+          "withMentions": 11,
+          "withRequired": 7,
+          "linked": 13
+        }
+      }
+    },
+    "Sales & Business Development": {
+      "recent": 136,
+      "countries": {
+        "India": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 10
+        },
+        "United States": {
+          "supported": 66,
+          "unknown": 31,
+          "restricted": 39,
+          "withMentions": 66,
+          "withRequired": 27,
+          "linked": 66
+        },
+        "United Kingdom": {
+          "supported": 19,
+          "unknown": 31,
+          "restricted": 86,
+          "withMentions": 19,
+          "withRequired": 11,
+          "linked": 19
+        },
+        "Canada": {
+          "supported": 11,
+          "unknown": 32,
+          "restricted": 93,
+          "withMentions": 11,
+          "withRequired": 4,
+          "linked": 11
+        },
+        "Germany": {
+          "supported": 20,
+          "unknown": 31,
+          "restricted": 85,
+          "withMentions": 20,
+          "withRequired": 8,
+          "linked": 20
+        },
+        "Australia": {
+          "supported": 12,
+          "unknown": 33,
+          "restricted": 91,
+          "withMentions": 12,
+          "withRequired": 5,
+          "linked": 12
+        },
+        "France": {
+          "supported": 11,
+          "unknown": 32,
+          "restricted": 93,
+          "withMentions": 11,
+          "withRequired": 5,
+          "linked": 11
+        },
+        "Brazil": {
+          "supported": 14,
+          "unknown": 31,
+          "restricted": 91,
+          "withMentions": 14,
+          "withRequired": 4,
+          "linked": 14
+        },
+        "Japan": {
+          "supported": 10,
+          "unknown": 33,
+          "restricted": 93,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Belarus": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Colombia": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 10
+        },
+        "Estonia": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Ireland": {
+          "supported": 14,
+          "unknown": 32,
+          "restricted": 90,
+          "withMentions": 14,
+          "withRequired": 5,
+          "linked": 14
+        },
+        "Italy": {
+          "supported": 13,
+          "unknown": 32,
+          "restricted": 91,
+          "withMentions": 13,
+          "withRequired": 4,
+          "linked": 13
+        },
+        "Mexico": {
+          "supported": 12,
+          "unknown": 32,
+          "restricted": 92,
+          "withMentions": 12,
+          "withRequired": 5,
+          "linked": 12
+        },
+        "Netherlands": {
+          "supported": 13,
+          "unknown": 32,
+          "restricted": 91,
+          "withMentions": 13,
+          "withRequired": 5,
+          "linked": 13
+        },
+        "New Zealand": {
+          "supported": 9,
+          "unknown": 33,
+          "restricted": 94,
+          "withMentions": 9,
+          "withRequired": 3,
+          "linked": 9
+        },
+        "Pakistan": {
+          "supported": 9,
+          "unknown": 33,
+          "restricted": 94,
+          "withMentions": 9,
+          "withRequired": 3,
+          "linked": 9
+        },
+        "Panama": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 10
+        },
+        "Poland": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Portugal": {
+          "supported": 12,
+          "unknown": 32,
+          "restricted": 92,
+          "withMentions": 12,
+          "withRequired": 5,
+          "linked": 12
+        },
+        "Singapore": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 10
+        },
+        "Slovakia": {
+          "supported": 10,
+          "unknown": 32,
+          "restricted": 94,
+          "withMentions": 10,
+          "withRequired": 4,
+          "linked": 10
+        },
+        "Spain": {
+          "supported": 12,
+          "unknown": 32,
+          "restricted": 92,
+          "withMentions": 12,
+          "withRequired": 5,
+          "linked": 12
+        }
+      }
+    },
+    "Customer Support": {
+      "recent": 61,
+      "countries": {
+        "India": {
+          "supported": 6,
+          "unknown": 23,
+          "restricted": 32,
+          "withMentions": 5,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "United States": {
+          "supported": 28,
+          "unknown": 23,
+          "restricted": 10,
+          "withMentions": 27,
+          "withRequired": 11,
+          "linked": 28
+        },
+        "United Kingdom": {
+          "supported": 6,
+          "unknown": 24,
+          "restricted": 31,
+          "withMentions": 5,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Canada": {
+          "supported": 7,
+          "unknown": 23,
+          "restricted": 31,
+          "withMentions": 6,
+          "withRequired": 1,
+          "linked": 7
+        },
+        "Germany": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Australia": {
+          "supported": 5,
+          "unknown": 22,
+          "restricted": 34,
+          "withMentions": 4,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "France": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Brazil": {
+          "supported": 3,
+          "unknown": 24,
+          "restricted": 34,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Japan": {
+          "supported": 5,
+          "unknown": 22,
+          "restricted": 34,
+          "withMentions": 4,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "Belarus": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Colombia": {
+          "supported": 3,
+          "unknown": 24,
+          "restricted": 34,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Estonia": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Ireland": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Italy": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Mexico": {
+          "supported": 3,
+          "unknown": 24,
+          "restricted": 34,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Netherlands": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "New Zealand": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Pakistan": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Panama": {
+          "supported": 4,
+          "unknown": 24,
+          "restricted": 33,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Poland": {
+          "supported": 6,
+          "unknown": 22,
+          "restricted": 33,
+          "withMentions": 5,
+          "withRequired": 1,
+          "linked": 6
+        },
+        "Portugal": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Singapore": {
+          "supported": 5,
+          "unknown": 22,
+          "restricted": 34,
+          "withMentions": 4,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "Slovakia": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Spain": {
+          "supported": 4,
+          "unknown": 23,
+          "restricted": 34,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        }
+      }
+    },
+    "Finance & Accounting": {
+      "recent": 69,
+      "countries": {
+        "India": {
+          "supported": 12,
+          "unknown": 8,
+          "restricted": 49,
+          "withMentions": 9,
+          "withRequired": 3,
+          "linked": 12
+        },
+        "United States": {
+          "supported": 52,
+          "unknown": 9,
+          "restricted": 8,
+          "withMentions": 46,
+          "withRequired": 11,
+          "linked": 52
+        },
+        "United Kingdom": {
+          "supported": 10,
+          "unknown": 9,
+          "restricted": 50,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Canada": {
+          "supported": 12,
+          "unknown": 9,
+          "restricted": 48,
+          "withMentions": 9,
+          "withRequired": 0,
+          "linked": 12
+        },
+        "Germany": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Australia": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "France": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Brazil": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Japan": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Belarus": {
+          "supported": 8,
+          "unknown": 10,
+          "restricted": 51,
+          "withMentions": 5,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Colombia": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Estonia": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Ireland": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Italy": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Mexico": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Netherlands": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "New Zealand": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Pakistan": {
+          "supported": 10,
+          "unknown": 9,
+          "restricted": 50,
+          "withMentions": 7,
+          "withRequired": 2,
+          "linked": 10
+        },
+        "Panama": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Poland": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Portugal": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Singapore": {
+          "supported": 9,
+          "unknown": 9,
+          "restricted": 51,
+          "withMentions": 6,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Slovakia": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 51,
+          "withMentions": 7,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Spain": {
+          "supported": 11,
+          "unknown": 8,
+          "restricted": 50,
+          "withMentions": 8,
+          "withRequired": 1,
+          "linked": 11
+        }
+      }
+    },
+    "People & HR": {
+      "recent": 40,
+      "countries": {
+        "India": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "United States": {
+          "supported": 15,
+          "unknown": 14,
+          "restricted": 11,
+          "withMentions": 13,
+          "withRequired": 5,
+          "linked": 15
+        },
+        "United Kingdom": {
+          "supported": 5,
+          "unknown": 13,
+          "restricted": 22,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "Canada": {
+          "supported": 7,
+          "unknown": 14,
+          "restricted": 19,
+          "withMentions": 5,
+          "withRequired": 4,
+          "linked": 7
+        },
+        "Germany": {
+          "supported": 5,
+          "unknown": 13,
+          "restricted": 22,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 5
+        },
+        "Australia": {
+          "supported": 5,
+          "unknown": 14,
+          "restricted": 21,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "France": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Brazil": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Japan": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Belarus": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Colombia": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Estonia": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Ireland": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Italy": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Mexico": {
+          "supported": 7,
+          "unknown": 14,
+          "restricted": 19,
+          "withMentions": 5,
+          "withRequired": 3,
+          "linked": 7
+        },
+        "Netherlands": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "New Zealand": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Pakistan": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Panama": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Poland": {
+          "supported": 5,
+          "unknown": 13,
+          "restricted": 22,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 5
+        },
+        "Portugal": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Singapore": {
+          "supported": 3,
+          "unknown": 14,
+          "restricted": 23,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 3
+        },
+        "Slovakia": {
+          "supported": 4,
+          "unknown": 13,
+          "restricted": 23,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Spain": {
+          "supported": 5,
+          "unknown": 13,
+          "restricted": 22,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 5
+        }
+      }
+    },
+    "Operations & Administration": {
+      "recent": 25,
+      "countries": {
+        "India": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "United States": {
+          "supported": 10,
+          "unknown": 8,
+          "restricted": 7,
+          "withMentions": 10,
+          "withRequired": 5,
+          "linked": 10
+        },
+        "United Kingdom": {
+          "supported": 4,
+          "unknown": 7,
+          "restricted": 14,
+          "withMentions": 3,
+          "withRequired": 2,
+          "linked": 4
+        },
+        "Canada": {
+          "supported": 1,
+          "unknown": 8,
+          "restricted": 16,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Germany": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Australia": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "France": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Brazil": {
+          "supported": 1,
+          "unknown": 8,
+          "restricted": 16,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Japan": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Belarus": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Colombia": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Estonia": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Ireland": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Italy": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Mexico": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Netherlands": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "New Zealand": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Pakistan": {
+          "supported": 1,
+          "unknown": 8,
+          "restricted": 16,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Panama": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Poland": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Portugal": {
+          "supported": 1,
+          "unknown": 8,
+          "restricted": 16,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Singapore": {
+          "supported": 1,
+          "unknown": 7,
+          "restricted": 17,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Slovakia": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Spain": {
+          "supported": 0,
+          "unknown": 8,
+          "restricted": 17,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        }
+      }
+    },
+    "Product & Project": {
+      "recent": 59,
+      "countries": {
+        "India": {
+          "supported": 2,
+          "unknown": 11,
+          "restricted": 46,
+          "withMentions": 1,
+          "withRequired": 1,
+          "linked": 2
+        },
+        "United States": {
+          "supported": 32,
+          "unknown": 11,
+          "restricted": 16,
+          "withMentions": 28,
+          "withRequired": 6,
+          "linked": 32
+        },
+        "United Kingdom": {
+          "supported": 4,
+          "unknown": 11,
+          "restricted": 44,
+          "withMentions": 3,
+          "withRequired": 2,
+          "linked": 4
+        },
+        "Canada": {
+          "supported": 4,
+          "unknown": 11,
+          "restricted": 44,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "Germany": {
+          "supported": 4,
+          "unknown": 10,
+          "restricted": 45,
+          "withMentions": 3,
+          "withRequired": 2,
+          "linked": 4
+        },
+        "Australia": {
+          "supported": 2,
+          "unknown": 11,
+          "restricted": 46,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 2
+        },
+        "France": {
+          "supported": 3,
+          "unknown": 11,
+          "restricted": 45,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 3
+        },
+        "Brazil": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Japan": {
+          "supported": 2,
+          "unknown": 11,
+          "restricted": 46,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 2
+        },
+        "Belarus": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Colombia": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Estonia": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Ireland": {
+          "supported": 3,
+          "unknown": 11,
+          "restricted": 45,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 3
+        },
+        "Italy": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Mexico": {
+          "supported": 4,
+          "unknown": 11,
+          "restricted": 44,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 4
+        },
+        "Netherlands": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "New Zealand": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Pakistan": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Panama": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Poland": {
+          "supported": 2,
+          "unknown": 10,
+          "restricted": 47,
+          "withMentions": 1,
+          "withRequired": 1,
+          "linked": 2
+        },
+        "Portugal": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Singapore": {
+          "supported": 2,
+          "unknown": 11,
+          "restricted": 46,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 2
+        },
+        "Slovakia": {
+          "supported": 1,
+          "unknown": 11,
+          "restricted": 47,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Spain": {
+          "supported": 2,
+          "unknown": 10,
+          "restricted": 47,
+          "withMentions": 1,
+          "withRequired": 1,
+          "linked": 2
+        }
+      }
+    },
+    "Healthcare": {
+      "recent": 34,
+      "countries": {
+        "India": {
+          "supported": 7,
+          "unknown": 6,
+          "restricted": 21,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "United States": {
+          "supported": 26,
+          "unknown": 5,
+          "restricted": 3,
+          "withMentions": 18,
+          "withRequired": 7,
+          "linked": 26
+        },
+        "United Kingdom": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Canada": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Germany": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Australia": {
+          "supported": 7,
+          "unknown": 6,
+          "restricted": 21,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "France": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Brazil": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Japan": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Belarus": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Colombia": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Estonia": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Ireland": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Italy": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Mexico": {
+          "supported": 7,
+          "unknown": 6,
+          "restricted": 21,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Netherlands": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "New Zealand": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Pakistan": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Panama": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Poland": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Portugal": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Singapore": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Slovakia": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Spain": {
+          "supported": 6,
+          "unknown": 6,
+          "restricted": 22,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 6
+        }
+      }
+    },
+    "Education": {
+      "recent": 21,
+      "countries": {
+        "India": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "United States": {
+          "supported": 19,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 12,
+          "withRequired": 3,
+          "linked": 19
+        },
+        "United Kingdom": {
+          "supported": 8,
+          "unknown": 1,
+          "restricted": 12,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 8
+        },
+        "Canada": {
+          "supported": 10,
+          "unknown": 0,
+          "restricted": 11,
+          "withMentions": 5,
+          "withRequired": 3,
+          "linked": 10
+        },
+        "Germany": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Australia": {
+          "supported": 8,
+          "unknown": 1,
+          "restricted": 12,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 8
+        },
+        "France": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Brazil": {
+          "supported": 8,
+          "unknown": 0,
+          "restricted": 13,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 8
+        },
+        "Japan": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Belarus": {
+          "supported": 6,
+          "unknown": 2,
+          "restricted": 13,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Colombia": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Estonia": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Ireland": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Italy": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Mexico": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Netherlands": {
+          "supported": 8,
+          "unknown": 1,
+          "restricted": 12,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 8
+        },
+        "New Zealand": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Pakistan": {
+          "supported": 6,
+          "unknown": 2,
+          "restricted": 13,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 6
+        },
+        "Panama": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Poland": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Portugal": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Singapore": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Slovakia": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Spain": {
+          "supported": 7,
+          "unknown": 1,
+          "restricted": 13,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        }
+      }
+    },
+    "Legal & Compliance": {
+      "recent": 29,
+      "countries": {
+        "India": {
+          "supported": 9,
+          "unknown": 3,
+          "restricted": 17,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 9
+        },
+        "United States": {
+          "supported": 23,
+          "unknown": 2,
+          "restricted": 4,
+          "withMentions": 13,
+          "withRequired": 6,
+          "linked": 23
+        },
+        "United Kingdom": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Canada": {
+          "supported": 9,
+          "unknown": 3,
+          "restricted": 17,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 9
+        },
+        "Germany": {
+          "supported": 9,
+          "unknown": 3,
+          "restricted": 17,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 9
+        },
+        "Australia": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "France": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Brazil": {
+          "supported": 10,
+          "unknown": 2,
+          "restricted": 17,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Japan": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Belarus": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Colombia": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Estonia": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Ireland": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Italy": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Mexico": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Netherlands": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "New Zealand": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Pakistan": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Panama": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Poland": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Portugal": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Singapore": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Slovakia": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Spain": {
+          "supported": 8,
+          "unknown": 3,
+          "restricted": 18,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 8
+        }
+      }
+    },
+    "Engineering & Manufacturing": {
+      "recent": 63,
+      "countries": {
+        "India": {
+          "supported": 10,
+          "unknown": 16,
+          "restricted": 37,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 10
+        },
+        "United States": {
+          "supported": 42,
+          "unknown": 13,
+          "restricted": 8,
+          "withMentions": 34,
+          "withRequired": 19,
+          "linked": 42
+        },
+        "United Kingdom": {
+          "supported": 15,
+          "unknown": 15,
+          "restricted": 33,
+          "withMentions": 7,
+          "withRequired": 5,
+          "linked": 15
+        },
+        "Canada": {
+          "supported": 13,
+          "unknown": 13,
+          "restricted": 37,
+          "withMentions": 5,
+          "withRequired": 4,
+          "linked": 13
+        },
+        "Germany": {
+          "supported": 11,
+          "unknown": 15,
+          "restricted": 37,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 11
+        },
+        "Australia": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "France": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Brazil": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Japan": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Belarus": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Colombia": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Estonia": {
+          "supported": 10,
+          "unknown": 15,
+          "restricted": 38,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Ireland": {
+          "supported": 10,
+          "unknown": 15,
+          "restricted": 38,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Italy": {
+          "supported": 12,
+          "unknown": 15,
+          "restricted": 36,
+          "withMentions": 4,
+          "withRequired": 1,
+          "linked": 12
+        },
+        "Mexico": {
+          "supported": 10,
+          "unknown": 16,
+          "restricted": 37,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 10
+        },
+        "Netherlands": {
+          "supported": 10,
+          "unknown": 15,
+          "restricted": 38,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "New Zealand": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Pakistan": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Panama": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Poland": {
+          "supported": 10,
+          "unknown": 15,
+          "restricted": 38,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Portugal": {
+          "supported": 11,
+          "unknown": 15,
+          "restricted": 37,
+          "withMentions": 3,
+          "withRequired": 1,
+          "linked": 11
+        },
+        "Singapore": {
+          "supported": 9,
+          "unknown": 16,
+          "restricted": 38,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Slovakia": {
+          "supported": 10,
+          "unknown": 15,
+          "restricted": 38,
+          "withMentions": 2,
+          "withRequired": 1,
+          "linked": 10
+        },
+        "Spain": {
+          "supported": 13,
+          "unknown": 13,
+          "restricted": 37,
+          "withMentions": 4,
+          "withRequired": 1,
+          "linked": 13
+        }
+      }
+    },
+    "Logistics & Supply Chain": {
+      "recent": 3,
+      "countries": {
+        "India": {
+          "supported": 3,
+          "unknown": 0,
+          "restricted": 0,
+          "withMentions": 3,
+          "withRequired": 2,
+          "linked": 3
+        },
+        "United States": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "United Kingdom": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Canada": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Germany": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Australia": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "France": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Brazil": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Japan": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Belarus": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Colombia": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Estonia": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Ireland": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Italy": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Mexico": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Netherlands": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "New Zealand": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Pakistan": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Panama": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Poland": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Portugal": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Singapore": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Slovakia": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Spain": {
+          "supported": 1,
+          "unknown": 0,
+          "restricted": 2,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        }
+      }
+    },
+    "Science & Research": {
+      "recent": 17,
+      "countries": {
+        "India": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "United States": {
+          "supported": 13,
+          "unknown": 3,
+          "restricted": 1,
+          "withMentions": 8,
+          "withRequired": 3,
+          "linked": 13
+        },
+        "United Kingdom": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Canada": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Germany": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Australia": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "France": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Brazil": {
+          "supported": 9,
+          "unknown": 2,
+          "restricted": 6,
+          "withMentions": 4,
+          "withRequired": 0,
+          "linked": 9
+        },
+        "Japan": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Belarus": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Colombia": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Estonia": {
+          "supported": 8,
+          "unknown": 2,
+          "restricted": 7,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Ireland": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Italy": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Mexico": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Netherlands": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "New Zealand": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Pakistan": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Panama": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Poland": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Portugal": {
+          "supported": 8,
+          "unknown": 2,
+          "restricted": 7,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Singapore": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        },
+        "Slovakia": {
+          "supported": 8,
+          "unknown": 2,
+          "restricted": 7,
+          "withMentions": 3,
+          "withRequired": 0,
+          "linked": 8
+        },
+        "Spain": {
+          "supported": 7,
+          "unknown": 3,
+          "restricted": 7,
+          "withMentions": 2,
+          "withRequired": 0,
+          "linked": 7
+        }
+      }
+    },
+    "Languages & Translation": {
+      "recent": 11,
+      "countries": {
+        "India": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "United States": {
+          "supported": 4,
+          "unknown": 4,
+          "restricted": 3,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 4
+        },
+        "United Kingdom": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Canada": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Germany": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Australia": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "France": {
+          "supported": 1,
+          "unknown": 4,
+          "restricted": 6,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Brazil": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Japan": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Belarus": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Colombia": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Estonia": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Ireland": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Italy": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Mexico": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Netherlands": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "New Zealand": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Pakistan": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Panama": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Poland": {
+          "supported": 1,
+          "unknown": 4,
+          "restricted": 6,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Portugal": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Singapore": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        },
+        "Slovakia": {
+          "supported": 1,
+          "unknown": 4,
+          "restricted": 6,
+          "withMentions": 1,
+          "withRequired": 0,
+          "linked": 1
+        },
+        "Spain": {
+          "supported": 0,
+          "unknown": 4,
+          "restricted": 7,
+          "withMentions": 0,
+          "withRequired": 0,
+          "linked": 0
+        }
+      }
+    },
+    "Other": {
+      "recent": 120,
+      "countries": {
+        "India": {
+          "supported": 28,
+          "unknown": 20,
+          "restricted": 72,
+          "withMentions": 11,
+          "withRequired": 4,
+          "linked": 28
+        },
+        "United States": {
+          "supported": 88,
+          "unknown": 18,
+          "restricted": 14,
+          "withMentions": 53,
+          "withRequired": 22,
+          "linked": 88
+        },
+        "United Kingdom": {
+          "supported": 30,
+          "unknown": 20,
+          "restricted": 70,
+          "withMentions": 13,
+          "withRequired": 4,
+          "linked": 30
+        },
+        "Canada": {
+          "supported": 31,
+          "unknown": 18,
+          "restricted": 71,
+          "withMentions": 14,
+          "withRequired": 4,
+          "linked": 31
+        },
+        "Germany": {
+          "supported": 27,
+          "unknown": 20,
+          "restricted": 73,
+          "withMentions": 10,
+          "withRequired": 2,
+          "linked": 27
+        },
+        "Australia": {
+          "supported": 27,
+          "unknown": 20,
+          "restricted": 73,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 27
+        },
+        "France": {
+          "supported": 27,
+          "unknown": 20,
+          "restricted": 73,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 27
+        },
+        "Brazil": {
+          "supported": 28,
+          "unknown": 19,
+          "restricted": 73,
+          "withMentions": 11,
+          "withRequired": 3,
+          "linked": 28
+        },
+        "Japan": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Belarus": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Colombia": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Estonia": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Ireland": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Italy": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Mexico": {
+          "supported": 27,
+          "unknown": 19,
+          "restricted": 74,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 27
+        },
+        "Netherlands": {
+          "supported": 27,
+          "unknown": 20,
+          "restricted": 73,
+          "withMentions": 10,
+          "withRequired": 3,
+          "linked": 27
+        },
+        "New Zealand": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Pakistan": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Panama": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Poland": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Portugal": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Singapore": {
+          "supported": 27,
+          "unknown": 20,
+          "restricted": 73,
+          "withMentions": 10,
+          "withRequired": 2,
+          "linked": 27
+        },
+        "Slovakia": {
+          "supported": 26,
+          "unknown": 20,
+          "restricted": 74,
+          "withMentions": 9,
+          "withRequired": 2,
+          "linked": 26
+        },
+        "Spain": {
+          "supported": 28,
+          "unknown": 20,
+          "restricted": 72,
+          "withMentions": 11,
+          "withRequired": 3,
+          "linked": 28
+        }
+      }
+    }
+  },
+  "tasks": {
+    "India": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "United States": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 2,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": [
+                {
+                  "skill": "Agile",
+                  "mentions": 1
+                },
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 2,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 3,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": [
+                {
+                  "skill": "Excel",
+                  "mentions": 2
+                }
+              ]
+            },
+            {
+              "id": "advise",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 3,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "United Kingdom": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Canada": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Germany": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Australia": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": [
+                {
+                  "skill": "Agile",
+                  "mentions": 1
+                },
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "France": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Brazil": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Japan": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Belarus": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Colombia": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Estonia": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Ireland": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": [
+                {
+                  "skill": "Project management",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Italy": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Mexico": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Netherlands": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "New Zealand": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Pakistan": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Panama": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Poland": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Portugal": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Singapore": {
+      "bi": {
+        "mentions": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": [
+                {
+                  "skill": "SQL",
+                  "mentions": 1
+                }
+              ]
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": [
+                {
+                  "skill": "Research",
+                  "mentions": 1
+                },
+                {
+                  "skill": "SQL",
+                  "mentions": 1
+                },
+                {
+                  "skill": "Statistics",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 1,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": [
+                {
+                  "skill": "Research",
+                  "mentions": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Slovakia": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    },
+    "Spain": {
+      "bi": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "report",
+              "supportedSkills": []
+            },
+            {
+              "id": "interpret",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "project": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "status",
+              "supportedSkills": []
+            },
+            {
+              "id": "coordinate",
+              "supportedSkills": []
+            }
+          ]
+        }
+      },
+      "management": {
+        "mentions": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        },
+        "explicit": {
+          "listings": 0,
+          "tasks": [
+            {
+              "id": "study",
+              "supportedSkills": []
+            },
+            {
+              "id": "advise",
+              "supportedSkills": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "limitation": "Heuristic field and title matching; country support is text evidence only. Counts are grouped recent listings at snapshot time, not market totals or validated proficiency."
+}
