@@ -1,7 +1,7 @@
 {
   "id": "193-country-coverage",
   "stage": "Understand / Plan / Build / Test / Review / Document / Ship",
-  "task": "Expand country selection from nine to 23 explicitly matched countries across the workspace.",
+  "task": "Expand country selection from nine to 24 explicitly matched countries across the workspace.",
   "reviewedForPublic": true,
   "startedAt": null,
   "endedAt": null,
