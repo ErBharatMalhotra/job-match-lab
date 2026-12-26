@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:07:05.782Z",
+  "generatedAt": "2026-12-26T22:20:51.457Z",
   "totalIndexed": 5606,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
@@ -32,12 +32,6 @@
       "fetched": 36,
       "indexed": 219,
       "recent": 36
-    },
-    "Arbeitnow UK": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 10,
-      "recent": 0
     },
     "We Work Remotely": {
       "state": "ok",
@@ -74,6 +68,12 @@
       "fetched": 100,
       "indexed": 113,
       "recent": 100
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 10,
+      "recent": 0
     }
   },
   "fields": {

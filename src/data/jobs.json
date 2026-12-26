@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:07:05.782Z",
+  "generatedAt": "2026-12-26T22:20:51.457Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -40,17 +40,6 @@
       "requests": 2,
       "checkedAt": "2026-12-26T21:06:58.208Z",
       "lastSuccessAt": "2026-12-26T21:06:58.208Z"
-    },
-    {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "error": "Source cooldown active",
-      "requests": 0,
-      "checkedAt": "2026-12-26T21:06:58.208Z",
-      "consecutiveFailures": 4,
-      "retryAt": "2026-12-26T21:39:29.981Z",
-      "lastSuccessAt": "2026-12-25T04:53:21.681Z",
-      "skipped": true
     },
     {
       "source": "We Work Remotely",
@@ -101,6 +90,16 @@
       "requests": 2,
       "checkedAt": "2026-12-26T21:07:05.772Z",
       "lastSuccessAt": "2026-12-26T21:07:05.772Z"
+    },
+    {
+      "source": "Arbeitnow UK",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2026-12-26T22:20:51.457Z",
+      "consecutiveFailures": 5,
+      "retryAt": "2026-12-27T14:20:51.457Z",
+      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
     }
   ],
   "jobs": [
@@ -182714,5 +182713,6 @@
       "changes": []
     }
   ],
-  "lastFeedAttemptAt": "2026-12-26T21:06:31.488Z"
+  "lastFeedAttemptAt": "2026-12-26T21:06:31.488Z",
+  "lastPartialRepairAt": "2026-12-26T22:20:51.457Z"
 }
