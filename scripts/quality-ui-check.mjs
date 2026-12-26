@@ -23,7 +23,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({
     json: { generatedAt: now, jobs: servedJobs, sourceStatus: [] }
   }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   assert.equal(await page.locator('.job-row').count(), 1);
   await page.getByLabel('Source filter').selectOption('B');

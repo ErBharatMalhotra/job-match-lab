@@ -105,7 +105,7 @@ try {
   await skillsPage.route('**/assets/jobs-*.json', route => route.fulfill({
     json: { generatedAt:now.toISOString(), sourceStatus:[], jobs:skillJobs }
   }));
-  await skillsPage.goto(base, { waitUntil:'networkidle' });
+  await skillsPage.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   const skillSearch = skillsPage.getByLabel('Search title, company or skill');
   await skillSearch.fill('Java');
   await skillsPage.locator('.job-row').filter({ hasText:'Java developer' }).waitFor();
@@ -130,7 +130,7 @@ try {
   await expiryPage.route('**/assets/jobs-*.json', route => route.fulfill({
     json:{ generatedAt:now.toISOString(), sourceStatus:[], jobs:expiryJobs }
   }));
-  await expiryPage.goto(base, { waitUntil:'networkidle' });
+  await expiryPage.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await expect(expiryPage.locator('.job-row')).toHaveCount(2);
   await expect(expiryPage.locator('.job-row').first()).toContainText('Set profile');
   await expect(expiryPage.getByText('Set your profile to compare confirmed skills with this listing.')).toBeVisible();
@@ -158,7 +158,7 @@ try {
         feedState:'seen', lastSeenAt:now.toISOString() }]
     }]
   } }));
-  await legacyPage.goto(base, { waitUntil:'networkidle' });
+  await legacyPage.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await legacyPage.getByLabel('Source filter').selectOption('Legacy');
   await legacyPage.locator('.job-row').first().click();
   const legacyDetail = legacyPage.getByLabel('Job details');

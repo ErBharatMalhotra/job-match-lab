@@ -1,8 +1,18 @@
 {
-  "generatedAt": "2026-12-25T11:08:55.730Z",
+  "generatedAt": "2026-12-26T08:52:20.542Z",
   "tool": "axe-core",
   "limitations": "Automated checks cover selected rendered states only. Manual assistive technology testing remains necessary.",
   "results": [
+    {
+      "page": "Start here",
+      "passedRules": 20,
+      "violations": []
+    },
+    {
+      "page": "Guided sample",
+      "passedRules": 20,
+      "violations": []
+    },
     {
       "page": "Explorer desktop",
       "passedRules": 28,
@@ -45,7 +55,7 @@
     },
     {
       "page": "Planning strategy comparison",
-      "passedRules": 32,
+      "passedRules": 31,
       "violations": []
     },
     {

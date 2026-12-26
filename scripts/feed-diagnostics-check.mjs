@@ -17,7 +17,7 @@ try {
     jobs: [{ id: '1', title: 'Analyst', company: 'Example', url: 'https://example.com/1', source: 'RemoShift', feedState: 'source_unavailable', lastSeenAt: now.toISOString() },
       { id: '2', title: 'Designer', company: 'Example', url: 'https://example.com/2', source: 'RemoShift', feedState: 'not_in_latest_feed', lastSeenAt: now.toISOString() }]
   } }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /Source health/ }).click();
   const panel = page.locator('.source-health');
   await expect(panel).toContainText('1 absent from latest feed · 1 source check failed');

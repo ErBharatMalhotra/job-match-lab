@@ -1,5 +1,8 @@
 # Product specification
 
+The default [first-time flow](FIRST-STEPS.md) introduces the core experience
+before users open the detailed tools.
+
 See [Interactive career views](CAREER-VISUALIZATIONS.md) for the optional 3D
 explorer, simulator and application views and their data limitations.
 

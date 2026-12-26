@@ -22,7 +22,7 @@ try {
     }));
   });
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: { generatedAt: now, jobs, sourceStatus: [] } }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await page.getByRole('button', { name: 'Open application kit' }).click();
   await page.getByRole('heading', { name: 'Application kit' }).waitFor();

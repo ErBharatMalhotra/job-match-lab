@@ -25,6 +25,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: { generatedAt: now, jobs: [job], sourceStatus: [] } }));
   const url = new URL(process.env.APP_URL || 'http://127.0.0.1:4173/');
   url.searchParams.set('activity-check', String(Date.now()));
+  url.hash = 'discover';
   await page.goto(url.href, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Open application kit' }).click();
   await page.getByLabel('Follow-up date').fill('2000-01-01');

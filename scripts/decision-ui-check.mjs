@@ -27,7 +27,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({
     json: { generatedAt: now, jobs, sourceStatus: [] }
   }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Compare apply and learn' }).click();
   await page.getByRole('heading', { name: 'Apply now or learn first' }).waitFor();
   const replay = page.getByRole('region', { name:'Decision replay' });

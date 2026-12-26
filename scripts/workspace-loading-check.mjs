@@ -12,7 +12,7 @@ try {
   const page = await browser.newPage();
   const requests = [];
   page.on('request', request => requests.push(request.url()));
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'Explore remote jobs' })).toBeVisible();
   expect(requests.filter(url => deferred.test(url))).toEqual([]);
   for (const [button, heading, chunk] of [

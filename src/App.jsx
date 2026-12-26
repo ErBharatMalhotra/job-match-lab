@@ -47,6 +47,7 @@ import { decisionBrief } from './lib/decision-brief.js';
 import { buildDecision, decisionSettings, planningDataKey } from './lib/decision.js';
 import { rankSearchResults, matchesSearch, markSearchSeen, newSearchMatches, searchKey } from './lib/saved-searches.js';
 import { accountRequest, clearAccountWorkspace, loadAccount, notifyAccountChange, readGuestProfile, workspaceKey } from './lib/account-workspace.js';
+import FirstSteps from './FirstSteps.jsx';
 import './styles.css';
 import './workspace-design.css';
 
@@ -76,6 +77,7 @@ const initialProfile = {
   bullets: ['Built a responsive React dashboard with reusable components.']
 };
 const pages = [
+  ['start', 'Start here', LayoutDashboard],
   ['discover', 'Job explorer', Compass],
   ['searches', 'Saved searches', Bell],
   ['decision', 'Apply or learn', Target],
@@ -88,7 +90,7 @@ const pages = [
 ];
 function pageFromHash() {
   const id = window.location.hash.slice(1);
-  return pages.some(([key]) => key === id) ? id : 'discover';
+  return pages.some(([key]) => key === id) ? id : 'start';
 }
 const statusNames = { supported: 'Location supported', restricted: 'Location restricted', unknown: 'Location unclear' };
 const freshnessNames = {
@@ -1251,7 +1253,7 @@ export default function App({ initialAccount = null }) {
     <aside ref={sidebarRef} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar ' + (menu ? 'open' : '')}>
       <div className="brand"><span className="brand-mark"><WorkspaceMark/></span><div><b>Job Match Lab</b><small>Career workspace</small></div><button className="mobile-close" onClick={() => setMenu(false)} aria-label="Close menu"><PanelLeftClose size={18}/></button></div>
       <nav aria-label="Workspace">{pages.map(([id, label, Icon], index) => <React.Fragment key={id}>
-        {(index === 0 || index === 4) && <div className="nav-label">{index === 0 ? 'Explore' : 'Application tools'}</div>}
+        {(index === 0 || id === 'applications') && <div className="nav-label">{index === 0 ? 'Explore' : 'Application tools'}</div>}
         <button aria-current={page === id ? 'page' : undefined} className={'nav-item ' + (page === id ? 'current' : '')} onClick={() => navigate(id)}><Icon size={18}/><span>{label}</span></button>
       </React.Fragment>)}</nav>
       <div className="sidebar-bottom"><button className="account-entry" onClick={() => { setAccountOpen(true); setMenu(false); }}><Settings2 size={16}/> {account?.user ? 'Account settings' : 'Sign in / Account'}</button>
@@ -1288,6 +1290,8 @@ export default function App({ initialAccount = null }) {
         }}>Reload saved workspace</button>
       </div>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
+      {page === 'start' && <FirstSteps profile={profile} jobs={displayJobs} now={now}
+        loading={loading || !!loadError} onEdit={() => setModal(true)} onNavigate={navigate}/>}
       {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} onReview={reviewSignal} onResetReview={resetReview} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
         onBrowse={() => { setSearchPreset(null); navigate('discover'); }}
