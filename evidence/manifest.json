@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T09:50:16.994Z",
+  "generatedAt": "2026-12-26T10:46:34.745Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6878,6 +6878,36 @@
       "id": "209-recommendation-validation",
       "acceptance": "423 tests, production build, desktop and mobile walkthroughs and automated accessibility checks passed. Same-version skill checks measure consistency only.",
       "file": "sessions/209-recommendation-validation.json"
+    },
+    {
+      "acceptance": "424 tests and production build passed. Scheduled execution timing remains subject to GitHub.",
+      "effortDecision": "Preserve the 20-hour request cooldown and 22-hour overdue threshold; check workflow metadata hourly.",
+      "tokens": null,
+      "capabilities": [
+        "Repository review",
+        "Implementation",
+        "Testing",
+        "Deployment workflow"
+      ],
+      "model": null,
+      "endedAt": null,
+      "reviewedForPublic": true,
+      "task": "Reduce overdue refresh detection delay and expose source freshness.",
+      "responseSummary": "Hourly overdue watchdog and per-source last-success freshness labels.",
+      "stage": "Plan / Build / Test / Review / Document / Ship / Automate",
+      "telemetrySource": "No reconciled turn telemetry recorded.",
+      "id": "210-feed-refresh-watchdog",
+      "startedAt": null,
+      "capabilityFit": "Workflow inspection and unit tests distinguish scheduled checks from actual feed requests.",
+      "reasoningEffort": null,
+      "artifacts": [
+        ".github/workflows/recover-index.yml",
+        "src/lib/feed-audit.js",
+        "src/App.jsx",
+        "tests/feed-audit.test.js",
+        "docs/FEED-REFRESH-OPERATIONS.md"
+      ],
+      "file": "sessions/210-feed-refresh-watchdog.json"
     }
   ]
 }

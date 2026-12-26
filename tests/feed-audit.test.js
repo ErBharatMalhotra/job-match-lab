@@ -6,6 +6,18 @@ const now = Date.parse('2026-12-20T12:00:00Z');
 const recent = { lastSeenAt: '2026-12-20T11:00:00Z', feedState: 'seen' };
 
 describe('feed audit', () => {
+  it('reports age of the last success independently of the latest check outcome', () => {
+    const rows = sourceHealth({ sourceStatus: [
+      { source:'A', state:'ok', checkedAt:'2026-12-20T11:00:00Z' },
+      { source:'B', state:'failed', lastSuccessAt:'2026-12-18T11:00:00Z' },
+      { source:'C', state:'ok', checkedAt:'2026-12-21T11:00:00Z' },
+      { source:'D', state:'failed' }
+    ] }, now);
+    expect(rows.find(row => row.source === 'A').freshness).toBe('current');
+    expect(rows.find(row => row.source === 'B').freshness).toBe('stale');
+    expect(rows.find(row => row.source === 'C').freshness).toBe('unknown');
+    expect(rows.find(row => row.source === 'D').freshness).toBe('unknown');
+  });
   it('reports partial outages while retaining healthy recent observations', () => {
     const report = auditFeedSnapshot({
       generatedAt: '2026-12-20T11:00:00Z', sourceStatus: [{ state: 'ok' }, { state: 'failed' }],
