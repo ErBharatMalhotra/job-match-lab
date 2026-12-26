@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:10:29.696Z",
+  "generatedAt": "2026-12-26T06:33:09.737Z",
   "totalIndexed": 4947,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
@@ -63,16 +63,16 @@
       "indexed": 113,
       "recent": 100
     },
-    "Arbeitnow UK": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 10,
-      "recent": 0
-    },
     "RemoShift": {
       "state": "failed",
       "fetched": 0,
       "indexed": 120,
+      "recent": 0
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 10,
       "recent": 0
     }
   },

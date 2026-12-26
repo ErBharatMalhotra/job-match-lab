@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:10:29.696Z",
+  "generatedAt": "2026-12-26T06:33:09.737Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -82,16 +82,6 @@
       "lastSuccessAt": "2026-12-25T18:59:41.642Z"
     },
     {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "error": "HTTP 403",
-      "requests": 1,
-      "checkedAt": "2026-12-25T23:10:29.582Z",
-      "consecutiveFailures": 2,
-      "retryAt": "2026-12-26T01:10:29.582Z",
-      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
-    },
-    {
       "source": "RemoShift",
       "state": "failed",
       "error": "HTTP 403",
@@ -100,6 +90,16 @@
       "consecutiveFailures": 5,
       "retryAt": "2026-12-26T15:10:29.696Z",
       "lastSuccessAt": "2026-12-23T06:36:04.425Z"
+    },
+    {
+      "source": "Arbeitnow UK",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2026-12-26T06:33:09.737Z",
+      "consecutiveFailures": 3,
+      "retryAt": "2026-12-26T10:33:09.737Z",
+      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
     }
   ],
   "jobs": [
@@ -161309,5 +161309,5 @@
     }
   ],
   "lastFeedAttemptAt": "2026-12-25T18:59:11.558Z",
-  "lastPartialRepairAt": "2026-12-25T23:10:29.696Z"
+  "lastPartialRepairAt": "2026-12-26T06:33:09.737Z"
 }
