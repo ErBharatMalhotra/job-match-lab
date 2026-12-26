@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:34:54.858Z",
+  "generatedAt": "2026-12-26T07:56:50.736Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6478,6 +6478,88 @@
       "responseSummary": "Add a source evidence selector in job details and keep review, save and application actions scoped to the selected observation.",
       "acceptance": "407 unit tests, production build, source-observation and UX browser checks passed.",
       "file": "sessions/195-provider-evidence-selector.json"
+    },
+    {
+      "id": "196-source-conflict-detection",
+      "task": "Identify explicit cross-source requirement disagreements in possible matching roles.",
+      "stage": "Understand / Build / Test / Review / Document",
+      "effortDecision": "Separate explicit cue disagreements from missing or mentioned cues and compare with a pairwise reference.",
+      "capabilityFit": "A frozen index comparison and browser fixture verify the detector and its limitations.",
+      "capabilities": [
+        "Implementation",
+        "Reference validation",
+        "Browser testing"
+      ],
+      "artifacts": [
+        "src/lib/source-conflicts.js",
+        "scripts/evaluate-source-conflicts.mjs",
+        "evidence/benchmarks/source-conflicts.json"
+      ],
+      "responseSummary": "Show source-specific requirement disagreements and missing confirmed skills in job details.",
+      "acceptance": "Pairwise reference agreed across the frozen index. Two of 311 possible cross-source groups had explicit disagreements.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "file": "sessions/196-source-conflict-detection.json"
+    },
+    {
+      "id": "197-decision-replay",
+      "task": "Save and compare a local decision snapshot with the current plan.",
+      "stage": "Plan / Build / Test / Review / Document",
+      "effortDecision": "Reuse local decision storage and validate snapshots during backup restore.",
+      "capabilityFit": "Unit tests cover gained, lost and changed listing states. Browser checks cover saving and reload.",
+      "capabilities": [
+        "Implementation",
+        "Unit testing",
+        "Browser testing"
+      ],
+      "artifacts": [
+        "src/DecisionReplay.jsx",
+        "src/lib/decision-replay.js",
+        "tests/decision-replay.test.js",
+        "scripts/decision-ui-check.mjs"
+      ],
+      "responseSummary": "Add local snapshot replay with explicit assumption and index limitations.",
+      "acceptance": "412 unit tests, build, decision, source-observation and backup browser checks passed.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "file": "sessions/197-decision-replay.json"
+    },
+    {
+      "id": "198-challenge-evidence-review",
+      "task": "Map ten improvement proposals to existing evidence and verify the release workflows.",
+      "stage": "Understand / Plan / Test / Review / Document / Automate",
+      "effortDecision": "Reuse observed model-effort comparisons and run bounded browser recovery checks.",
+      "capabilityFit": "The stage-map script checks reviewed records and reference paths. Synthetic walkthroughs test the release flow.",
+      "capabilities": [
+        "Market research",
+        "Evidence audit",
+        "Browser testing",
+        "Automation"
+      ],
+      "artifacts": [
+        "docs/CHALLENGE-IMPROVEMENTS.md",
+        "scripts/audit-judging-evidence.mjs"
+      ],
+      "responseSummary": "Document overlap with competing products, task-specific model evidence and remaining validation limits.",
+      "acceptance": "Three synthetic walkthroughs completed all 15 tasks. Feed diagnostics and backup recovery checks passed. No human study was conducted.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "file": "sessions/198-challenge-evidence-review.json"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "indexSha256": "3baa8cf3e20b7ef1a36d57038e5a239f9875b68b5adbb1be34bef21824aa542e",
+  "indexTimestamp": "2026-12-26T06:33:09.737Z",
+  "indexed": 4947,
+  "groups": 4633,
+  "crossSourceGroups": 311,
+  "groupsWithDisagreements": 2,
+  "distinctSkillDisagreementsAcrossGroups": 2,
+  "incompleteObservations": 0,
+  "reference": "Pairwise explicit-label comparison on the same extracted cues",
+  "limitations": "Groups are possible matches. Extracted cues can be wrong. This does not establish identical requisitions or human usefulness."
+}

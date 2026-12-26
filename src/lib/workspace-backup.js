@@ -66,6 +66,7 @@ function validWorkspace(data) {
       !BACKUP_KEYS.every(key => Object.hasOwn(data, key) && object(data[key])) || !safeTree(data) ||
       !validListingReviews(data['jml-listing-reviews'])) return false;
   const p = data['jml-profile'], saved = data['jml-saved'], versions = data['jml-versions'];
+  if (data['jml-decision'].replay != null && !validDecisionReplay(data['jml-decision'].replay)) return false;
   const target = data['jml-kit-target'], searches = data['jml-searches'], practice = data['jml-assessments'];
   if (!optionalStrings(p, ['name', 'country', 'headline', 'contact', 'education', 'field']) ||
       typeof p.name !== 'string' || typeof p.country !== 'string' || !strings(p.skills) || !strings(p.bullets) ||
@@ -169,3 +170,4 @@ export function backupSummary(backup) {
   return { applications: Object.keys(data['jml-saved']).length, resumeVersions: Object.keys(data['jml-versions']).length,
     savedSearches: data['jml-searches'].items.length, practiceSessions: data['jml-assessments'].history?.length || 0 };
 }
+import { validDecisionReplay } from './decision-replay.js';

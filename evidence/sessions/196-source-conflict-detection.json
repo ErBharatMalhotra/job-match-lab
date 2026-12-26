@@ -1,0 +1,26 @@
+{
+  "id": "196-source-conflict-detection",
+  "task": "Identify explicit cross-source requirement disagreements in possible matching roles.",
+  "stage": "Understand / Build / Test / Review / Document",
+  "effortDecision": "Separate explicit cue disagreements from missing or mentioned cues and compare with a pairwise reference.",
+  "capabilityFit": "A frozen index comparison and browser fixture verify the detector and its limitations.",
+  "capabilities": [
+    "Implementation",
+    "Reference validation",
+    "Browser testing"
+  ],
+  "artifacts": [
+    "src/lib/source-conflicts.js",
+    "scripts/evaluate-source-conflicts.mjs",
+    "evidence/benchmarks/source-conflicts.json"
+  ],
+  "responseSummary": "Show source-specific requirement disagreements and missing confirmed skills in job details.",
+  "acceptance": "Pairwise reference agreed across the frozen index. Two of 311 possible cross-source groups had explicit disagreements.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record."
+}

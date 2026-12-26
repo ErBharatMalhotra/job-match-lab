@@ -1,0 +1,99 @@
+{
+  "reviewedRecords": 198,
+  "stageCoverage": {
+    "Understand": {
+      "records": 117,
+      "recent": [
+        "194-location-performance",
+        "195-provider-evidence-selector",
+        "196-source-conflict-detection",
+        "198-challenge-evidence-review"
+      ]
+    },
+    "Plan": {
+      "records": 98,
+      "recent": [
+        "183-storage-recovery",
+        "193-country-coverage",
+        "197-decision-replay",
+        "198-challenge-evidence-review"
+      ]
+    },
+    "Build": {
+      "records": 128,
+      "recent": [
+        "194-location-performance",
+        "195-provider-evidence-selector",
+        "196-source-conflict-detection",
+        "197-decision-replay"
+      ]
+    },
+    "Test": {
+      "records": 186,
+      "recent": [
+        "195-provider-evidence-selector",
+        "196-source-conflict-detection",
+        "197-decision-replay",
+        "198-challenge-evidence-review"
+      ]
+    },
+    "Review": {
+      "records": 195,
+      "recent": [
+        "195-provider-evidence-selector",
+        "196-source-conflict-detection",
+        "197-decision-replay",
+        "198-challenge-evidence-review"
+      ]
+    },
+    "Document": {
+      "records": 174,
+      "recent": [
+        "195-provider-evidence-selector",
+        "196-source-conflict-detection",
+        "197-decision-replay",
+        "198-challenge-evidence-review"
+      ]
+    },
+    "Ship": {
+      "records": 90,
+      "recent": [
+        "192-profile-import-review",
+        "193-country-coverage",
+        "194-location-performance",
+        "195-provider-evidence-selector"
+      ]
+    },
+    "Automate": {
+      "records": 109,
+      "recent": [
+        "157-production-build-verification",
+        "179-ats-context-review",
+        "182-live-release-audit",
+        "198-challenge-evidence-review"
+      ]
+    }
+  },
+  "recordsWithObservedModel": 80,
+  "recordsWithObservedEffort": 80,
+  "recordsWithCapabilityFit": 186,
+  "references": [
+    "docs/LOW-HIGH-REVIEW.md",
+    "docs/JUDGING-PROOF-AUDIT.md",
+    "docs/REPEATED-EFFORT-REVIEW.md",
+    "docs/CONTINUITY-REVIEW.md",
+    "docs/JUDGE-WALKTHROUGH.md",
+    "docs/ORIGINALITY-REVIEW.md",
+    "docs/USER-STUDY.md",
+    "docs/RELEASE-READINESS.md",
+    "docs/EVIDENCE.md",
+    "AGENTS.md",
+    "scripts/evaluate-source-conflicts.mjs",
+    "src/lib/decision-replay.js",
+    "scripts/persona-walkthrough.mjs",
+    "scripts/workspace-backup-check.mjs",
+    "scripts/source-observation-check.mjs",
+    "evidence/benchmarks/source-conflicts.json"
+  ],
+  "limitation": "Record counts can overlap across stages. File existence does not prove the quality of a claim or a judging score."
+}

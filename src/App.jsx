@@ -38,6 +38,9 @@ import { JOB_FIELDS, jobField } from './lib/fields.js';
 import { SOURCE_URLS } from './lib/sources.js';
 import { EXTERNAL_STARTUP_BOARDS } from './lib/external-job-boards.js';
 import { groupListings, listingForApplication, listingForSource, sourceObservation } from './lib/listings.js';
+import { sourceConflicts } from './lib/source-conflicts.js';
+import DecisionReplay from './DecisionReplay.jsx';
+import { validDecisionReplay } from './lib/decision-replay.js';
 import { applicationMatches, savedApplicationId, wasSubmitted } from './lib/application-duplicates.js';
 import { searchRecovery } from './lib/search-recovery.js';
 import { decisionBrief } from './lib/decision-brief.js';
@@ -297,6 +300,7 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
   const coverage = skillCoverage(job, profile.skills);
   const location = locationStatus(job.location, profile.country);
   const freshness = postingFreshness(observation, now);
+  const comparison = sourceConflicts(group, profile.skills);
   return <aside ref={detailRef} tabIndex={-1} aria-label="Job details" className="detail panel">
     <button className="text-button mobile-back" onClick={onBack}>← Back to results</button>
     <div className="detail-top"><CompanyMark name={job.company} large/><button className={'icon-button ' + (saved ? 'is-saved' : '')} onClick={onSave} aria-label={saved ? 'Unsave application' : 'Save application'}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'}/></button></div>
@@ -318,6 +322,20 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
       {otherObservations.map(alternate => <div className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
         {' '}· {freshnessNames[postingFreshness(alternate, now)]} · Last observed {observedDate(alternate)}.</div>)}
     </div>}
+    {comparison.conflicts.length > 0 && <section className="detail-section" aria-label="Source requirement disagreements">
+      <h3>Source requirement disagreements</h3>
+      <p className="fine">Possible matching roles have different extracted requirement labels. Verify the original listings before deciding.</p>
+      {comparison.conflicts.map(conflict => <div key={conflict.skill} className="fine">
+        <strong>{conflict.skill}</strong>{!profile.isSample && <> · {conflict.confirmed ? 'In your confirmed skills' : 'Not in your confirmed skills'}</>}
+        {conflict.signals.map(signal => <div key={signal.source}>
+          <a href={safeUrl(signal.url)} target="_blank" rel="noreferrer">{signal.source}</a> · {signal.label}{signal.locallyReviewed ? ' · my review' : ' · indexed cue'}
+        </div>)}
+      </div>)}
+      <p className="fine">Required-skill comparisons use each source separately. Missing cues are unknown and are not disagreements.</p>
+      {!profile.isSample && comparison.sources.map(item => <p className="fine" key={item.source}>
+        {item.source} · {item.requiredCount ? `${item.missingRequired.length} of ${item.requiredCount} detected required skills not confirmed` : 'No detected required skills'}
+      </p>)}
+    </section>}
     {observation.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
       <p className="fine">{observation.source} · Last observed {observedDate(observation)}. A feed observation does not confirm the role is still open. Verify on the source site.</p></div>
@@ -512,7 +530,7 @@ function DecisionJobs({ title, description, jobs, skills, profile, now, onEdit, 
   </section>;
 }
 
-function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, scenarios, setScenarios, adopted, setAdopted, loading, loadError, onSave, onResume, onEdit, onExplore }) {
+function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings, replay, setReplay, scenarios, setScenarios, adopted, setAdopted, loading, loadError, onSave, onResume, onEdit, onExplore }) {
   const { field, query, budget, costs, basis, goal } = settings;
   const update = (key, value) => setSettings(old => ({ ...old, [key]: typeof value === 'function' ? value(old[key]) : value }));
   const setField = value => update('field', value);
@@ -574,6 +592,8 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       </div>
       {profile.isSample && <p className="fine">Illustrative results. Edit your profile to compare your own skills.</p>}
     </section>
+    <DecisionReplay result={result} profile={profile} settings={settings} now={now} snapshot={replay}
+      ready={!loading && !loadError && jobs.length > 0} onSave={setReplay} onClear={() => setReplay(null)}/>
     <section className="panel content-panel decision-controls" aria-label="Decision settings">
       <div className="section-heading"><h2>Your scope</h2><div className="decision-actions">
         <button className="button secondary" onClick={() => { setAdopted(null); setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>
@@ -1078,6 +1098,11 @@ export default function App({ initialAccount = null }) {
     ? { name: account.user.name, country: 'India', skills: [], bullets: [], isSample: !account.profile,
       ...(account.profile || {}) } : initialProfile));
   const [decisionPlan, setDecisionPlan] = useState(() => decisionSettings(readLocal('jml-decision', {})));
+  const [decisionReplay, setDecisionReplay] = useState(() => {
+    const value = readLocal('jml-decision', {}).replay;
+    return validDecisionReplay(value) ? value : null;
+  });
+  const storedDecision = useMemo(() => decisionReplay ? { ...decisionPlan, replay:decisionReplay } : decisionPlan, [decisionPlan, decisionReplay]);
   const [adoptedPlan, setAdoptedPlan] = useState(null);
   useEffect(() => { setAdoptedPlan(null); }, [account?.user?.id]);
   const [scenarios, setScenarios] = useState(() => readLocal('jml-scenarios', {}));
@@ -1122,14 +1147,14 @@ export default function App({ initialAccount = null }) {
   const [removed, setRemoved] = useState(null);
   const persistWorkspace = () => {
     const result = writer.current.write({ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions,
-      'jml-decision': decisionPlan, 'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
+      'jml-decision': storedDecision, 'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
       'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews });
     setStorageWarning(result.unavailable);
     setStorageConflicts(result.conflicts);
   };
   useEffect(() => {
     persistWorkspace();
-  }, [profile, saved, versions, decisionPlan, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews, cacheReady]);
+  }, [profile, saved, versions, storedDecision, kits, kitTarget, searchStore, scenarios, practiceStore, listingReviews, cacheReady]);
   useEffect(() => {
     if (!storageWarning && !storageConflicts.length) return;
     const warn = event => { event.preventDefault(); event.returnValue = ''; };
@@ -1267,7 +1292,7 @@ export default function App({ initialAccount = null }) {
           ? markSearchSeen(s, displayJobs.filter(j => matchesSearch(j, s.criteria, now))) : s) }))}
         onRemove={id => setSearchStore(old => ({ items: (old.items || []).filter(s => s.id !== id) }))}/>}
       {page === 'decision' && <Decision profile={profile} setProfile={setProfile} jobs={displayJobs} saved={saved} now={now}
-        settings={decisionPlan} setSettings={setDecisionPlan} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
+        settings={decisionPlan} setSettings={setDecisionPlan} replay={decisionReplay} setReplay={setDecisionReplay} loading={loading} loadError={loadError} onSave={toggleSave} onResume={startResume}
         adopted={adoptedPlan} setAdopted={setAdoptedPlan}
         scenarios={scenarios} setScenarios={setScenarios}
         onEdit={() => setModal(true)} onExplore={() => navigate('discover')}/>}
@@ -1309,7 +1334,7 @@ export default function App({ initialAccount = null }) {
     </main>
     {modal && <ProfileModal profile={profile} onClose={() => setModal(false)} onSave={p => { setProfile(p); setModal(false); }}/>}
     {accountOpen && <AccountModal account={account} accountUnavailable={accountUnavailable} onRetryAccount={checkAccount} profile={profile} setProfile={setProfile} onAccount={setAccount}
-      workspace={{ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions, 'jml-decision': decisionPlan,
+      workspace={{ 'jml-profile': profile, 'jml-saved': saved, 'jml-versions': versions, 'jml-decision': storedDecision,
         'jml-kits': kits, 'jml-kit-target': kitTarget, 'jml-searches': searchStore,
         'jml-scenarios': scenarios, 'jml-assessments': practiceStore, 'jml-listing-reviews': listingReviews }}
       onEdit={() => { setAccountOpen(false); setModal(true); }}

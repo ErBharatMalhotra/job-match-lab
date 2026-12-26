@@ -43,6 +43,11 @@ In job details, the source selector can inspect each possible cross-source match
 without changing the results filter. Saving, reviewing signals and opening the
 application kit use the selected observation. Matching titles do not establish
 that two postings are the same requisition.
+Explicit requirement-label disagreements appear in job details with source links.
+Missing cues do not count as disagreements. Decision replay stores one local
+snapshot of covered listing IDs and assumptions in the workspace backup. It
+compares gains, losses and transitions against the current plan without claiming
+that a scope or index change caused a particular result.
 
 ## Boundaries
 - A skill mention is not necessarily a mandatory requirement.
