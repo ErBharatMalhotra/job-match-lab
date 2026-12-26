@@ -37,7 +37,7 @@ try {
   }, legacy);
   let online = false;
   await page.route('**/assets/jobs-*.json', route => online ? route.fulfill({ json:fresh }) : route.abort());
-  await page.goto(base, { waitUntil:'networkidle' });
+  await page.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await page.getByRole('heading', { name:'Cached analyst' }).waitFor();
   await page.waitForFunction(() => localStorage.getItem('jml-index-cache') === null);
   assert.equal(await stored(page), legacy.generatedAt);
@@ -70,7 +70,7 @@ try {
     Object.defineProperty(window, 'indexedDB', { get() { throw new Error('Storage blocked'); } });
   }, legacy);
   await blocked.route('**/assets/jobs-*.json', route => route.abort());
-  await blocked.goto(base, { waitUntil:'networkidle' });
+  await blocked.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await blocked.getByRole('heading', { name:'Cached analyst' }).waitFor();
   assert.ok(await blocked.evaluate(() => localStorage.getItem('jml-index-cache')));
   await blocked.getByRole('button', { name:'Save application' }).click();
@@ -80,7 +80,7 @@ try {
     Object.defineProperty(window, 'indexedDB', { get() { throw new Error('Storage blocked'); } });
   });
   await noCache.route('**/assets/jobs-*.json', route => route.fulfill({ json:fresh }));
-  await noCache.goto(base, { waitUntil:'networkidle' });
+  await noCache.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await noCache.getByRole('heading', { name:'Fresh analyst' }).waitFor();
   assert.equal(await noCache.evaluate(() => localStorage.getItem('jml-index-cache')), null);
   console.log('IndexedDB migration, offline reuse, refresh, workspace isolation and blocked storage passed.');

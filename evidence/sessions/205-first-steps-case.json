@@ -1,0 +1,18 @@
+{
+  "id": "205-first-steps-case",
+  "stage": "Test / Review / Document / Automate",
+  "task": "Create a reproducible example from a pinned public index revision.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately reconciled turn telemetry for this record.",
+  "effortDecision": "Verify the case against a pinned Git revision to avoid changing feed counts.",
+  "capabilityFit": "A deterministic check exposes the profile, index hash, source links and counting limitations.",
+  "capabilities": ["Benchmarking", "Regression testing", "Documentation"],
+  "artifacts": ["scripts/first-steps-case.mjs", "evidence/benchmarks/first-steps-case.json", "docs/FIRST-STEPS.md"],
+  "responseSummary": "The frozen example compares detected skill mentions across grouped recent listings.",
+  "acceptance": "The pinned case reproduced with the recorded counts."
+}

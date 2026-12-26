@@ -11,7 +11,7 @@ try {
   const page = await browser.newPage({ viewport:{ width:1440, height:900 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173/', { waitUntil:'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:5173/').replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   const input = page.getByLabel('Search title, company or skill');
   await input.waitFor();
   await page.evaluate(() => {

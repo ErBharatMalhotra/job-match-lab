@@ -1,58 +1,58 @@
 {
-  "reviewedRecords": 203,
+  "reviewedRecords": 205,
   "stageCoverage": {
     "Understand": {
-      "records": 117,
+      "records": 118,
       "recent": [
-        "194-location-performance",
         "195-provider-evidence-selector",
         "196-source-conflict-detection",
-        "198-challenge-evidence-review"
+        "198-challenge-evidence-review",
+        "204-first-steps-experience"
       ]
     },
     "Plan": {
-      "records": 98,
+      "records": 99,
       "recent": [
-        "183-storage-recovery",
         "193-country-coverage",
         "197-decision-replay",
-        "198-challenge-evidence-review"
+        "198-challenge-evidence-review",
+        "204-first-steps-experience"
       ]
     },
     "Build": {
-      "records": 129,
+      "records": 130,
       "recent": [
-        "195-provider-evidence-selector",
         "196-source-conflict-detection",
         "197-decision-replay",
-        "203-conflict-review-fixes"
+        "203-conflict-review-fixes",
+        "204-first-steps-experience"
       ]
     },
     "Test": {
-      "records": 188,
+      "records": 190,
       "recent": [
-        "197-decision-replay",
-        "198-challenge-evidence-review",
         "199-evidence-map-portability",
-        "203-conflict-review-fixes"
+        "203-conflict-review-fixes",
+        "204-first-steps-experience",
+        "205-first-steps-case"
       ]
     },
     "Review": {
-      "records": 200,
+      "records": 202,
       "recent": [
-        "200-conflict-review-low",
-        "201-conflict-review-medium",
         "202-conflict-review-high",
-        "203-conflict-review-fixes"
+        "203-conflict-review-fixes",
+        "204-first-steps-experience",
+        "205-first-steps-case"
       ]
     },
     "Document": {
-      "records": 176,
+      "records": 178,
       "recent": [
-        "197-decision-replay",
-        "198-challenge-evidence-review",
         "199-evidence-map-portability",
-        "203-conflict-review-fixes"
+        "203-conflict-review-fixes",
+        "204-first-steps-experience",
+        "205-first-steps-case"
       ]
     },
     "Ship": {
@@ -65,18 +65,18 @@
       ]
     },
     "Automate": {
-      "records": 110,
+      "records": 111,
       "recent": [
-        "179-ats-context-review",
         "182-live-release-audit",
         "198-challenge-evidence-review",
-        "199-evidence-map-portability"
+        "199-evidence-map-portability",
+        "205-first-steps-case"
       ]
     }
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 191,
+  "recordsWithCapabilityFit": 193,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",

@@ -84,7 +84,7 @@ try {
   passed('Mobile navigation works by keyboard');
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(base.replace(/#.*$/, ''), { waitUntil: 'networkidle' });
+  await page.goto(base.replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   const fieldFilter = page.getByRole('combobox', { name: 'Field filter' });
   await fieldFilter.focus();
   await page.keyboard.press('t');

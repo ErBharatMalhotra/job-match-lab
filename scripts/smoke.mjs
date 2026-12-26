@@ -14,7 +14,7 @@ try {
   await setReferenceTime(page);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:5173').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Explore remote jobs' }).waitFor();
   await mkdir('.evidence-private', { recursive: true });
   await page.screenshot({ path: '.evidence-private/home.png', fullPage: false });

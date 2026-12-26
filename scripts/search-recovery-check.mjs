@@ -16,7 +16,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
     generatedAt: now.toISOString(), sourceStatus: [], jobs: [job]
   } }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   const search = page.getByLabel('Search title, company or skill');
   await search.fill('Rust');
   const suggestions = page.getByLabel('Search suggestions');

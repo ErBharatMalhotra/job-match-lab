@@ -26,7 +26,7 @@ try {
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: {
     generatedAt: now, jobs, sourceStatus: [{ source: 'Test', state: 'failed', error: 'HTTP 403', checkedAt: now }]
   } }));
-  await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /Source health/ }).click();
   await page.getByText(/Access denied by source/).waitFor();
   await page.getByRole('button', { name: /Source health/ }).click();

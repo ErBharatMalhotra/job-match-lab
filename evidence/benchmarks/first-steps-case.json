@@ -1,0 +1,78 @@
+{
+  "revision": "144fb6cf6da5f8c497f6ab2e7f74973568e535c6",
+  "indexSha256": "f04f9673b419db786b6199dcf4a7104d4187534f55c756ace5b0351fc09af304",
+  "observedAt": "2026-12-26T06:33:09.737Z",
+  "profile": {
+    "country": "India",
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Git"
+    ]
+  },
+  "comparable": 82,
+  "covered": 0,
+  "suggestion": {
+    "skill": "Research",
+    "additional": 7,
+    "examples": [
+      {
+        "id": "himalayas:https://himalayas.app/companies/mercor/jobs/analytical-evaluator-ai-feedback-ai-trainer",
+        "title": "Analytical Evaluator - AI Feedback - AI Trainer",
+        "company": "Mercor",
+        "source": "Himalayas",
+        "url": "https://himalayas.app/companies/mercor/jobs/analytical-evaluator-ai-feedback-ai-trainer?utm_source=api",
+        "skills": [
+          "Research"
+        ],
+        "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, Côte d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam"
+      },
+      {
+        "id": "himalayas:https://himalayas.app/companies/mercor/jobs/financial-analyst-ai-trainer-3661982910",
+        "title": "Financial Analyst - AI Trainer",
+        "company": "Mercor",
+        "source": "Himalayas",
+        "url": "https://himalayas.app/companies/mercor/jobs/financial-analyst-ai-trainer-3661982910?utm_source=api",
+        "skills": [
+          "Research"
+        ],
+        "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, Côte d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam"
+      },
+      {
+        "id": "remotecategory:afterquery/research-physicist-theoretical-computational-or-mathematical",
+        "title": "Research Physicist (Theoretical, Computational or Mathematical)",
+        "company": "AfterQuery",
+        "source": "RemoteCategory",
+        "url": "https://remotecategory.com/jobs/afterquery/research-physicist-theoretical-computational-or-mathematical",
+        "skills": [
+          "Research"
+        ],
+        "location": "Worldwide"
+      },
+      {
+        "id": "we work remotely:https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training",
+        "title": "Remote Market Mentor (Training)",
+        "company": "Acera",
+        "source": "We Work Remotely",
+        "url": "https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
+        "skills": [
+          "Research"
+        ],
+        "location": "Anywhere in the World"
+      },
+      {
+        "id": "we work remotely:https://weworkremotely.com/remote-jobs/contra-copy-writer",
+        "title": "Copy Writer",
+        "company": "Contra",
+        "source": "We Work Remotely",
+        "url": "https://weworkremotely.com/remote-jobs/contra-copy-writer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
+        "skills": [
+          "Research"
+        ],
+        "location": "Anywhere in the World"
+      }
+    ]
+  },
+  "limitation": "Example profile. Counts describe detected mentions in a historical index, not eligibility or current vacancies."
+}

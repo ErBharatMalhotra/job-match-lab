@@ -35,7 +35,7 @@ try {
       }
     };
     const ready = await step('Set confirmed profile', async () => {
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
       await page.locator('.profile-button').click();
       const dialog = page.getByRole('dialog', { name: 'Edit your profile' });
       await dialog.getByLabel('Display name').fill(persona.name);

@@ -24,7 +24,11 @@ async function scan(page, name) {
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await setReferenceTime(page);
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url.replace(/#.*$/, '') + '#start', { waitUntil:'networkidle' });
+  await scan(page, 'Start here');
+  await page.getByRole('button', { name:'Try a sample' }).click();
+  await scan(page, 'Guided sample');
+  await page.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await scan(page, 'Explorer desktop');
   await page.getByRole('button', { name: 'Open application kit' }).click();

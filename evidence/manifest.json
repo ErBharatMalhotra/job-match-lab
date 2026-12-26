@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:18:29.356Z",
+  "generatedAt": "2026-12-26T08:51:47.505Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6707,6 +6707,63 @@
       "responseSummary": "Flag changed attribution and possible regrouping, validate displayed scope, exclude ambiguous source observations and allow explicit skill reapplication.",
       "acceptance": "414 unit tests and production build passed; browser verification recorded in release checks.",
       "file": "sessions/203-conflict-review-fixes.json"
+    },
+    {
+      "id": "204-first-steps-experience",
+      "stage": "Understand / Plan / Build / Test / Review / Document",
+      "task": "Simplify the first visit while keeping detailed planning tools available.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "effortDecision": "Use targeted implementation and browser checks for the new entry flow.",
+      "capabilityFit": "The existing profile import and indexed matching rules support a smaller first-time experience.",
+      "capabilities": [
+        "Product review",
+        "Implementation",
+        "Regression testing",
+        "Browser verification"
+      ],
+      "artifacts": [
+        "src/FirstSteps.jsx",
+        "src/lib/first-steps.js",
+        "tests/first-steps.test.js",
+        "scripts/first-steps-check.mjs",
+        "docs/FIRST-STEPS.md"
+      ],
+      "responseSummary": "Added a plain-language start page, local profile import path, sample walkthrough, source links and optional hypothetical assistance.",
+      "acceptance": "Unit tests, build and targeted browser checks passed. Human comprehension remains unmeasured.",
+      "file": "sessions/204-first-steps-experience.json"
+    },
+    {
+      "id": "205-first-steps-case",
+      "stage": "Test / Review / Document / Automate",
+      "task": "Create a reproducible example from a pinned public index revision.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "effortDecision": "Verify the case against a pinned Git revision to avoid changing feed counts.",
+      "capabilityFit": "A deterministic check exposes the profile, index hash, source links and counting limitations.",
+      "capabilities": [
+        "Benchmarking",
+        "Regression testing",
+        "Documentation"
+      ],
+      "artifacts": [
+        "scripts/first-steps-case.mjs",
+        "evidence/benchmarks/first-steps-case.json",
+        "docs/FIRST-STEPS.md"
+      ],
+      "responseSummary": "The frozen example compares detected skill mentions across grouped recent listings.",
+      "acceptance": "The pinned case reproduced with the recorded counts.",
+      "file": "sessions/205-first-steps-case.json"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "204-first-steps-experience",
+  "stage": "Understand / Plan / Build / Test / Review / Document",
+  "task": "Simplify the first visit while keeping detailed planning tools available.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately reconciled turn telemetry for this record.",
+  "effortDecision": "Use targeted implementation and browser checks for the new entry flow.",
+  "capabilityFit": "The existing profile import and indexed matching rules support a smaller first-time experience.",
+  "capabilities": ["Product review", "Implementation", "Regression testing", "Browser verification"],
+  "artifacts": ["src/FirstSteps.jsx", "src/lib/first-steps.js", "tests/first-steps.test.js", "scripts/first-steps-check.mjs", "docs/FIRST-STEPS.md"],
+  "responseSummary": "Added a plain-language start page, local profile import path, sample walkthrough, source links and optional hypothetical assistance.",
+  "acceptance": "Unit tests, build and targeted browser checks passed. Human comprehension remains unmeasured."
+}

@@ -1,5 +1,8 @@
 # 90-second judge walkthrough
 
+For the simplified first-time flow and a reproducible indexed example, see
+[First steps](FIRST-STEPS.md).
+
 Open the [Apply now or learn first dashboard](https://job-match-lab.pages.dev/#decision).
 The initial profile is illustrative. Choose a country and confirmed skills
 to explore your own scope. The profile remains in browser storage.

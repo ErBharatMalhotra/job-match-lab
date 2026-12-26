@@ -12,7 +12,7 @@ const url = process.env.APP_URL || 'http://127.0.0.1:5173/';
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await setReferenceTime(page);
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await page.getByRole('button', { name:'Set country and skills' }).click();
   const setup = page.getByRole('dialog', { name:'Edit your profile' });
@@ -57,7 +57,7 @@ try {
 
   const importPage = await browser.newPage();
   await setReferenceTime(importPage);
-  await importPage.goto(url, { waitUntil:'networkidle' });
+  await importPage.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil:'networkidle' });
   await importPage.getByRole('button', { name:'Set country and skills' }).click();
   const importDialog = importPage.getByRole('dialog', { name:'Edit your profile' });
   await importDialog.getByLabel('Import resume locally').setInputFiles({ name:'sample.txt', mimeType:'text/plain',
@@ -135,7 +135,7 @@ try {
     else await route.continue();
   };
   await offline.route('**/*', blockIndex);
-  await offline.goto(url, { waitUntil: 'networkidle' });
+  await offline.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await offline.getByRole('button', { name: 'Retry loading' }).waitFor();
   await offline.unroute('**/*', blockIndex);
   await offline.getByRole('button', { name: 'Retry loading' }).click();
@@ -169,7 +169,7 @@ try {
       company: 'Test company', feedState: 'not_in_latest_feed' });
     return route.fulfill({ response, json: index });
   });
-  await stalePage.goto(url, { waitUntil: 'networkidle' });
+  await stalePage.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await stalePage.getByLabel('Search title, company or skill').fill('Freshness test role');
   assert.equal(await stalePage.locator('.job-row').count(), 0);
   await stalePage.getByLabel('Include older or unverified listings').check();
@@ -188,7 +188,7 @@ try {
       return original.apply(this, args);
     };
   });
-  await noStorage.goto(url, { waitUntil: 'networkidle' });
+  await noStorage.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await noStorage.getByText(/Browser storage is unavailable or full/).waitFor();
   await noStorage.evaluate(() => { window.allowTestStorage = true; });
   await noStorage.getByRole('button', { name: 'Retry saving workspace' }).click();

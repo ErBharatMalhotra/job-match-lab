@@ -70,6 +70,7 @@ jobs:
             sleep 1
           done
           npm run test:ux
+          node scripts/first-steps-check.mjs
           node scripts/account-ui-check.mjs
           node scripts/linkedin-pdf-check.mjs
           npm run test:resume-evidence

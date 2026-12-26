@@ -30,7 +30,7 @@ try {
     }));
   });
   await page.route('**/assets/jobs-*.json', route => route.fulfill({ json: { generatedAt: now, jobs, sourceStatus: [] } }));
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto((base).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Job globe · 3D' }).click();
   await page.getByRole('heading', { name: 'Job globe' }).waitFor();
   await page.getByLabel('Explore data').first().selectOption('United States');
