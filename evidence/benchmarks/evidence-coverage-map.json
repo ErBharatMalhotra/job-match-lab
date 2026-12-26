@@ -1,82 +1,82 @@
 {
-  "reviewedRecords": 212,
+  "reviewedRecords": 213,
   "stageCoverage": {
     "Understand": {
-      "records": 120,
-      "recent": [
-        "198-challenge-evidence-review",
-        "204-first-steps-experience",
-        "206-task-guidance-research",
-        "208-coverage-audit"
-      ]
-    },
-    "Plan": {
-      "records": 102,
+      "records": 121,
       "recent": [
         "204-first-steps-experience",
         "206-task-guidance-research",
         "208-coverage-audit",
-        "210-feed-refresh-watchdog"
+        "213-ai-preparation-guidance"
+      ]
+    },
+    "Plan": {
+      "records": 103,
+      "recent": [
+        "206-task-guidance-research",
+        "208-coverage-audit",
+        "210-feed-refresh-watchdog",
+        "213-ai-preparation-guidance"
       ]
     },
     "Build": {
-      "records": 133,
+      "records": 134,
       "recent": [
-        "204-first-steps-experience",
         "207-task-focus-validation",
         "209-recommendation-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "213-ai-preparation-guidance"
       ]
     },
     "Test": {
-      "records": 194,
+      "records": 195,
       "recent": [
-        "207-task-focus-validation",
         "209-recommendation-validation",
         "210-feed-refresh-watchdog",
-        "211-final-production-audit"
+        "211-final-production-audit",
+        "213-ai-preparation-guidance"
       ]
     },
     "Review": {
-      "records": 209,
+      "records": 210,
       "recent": [
-        "209-recommendation-validation",
         "210-feed-refresh-watchdog",
         "211-final-production-audit",
-        "212-public-evidence-hygiene"
+        "212-public-evidence-hygiene",
+        "213-ai-preparation-guidance"
       ]
     },
     "Document": {
-      "records": 185,
+      "records": 186,
       "recent": [
-        "209-recommendation-validation",
         "210-feed-refresh-watchdog",
         "211-final-production-audit",
-        "212-public-evidence-hygiene"
+        "212-public-evidence-hygiene",
+        "213-ai-preparation-guidance"
       ]
     },
     "Ship": {
-      "records": 95,
+      "records": 96,
       "recent": [
-        "209-recommendation-validation",
         "210-feed-refresh-watchdog",
         "211-final-production-audit",
-        "212-public-evidence-hygiene"
+        "212-public-evidence-hygiene",
+        "213-ai-preparation-guidance"
       ]
     },
     "Automate": {
-      "records": 113,
+      "records": 114,
       "recent": [
-        "199-evidence-map-portability",
         "205-first-steps-case",
         "207-task-focus-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "213-ai-preparation-guidance"
       ]
     }
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 200,
+  "recordsWithCapabilityFit": 201,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/REPEATED-EFFORT-REVIEW.md",

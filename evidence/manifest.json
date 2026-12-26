@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T11:09:16.673Z",
+  "generatedAt": "2026-12-26T12:22:25.451Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6931,6 +6931,36 @@
       ],
       "responseSummary": "Separated private review documents and retained reviewed technical evidence.",
       "file": "sessions/212-public-evidence-hygiene.json"
+    },
+    {
+      "effortDecision": "Reuse indexed skill evidence and local exercises without a paid AI dependency or job-security predictions.",
+      "reasoningEffort": null,
+      "tokens": null,
+      "capabilities": [
+        "Repository analysis",
+        "Implementation",
+        "Browser testing",
+        "CI automation"
+      ],
+      "startedAt": null,
+      "capabilityFit": "Implementation, unit tests and responsive browser checks verify evidence scope and unchanged profile skills.",
+      "id": "213-ai-preparation-guidance",
+      "acceptance": "424 tests and production build passed. Desktop and mobile practice and first-steps browser checks passed.",
+      "telemetrySource": "No reconciled turn telemetry recorded.",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "artifacts": [
+        "src/FirstSteps.jsx",
+        "src/lib/skill-next-step.js",
+        "tests/skill-next-step.test.js",
+        "scripts/ai-practice-check.mjs",
+        "docs/FIRST-STEPS.md"
+      ],
+      "reviewedForPublic": true,
+      "endedAt": null,
+      "task": "Add practical AI-assisted skill practice to the first-time job seeker flow.",
+      "model": null,
+      "responseSummary": "Add a plain-language practice flow with optional AI drafting, human verification and original listing links.",
+      "file": "sessions/213-ai-preparation-guidance.json"
     }
   ]
 }
