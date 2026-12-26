@@ -9,6 +9,9 @@ user's confirmed skills and hypothetical additions.
 
 ## Initial audience
 Remote job seekers across disciplines, with field and country filters and explicit uncertainty.
+The country selector supports 23 countries with explicit location matching.
+Worldwide listings can support multiple countries. Unclear region labels remain
+unknown, and country support does not establish work authorization.
 
 ## Complete flow
 1. Browse fresh, attributed postings from scheduled public feeds.
