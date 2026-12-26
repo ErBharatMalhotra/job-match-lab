@@ -23,7 +23,7 @@ try {
         feedState: 'seen', lastSeenAt: new Date(now.getTime() - 60 * 60_000).toISOString() },
       { id: 'unavailable-provider', title: 'Agency Partner Manager-Midwest Region', company: 'Lemonade',
         source: 'Unavailable source', url: 'https://example.com/unavailable', location: 'Worldwide',
-        field: 'Sales & Business Development', skills: ['SQL'], skillEvidence: { SQL: 'required' },
+        field: 'Sales & Business Development', skills: ['Python'], skillEvidence: { Python: 'preferred' },
         feedState: 'source_unavailable', lastSeenAt: new Date(now.getTime() - 24 * 60 * 60_000).toISOString() }
     ]
   } }));
@@ -53,7 +53,7 @@ try {
   const otherSources = page.locator('.detail-section').filter({
     has: page.getByRole('heading', { name: 'Other sources for this role' })
   });
-  await otherSources.getByText(/Recent source/).waitFor();
+  await otherSources.getByRole('link', { name:'Recent source' }).waitFor();
   const selectedFreshness = detail.locator('.detail-section').filter({
     has: page.getByRole('heading', { name: 'Listing freshness' })
   });
@@ -77,6 +77,19 @@ try {
     has: page.getByRole('heading', { name: 'Other sources for this role' })
   });
   assert.match(await alternateObservation.textContent(), /Unavailable source.*Source check failed/s);
+  const inspect = recentDetail.getByLabel('Inspect source evidence');
+  await inspect.selectOption('Unavailable source');
+  await expect(recentDetail.getByRole('link', { name:/View source/ })).toHaveAttribute('href', 'https://example.com/unavailable');
+  const breakdown = recentDetail.locator('.detail-section').filter({ has:page.getByRole('heading', { name:'Skill breakdown' }) });
+  await expect(breakdown.getByText('Python', { exact:true }).first()).toBeVisible();
+  await expect(breakdown.getByText('SQL', { exact:true })).toHaveCount(0);
+  assert.equal(await page.getByLabel('Source filter').inputValue(), 'Recent source');
+  await recentDetail.getByRole('button', { name:'Save application' }).click();
+  await expect.poll(async () => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('jml-saved') || '{}'))
+    .map(entry => entry.job?.source))).toContain('Unavailable source');
+  await recentDetail.getByRole('button', { name:'Unsave application' }).click();
+  await inspect.selectOption('Recent source');
+  await expect(recentDetail.getByRole('link', { name:/View source/ })).toHaveAttribute('href', 'https://example.com/recent');
   assert.deepEqual(errors, []);
   const skillsPage = await browser.newPage();
   await skillsPage.clock.install({ time: now });

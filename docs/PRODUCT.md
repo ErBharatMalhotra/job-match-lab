@@ -39,6 +39,10 @@ when its description hash, title, URL or extracted cues change. Grouped roles
 retain each provider's own cues. Source-filtered search, details and saved
 application snapshots use the selected provider's metadata. Corrections are
 included in the private workspace backup and scoped to the current workspace.
+In job details, the source selector can inspect each possible cross-source match
+without changing the results filter. Saving, reviewing signals and opening the
+application kit use the selected observation. Matching titles do not establish
+that two postings are the same requisition.
 
 ## Boundaries
 - A skill mention is not necessarily a mandatory requirement.
