@@ -593,7 +593,11 @@ function Decision({ profile, setProfile, jobs, saved, now, settings, setSettings
       {profile.isSample && <p className="fine">Illustrative results. Edit your profile to compare your own skills.</p>}
     </section>
     <DecisionReplay result={result} profile={profile} settings={settings} now={now} snapshot={replay}
-      ready={!loading && !loadError && jobs.length > 0} onSave={setReplay} onClear={() => setReplay(null)}/>
+      ready={!loading && !loadError && jobs.length > 0} onSave={setReplay} onClear={() => setReplay(null)} onApply={skills => {
+        const trial = buildDecision(jobs, profile, { field, query, budget, costs, basis, goal, now, selectedSkills:skills });
+        if (!trial.customPlan) return false;
+        setExtraSkills(skills); setAdopted({ scope, dataKey, skills }); return true;
+      }}/>
     <section className="panel content-panel decision-controls" aria-label="Decision settings">
       <div className="section-heading"><h2>Your scope</h2><div className="decision-actions">
         <button className="button secondary" onClick={() => { setAdopted(null); setSettings(decisionSettings()); setNotice(''); }}>Reset plan</button>

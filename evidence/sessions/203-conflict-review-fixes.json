@@ -1,0 +1,27 @@
+{
+  "id": "203-conflict-review-fixes",
+  "stage": "Build / Test / Review / Document",
+  "task": "Address source conflict and replay findings with regression coverage.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Use targeted regression tests for attribution, scope, and ambiguous observations.",
+  "capabilityFit": "Static review findings guided implementation and browser verification.",
+  "capabilities": [
+    "Implementation",
+    "Regression testing",
+    "Browser verification"
+  ],
+  "artifacts": [
+    "docs/CONFLICT-REVIEW.md",
+    "src/lib/decision-replay.js",
+    "src/lib/source-conflicts.js",
+    "scripts/decision-ui-check.mjs"
+  ],
+  "responseSummary": "Flag changed attribution and possible regrouping, validate displayed scope, exclude ambiguous source observations and allow explicit skill reapplication.",
+  "acceptance": "414 unit tests and production build passed; browser verification recorded in release checks."
+}

@@ -6,11 +6,11 @@ implemented or verified workflow, not a guaranteed judging score.
 | Proposal | Evidence and remaining limits |
 | --- | --- |
 | Source Conflict Detector | Job details show explicit required, preferred and optional cue disagreements. [Indexed comparison](../evidence/benchmarks/source-conflicts.json) checks a pairwise reference. Possible matches may be different requisitions. |
-| Decision Replay | Save a local snapshot and compare gained, lost and changed listing IDs in the decision dashboard. [Replay logic](../src/lib/decision-replay.js) and browser checks cover persistence. Scope and index changes can both affect results. |
+| Decision Replay | Save a local snapshot and compare gained, lost and changed listing IDs in the decision dashboard. [Replay logic](../src/lib/decision-replay.js) and browser checks cover persistence and explicit skill reapplication. Scope and index changes can both affect results. |
 | Counterfactual Lab | [Scenario comparison](../src/OpportunityScenarios.jsx) varies country, field, role and budget. Replay shows changes between snapshots. Neither establishes hiring probability. |
 | Independent Benchmark | [Planner enumeration](../scripts/validate-planner-independent.mjs) and [conflict reference](../scripts/evaluate-source-conflicts.mjs) check calculations. They share extracted cues and cannot validate cue accuracy. |
 | Codex Review Pipeline | [Proof audit](JUDGING-PROOF-AUDIT.md) links review findings to regressions. [Evidence collection](EVIDENCE.md) explains private capture and public review. |
-| Model Decision Matrix | [Low/high review](LOW-HIGH-REVIEW.md), [repeated effort review](REPEATED-EFFORT-REVIEW.md) and [continuity review](CONTINUITY-REVIEW.md) preserve the task-specific comparisons. Settings and token availability vary. |
+| Model Decision Matrix | [Low/high review](LOW-HIGH-REVIEW.md), [repeated effort review](REPEATED-EFFORT-REVIEW.md), [continuity review](CONTINUITY-REVIEW.md) and [conflict review](CONFLICT-REVIEW.md) preserve the task-specific comparisons. Settings and token availability vary. |
 | Eight-Stage Evidence Map | `node scripts/audit-judging-evidence.mjs --check` verifies the [stage map](../evidence/benchmarks/judging-evidence-map.json). Counts overlap across stages. Regenerate with `--write` after reviewing records. |
 | Release Rehearsal | [Browser walkthrough](../scripts/persona-walkthrough.mjs) exercises three synthetic profiles. [Release readiness](RELEASE-READINESS.md) records production verification. |
 | Failure Recovery Demo | [Feed diagnostics](../scripts/feed-diagnostics-check.mjs), [backup check](../scripts/workspace-backup-check.mjs) and [UX checks](../scripts/ux-check.mjs) exercise failures and recovery. |

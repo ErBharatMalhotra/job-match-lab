@@ -3,7 +3,11 @@
 const explicit = new Set(['required', 'preferred', 'optional']);
 
 export function sourceConflicts(group, confirmed = []) {
-  const observations = [group, ...(group?.alternates || [])].filter(Boolean);
+  const candidates = [group, ...(group?.alternates || [])].filter(Boolean);
+  const counts = new Map();
+  for (const job of candidates) counts.set(job.source, (counts.get(job.source) || 0) + 1);
+  // Ambiguous duplicate provider observations cannot establish cross-source disagreement.
+  const observations = candidates.filter(job => job.source && counts.get(job.source) === 1);
   const bySkill = new Map();
   const sources = observations.map(job => {
     const evidence = job.sourceMetadataIncomplete ? {} : job.skillEvidence || {};
