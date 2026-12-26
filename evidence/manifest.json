@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:56:50.736Z",
+  "generatedAt": "2026-12-26T08:06:05.220Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6560,6 +6560,32 @@
       "tokens": null,
       "telemetrySource": "No separately captured turn telemetry for this record.",
       "file": "sessions/198-challenge-evidence-review.json"
+    },
+    {
+      "id": "199-evidence-map-portability",
+      "stage": "Test / Review / Document / Automate",
+      "task": "Make evidence-map verification insensitive to Windows checkout line endings.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Reproduce the post-checkout failure and normalize line endings only for comparison.",
+      "capabilityFit": "The map check caught a portability failure after merge. The corrected check passed locally.",
+      "capabilities": [
+        "Regression investigation",
+        "Implementation",
+        "Verification"
+      ],
+      "artifacts": [
+        "scripts/audit-judging-evidence.mjs",
+        "evidence/benchmarks/judging-evidence-map.json"
+      ],
+      "responseSummary": "Normalize CRLF in the stored map before comparing with generated JSON.",
+      "acceptance": "Evidence map check, 412 unit tests and production build passed.",
+      "file": "sessions/199-evidence-map-portability.json"
     }
   ]
 }
