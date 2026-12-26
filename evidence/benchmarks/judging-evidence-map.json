@@ -1,82 +1,82 @@
 {
-  "reviewedRecords": 205,
+  "reviewedRecords": 207,
   "stageCoverage": {
     "Understand": {
-      "records": 118,
+      "records": 119,
       "recent": [
-        "195-provider-evidence-selector",
         "196-source-conflict-detection",
         "198-challenge-evidence-review",
-        "204-first-steps-experience"
+        "204-first-steps-experience",
+        "206-task-guidance-research"
       ]
     },
     "Plan": {
-      "records": 99,
+      "records": 100,
       "recent": [
-        "193-country-coverage",
         "197-decision-replay",
         "198-challenge-evidence-review",
-        "204-first-steps-experience"
+        "204-first-steps-experience",
+        "206-task-guidance-research"
       ]
     },
     "Build": {
-      "records": 130,
+      "records": 131,
       "recent": [
-        "196-source-conflict-detection",
         "197-decision-replay",
         "203-conflict-review-fixes",
-        "204-first-steps-experience"
+        "204-first-steps-experience",
+        "207-task-focus-validation"
       ]
     },
     "Test": {
-      "records": 190,
+      "records": 191,
       "recent": [
-        "199-evidence-map-portability",
         "203-conflict-review-fixes",
         "204-first-steps-experience",
-        "205-first-steps-case"
+        "205-first-steps-case",
+        "207-task-focus-validation"
       ]
     },
     "Review": {
-      "records": 202,
+      "records": 204,
       "recent": [
-        "202-conflict-review-high",
-        "203-conflict-review-fixes",
         "204-first-steps-experience",
-        "205-first-steps-case"
+        "205-first-steps-case",
+        "206-task-guidance-research",
+        "207-task-focus-validation"
       ]
     },
     "Document": {
-      "records": 178,
+      "records": 180,
       "recent": [
-        "199-evidence-map-portability",
-        "203-conflict-review-fixes",
         "204-first-steps-experience",
-        "205-first-steps-case"
+        "205-first-steps-case",
+        "206-task-guidance-research",
+        "207-task-focus-validation"
       ]
     },
     "Ship": {
-      "records": 90,
+      "records": 91,
       "recent": [
-        "192-profile-import-review",
         "193-country-coverage",
         "194-location-performance",
-        "195-provider-evidence-selector"
+        "195-provider-evidence-selector",
+        "207-task-focus-validation"
       ]
     },
     "Automate": {
-      "records": 111,
+      "records": 112,
       "recent": [
-        "182-live-release-audit",
         "198-challenge-evidence-review",
         "199-evidence-map-portability",
-        "205-first-steps-case"
+        "205-first-steps-case",
+        "207-task-focus-validation"
       ]
     }
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 193,
+  "recordsWithCapabilityFit": 195,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",

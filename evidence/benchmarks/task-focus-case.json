@@ -1,0 +1,133 @@
+{
+  "revision": "144fb6cf6da5f8c497f6ab2e7f74973568e535c6",
+  "indexSha256": "f04f9673b419db786b6199dcf4a7104d4187534f55c756ace5b0351fc09af304",
+  "observedAt": "2026-12-26T06:33:09.737Z",
+  "profile": {
+    "country": "United States",
+    "skills": [
+      "SQL",
+      "Git"
+    ]
+  },
+  "roles": [
+    {
+      "role": "Business intelligence",
+      "listings": 0,
+      "scenarios": [
+        {
+          "assumeAssistanceWith": "Prepare reports",
+          "practiceFocus": "Check and explain findings",
+          "options": []
+        },
+        {
+          "assumeAssistanceWith": "Check and explain findings",
+          "practiceFocus": "Prepare reports",
+          "options": []
+        }
+      ]
+    },
+    {
+      "role": "Project management",
+      "listings": 2,
+      "scenarios": [
+        {
+          "assumeAssistanceWith": "Prepare project updates",
+          "practiceFocus": "Resolve stakeholder priorities",
+          "options": [
+            {
+              "skill": "Project management",
+              "count": 1,
+              "examples": [
+                {
+                  "id": "remote ok:1139415",
+                  "title": "Senior Project Manager",
+                  "source": "Remote OK",
+                  "url": "https://remoteok.com/remote-jobs/remote-senior-project-manager-think-ahead-1139415"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "assumeAssistanceWith": "Resolve stakeholder priorities",
+          "practiceFocus": "Prepare project updates",
+          "options": [
+            {
+              "skill": "Agile",
+              "count": 1,
+              "examples": [
+                {
+                  "id": "remote ok:1139415",
+                  "title": "Senior Project Manager",
+                  "source": "Remote OK",
+                  "url": "https://remoteok.com/remote-jobs/remote-senior-project-manager-think-ahead-1139415"
+                }
+              ]
+            },
+            {
+              "skill": "Project management",
+              "count": 1,
+              "examples": [
+                {
+                  "id": "remote ok:1139415",
+                  "title": "Senior Project Manager",
+                  "source": "Remote OK",
+                  "url": "https://remoteok.com/remote-jobs/remote-senior-project-manager-think-ahead-1139415"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Management analysis",
+      "listings": 3,
+      "scenarios": [
+        {
+          "assumeAssistanceWith": "Analyze operational information",
+          "practiceFocus": "Discuss options with management",
+          "options": [
+            {
+              "skill": "Project management",
+              "count": 1,
+              "examples": [
+                {
+                  "id": "remote first jobs:program-management-analyst-905853",
+                  "title": "Program Management Analyst",
+                  "source": "Remote First Jobs",
+                  "url": "https://remotefirstjobs.com/companies/aretum/jobs/program-management-analyst-905853"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "assumeAssistanceWith": "Discuss options with management",
+          "practiceFocus": "Analyze operational information",
+          "options": [
+            {
+              "skill": "Excel",
+              "count": 2,
+              "examples": [
+                {
+                  "id": "remote first jobs:program-management-analyst-905853",
+                  "title": "Program Management Analyst",
+                  "source": "Remote First Jobs",
+                  "url": "https://remotefirstjobs.com/companies/aretum/jobs/program-management-analyst-905853"
+                },
+                {
+                  "id": "remotecategory:micro1/remote-business-analyst-excel-and-forecasting-us",
+                  "title": "Remote Business Analyst, Excel and Forecasting (US)",
+                  "source": "RemoteCategory",
+                  "url": "https://remotecategory.com/jobs/micro1/remote-business-analyst-excel-and-forecasting-us"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitation": "Illustrative task priorities and editorial skill links. Counts are detected mentions in title-matched listings, not AI exposure or hiring predictions."
+}
