@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { assistedScenario, firstSteps } from './lib/first-steps.js';
 import { safeUrl } from './lib/matching.js';
+import TaskFocus from './TaskFocus.jsx';
 
 export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate }) {
   const [example, setExample] = useState(false);
@@ -54,6 +55,7 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
         {scenario && <p role="status">{scenario.mentions} listings mention {selectedAiSkill}. In {scenario.withAssistance} of them,
           {' '}all other detected mentions are already in your profile. You still need to verify the skill and the role's requirements.</p>}
       </details>}
+      <TaskFocus jobs={jobs} profile={profile} now={now}/>
       <div className="first-actions"><button className="button primary" onClick={() => onNavigate('discover')}>Browse remote jobs</button>
         <button className="button secondary" onClick={() => onNavigate('decision')}>Explore learning options</button></div>
     </div>}

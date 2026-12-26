@@ -28,6 +28,8 @@ try {
   await scan(page, 'Start here');
   await page.getByRole('button', { name:'Try a sample' }).click();
   await scan(page, 'Guided sample');
+  await page.getByText('Explore a career task with AI assumptions').click();
+  await scan(page, 'Career task assumptions');
   await page.goto((url).replace(/#.*$/, '') + '#discover', { waitUntil: 'networkidle' });
   await page.locator('.job-row').first().waitFor();
   await scan(page, 'Explorer desktop');

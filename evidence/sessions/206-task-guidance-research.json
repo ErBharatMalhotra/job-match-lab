@@ -1,0 +1,18 @@
+{
+  "id": "206-task-guidance-research",
+  "stage": "Understand / Plan / Review / Document",
+  "task": "Review competing career guidance and task-level research before extending the planner.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately reconciled turn telemetry for this record.",
+  "effortDecision": "Compare public product descriptions and primary research before choosing the feature boundary.",
+  "capabilityFit": "Web research identified direct overlap and the O*NET database attribution requirements.",
+  "capabilities": ["Web research", "Product review", "Documentation"],
+  "artifacts": ["docs/COMPETITOR-TASK-REVIEW.md"],
+  "responseSummary": "CareerPhases advertises task-level AI exposure and planning. The review avoids an exclusive-feature claim.",
+  "acceptance": "Public sources and implementation limitations are documented."
+}

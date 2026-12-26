@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:51:47.505Z",
+  "generatedAt": "2026-12-26T09:20:18.960Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6764,6 +6764,62 @@
       "responseSummary": "The frozen example compares detected skill mentions across grouped recent listings.",
       "acceptance": "The pinned case reproduced with the recorded counts.",
       "file": "sessions/205-first-steps-case.json"
+    },
+    {
+      "id": "206-task-guidance-research",
+      "stage": "Understand / Plan / Review / Document",
+      "task": "Review competing career guidance and task-level research before extending the planner.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "effortDecision": "Compare public product descriptions and primary research before choosing the feature boundary.",
+      "capabilityFit": "Web research identified direct overlap and the O*NET database attribution requirements.",
+      "capabilities": [
+        "Web research",
+        "Product review",
+        "Documentation"
+      ],
+      "artifacts": [
+        "docs/COMPETITOR-TASK-REVIEW.md"
+      ],
+      "responseSummary": "CareerPhases advertises task-level AI exposure and planning. The review avoids an exclusive-feature claim.",
+      "acceptance": "Public sources and implementation limitations are documented.",
+      "file": "sessions/206-task-guidance-research.json"
+    },
+    {
+      "id": "207-task-focus-validation",
+      "stage": "Build / Test / Review / Document / Ship / Automate",
+      "task": "Add optional task-focused learning comparison and a pinned index case.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately reconciled turn telemetry for this record.",
+      "effortDecision": "Keep AI assumptions user-selected and validate counts against the pinned index.",
+      "capabilityFit": "Unit and browser checks cover scope, profile separation, task changes and small samples.",
+      "capabilities": [
+        "Implementation",
+        "Benchmarking",
+        "Browser verification",
+        "CI automation"
+      ],
+      "artifacts": [
+        "src/TaskFocus.jsx",
+        "src/lib/task-focus.js",
+        "tests/task-focus.test.js",
+        "scripts/task-focus-demo.mjs",
+        "scripts/task-focus-case.mjs",
+        "evidence/benchmarks/task-focus-case.json"
+      ],
+      "responseSummary": "Compare two assumed task priorities using editorial skill links and observed listing mentions.",
+      "acceptance": "421 unit tests and desktop and mobile task checks passed. Automated accessibility findings were corrected and rechecked.",
+      "file": "sessions/207-task-focus-validation.json"
     }
   ]
 }

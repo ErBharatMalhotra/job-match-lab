@@ -12,6 +12,9 @@ This is a hypothetical comparison and does not establish eligibility. The
 expandable explanation links to original postings. The optional AI assumption
 lets users explore assistance with one selected skill without changing their
 confirmed profile or claiming the tool can perform that skill.
+The optional career task comparison links to occupational examples and ranks
+mapped skills against matching indexed listings. See the
+[research and limitations](COMPETITOR-TASK-REVIEW.md).
 
 ## Reproduce the example
 
@@ -32,6 +35,10 @@ reviews can produce different results.
    jobs. The planner contains the detailed evidence and controls.
 5. Add a local resume through the profile dialog and review it before saving.
    No signup is required.
+
+For a task comparison, choose **Explore a career task with AI assumptions**,
+select a role and change the assumed task. Inspect the source listings behind
+each skill. Counts can be very small or zero.
 
 The browser check `node scripts/first-steps-check.mjs` exercises the sample,
 local import and navigation at mobile width. Automated checks cannot establish

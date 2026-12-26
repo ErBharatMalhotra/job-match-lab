@@ -1,5 +1,8 @@
 # Originality and usefulness review
 
+The [updated competitor and task review](COMPETITOR-TASK-REVIEW.md) includes
+additional overlapping products and the limits of the optional task comparison.
+
 ## Market comparison
 
 Provider descriptions reviewed on 22 December 2026:

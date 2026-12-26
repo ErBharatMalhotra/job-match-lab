@@ -15,6 +15,10 @@ try {
   await page.getByRole('heading', { name:'Find your next remote job step' }).waitFor();
   await page.getByRole('button', { name:'Try a sample' }).click();
   await page.getByRole('heading', { name:'Sample result' }).waitFor();
+  await page.getByText('Explore a career task with AI assumptions').click();
+  await page.getByLabel('Example role').selectOption('project');
+  await page.getByLabel('Imagine AI helps with').selectOption('1');
+  await page.getByText('Practise for · Prepare project updates').waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole('button', { name:'Next step' }).click();
   await page.getByRole('heading', { name:'Check the evidence' }).waitFor();

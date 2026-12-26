@@ -228,3 +228,4 @@ footer { border-color: var(--line); color: var(--muted); }
 .first-steps li { margin: 8px 0; overflow-wrap: anywhere; }
 .first-result details { border-top: 1px solid var(--line); padding: 14px 0; }
 .first-more { padding: 18px 24px; }
+.task-focus a { text-decoration: underline; text-underline-offset: .15em; }
