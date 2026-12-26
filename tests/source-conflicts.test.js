@@ -31,4 +31,8 @@ describe('source requirement disagreements', () => {
     expect(result.conflicts[0]).toMatchObject({ confirmed:true, signals:[{}, { locallyReviewed:true }] });
     expect(sourceConflicts(null)).toEqual({ sources:[], conflicts:[] });
   });
+  it('does not report disagreement within one ambiguous provider', () => {
+    const result = sourceConflicts({ ...a, alternates:[{ ...b, source:'A' }] });
+    expect(result.conflicts).toEqual([]);
+  });
 });

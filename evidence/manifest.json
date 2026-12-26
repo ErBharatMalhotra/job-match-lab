@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:06:05.220Z",
+  "generatedAt": "2026-12-26T08:18:29.356Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6586,6 +6586,127 @@
       "responseSummary": "Normalize CRLF in the stored map before comparing with generated JSON.",
       "acceptance": "Evidence map check, 412 unit tests and production build passed.",
       "file": "sessions/199-evidence-map-portability.json"
+    },
+    {
+      "id": "200-conflict-review-low",
+      "stage": "Review",
+      "task": "Read-only review of source conflicts and decision replay on a frozen revision.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-26T08:11:18.8956221Z",
+      "endedAt": "2026-12-26T08:11:58.3534330Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tokens": {
+        "input_tokens": 175127,
+        "cached_input_tokens": 148797,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 949,
+        "reasoning_output_tokens": 397
+      },
+      "telemetrySource": "CLI usage reconciled against local completed Codex turn.",
+      "effortDecision": "Compare bounded reviews on the same prompt and revision.",
+      "capabilityFit": "Transient adoption and possible regrouping identity changes.",
+      "capabilities": [
+        "Code review",
+        "Static analysis"
+      ],
+      "artifacts": [
+        "docs/CONFLICT-REVIEW.md",
+        "evidence/benchmarks/conflict-review-efforts.json"
+      ],
+      "responseSummary": "Transient adoption and possible regrouping identity changes.",
+      "acceptance": "Findings reviewed and dispositions recorded in conflict review.",
+      "file": "sessions/200-conflict-review-low.json"
+    },
+    {
+      "id": "201-conflict-review-medium",
+      "stage": "Review",
+      "task": "Read-only review of source conflicts and decision replay on a frozen revision.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-26T08:11:58.3609376Z",
+      "endedAt": "2026-12-26T08:12:52.0341760Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "tokens": {
+        "input_tokens": 259765,
+        "cached_input_tokens": 231555,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1643,
+        "reasoning_output_tokens": 885
+      },
+      "telemetrySource": "CLI usage reconciled against local completed Codex turn.",
+      "effortDecision": "Compare bounded reviews on the same prompt and revision.",
+      "capabilityFit": "Oversized replay snapshots need an explicit explanation.",
+      "capabilities": [
+        "Code review",
+        "Static analysis"
+      ],
+      "artifacts": [
+        "docs/CONFLICT-REVIEW.md",
+        "evidence/benchmarks/conflict-review-efforts.json"
+      ],
+      "responseSummary": "Oversized replay snapshots need an explicit explanation.",
+      "acceptance": "Findings reviewed and dispositions recorded in conflict review.",
+      "file": "sessions/201-conflict-review-medium.json"
+    },
+    {
+      "id": "202-conflict-review-high",
+      "stage": "Review",
+      "task": "Read-only review of source conflicts and decision replay on a frozen revision.",
+      "reviewedForPublic": true,
+      "startedAt": "2026-12-26T08:12:52.0391510Z",
+      "endedAt": "2026-12-26T08:13:49.3674190Z",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "high",
+      "tokens": {
+        "input_tokens": 229630,
+        "cached_input_tokens": 199879,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1790,
+        "reasoning_output_tokens": 1076
+      },
+      "telemetrySource": "CLI usage reconciled against local completed Codex turn.",
+      "effortDecision": "Compare bounded reviews on the same prompt and revision.",
+      "capabilityFit": "Attribution changes, same-source disagreements and inconsistent displayed scope.",
+      "capabilities": [
+        "Code review",
+        "Static analysis"
+      ],
+      "artifacts": [
+        "docs/CONFLICT-REVIEW.md",
+        "evidence/benchmarks/conflict-review-efforts.json"
+      ],
+      "responseSummary": "Attribution changes, same-source disagreements and inconsistent displayed scope.",
+      "acceptance": "Findings reviewed and dispositions recorded in conflict review.",
+      "file": "sessions/202-conflict-review-high.json"
+    },
+    {
+      "id": "203-conflict-review-fixes",
+      "stage": "Build / Test / Review / Document",
+      "task": "Address source conflict and replay findings with regression coverage.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Use targeted regression tests for attribution, scope, and ambiguous observations.",
+      "capabilityFit": "Static review findings guided implementation and browser verification.",
+      "capabilities": [
+        "Implementation",
+        "Regression testing",
+        "Browser verification"
+      ],
+      "artifacts": [
+        "docs/CONFLICT-REVIEW.md",
+        "src/lib/decision-replay.js",
+        "src/lib/source-conflicts.js",
+        "scripts/decision-ui-check.mjs"
+      ],
+      "responseSummary": "Flag changed attribution and possible regrouping, validate displayed scope, exclude ambiguous source observations and allow explicit skill reapplication.",
+      "acceptance": "414 unit tests and production build passed; browser verification recorded in release checks.",
+      "file": "sessions/203-conflict-review-fixes.json"
     }
   ]
 }

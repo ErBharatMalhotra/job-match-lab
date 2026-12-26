@@ -1,0 +1,30 @@
+{
+  "id": "202-conflict-review-high",
+  "stage": "Review",
+  "task": "Read-only review of source conflicts and decision replay on a frozen revision.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-26T08:12:52.0391510Z",
+  "endedAt": "2026-12-26T08:13:49.3674190Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "high",
+  "tokens": {
+    "input_tokens": 229630,
+    "cached_input_tokens": 199879,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1790,
+    "reasoning_output_tokens": 1076
+  },
+  "telemetrySource": "CLI usage reconciled against local completed Codex turn.",
+  "effortDecision": "Compare bounded reviews on the same prompt and revision.",
+  "capabilityFit": "Attribution changes, same-source disagreements and inconsistent displayed scope.",
+  "capabilities": [
+    "Code review",
+    "Static analysis"
+  ],
+  "artifacts": [
+    "docs/CONFLICT-REVIEW.md",
+    "evidence/benchmarks/conflict-review-efforts.json"
+  ],
+  "responseSummary": "Attribution changes, same-source disagreements and inconsistent displayed scope.",
+  "acceptance": "Findings reviewed and dispositions recorded in conflict review."
+}

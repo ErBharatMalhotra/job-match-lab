@@ -1,0 +1,30 @@
+{
+  "id": "201-conflict-review-medium",
+  "stage": "Review",
+  "task": "Read-only review of source conflicts and decision replay on a frozen revision.",
+  "reviewedForPublic": true,
+  "startedAt": "2026-12-26T08:11:58.3609376Z",
+  "endedAt": "2026-12-26T08:12:52.0341760Z",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "tokens": {
+    "input_tokens": 259765,
+    "cached_input_tokens": 231555,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1643,
+    "reasoning_output_tokens": 885
+  },
+  "telemetrySource": "CLI usage reconciled against local completed Codex turn.",
+  "effortDecision": "Compare bounded reviews on the same prompt and revision.",
+  "capabilityFit": "Oversized replay snapshots need an explicit explanation.",
+  "capabilities": [
+    "Code review",
+    "Static analysis"
+  ],
+  "artifacts": [
+    "docs/CONFLICT-REVIEW.md",
+    "evidence/benchmarks/conflict-review-efforts.json"
+  ],
+  "responseSummary": "Oversized replay snapshots need an explicit explanation.",
+  "acceptance": "Findings reviewed and dispositions recorded in conflict review."
+}

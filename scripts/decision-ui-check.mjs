@@ -33,6 +33,8 @@ try {
   const replay = page.getByRole('region', { name:'Decision replay' });
   await replay.getByRole('button', { name:'Save replay snapshot' }).click();
   await replay.getByText(/Snapshot ·/).waitFor();
+  await replay.getByRole('button', { name:'Apply snapshot skills to current scope' }).click();
+  await replay.getByRole('status').getByText('Snapshot skills applied to the current scope.').waitFor();
   await page.waitForFunction(() => !!JSON.parse(localStorage.getItem('jml-decision') || '{}').replay);
   await page.reload({ waitUntil:'networkidle' });
   await replay.getByText(/Snapshot ·/).waitFor();

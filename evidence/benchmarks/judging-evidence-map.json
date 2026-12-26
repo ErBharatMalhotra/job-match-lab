@@ -1,5 +1,5 @@
 {
-  "reviewedRecords": 199,
+  "reviewedRecords": 203,
   "stageCoverage": {
     "Understand": {
       "records": 117,
@@ -20,39 +20,39 @@
       ]
     },
     "Build": {
-      "records": 128,
+      "records": 129,
       "recent": [
-        "194-location-performance",
         "195-provider-evidence-selector",
         "196-source-conflict-detection",
-        "197-decision-replay"
+        "197-decision-replay",
+        "203-conflict-review-fixes"
       ]
     },
     "Test": {
-      "records": 187,
+      "records": 188,
       "recent": [
-        "196-source-conflict-detection",
         "197-decision-replay",
         "198-challenge-evidence-review",
-        "199-evidence-map-portability"
+        "199-evidence-map-portability",
+        "203-conflict-review-fixes"
       ]
     },
     "Review": {
-      "records": 196,
+      "records": 200,
       "recent": [
-        "196-source-conflict-detection",
-        "197-decision-replay",
-        "198-challenge-evidence-review",
-        "199-evidence-map-portability"
+        "200-conflict-review-low",
+        "201-conflict-review-medium",
+        "202-conflict-review-high",
+        "203-conflict-review-fixes"
       ]
     },
     "Document": {
-      "records": 175,
+      "records": 176,
       "recent": [
-        "196-source-conflict-detection",
         "197-decision-replay",
         "198-challenge-evidence-review",
-        "199-evidence-map-portability"
+        "199-evidence-map-portability",
+        "203-conflict-review-fixes"
       ]
     },
     "Ship": {
@@ -74,9 +74,9 @@
       ]
     }
   },
-  "recordsWithObservedModel": 80,
-  "recordsWithObservedEffort": 80,
-  "recordsWithCapabilityFit": 187,
+  "recordsWithObservedModel": 83,
+  "recordsWithObservedEffort": 83,
+  "recordsWithCapabilityFit": 191,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",
