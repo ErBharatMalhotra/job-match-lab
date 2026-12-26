@@ -1,0 +1,25 @@
+{
+  "id": "212-public-evidence-hygiene",
+  "stage": "Review / Document / Ship",
+  "task": "Separate public technical evidence from private review material.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No reconciled turn telemetry recorded.",
+  "effortDecision": "Preserve public technical evidence and existing Git history.",
+  "capabilityFit": "Repository reference checks and evidence generation verify the public documentation remains usable.",
+  "capabilities": [
+    "Repository review",
+    "Documentation",
+    "Evidence generation"
+  ],
+  "artifacts": [
+    "scripts/audit-evidence-coverage.mjs",
+    "evidence/benchmarks/evidence-coverage-map.json",
+    "scripts/evidence.mjs"
+  ],
+  "responseSummary": "Separated private review documents and retained reviewed technical evidence."
+}

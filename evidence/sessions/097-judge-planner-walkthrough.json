@@ -22,8 +22,7 @@
   "responseSummary": "Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.",
   "artifacts": [
     "scripts/judge-demo.mjs",
-    "docs/JUDGE-WALKTHROUGH.md",
-    "docs/JUDGING-QUALITY-REVIEW.md"
+    "docs/JUDGE-WALKTHROUGH.md"
   ],
   "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review."
 }

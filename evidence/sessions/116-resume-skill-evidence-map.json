@@ -34,9 +34,7 @@
     "src/ResumeEvidenceCheck.jsx",
     "tests/resume-evidence.test.js",
     "scripts/resume-evidence-check.mjs",
-    "docs/ORIGINALITY-REVIEW.md",
     "docs/PRODUCT.md",
-    "docs/JUDGING-QUALITY-REVIEW.md",
     "https://help.tealhq.com/en/articles/12060992-using-the-job-matcher",
     "https://help.huntr.co/en/articles/12241684-job-match-score"
   ],

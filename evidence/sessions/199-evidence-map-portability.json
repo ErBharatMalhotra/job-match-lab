@@ -12,7 +12,7 @@
   "effortDecision":"Reproduce the post-checkout failure and normalize line endings only for comparison.",
   "capabilityFit":"The map check caught a portability failure after merge. The corrected check passed locally.",
   "capabilities":["Regression investigation","Implementation","Verification"],
-  "artifacts":["scripts/audit-judging-evidence.mjs","evidence/benchmarks/judging-evidence-map.json"],
+  "artifacts":["scripts/audit-evidence-coverage.mjs","evidence/benchmarks/evidence-coverage-map.json"],
   "responseSummary":"Normalize CRLF in the stored map before comparing with generated JSON.",
   "acceptance":"Evidence map check, 412 unit tests and production build passed."
 }

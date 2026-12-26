@@ -26,7 +26,7 @@ The signature feature is a transparent what-if skill simulator over indexed jobs
 
 ## Judging evidence
 
-Use docs/JUDGING.md to review the five judging criteria. For each substantial
+Keep judging strategy and score estimates in .evidence-private/judging-review/. For each substantial
 task, record the capabilities used and why they helped. When model or effort
 settings can be selected, record the intended setting and rationale before work,
 then record the observed setting and outcome. Disclose inherited or unavailable

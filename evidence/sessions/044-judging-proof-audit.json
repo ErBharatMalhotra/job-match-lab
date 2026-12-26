@@ -5,7 +5,14 @@
   "reviewedForPublic": true,
   "model": "gpt-6-luna",
   "reasoningEffort": "medium",
-  "tokens": {"input_tokens": 8438798, "cached_input_tokens": 8343901, "cache_write_input_tokens": 0, "output_tokens": 30493, "reasoning_output_tokens": 10637, "total_tokens": 8469291},
+  "tokens": {
+    "input_tokens": 8438798,
+    "cached_input_tokens": 8343901,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 30493,
+    "reasoning_output_tokens": 10637,
+    "total_tokens": 8469291
+  },
   "startedAt": "2026-12-22T06:29:42.195Z",
   "turnStartedAt": "2026-12-22T06:29:42.195Z",
   "endedAt": "2026-12-22T06:48:56.495Z",
@@ -16,6 +23,19 @@
   "acceptance": "Verify actionable findings with tests, compare frozen and fresh source samples, and check the live journey and evidence links.",
   "capabilityFit": "CLI reviews identified fractional budget issues. Browser checks exercised the preview and live dashboard. CI now checks both frozen transfer reports.",
   "responseSummary": "Fixed fractional tie and budget handling and labeled extensions beyond the planner limit. 163 unit tests and the build passed. The source split had 1 better, 15 tied and 44 insufficient scenarios. The fresh sample had 2 better, 2 tied and 92 insufficient scenarios, with all evaluated cases concerning one posting. Browser privacy, accessibility and synthetic walkthrough checks passed. The feed audit found 10 successful and 2 failed sources. Production smoke and index verification passed before this change was deployed.",
-  "capabilities": ["Repository editing", "Codex CLI", "Browser automation", "Feed audit skill", "Shell", "GitHub Actions"],
-  "artifacts": ["docs/JUDGING-PROOF-AUDIT.md", "docs/JUDGE-WALKTHROUGH.md", "scripts/judge-demo.mjs", "tests/decision.test.js", "evidence/benchmarks/source-transfer.json", "evidence/benchmarks/fresh-transfer.json"]
+  "capabilities": [
+    "Repository editing",
+    "Codex CLI",
+    "Browser automation",
+    "Feed audit skill",
+    "Shell",
+    "GitHub Actions"
+  ],
+  "artifacts": [
+    "docs/JUDGE-WALKTHROUGH.md",
+    "scripts/judge-demo.mjs",
+    "tests/decision.test.js",
+    "evidence/benchmarks/source-transfer.json",
+    "evidence/benchmarks/fresh-transfer.json"
+  ]
 }

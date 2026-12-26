@@ -30,8 +30,7 @@
     "src/lib/submission-receipts.js",
     "src/SubmissionReceipts.jsx",
     "tests/submission-receipts.test.js",
-    "scripts/application-listing-review-check.mjs",
-    "docs/ORIGINALITY-REVIEW.md"
+    "scripts/application-listing-review-check.mjs"
   ],
   "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
   "turnStartedAt": "2026-12-24T12:38:46.741Z"

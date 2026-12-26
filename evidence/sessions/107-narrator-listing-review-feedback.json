@@ -37,8 +37,7 @@
     "src/ListingSkillReview.jsx",
     "scripts/listing-review-check.mjs",
     "docs/LISTING-SIGNAL-REVIEW.md",
-    "docs/JUDGE-WALKTHROUGH.md",
-    "docs/JUDGING-QUALITY-REVIEW.md"
+    "docs/JUDGE-WALKTHROUGH.md"
   ],
   "telemetryScope": "Whole completed turn, including shared work."
 }
