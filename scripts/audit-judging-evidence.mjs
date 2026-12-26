@@ -25,7 +25,8 @@ const report = { reviewedRecords:reviewed.length, stageCoverage:coverage,
   references, limitation:'Record counts can overlap across stages. File existence does not prove the quality of a claim or a judging score.' };
 const output = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) {
-  if (await readFile('evidence/benchmarks/judging-evidence-map.json', 'utf8') !== output) throw new Error('Evidence map is out of date.');
+  const stored = (await readFile('evidence/benchmarks/judging-evidence-map.json', 'utf8')).replace(/\r\n/g, '\n');
+  if (stored !== output) throw new Error('Evidence map is out of date.');
 } else if (process.argv.includes('--write')) await writeFile('evidence/benchmarks/judging-evidence-map.json', output);
 console.log(JSON.stringify({ reviewedRecords:report.reviewedRecords, stages:Object.keys(coverage).length,
   recordsWithObservedModel:report.recordsWithObservedModel, recordsWithObservedEffort:report.recordsWithObservedEffort }, null, 2));
