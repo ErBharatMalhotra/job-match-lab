@@ -1,7 +1,7 @@
 name: Recover overdue index
 on:
   schedule:
-    - cron: '43 0,6,12,18 * * *'
+    - cron: '43 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:

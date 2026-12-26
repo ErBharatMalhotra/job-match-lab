@@ -1,5 +1,5 @@
 {
-  "reviewedRecords": 209,
+  "reviewedRecords": 210,
   "stageCoverage": {
     "Understand": {
       "records": 120,
@@ -11,72 +11,72 @@
       ]
     },
     "Plan": {
-      "records": 101,
+      "records": 102,
       "recent": [
-        "198-challenge-evidence-review",
         "204-first-steps-experience",
         "206-task-guidance-research",
-        "208-coverage-audit"
+        "208-coverage-audit",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Build": {
-      "records": 132,
+      "records": 133,
       "recent": [
-        "203-conflict-review-fixes",
         "204-first-steps-experience",
         "207-task-focus-validation",
-        "209-recommendation-validation"
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Test": {
-      "records": 192,
+      "records": 193,
       "recent": [
-        "204-first-steps-experience",
         "205-first-steps-case",
         "207-task-focus-validation",
-        "209-recommendation-validation"
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Review": {
-      "records": 206,
+      "records": 207,
       "recent": [
-        "206-task-guidance-research",
         "207-task-focus-validation",
         "208-coverage-audit",
-        "209-recommendation-validation"
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Document": {
-      "records": 182,
+      "records": 183,
       "recent": [
-        "206-task-guidance-research",
         "207-task-focus-validation",
         "208-coverage-audit",
-        "209-recommendation-validation"
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Ship": {
-      "records": 92,
+      "records": 93,
       "recent": [
-        "194-location-performance",
         "195-provider-evidence-selector",
         "207-task-focus-validation",
-        "209-recommendation-validation"
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
       ]
     },
     "Automate": {
-      "records": 112,
+      "records": 113,
       "recent": [
-        "198-challenge-evidence-review",
         "199-evidence-map-portability",
         "205-first-steps-case",
-        "207-task-focus-validation"
+        "207-task-focus-validation",
+        "210-feed-refresh-watchdog"
       ]
     }
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 197,
+  "recordsWithCapabilityFit": 198,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",

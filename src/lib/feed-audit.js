@@ -40,6 +40,7 @@ export function sourceHealth(snapshot, now = Date.now()) {
     const lastSuccessAt = source.lastSuccessAt || (source.state === 'ok' ? source.checkedAt : null) || null;
     return { source: source.source, state: source.state === 'ok' ? 'ok' : 'failed',
       checkedAt: source.checkedAt || null, lastSuccessAt,
+      freshness: indexFreshness(lastSuccessAt, now),
       retryAt: Number.isFinite(Date.parse(source.retryAt || '')) && Date.parse(source.retryAt) > now ? source.retryAt : null,
       issue: source.state === 'ok' ? null : sourceIssue(source.error),
       ...(counts.get(key) || { recent: 0, retained: 0,
