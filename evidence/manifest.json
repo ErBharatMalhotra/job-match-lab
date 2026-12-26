@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T10:46:34.745Z",
+  "generatedAt": "2026-12-26T10:57:37.123Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6908,6 +6908,35 @@
         "docs/FEED-REFRESH-OPERATIONS.md"
       ],
       "file": "sessions/210-feed-refresh-watchdog.json"
+    },
+    {
+      "id": "211-final-production-audit",
+      "acceptance": "Live revision and index verified. Self-assessment remains 92/100 with explicit limitations.",
+      "task": "Audit live critical flows and reconcile the five judging criteria.",
+      "startedAt": null,
+      "capabilityFit": "Production verification and synthetic walkthroughs check deployment and critical flows.",
+      "tokens": null,
+      "reviewedForPublic": true,
+      "responseSummary": "Live first steps, 15 synthetic persona steps, judge walkthrough and automated accessibility checks passed.",
+      "stage": "Test / Review / Document / Ship",
+      "endedAt": null,
+      "telemetrySource": "No reconciled turn telemetry recorded.",
+      "capabilities": [
+        "Browser automation",
+        "Production verification",
+        "Evidence review",
+        "Accessibility checks"
+      ],
+      "effortDecision": "Use live browser checks and existing evidence; retain the subjective score where evidence does not support an increase.",
+      "reasoningEffort": null,
+      "model": null,
+      "artifacts": [
+        "docs/FINAL-AUDIT-20261226.md",
+        "docs/JUDGING-QUALITY-REVIEW.md",
+        "scripts/persona-walkthrough.mjs",
+        "scripts/judge-demo.mjs"
+      ],
+      "file": "sessions/211-final-production-audit.json"
     }
   ]
 }

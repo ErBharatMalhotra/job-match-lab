@@ -1,5 +1,5 @@
 {
-  "reviewedRecords": 210,
+  "reviewedRecords": 211,
   "stageCoverage": {
     "Understand": {
       "records": 120,
@@ -29,39 +29,39 @@
       ]
     },
     "Test": {
-      "records": 193,
+      "records": 194,
       "recent": [
-        "205-first-steps-case",
         "207-task-focus-validation",
         "209-recommendation-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit"
       ]
     },
     "Review": {
-      "records": 207,
+      "records": 208,
       "recent": [
-        "207-task-focus-validation",
         "208-coverage-audit",
         "209-recommendation-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit"
       ]
     },
     "Document": {
-      "records": 183,
+      "records": 184,
       "recent": [
-        "207-task-focus-validation",
         "208-coverage-audit",
         "209-recommendation-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit"
       ]
     },
     "Ship": {
-      "records": 93,
+      "records": 94,
       "recent": [
-        "195-provider-evidence-selector",
         "207-task-focus-validation",
         "209-recommendation-validation",
-        "210-feed-refresh-watchdog"
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit"
       ]
     },
     "Automate": {
@@ -76,7 +76,7 @@
   },
   "recordsWithObservedModel": 83,
   "recordsWithObservedEffort": 83,
-  "recordsWithCapabilityFit": 198,
+  "recordsWithCapabilityFit": 199,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
     "docs/JUDGING-PROOF-AUDIT.md",
