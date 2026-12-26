@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:22:06.695Z",
+  "generatedAt": "2026-12-26T07:34:54.858Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6451,6 +6451,33 @@
       "responseSummary": "Precompute country aliases. The previous country count was 24, including India.",
       "acceptance": "10,176 distinct location decisions agreed. 407 tests, build and browser checks passed. Local benchmark timings are not browser latency.",
       "file": "sessions/194-location-performance.json"
+    },
+    {
+      "id": "195-provider-evidence-selector",
+      "stage": "Understand / Build / Test / Review / Document / Ship",
+      "task": "Allow users to inspect each grouped provider's own skill evidence from job details.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No separately captured turn telemetry for this record.",
+      "effortDecision": "Reuse provider-specific listing selection and test that saving follows the inspected source.",
+      "capabilityFit": "Browser fixtures with conflicting skill signals verify that source selection changes detail evidence without changing the search filter.",
+      "capabilities": [
+        "Code inspection",
+        "Implementation",
+        "Browser testing"
+      ],
+      "artifacts": [
+        "src/App.jsx",
+        "scripts/source-observation-check.mjs",
+        "docs/PRODUCT.md"
+      ],
+      "responseSummary": "Add a source evidence selector in job details and keep review, save and application actions scoped to the selected observation.",
+      "acceptance": "407 unit tests, production build, source-observation and UX browser checks passed.",
+      "file": "sessions/195-provider-evidence-selector.json"
     }
   ]
 }

@@ -289,7 +289,7 @@ function JobRow({ job, profile, selected, onSelect, saved, now, source = 'all' }
       <small>{profile.isSample ? 'Set profile' : 'skill overlap'}</small></span>
   </button>;
 }
-function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onEdit, onReview, onResetReview }) {
+function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, detailRef, now, source = 'all', onSource, onEdit, onReview, onResetReview }) {
   if (!group) return <aside className="detail panel empty">Select a job to see its details.</aside>;
   const observation = sourceObservation(group, source) || group;
   const job = listingForSource(group, source);
@@ -310,9 +310,13 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
     {observation.source === 'USAJOBS' && <p className="fine">Independent workspace. Not operated or endorsed by OPM or USAJOBS.
       {' '}Verify eligibility and application instructions on the official announcement.</p>}
     {otherObservations.length > 0 && <div className="detail-section"><h3>Other sources for this role</h3>
-      <p className="fine">Matching title, company and location. Verify each original listing.</p>
-      {otherObservations.map(alternate => <p className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
-        {' '}· {freshnessNames[postingFreshness(alternate, now)]} · Last observed {observedDate(alternate)}.</p>)}
+      <p className="fine">Matching title, company and location suggests a possible match. Inspect each source separately before applying.</p>
+      <p className="fine" role="status">Showing evidence from {observation.source}. The results filter remains unchanged.</p>
+      <label className="field-label">Inspect source evidence<select value={observation.source} onChange={e => onSource(e.target.value)}>
+        {[group, ...(group.alternates || [])].map(item => <option key={item.id} value={item.source}>{item.source}</option>)}
+      </select></label>
+      {otherObservations.map(alternate => <div className="fine" key={alternate.id}><a href={safeUrl(alternate.url)} target="_blank" rel="noreferrer">{alternate.source} <ArrowUpRight size={12}/></a>
+        {' '}· {freshnessNames[postingFreshness(alternate, now)]} · Last observed {observedDate(alternate)}.</div>)}
     </div>}
     {observation.source === 'RemoteCategory' && <p className="fine">RemoteCategory Jobs API metadata · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Fields normalized and categorized.</p>}
     <div className="detail-section"><h3>Listing freshness</h3><Pill tone={freshness === 'recent' ? 'green' : 'amber'}>{freshnessNames[freshness]}</Pill>
@@ -339,7 +343,7 @@ function Detail({ job:group, profile, saved, onSave, onResume, onKit, onBack, de
         <p className="fine">Source cues are heuristic. Your local corrections are marked as your review. Verify requirements on the original listing.</p>
       </> : <p className="fine">Requirement cues are unavailable for this indexed listing.</p>}
     </div>
-    {!job.sourceMetadataIncomplete && <ListingSkillReview job={job} onChange={onReview} onReset={onResetReview}/>}
+    {!job.sourceMetadataIncomplete && <ListingSkillReview key={observation.id} job={job} onChange={onReview} onReset={onResetReview}/>}
     <div className="detail-section"><h3>Location evidence</h3><Pill tone={location === 'supported' ? 'green' : 'amber'}>{statusNames[location]}</Pill><p className="fine">Source says “{job.location}”. Work authorization and time zone still need review.</p></div>
     {!!job.changes?.length && <div className="detail-section"><h3>Posting changes</h3>{job.changes.map((change, i) => <p className="fine" key={i}>
       {new Date(change.detectedAt).toLocaleDateString()} · {[
@@ -356,6 +360,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
   const [query, setQuery] = useState(preset?.query || '');
   const [locationFilter, setLocationFilter] = useState(preset?.country || 'all');
   const [source, setSource] = useState(preset?.source || 'all');
+  const [detailChoice, setDetailChoice] = useState(null);
   const [field, setField] = useState(preset?.field || 'all');
   const [searchNotice, setSearchNotice] = useState('');
   useEffect(() => { setSearchNotice(''); }, [query, locationFilter, source, field]);
@@ -403,10 +408,12 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
     setLimit(15);
   };
   const active = filtered.find(j => j.id === selected) || filtered[0];
+  const detailSource = detailChoice?.jobId === active?.id && detailChoice?.filter === source &&
+    sourceObservation(active, detailChoice.source) ? detailChoice.source : source;
   const resumeTarget = job => {
-    const savedId = savedListingId(job, saved, source);
-    if (savedId && (source === 'all' || saved[savedId]?.job.source === source)) return savedId;
-    return sourceObservation(job, source)?.id || job.id;
+    const savedId = savedListingId(job, saved, detailSource);
+    if (savedId && (detailSource === 'all' || saved[savedId]?.job.source === detailSource)) return savedId;
+    return sourceObservation(job, detailSource)?.id || job.id;
   };
   const sources = [...new Set([...jobs.flatMap(j => [j.source, ...(j.alternates || []).map(a => a.source)]),
     ...(preset?.source && preset.source !== 'all' ? [preset.source] : [])])].sort();
@@ -472,7 +479,7 @@ function Discover({ profile, jobs, saved, toggleSave, selected, setSelected, set
       </div>}</div>
       {filtered.length > limit && <button className="button secondary more" onClick={() => setLimit(limit + 15)}>Load more jobs <ChevronDown size={15}/></button>}
     </div>
-    <Detail key={(active?.id || 'empty') + ':' + source} job={active} profile={profile} saved={!!savedListingId(active, saved, source)} now={now} source={source} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(sourceObservation(active, source)?.id || active.id, skill, label)} onResetReview={() => active && onResetReview(sourceObservation(active, source)?.id || active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, source) ? { id: savedListingId(active, saved, source) } : listingForSource(active, source))} onResume={() => active && startResume(resumeTarget(active))} onKit={() => active && startKit(listingForSource(active, source), source)}/>
+    <Detail key={active?.id || 'empty'} job={active} profile={profile} saved={!!savedListingId(active, saved, detailSource)} now={now} source={detailSource} onSource={value => setDetailChoice({ jobId:active.id, filter:source, source:value })} onEdit={onEdit} detailRef={detailRef} onBack={backToResults} onReview={(skill, label) => active && onReview(sourceObservation(active, detailSource)?.id || active.id, skill, label)} onResetReview={() => active && onResetReview(sourceObservation(active, detailSource)?.id || active.id)} onSave={() => active && toggleSave(savedListingId(active, saved, detailSource) ? { id: savedListingId(active, saved, detailSource) } : listingForSource(active, detailSource))} onResume={() => active && startResume(resumeTarget(active))} onKit={() => active && startKit(listingForSource(active, detailSource), detailSource)}/>
     </div>
   </>;
 }
