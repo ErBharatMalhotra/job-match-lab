@@ -1,0 +1,42 @@
+{
+  "baseline": "8457d4c6b858bb7d7bdc9fb8bec2856cab64266a",
+  "indexSha256": "3baa8cf3e20b7ef1a36d57038e5a239f9875b68b5adbb1be34bef21824aa542e",
+  "node": "v24.14.0",
+  "jobs": 4947,
+  "distinctLocations": 417,
+  "countries": 24,
+  "comparisons": 10176,
+  "rounds": [
+    {
+      "before": {
+        "milliseconds": 1931,
+        "supported": 8706
+      },
+      "after": {
+        "milliseconds": 340,
+        "supported": 8706
+      }
+    },
+    {
+      "before": {
+        "milliseconds": 1395,
+        "supported": 8706
+      },
+      "after": {
+        "milliseconds": 287,
+        "supported": 8706
+      }
+    },
+    {
+      "before": {
+        "milliseconds": 1492,
+        "supported": 8706
+      },
+      "after": {
+        "milliseconds": 283,
+        "supported": 8706
+      }
+    }
+  ],
+  "limitation": "Local Node timings include JIT and machine load. No browser latency claim."
+}

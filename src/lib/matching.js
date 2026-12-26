@@ -178,16 +178,17 @@ const countryAliases = {
   'spain': ['spain'], 'portugal': ['portugal'], 'italy': ['italy'],
   'singapore': ['singapore'], 'mexico': ['mexico'], 'new zealand': ['new zealand']
 };
+const countryByAlias = new Map(Object.entries(countryAliases)
+  .flatMap(([country, aliases]) => aliases.map(alias => [alias, country])));
+const canonicalCountry = value => countryByAlias.get(value) || value;
 
 export function locationStatus(location, country) {
   const text = String(location || '').trim().toLowerCase();
   const target = String(country || '').trim().toLowerCase();
   if (!text || !target) return 'unknown';
-  const canonical = value => Object.entries(countryAliases)
-    .find(([, aliases]) => aliases.includes(value))?.[0] || value;
   const exclusion = text.match(/\b(?:except|excluding|excluding residents of|not (?:available|eligible|open|hiring) (?:in|to|from)|not in)\b(.*)/);
   if (exclusion) {
-    const aliases = countryAliases[canonical(target)] || [target];
+    const aliases = countryAliases[canonicalCountry(target)] || [target];
     const escaped = aliases.filter(alias => alias.length > 2 || alias === 'us' || alias === 'uk' || alias === 'gb')
       .map(escapeRegex).join('|');
     if (escaped && new RegExp('(^|[^a-z])(?:' + escaped + ')(?=$|[^a-z])', 'i').test(exclusion[1])) return 'restricted';
@@ -196,15 +197,14 @@ export function locationStatus(location, country) {
   if (/^(worldwide|anywhere|global|all countries|anywhere in the world)$/.test(text)) return 'supported';
   const parts = text.split(/[,;|]/).map(part => part.trim().replace(/^and\s+/, '').replace(/\s+only$/, '')
     .replace(/^remote\s*[-–—]\s*/, '').replace(/\s*[-–—]\s*remote$/, '').replace(/^the netherlands$/, 'netherlands'));
-  const targetCountry = canonical(target);
+  const targetCountry = canonicalCountry(target);
   const hasUnitedStatesContext = /\b(?:usa|united states(?: of america)?)\b/.test(text);
   const supported = parts.some(part => {
     if (targetCountry === 'india' && part === 'in' && hasUnitedStatesContext) return false;
-    return part === targetCountry || canonical(part) === targetCountry &&
-      Object.values(countryAliases).some(aliases => aliases.includes(part));
+    return part === targetCountry || canonicalCountry(part) === targetCountry && countryByAlias.has(part);
   });
   if (supported) return 'supported';
-  if (parts.every(part => Object.values(countryAliases).some(aliases => aliases.includes(part)))) return 'restricted';
+  if (parts.every(part => countryByAlias.has(part))) return 'restricted';
   return 'unknown';
 }
 

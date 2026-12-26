@@ -1,0 +1,18 @@
+{
+  "id": "194-location-performance",
+  "stage": "Understand / Build / Test / Review / Document / Ship",
+  "task": "Reduce repeated country alias scans and correct the country count in the previous record.",
+  "reviewedForPublic": true,
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "telemetrySource": "No separately captured turn telemetry for this record.",
+  "effortDecision": "Compare the frozen baseline and new implementation on the same index before adopting the lookup.",
+  "capabilityFit": "A differential benchmark checks location decisions and measures local runtime across repeated runs.",
+  "capabilities": ["Performance measurement", "Implementation", "Unit testing", "Browser testing"],
+  "artifacts": ["src/lib/matching.js", "scripts/benchmark-location-matching.mjs", "evidence/benchmarks/location-matching-speed.json", "docs/STARTUP-PERFORMANCE.md"],
+  "responseSummary": "Precompute country aliases. The previous country count was 24, including India.",
+  "acceptance": "10,176 distinct location decisions agreed. 407 tests, build and browser checks passed. Local benchmark timings are not browser latency."
+}

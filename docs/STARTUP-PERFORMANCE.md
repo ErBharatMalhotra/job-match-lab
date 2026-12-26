@@ -41,3 +41,15 @@ snapshot and India profile gave median coverage times of 16.5 ms before and
 small local samples collected in separate processes. They do not establish a
 browser or device latency improvement. Run
 `node scripts/benchmark-planner-performance.mjs` for current measurements.
+# Location matching benchmark
+
+The [location benchmark](../evidence/benchmarks/location-matching-speed.json)
+compares the alias lookup against the previous implementation on the same
+4,947-posting index. All 10,176 distinct location/country decisions agreed.
+Three local Node runs measured 1,395–1,931 ms before and 283–340 ms after.
+These timings include machine load and JIT effects and do not measure browser
+rendering latency. The report records the index hash and baseline commit.
+
+Run `node scripts/benchmark-location-matching.mjs <full-baseline-commit>` on
+the matching index to repeat the comparison. The optional third argument writes
+the report to a new file. Scheduled feed updates can change the index.

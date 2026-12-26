@@ -6,6 +6,7 @@ import { parseResumeProfile } from '../src/lib/resume-profile.js';
 
 describe('supported country workspace', () => {
   it('provides a globe position and explicit location matching for every selectable country', () => {
+    expect(COUNTRIES).toHaveLength(24);
     expect(new Set(COUNTRIES).size).toBe(COUNTRIES.length);
     for (const country of COUNTRIES) {
       expect(COUNTRY_POINTS[country]).toHaveLength(2);
