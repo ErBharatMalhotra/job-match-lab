@@ -30,7 +30,6 @@
     "Evidence review"
   ],
   "artifacts": [
-    "docs/WINNER-ANALYSIS.md",
     "docs/EVIDENCE.md",
     "scripts/export-private-transcript.py",
     "scripts/render-evidence.py",

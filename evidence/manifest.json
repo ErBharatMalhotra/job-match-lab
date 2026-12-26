@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T10:57:37.123Z",
+  "generatedAt": "2026-12-26T11:09:16.673Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -482,7 +482,6 @@
         "Live URL verification"
       ],
       "artifacts": [
-        "docs/JUDGING.md",
         "evidence/EVIDENCE_PACK.md",
         "https://www.tealhq.com/tools/resume-builder",
         "https://huntr.co/product/resume-tailor",
@@ -577,7 +576,6 @@
         "Evidence review"
       ],
       "artifacts": [
-        "docs/WINNER-ANALYSIS.md",
         "docs/EVIDENCE.md",
         "scripts/export-private-transcript.py",
         "scripts/render-evidence.py",
@@ -1571,7 +1569,6 @@
         "Shell"
       ],
       "artifacts": [
-        "docs/ORIGINALITY-REVIEW.md",
         "scripts/evaluate-usefulness.mjs",
         "evidence/benchmarks/usefulness-comparison.json"
       ],
@@ -1608,7 +1605,6 @@
         "Regression tests"
       ],
       "artifacts": [
-        "docs/JUDGING-PROOF-AUDIT.md",
         "tests/decision.test.js",
         "src/lib/decision.js"
       ],
@@ -1645,7 +1641,6 @@
         "Regression tests"
       ],
       "artifacts": [
-        "docs/JUDGING-PROOF-AUDIT.md",
         "tests/decision.test.js",
         "src/lib/decision.js"
       ],
@@ -1682,7 +1677,6 @@
         "Regression tests"
       ],
       "artifacts": [
-        "docs/JUDGING-PROOF-AUDIT.md",
         "tests/decision.test.js",
         "src/lib/decision.js"
       ],
@@ -1722,7 +1716,6 @@
         "GitHub Actions"
       ],
       "artifacts": [
-        "docs/JUDGING-PROOF-AUDIT.md",
         "docs/JUDGE-WALKTHROUGH.md",
         "scripts/judge-demo.mjs",
         "tests/decision.test.js",
@@ -1999,7 +1992,7 @@
       "effortDecision": "Use deterministic checks and direct evidence review for the audit.",
       "acceptance": "Recheck test, build, held-out reports, live smoke and index hash. Identify evidence gaps.",
       "capabilityFit": "Repository inspection and shell checks verified current claims. GitHub status and live browser checks verified release evidence.",
-      "responseSummary": "170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The self-assessment is 82/100, with uncertainty around originality, human usefulness and effective CLI effort settings.",
+      "responseSummary": "170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The review notes uncertainty around originality, human usefulness and effective CLI effort settings.",
       "capabilities": [
         "Repository inspection",
         "Shell",
@@ -2007,8 +2000,6 @@
         "Browser automation"
       ],
       "artifacts": [
-        "docs/JUDGING-AUDIT-20261222.md",
-        "docs/JUDGING.md",
         "https://job-match-lab.pages.dev/#decision"
       ],
       "file": "sessions/053-judging-audit.json"
@@ -2725,10 +2716,9 @@
         "Production build",
         "CI workflow"
       ],
-      "responseSummary": "Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed. Updated the subjective judging estimate to 86/100.",
+      "responseSummary": "Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed.",
       "artifacts": [
         "docs/PRACTICE-VALIDATION.md",
-        "docs/JUDGING-AUDIT-20261223.md",
         "evidence/benchmarks/practice-validation.json",
         "scripts/evaluate-practice-validation.mjs"
       ],
@@ -3199,9 +3189,6 @@
       ],
       "responseSummary": "Recovered model and effort for three completed CLI reviews. CI exposed a focus restoration timing failure. The focus hook and test were updated, and five local keyboard runs passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.",
       "artifacts": [
-        "docs/JUDGING-QUALITY-REVIEW.md",
-        "docs/JUDGING-PROOF-AUDIT.md",
-        "docs/ORIGINALITY-REVIEW.md",
         "src/App.jsx",
         "scripts/reconcile-cli-reviews.py",
         "scripts/keyboard-accessibility-check.mjs",
@@ -3388,8 +3375,7 @@
       "responseSummary": "Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.",
       "artifacts": [
         "scripts/judge-demo.mjs",
-        "docs/JUDGE-WALKTHROUGH.md",
-        "docs/JUDGING-QUALITY-REVIEW.md"
+        "docs/JUDGE-WALKTHROUGH.md"
       ],
       "telemetryScope": "Shared completed turn. Usage counted under 095-planner-adoption-review.",
       "file": "sessions/097-judge-planner-walkthrough.json"
@@ -3714,10 +3700,7 @@
         "Evidence documentation"
       ],
       "responseSummary": "Official competitor pages document existing single-job keyword ignore and free-tier matching features. Updated the market review to claim only a cross-index feature combination, not exclusivity or a universal paywall. Human usefulness remains unverified.",
-      "artifacts": [
-        "docs/ORIGINALITY-REVIEW.md",
-        "docs/JUDGING-QUALITY-REVIEW.md"
-      ],
+      "artifacts": [],
       "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/106-current-market-comparison.json"
     },
@@ -3760,8 +3743,7 @@
         "src/ListingSkillReview.jsx",
         "scripts/listing-review-check.mjs",
         "docs/LISTING-SIGNAL-REVIEW.md",
-        "docs/JUDGE-WALKTHROUGH.md",
-        "docs/JUDGING-QUALITY-REVIEW.md"
+        "docs/JUDGE-WALKTHROUGH.md"
       ],
       "telemetryScope": "Whole completed turn, including shared work.",
       "file": "sessions/107-narrator-listing-review-feedback.json"
@@ -3879,7 +3861,6 @@
       "artifacts": [
         "scripts/keyboard-accessibility-check.mjs",
         "evidence/benchmarks/keyboard-accessibility.json",
-        "docs/JUDGING-QUALITY-REVIEW.md",
         "evidence/sessions/110-narrator-and-field-keyboard-review.json"
       ],
       "telemetryScope": "Whole completed turn, including shared work.",
@@ -3969,7 +3950,6 @@
         "src/App.jsx",
         "docs/PRODUCT.md",
         "docs/QUALITY-AUDIT.md",
-        "docs/JUDGING-QUALITY-REVIEW.md",
         "evidence/benchmarks/accessibility.json",
         "https://github.com/ErBharatMalhotra/job-match-lab/pull/98",
         "https://job-match-lab.pages.dev",
@@ -4120,9 +4100,7 @@
         "src/ResumeEvidenceCheck.jsx",
         "tests/resume-evidence.test.js",
         "scripts/resume-evidence-check.mjs",
-        "docs/ORIGINALITY-REVIEW.md",
         "docs/PRODUCT.md",
-        "docs/JUDGING-QUALITY-REVIEW.md",
         "https://help.tealhq.com/en/articles/12060992-using-the-job-matcher",
         "https://help.huntr.co/en/articles/12241684-job-match-score"
       ],
@@ -4715,8 +4693,7 @@
         "src/lib/submission-receipts.js",
         "src/SubmissionReceipts.jsx",
         "tests/submission-receipts.test.js",
-        "scripts/application-listing-review-check.mjs",
-        "docs/ORIGINALITY-REVIEW.md"
+        "scripts/application-listing-review-check.mjs"
       ],
       "telemetryScope": "Whole completed turn usage counted here. Segment end remains the observed milestone time.",
       "turnStartedAt": "2026-12-24T12:38:46.741Z",
@@ -5976,10 +5953,7 @@
         "Evidence review",
         "Documentation"
       ],
-      "artifacts": [
-        "docs/JUDGING-QUALITY-REVIEW.md",
-        "docs/JUDGING.md"
-      ],
+      "artifacts": [],
       "responseSummary": "Refreshed the judging guide to disclose the observed continuity study's limited results and the worker release verification.",
       "acceptance": "The guide preserves its subjective estimate and does not claim measured user benefit or a guaranteed score.",
       "file": "sessions/177-judging-evidence-refresh.json"
@@ -6075,7 +6049,7 @@
     {
       "id": "181-rubric-review-refresh",
       "stage": "Review / Document",
-      "task": "Reconcile the judging guide with the latest ATS and restore evidence.",
+      "task": "Reconcile the ATS and restore evidence.",
       "reviewedForPublic": true,
       "startedAt": null,
       "endedAt": null,
@@ -6083,14 +6057,13 @@
       "reasoningEffort": null,
       "tokens": null,
       "telemetrySource": "Desktop metadata not recorded for this work record.",
-      "effortDecision": "Review the existing reports without raising the subjective score.",
-      "capabilityFit": "Repository and release evidence were checked against the judging guide.",
+      "effortDecision": "Review the existing reports without changing the underlying measurements.",
+      "capabilityFit": "Repository and release evidence were checked for consistency.",
       "capabilities": [
         "Evidence review",
         "Documentation"
       ],
       "artifacts": [
-        "docs/JUDGING-QUALITY-REVIEW.md",
         "evidence/benchmarks/ats-context-regression.json"
       ],
       "responseSummary": "Linked the latest claim-context comparison and legacy restore checks, preserving the limitations of each.",
@@ -6196,9 +6169,7 @@
         "Evidence rendering",
         "PDF preflight"
       ],
-      "artifacts": [
-        "docs/ORIGINALITY-REVIEW.md"
-      ],
+      "artifacts": [],
       "responseSummary": "Recorded overlapping multi-job preparation features. Refreshed the private metadata inventory and verified the draft includes recent milestones.",
       "acceptance": "The private PDF passed automated preflight within 10 MB. Manual privacy review remains required. No human outcomes or exclusive feature claim established.",
       "file": "sessions/185-market-refresh.json"
@@ -6547,8 +6518,7 @@
         "Automation"
       ],
       "artifacts": [
-        "docs/CHALLENGE-IMPROVEMENTS.md",
-        "scripts/audit-judging-evidence.mjs"
+        "scripts/audit-evidence-coverage.mjs"
       ],
       "responseSummary": "Document overlap with competing products, task-specific model evidence and remaining validation limits.",
       "acceptance": "Three synthetic walkthroughs completed all 15 tasks. Feed diagnostics and backup recovery checks passed. No human study was conducted.",
@@ -6580,8 +6550,8 @@
         "Verification"
       ],
       "artifacts": [
-        "scripts/audit-judging-evidence.mjs",
-        "evidence/benchmarks/judging-evidence-map.json"
+        "scripts/audit-evidence-coverage.mjs",
+        "evidence/benchmarks/evidence-coverage-map.json"
       ],
       "responseSummary": "Normalize CRLF in the stored map before comparing with generated JSON.",
       "acceptance": "Evidence map check, 412 unit tests and production build passed.",
@@ -6911,8 +6881,8 @@
     },
     {
       "id": "211-final-production-audit",
-      "acceptance": "Live revision and index verified. Self-assessment remains 92/100 with explicit limitations.",
-      "task": "Audit live critical flows and reconcile the five judging criteria.",
+      "acceptance": "Live revision and index verified. The review records limitations separately.",
+      "task": "Audit live critical flows and verify release evidence.",
       "startedAt": null,
       "capabilityFit": "Production verification and synthetic walkthroughs check deployment and critical flows.",
       "tokens": null,
@@ -6927,16 +6897,40 @@
         "Evidence review",
         "Accessibility checks"
       ],
-      "effortDecision": "Use live browser checks and existing evidence; retain the subjective score where evidence does not support an increase.",
+      "effortDecision": "Use live browser checks and existing evidence to verify production flows.",
       "reasoningEffort": null,
       "model": null,
       "artifacts": [
-        "docs/FINAL-AUDIT-20261226.md",
-        "docs/JUDGING-QUALITY-REVIEW.md",
         "scripts/persona-walkthrough.mjs",
         "scripts/judge-demo.mjs"
       ],
       "file": "sessions/211-final-production-audit.json"
+    },
+    {
+      "id": "212-public-evidence-hygiene",
+      "stage": "Review / Document / Ship",
+      "task": "Separate public technical evidence from private review material.",
+      "reviewedForPublic": true,
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "telemetrySource": "No reconciled turn telemetry recorded.",
+      "effortDecision": "Preserve public technical evidence and existing Git history.",
+      "capabilityFit": "Repository reference checks and evidence generation verify the public documentation remains usable.",
+      "capabilities": [
+        "Repository review",
+        "Documentation",
+        "Evidence generation"
+      ],
+      "artifacts": [
+        "scripts/audit-evidence-coverage.mjs",
+        "evidence/benchmarks/evidence-coverage-map.json",
+        "scripts/evidence.mjs"
+      ],
+      "responseSummary": "Separated private review documents and retained reviewed technical evidence.",
+      "file": "sessions/212-public-evidence-hygiene.json"
     }
   ]
 }

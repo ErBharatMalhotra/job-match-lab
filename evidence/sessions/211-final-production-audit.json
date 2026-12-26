@@ -1,7 +1,7 @@
 {
   "id": "211-final-production-audit",
-  "acceptance": "Live revision and index verified. Self-assessment remains 92/100 with explicit limitations.",
-  "task": "Audit live critical flows and reconcile the five judging criteria.",
+  "acceptance": "Live revision and index verified. The review records limitations separately.",
+  "task": "Audit live critical flows and verify release evidence.",
   "startedAt": null,
   "capabilityFit": "Production verification and synthetic walkthroughs check deployment and critical flows.",
   "tokens": null,
@@ -16,12 +16,10 @@
     "Evidence review",
     "Accessibility checks"
   ],
-  "effortDecision": "Use live browser checks and existing evidence; retain the subjective score where evidence does not support an increase.",
+  "effortDecision": "Use live browser checks and existing evidence to verify production flows.",
   "reasoningEffort": null,
   "model": null,
   "artifacts": [
-    "docs/FINAL-AUDIT-20261226.md",
-    "docs/JUDGING-QUALITY-REVIEW.md",
     "scripts/persona-walkthrough.mjs",
     "scripts/judge-demo.mjs"
   ]

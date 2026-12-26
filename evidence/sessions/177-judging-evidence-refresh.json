@@ -11,8 +11,11 @@
   "telemetrySource": "Desktop metadata not recorded for this work record.",
   "effortDecision": "Review existing evidence and correct the rubric narrative without assigning unsupported additional points.",
   "capabilityFit": "Repository inspection linked the fixed-snapshot study, browser checks and effort comparisons to their actual limitations.",
-  "capabilities": ["Evidence review", "Documentation"],
-  "artifacts": ["docs/JUDGING-QUALITY-REVIEW.md", "docs/JUDGING.md"],
+  "capabilities": [
+    "Evidence review",
+    "Documentation"
+  ],
+  "artifacts": [],
   "responseSummary": "Refreshed the judging guide to disclose the observed continuity study's limited results and the worker release verification.",
   "acceptance": "The guide preserves its subjective estimate and does not claim measured user benefit or a guaranteed score."
 }

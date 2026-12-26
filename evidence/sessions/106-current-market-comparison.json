@@ -27,9 +27,6 @@
     "Evidence documentation"
   ],
   "responseSummary": "Official competitor pages document existing single-job keyword ignore and free-tier matching features. Updated the market review to claim only a cross-index feature combination, not exclusivity or a universal paywall. Human usefulness remains unverified.",
-  "artifacts": [
-    "docs/ORIGINALITY-REVIEW.md",
-    "docs/JUDGING-QUALITY-REVIEW.md"
-  ],
+  "artifacts": [],
   "telemetryScope": "Whole completed turn, including shared work."
 }

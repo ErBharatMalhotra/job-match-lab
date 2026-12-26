@@ -12,7 +12,18 @@
   "telemetrySource": "Exact turn boundaries, model settings and token usage were unavailable in the working context.",
   "effortDecision": "Inherited settings. Focused review covered sample overlap, reference calculations and limits of synthetic evidence.",
   "capabilityFit": "Shell and bounded public requests collected a frozen sample. Separate set and weight calculations checked simulator and ATS behavior. CI reruns the offline evaluation. Git preserved the evidence history.",
-  "capabilities": ["Repository inspection", "Bounded source collection", "Offline evaluation", "Unit tests", "Production build", "CI workflow"],
-  "responseSummary": "Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed. Updated the subjective judging estimate to 86/100.",
-  "artifacts": ["docs/PRACTICE-VALIDATION.md", "docs/JUDGING-AUDIT-20261223.md", "evidence/benchmarks/practice-validation.json", "scripts/evaluate-practice-validation.mjs"]
+  "capabilities": [
+    "Repository inspection",
+    "Bounded source collection",
+    "Offline evaluation",
+    "Unit tests",
+    "Production build",
+    "CI workflow"
+  ],
+  "responseSummary": "Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed.",
+  "artifacts": [
+    "docs/PRACTICE-VALIDATION.md",
+    "evidence/benchmarks/practice-validation.json",
+    "scripts/evaluate-practice-validation.mjs"
+  ]
 }

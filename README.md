@@ -3,12 +3,11 @@
 A free-to-use remote job workspace with an Apply now or learn first dashboard,
 explainable skill simulator, local resume editor and application tracker.
 
-[Open Job Match Lab](https://job-match-lab.pages.dev/) · [Decision dashboard](https://job-match-lab.pages.dev/#decision) · [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
+[Open Job Match Lab](https://job-match-lab.pages.dev/) Â· [Decision dashboard](https://job-match-lab.pages.dev/#decision) Â· [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
 
-[Account setup and privacy](docs/ACCOUNT-SETUP.md) ·
-[90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) ·
-[Judging proof audit](docs/JUDGING-PROOF-AUDIT.md) ·
-[Broad validation](docs/BROAD-VALIDATION.md) ·
+[Account setup and privacy](docs/ACCOUNT-SETUP.md) Â·
+[90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) Â·
+[Broad validation](docs/BROAD-VALIDATION.md) Â·
 [Codex evidence](evidence/EVIDENCE_PACK.md)
 
 Explore [workspace tools](docs/WORKSPACE-TOOLS.md) for saved searches, application
@@ -142,10 +141,10 @@ node scripts/evaluate-decisions.mjs
 Set `CHROME_PATH` if needed. Automated browser checks use synthetic profiles.
 Run `npx playwright install chromium` to install Playwright's browser.
 
-## Challenge evidence
+## Development evidence
 
 Read [AGENTS.md](AGENTS.md), [the product specification](docs/PRODUCT.md) and
-[the evidence guide](docs/EVIDENCE.md) and [the judging audit](docs/JUDGING.md). Add reviewed records in
+[the evidence guide](docs/EVIDENCE.md) and the judging audit. Add reviewed records in
 `evidence/sessions/`, then run
 
 ~~~powershell

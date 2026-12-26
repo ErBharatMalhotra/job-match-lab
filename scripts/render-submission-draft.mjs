@@ -6,7 +6,6 @@ import { chromium } from '@playwright/test';
 import { summarizeTurnUsage } from './turn-usage-summary.mjs';
 import { redactPrivateTerms } from './lib/submission-redaction.mjs';
 import { reviewReportPath, reviewReportRuns } from './lib/cli-review-report.mjs';
-import { validateJudgingGuide } from './lib/judging-guide.mjs';
 import { candidateTurnInventory } from './lib/submission-turn-inventory.mjs';
 
 const includeTranscript = process.argv.includes('--include-private-transcript');
@@ -36,11 +35,15 @@ const stages = ['Understand', 'Plan', 'Build', 'Test', 'Review', 'Document', 'Sh
 let html = '<h1>Job Match Lab</h1><h2>Codex Evidence Pack</h2>' +
   detail('Generated', manifest.generatedAt) +
   '<p>Reviewed milestone summaries. Usage may describe a single request or a shared turn. Unavailable values are marked.</p>';
-html += '<h2>Judging guide</h2><p>Use these links to jump to supporting milestone records. The weights come from the challenge rubric.</p>';
-for (const row of validateJudgingGuide(records)) {
-  html += '<section class="guide-row"><h3>' + escape(row.criterion + ' · ' + row.weight + ' points') + '</h3>' +
-    '<p>' + escape(row.note) + '</p><p>' + row.evidence.map(id =>
-      '<a href="#' + id + '">' + escape(id) + '</a>').join(' · ') + '</p></section>';
+const privateGuide = new URL('../.evidence-private/judging-review/judging-guide.mjs', import.meta.url);
+if (existsSync(privateGuide)) {
+  const { validateJudgingGuide } = await import(privateGuide.href);
+  html += '<h2>Judging guide</h2><p>Use these links to jump to supporting milestone records. The weights come from the challenge rubric.</p>';
+  for (const row of validateJudgingGuide(records)) {
+    html += '<section class="guide-row"><h3>' + escape(row.criterion + ' · ' + row.weight + ' points') + '</h3>' +
+      '<p>' + escape(row.note) + '</p><p>' + row.evidence.map(id =>
+        '<a href="#' + id + '">' + escape(id) + '</a>').join(' · ') + '</p></section>';
+  }
 }
 html += '<h2 class="new-page">Lifecycle coverage</h2><table><thead><tr><th>Stage</th><th>Reviewed records</th></tr></thead><tbody>';
 for (const stage of stages) {

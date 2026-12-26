@@ -49,7 +49,7 @@ for (const s of sessions) {
     '**Chat text** Omitted from public evidence.',
     '**Response / outcome** ' + (s.responseSummary || 'Unavailable'),
     '**Evidence type** ' + (s.evidenceType || 'Unspecified'),
-    '**Artifacts** ' + (s.artifacts || []).join(', '), '');
+    '**Artifacts** ' + ((s.artifacts || []).join(', ') || 'No public artifact listed'), '');
 }
 if (!sessions.length) lines.push('No reviewed sessions recorded yet.');
 try {

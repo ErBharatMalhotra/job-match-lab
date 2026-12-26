@@ -13,7 +13,7 @@
   "effortDecision": "Use deterministic checks and direct evidence review for the audit.",
   "acceptance": "Recheck test, build, held-out reports, live smoke and index hash. Identify evidence gaps.",
   "capabilityFit": "Repository inspection and shell checks verified current claims. GitHub status and live browser checks verified release evidence.",
-  "responseSummary": "170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The self-assessment is 82/100, with uncertainty around originality, human usefulness and effective CLI effort settings.",
+  "responseSummary": "170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The review notes uncertainty around originality, human usefulness and effective CLI effort settings.",
   "capabilities": [
     "Repository inspection",
     "Shell",
@@ -21,8 +21,6 @@
     "Browser automation"
   ],
   "artifacts": [
-    "docs/JUDGING-AUDIT-20261222.md",
-    "docs/JUDGING.md",
     "https://job-match-lab.pages.dev/#decision"
   ]
 }

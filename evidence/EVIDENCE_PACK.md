@@ -8,9 +8,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 - **Plan** 001-initial-build, 011-form-alignment-review, 013-judging-audit, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 050-source-resilience-holdout, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 116-resume-skill-evidence-map, 118-draft-aware-resume-evidence, 120-account-availability-recovery, 122-multiterm-job-search, 124-skill-search-boundaries, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 165-strategy-adoption, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 176-continuity-worker, 178-ats-claim-context, 179-ats-context-review, 183-storage-recovery, 193-country-coverage, 197-decision-replay, 198-challenge-evidence-review, 204-first-steps-experience, 206-task-guidance-research, 208-coverage-audit, 210-feed-refresh-watchdog
 - **Build** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 005-skill-requirement-signals, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 038-effort-review, 044-judging-proof-audit, 047-broad-validation, 049-source-resilient-planning, 054-skill-plan-stability, 056-quality-validation, 060-fresh-cue-quality, 062-private-accounts, 064-google-login-release, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 116-resume-skill-evidence-map, 118-draft-aware-resume-evidence, 120-account-availability-recovery, 122-multiterm-job-search, 124-skill-search-boundaries, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 148-cache-validation, 149-import-proof-cleanup, 150-pdf-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 171-continuity-observation-fallback, 174-observed-resilience-optimization, 176-continuity-worker, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 183-storage-recovery, 184-conflict-return, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 203-conflict-review-fixes, 204-first-steps-experience, 207-task-focus-validation, 209-recommendation-validation, 210-feed-refresh-watchdog
 - **Test** 001-initial-build, 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 080-visual-navigation-review, 082-feed-recovery-auth-check, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 098-luna-adoption-review, 099-astra-adoption-review, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 115-source-flow-release-verification, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 150-pdf-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 154-expiry-browser-regression, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 162-queue-review-low, 163-queue-review-high, 164-submission-guide, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 170-live-journey-audit, 171-continuity-observation-fallback, 172-live-accessibility-audit, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 175-observed-resilience-index-audit, 176-continuity-worker, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 186-continuity-mixed-fixtures, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 198-challenge-evidence-review, 199-evidence-map-portability, 203-conflict-review-fixes, 204-first-steps-experience, 205-first-steps-case, 207-task-focus-validation, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit
-- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 098-luna-adoption-review, 099-astra-adoption-review, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 106-current-market-comparison, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 150-pdf-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 154-expiry-browser-regression, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 162-queue-review-low, 163-queue-review-high, 164-submission-guide, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 170-live-journey-audit, 171-continuity-observation-fallback, 172-live-accessibility-audit, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 175-observed-resilience-index-audit, 176-continuity-worker, 177-judging-evidence-refresh, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 181-rubric-review-refresh, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 185-market-refresh, 186-continuity-mixed-fixtures, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 198-challenge-evidence-review, 199-evidence-map-portability, 200-conflict-review-low, 201-conflict-review-medium, 202-conflict-review-high, 203-conflict-review-fixes, 204-first-steps-experience, 205-first-steps-case, 206-task-guidance-research, 207-task-focus-validation, 208-coverage-audit, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit
-- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 106-current-market-comparison, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 115-source-flow-release-verification, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 154-expiry-browser-regression, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 164-submission-guide, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 170-live-journey-audit, 171-continuity-observation-fallback, 172-live-accessibility-audit, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 175-observed-resilience-index-audit, 176-continuity-worker, 177-judging-evidence-refresh, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 181-rubric-review-refresh, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 185-market-refresh, 186-continuity-mixed-fixtures, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 198-challenge-evidence-review, 199-evidence-map-portability, 203-conflict-review-fixes, 204-first-steps-experience, 205-first-steps-case, 206-task-guidance-research, 207-task-focus-validation, 208-coverage-audit, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit
-- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 030-refresh-release-verification, 032-application-activity, 033-activity-release-check, 035-visualizations-release-check, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 051-source-resilience-browser-check, 052-source-resilience-release, 055-skill-stability-release, 059-quality-release, 061-fresh-cue-release, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 076-release-verification, 085-source-discovery-release, 087-startup-navigation-release, 089-design-release-verification, 091-fresh-quality-and-release, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 101-private-workspace-backup, 103-listing-signal-review, 104-listing-review-impact, 109-field-classifier-release, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 115-source-flow-release-verification, 117-resume-evidence-release, 119-draft-evidence-release, 121-account-recovery-release, 123-multiterm-search-release, 126-search-test-release, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 157-production-build-verification, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 207-task-focus-validation, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit
+- **Review** 002-resume-and-capture, 003-optimizer-validation, 004-location-review, 005-skill-requirement-signals, 007-skill-cue-review, 008-ux-accessibility-recovery, 009-requirement-aware-simulator, 010-feed-reliability, 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 032-application-activity, 033-activity-release-check, 034-career-visualizations, 035-visualizations-release-check, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 049-source-resilient-planning, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 087-startup-navigation-release, 088-workspace-design-refresh, 089-design-release-verification, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 098-luna-adoption-review, 099-astra-adoption-review, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 106-current-market-comparison, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 150-pdf-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 154-expiry-browser-regression, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 162-queue-review-low, 163-queue-review-high, 164-submission-guide, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 170-live-journey-audit, 171-continuity-observation-fallback, 172-live-accessibility-audit, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 175-observed-resilience-index-audit, 176-continuity-worker, 177-judging-evidence-refresh, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 181-rubric-review-refresh, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 185-market-refresh, 186-continuity-mixed-fixtures, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 198-challenge-evidence-review, 199-evidence-map-portability, 200-conflict-review-low, 201-conflict-review-medium, 202-conflict-review-high, 203-conflict-review-fixes, 204-first-steps-experience, 205-first-steps-case, 206-task-guidance-research, 207-task-focus-validation, 208-coverage-audit, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit, 212-public-evidence-hygiene
+- **Document** 011-form-alignment-review, 012-feed-audit-and-pr, 013-judging-audit, 014-budget-comparison, 015-winner-and-evidence-review, 016-production-qa-next-step, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 029-qualification-refresh-recovery, 031-refresh-integrity-verification, 032-application-activity, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 039-low-high-review, 040-usefulness-review, 041-low-proof-review, 042-medium-proof-review, 043-high-proof-review, 044-judging-proof-audit, 045-live-release-verification, 046-broad-technical-review, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 051-source-resilience-browser-check, 052-source-resilience-release, 053-judging-audit, 054-skill-plan-stability, 055-skill-stability-release, 056-quality-validation, 057-release-policy-review, 058-private-evidence-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 076-release-verification, 077-practice-validation-audit, 078-skill-gap-actions, 079-skill-gap-release, 080-visual-navigation-review, 081-live-visual-verification, 082-feed-recovery-auth-check, 083-feed-recovery-release, 084-daily-source-discovery, 086-startup-board-navigation, 088-workspace-design-refresh, 090-plan-explanation-quality, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 102-backup-accessibility-review, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 106-current-market-comparison, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 114-source-flow-adversarial-review, 115-source-flow-release-verification, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 128-backup-practice-integrity, 129-resume-import-preservation, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 153-explicit-expiry, 154-expiry-browser-regression, 155-private-transcript-review, 156-sample-profile-clarity, 157-production-build-verification, 158-employer-concentration, 159-resume-profile-guard, 160-backup-integrity, 161-application-action-queue, 164-submission-guide, 165-strategy-adoption, 166-planner-calculation-performance, 167-provider-search-ranking, 168-compact-backup-export, 169-candidate-evidence-inventory, 170-live-journey-audit, 171-continuity-observation-fallback, 172-live-accessibility-audit, 173-continuity-effort-comparison, 174-observed-resilience-optimization, 175-observed-resilience-index-audit, 176-continuity-worker, 177-judging-evidence-refresh, 178-ats-claim-context, 179-ats-context-review, 180-legacy-snapshot-guard, 181-rubric-review-refresh, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 185-market-refresh, 186-continuity-mixed-fixtures, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 196-source-conflict-detection, 197-decision-replay, 198-challenge-evidence-review, 199-evidence-map-portability, 203-conflict-review-fixes, 204-first-steps-experience, 205-first-steps-case, 206-task-guidance-research, 207-task-focus-validation, 208-coverage-audit, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit, 212-public-evidence-hygiene
+- **Ship** 005-skill-requirement-signals, 006-cloudflare-git-deploy, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 030-refresh-release-verification, 032-application-activity, 033-activity-release-check, 035-visualizations-release-check, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 051-source-resilience-browser-check, 052-source-resilience-release, 055-skill-stability-release, 059-quality-release, 061-fresh-cue-release, 063-account-release, 064-google-login-release, 065-github-login-release, 066-linkedin-login-release, 069-assessment-practice, 070-company-assessment-academy, 071-runner-readiness, 072-question-bank-ats, 073-feed-safeguards-platform-research, 076-release-verification, 085-source-discovery-release, 087-startup-navigation-release, 089-design-release-verification, 091-fresh-quality-and-release, 094-quality-pass, 095-planner-adoption-review, 096-retain-planner-estimates, 101-private-workspace-backup, 103-listing-signal-review, 104-listing-review-impact, 109-field-classifier-release, 112-selected-source-detail-consistency, 113-selected-source-application-flow, 115-source-flow-release-verification, 117-resume-evidence-release, 119-draft-evidence-release, 121-account-recovery-release, 123-multiterm-search-release, 126-search-test-release, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 157-production-build-verification, 182-live-release-audit, 183-storage-recovery, 184-conflict-return, 187-provider-attribution, 188-search-ranking, 189-search-input, 190-decision-summary, 191-explorer-onboarding, 192-profile-import-review, 193-country-coverage, 194-location-performance, 195-provider-evidence-selector, 207-task-focus-validation, 209-recommendation-validation, 210-feed-refresh-watchdog, 211-final-production-audit, 212-public-evidence-hygiene
 - **Automate** 001-initial-build, 002-resume-and-capture, 006-cloudflare-git-deploy, 007-skill-cue-review, 008-ux-accessibility-recovery, 010-feed-reliability, 012-feed-audit-and-pr, 014-budget-comparison, 017-heldout-posting-validation, 018-external-validation-and-walkthrough, 019-all-field-feed-expansion, 020-job-quality-audit, 021-decision-dashboard, 022-workspace-tools, 023-opportunity-scenarios, 024-planner-reliability, 025-external-skill-holdout, 026-qualification-review, 027-decision-launch-review, 028-release-verification, 029-qualification-refresh-recovery, 030-refresh-release-verification, 031-refresh-integrity-verification, 034-career-visualizations, 036-release-readiness, 037-submission-draft, 038-effort-review, 044-judging-proof-audit, 045-live-release-verification, 047-broad-validation, 048-broad-release-verification, 050-source-resilience-holdout, 052-source-resilience-release, 055-skill-stability-release, 057-release-policy-review, 059-quality-release, 060-fresh-cue-quality, 061-fresh-cue-release, 062-private-accounts, 063-account-release, 067-linkedin-pdf-check, 068-structured-resume-import, 069-assessment-practice, 070-company-assessment-academy, 072-question-bank-ats, 073-feed-safeguards-platform-research, 074-field-coverage-board-review, 075-practice-job-impact, 077-practice-validation-audit, 078-skill-gap-actions, 084-daily-source-discovery, 085-source-discovery-release, 086-startup-board-navigation, 091-fresh-quality-and-release, 092-judging-quality-review, 093-planner-accessibility-effort-review, 094-quality-pass, 095-planner-adoption-review, 097-judge-planner-walkthrough, 100-telemetry-and-submission-audit, 101-private-workspace-backup, 103-listing-signal-review, 104-listing-review-impact, 105-listing-review-reference-validation, 107-narrator-listing-review-feedback, 108-legacy-field-coverage, 109-field-classifier-release, 110-narrator-and-field-keyboard-review, 111-core-reliability-and-model-review, 115-source-flow-release-verification, 116-resume-skill-evidence-map, 117-resume-evidence-release, 118-draft-aware-resume-evidence, 119-draft-evidence-release, 120-account-availability-recovery, 121-account-recovery-release, 122-multiterm-job-search, 123-multiterm-search-release, 124-skill-search-boundaries, 125-search-browser-synchronization, 126-search-test-release, 127-evidence-readiness-audit, 130-workspace-cross-tab-protection, 131-saved-listing-recheck, 132-submission-receipts, 133-telemetry-proof-audit, 134-receipt-comparison, 135-provider-evidence-integrity, 136-public-index-cache-isolation, 137-submission-preflight, 138-provider-continuity, 139-feed-diagnostics, 140-search-source-identity, 141-search-recovery, 142-decision-brief, 143-workspace-loading, 144-auth-isolation-review, 145-estimate-risk, 146-submission-evidence-audit, 147-live-journey, 148-cache-validation, 149-import-proof-cleanup, 151-targeted-feed-recovery, 152-source-recovery-automation, 155-private-transcript-review, 157-production-build-verification, 179-ats-context-review, 182-live-release-audit, 198-challenge-evidence-review, 199-evidence-map-portability, 205-first-steps-case, 207-task-focus-validation, 210-feed-refresh-watchdog
 
 ## 001-initial-build · Understand / Plan / Build / Test / Automate
@@ -297,7 +297,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Reviewed lifecycle records, capabilities, model settings, engineering checks and originality. Found close competitor overlap and limited evidence of deliberate effort selection. Verified 49 tests, production build, feed audit and live HTTP 200. Documented gaps and validation priorities.
 **Evidence type** Manual audit summary
-**Artifacts** docs/JUDGING.md, evidence/EVIDENCE_PACK.md, https://www.tealhq.com/tools/resume-builder, https://huntr.co/product/resume-tailor, https://epomio.com/tools/career-roadmap/
+**Artifacts** evidence/EVIDENCE_PACK.md, https://www.tealhq.com/tools/resume-builder, https://huntr.co/product/resume-tailor, https://epomio.com/tools/career-roadmap/
 
 ## 014-budget-comparison · Build / Test / Review / Document / Ship / Automate
 
@@ -341,7 +341,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Compared AirBridge, Sentinel and Dấu from OpenAI Build Week. No published GfG challenge winners were verified. Added an optional private transcript export and documented its redaction limitations.
 **Evidence type** Manual research summary with active-turn telemetry snapshot
-**Artifacts** docs/WINNER-ANALYSIS.md, docs/EVIDENCE.md, scripts/export-private-transcript.py, scripts/render-evidence.py, https://developers.openai.com/blog/build-week-winners
+**Artifacts** docs/EVIDENCE.md, scripts/export-private-transcript.py, scripts/render-evidence.py, https://developers.openai.com/blog/build-week-winners
 
 ## 016-production-qa-next-step · Test / Review / Document
 
@@ -884,7 +884,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Across 30 synthetic scenarios the planner exceeded the baseline in 7 and tied in 23. No human participants were involved. Competitors advertise overlapping features. Full parity and real user outcomes remain unverified.
 **Evidence type** Unspecified
-**Artifacts** docs/ORIGINALITY-REVIEW.md, scripts/evaluate-usefulness.mjs, evidence/benchmarks/usefulness-comparison.json
+**Artifacts** scripts/evaluate-usefulness.mjs, evidence/benchmarks/usefulness-comparison.json
 
 ## 041-low-proof-review · Review / Test / Document
 
@@ -906,7 +906,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Identified that coverage proof does not establish globally minimum hours. This is already a documented candidate-pool limit. No files were changed by the review.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-PROOF-AUDIT.md, tests/decision.test.js, src/lib/decision.js
+**Artifacts** tests/decision.test.js, src/lib/decision.js
 
 ## 042-medium-proof-review · Review / Test / Document
 
@@ -928,7 +928,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Identified a fractional cost tie-break defect. Added integer-unit arithmetic and regression coverage after verifying the finding.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-PROOF-AUDIT.md, tests/decision.test.js, src/lib/decision.js
+**Artifacts** tests/decision.test.js, src/lib/decision.js
 
 ## 043-high-proof-review · Review / Test / Document
 
@@ -950,7 +950,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Identified fractional tie-break and budget tolerance issues plus an extension beyond the 1,000-hour limit. Added regression tests and a limit warning.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-PROOF-AUDIT.md, tests/decision.test.js, src/lib/decision.js
+**Artifacts** tests/decision.test.js, src/lib/decision.js
 
 ## 044-judging-proof-audit · Understand / Plan / Build / Test / Review / Document / Ship / Automate
 
@@ -973,7 +973,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Fixed fractional tie and budget handling and labeled extensions beyond the planner limit. 163 unit tests and the build passed. The source split had 1 better, 15 tied and 44 insufficient scenarios. The fresh sample had 2 better, 2 tied and 92 insufficient scenarios, with all evaluated cases concerning one posting. Browser privacy, accessibility and synthetic walkthrough checks passed. The feed audit found 10 successful and 2 failed sources. Production smoke and index verification passed before this change was deployed.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-PROOF-AUDIT.md, docs/JUDGE-WALKTHROUGH.md, scripts/judge-demo.mjs, tests/decision.test.js, evidence/benchmarks/source-transfer.json, evidence/benchmarks/fresh-transfer.json
+**Artifacts** docs/JUDGE-WALKTHROUGH.md, scripts/judge-demo.mjs, tests/decision.test.js, evidence/benchmarks/source-transfer.json, evidence/benchmarks/fresh-transfer.json
 
 ## 045-live-release-verification · Ship / Test / Review / Document / Automate
 
@@ -1170,9 +1170,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Desktop settings and final turn usage unavailable.
 **Capabilities** Repository inspection, Shell, GitHub checks, Browser automation
 **Chat text** Omitted from public evidence.
-**Response / outcome** 170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The self-assessment is 82/100, with uncertainty around originality, human usefulness and effective CLI effort settings.
+**Response / outcome** 170 tests and build passed. Broad and source-resilience reports reproduced. Production smoke and walkthrough passed and the 2,299-posting hash matched. The review notes uncertainty around originality, human usefulness and effective CLI effort settings.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-AUDIT-20261222.md, docs/JUDGING.md, https://job-match-lab.pages.dev/#decision
+**Artifacts** https://job-match-lab.pages.dev/#decision
 
 ## 054-skill-plan-stability · Understand / Plan / Build / Test / Review / Document
 
@@ -1676,9 +1676,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Telemetry scope** Unspecified
 **Capabilities** Repository inspection, Bounded source collection, Offline evaluation, Unit tests, Production build, CI workflow
 **Chat text** Omitted from public evidence.
-**Response / outcome** Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed. Updated the subjective judging estimate to 86/100.
+**Response / outcome** Six requests yielded 96 accepted Himalayas postings and zero accepted Jobicy postings after exclusions. Across 72 overlapping synthetic scenarios, 15 gained full coverage involving two distinct postings. The calculations passed; the small sample does not establish human usefulness. All 226 tests and the build passed.
 **Evidence type** Fresh source metadata and synthetic scenario validation
-**Artifacts** docs/PRACTICE-VALIDATION.md, docs/JUDGING-AUDIT-20261223.md, evidence/benchmarks/practice-validation.json, scripts/evaluate-practice-validation.mjs
+**Artifacts** docs/PRACTICE-VALIDATION.md, evidence/benchmarks/practice-validation.json, scripts/evaluate-practice-validation.mjs
 
 ## 078-skill-gap-actions · Understand / Plan / Build / Test / Review / Document / Automate
 
@@ -1997,7 +1997,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Recovered model and effort for three completed CLI reviews. CI exposed a focus restoration timing failure. The focus hook and test were updated, and five local keyboard runs passed. A selected in-sample trade-off illustrates provider sensitivity. Private PDF candidates fit the size limit. Human usability and full screen-reader speech testing remain unverified.
 **Evidence type** Local telemetry reconciliation, keyboard checks, market documentation review and private PDF drafts
-**Artifacts** docs/JUDGING-QUALITY-REVIEW.md, docs/JUDGING-PROOF-AUDIT.md, docs/ORIGINALITY-REVIEW.md, src/App.jsx, scripts/reconcile-cli-reviews.py, scripts/keyboard-accessibility-check.mjs, scripts/explain-planner-tradeoff.mjs, scripts/export-project-transcript.py, scripts/render-submission-draft.mjs
+**Artifacts** src/App.jsx, scripts/reconcile-cli-reviews.py, scripts/keyboard-accessibility-check.mjs, scripts/explain-planner-tradeoff.mjs, scripts/export-project-transcript.py, scripts/render-submission-draft.mjs
 
 ## 093-planner-accessibility-effort-review · Plan / Build / Test / Review / Document / Automate
 
@@ -2112,7 +2112,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Extended the automated judge walkthrough and instructions to cover plan adoption and restoration. The preview walkthrough passed and private screenshots were generated.
 **Evidence type** Unspecified
-**Artifacts** scripts/judge-demo.mjs, docs/JUDGE-WALKTHROUGH.md, docs/JUDGING-QUALITY-REVIEW.md
+**Artifacts** scripts/judge-demo.mjs, docs/JUDGE-WALKTHROUGH.md
 
 ## 098-luna-adoption-review · Review / Test
 
@@ -2317,7 +2317,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Official competitor pages document existing single-job keyword ignore and free-tier matching features. Updated the market review to claim only a cross-index feature combination, not exclusivity or a universal paywall. Human usefulness remains unverified.
 **Evidence type** Unspecified
-**Artifacts** docs/ORIGINALITY-REVIEW.md, docs/JUDGING-QUALITY-REVIEW.md
+**Artifacts** No public artifact listed
 
 ## 107-narrator-listing-review-feedback · Understand / Build / Test / Review / Document / Automate
 
@@ -2340,7 +2340,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Linked the review disclosure to a persistent hidden panel and added polite action-specific status text for changing, restoring, adding and removing local signals. Extended the browser regression check and documented the judge walkthrough. 268 unit tests, production build, UX suite, axe checks across 18 rendered states and the listing-review production-preview check passed. Live page tree was inspected. Narrator speech remains unverified because system audio capture required unsupported audio input.
 **Evidence type** Unspecified
-**Artifacts** src/ListingSkillReview.jsx, scripts/listing-review-check.mjs, docs/LISTING-SIGNAL-REVIEW.md, docs/JUDGE-WALKTHROUGH.md, docs/JUDGING-QUALITY-REVIEW.md
+**Artifacts** src/ListingSkillReview.jsx, scripts/listing-review-check.mjs, docs/LISTING-SIGNAL-REVIEW.md, docs/JUDGE-WALKTHROUGH.md
 
 ## 108-legacy-field-coverage · Understand / Build / Test / Review / Document / Automate
 
@@ -2409,7 +2409,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Windows Narrator Speech recap contained the project page title, Skip to main content link, Field filter name and Technology value, and expanded Index checked / Feed issue / Source health button. The recap also contained unrelated Narrator and capture-overlay text, so it is not treated as a full clean transcript. Updated the keyboard browser check with two fixture listings, keyboard type-to-select for Technology, and keyboard reset to All fields. The report passed all five checks. npm test passed 279 tests across 45 files and npm run build succeeded. Narrator was switched Off after the check and the browser filter was restored to All fields. No audio recording or human usability session was conducted.
 **Evidence type** Unspecified
-**Artifacts** scripts/keyboard-accessibility-check.mjs, evidence/benchmarks/keyboard-accessibility.json, docs/JUDGING-QUALITY-REVIEW.md, evidence/sessions/110-narrator-and-field-keyboard-review.json
+**Artifacts** scripts/keyboard-accessibility-check.mjs, evidence/benchmarks/keyboard-accessibility.json, evidence/sessions/110-narrator-and-field-keyboard-review.json
 
 ## 111-core-reliability-and-model-review · Understand / Test / Review / Build / Document / Automate
 
@@ -2455,7 +2455,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Found a remaining mismatch after the earlier source-freshness fix. Selecting an unavailable alternate source filtered the row correctly, but the detail still showed the primary source as recently observed and linked to the primary source. The new regression failed before the UI change with the stale freshness label. The detail panel now follows the selected source for its View source link, source attribution, freshness state and observation time. Other provider observations are listed separately. The skill breakdown explicitly names the indexed listing supplying its cues and local corrections. Production-preview tests cover selected primary and alternate providers, their links, freshness and skill-source attribution. Updated a previous grouped-source test to reflect that the selected provider leaves the Other sources list. npm test passed 286 tests, npm run build succeeded, production-preview browser checks passed, and the Axe scan passed across 19 rendered states with no violations. Pull request 98 was merged as 8c5a08d. The immutable Cloudflare deployment and job-match-lab.pages.dev both returned HTTP 200, and the selected-source browser test passed against each. A transient Cloudflare /api/account 503 occurred during the first deployment probe, then the UI loaded and the repeated deployed checks passed. No Narrator session or human usability study was conducted. The pre-change restore tag was pushed before edits.
 **Evidence type** Unspecified
-**Artifacts** scripts/source-observation-check.mjs, scripts/quality-ui-check.mjs, src/App.jsx, docs/PRODUCT.md, docs/QUALITY-AUDIT.md, docs/JUDGING-QUALITY-REVIEW.md, evidence/benchmarks/accessibility.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/98, https://job-match-lab.pages.dev, evidence/sessions/112-selected-source-detail-consistency.json
+**Artifacts** scripts/source-observation-check.mjs, scripts/quality-ui-check.mjs, src/App.jsx, docs/PRODUCT.md, docs/QUALITY-AUDIT.md, evidence/benchmarks/accessibility.json, https://github.com/ErBharatMalhotra/job-match-lab/pull/98, https://job-match-lab.pages.dev, evidence/sessions/112-selected-source-detail-consistency.json
 
 ## 113-selected-source-application-flow · Understand / Plan / Build / Test / Review / Document / Ship
 
@@ -2547,7 +2547,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a Resume Studio panel that maps target-job skills to exact experience bullet text, identifies skills-list-only entries and unmatched skills, labels job cue importance, and explains that literal text matches do not prove proficiency. The matching is browser-local and does not rewrite or upload resume text. Teal and Huntr already offer adjacent job-to-resume keyword matching, so the feature is documented as an integrated product workflow rather than a unique capability. No human usability study or hiring-outcome claim is made. A first attempt to run a browser screenshot without an installed Playwright browser failed; the repository's Chrome executable was used successfully afterward. The UX check initially targeted an inactive port and passed when pointed at the active preview port.
 **Evidence type** Unspecified
-**Artifacts** src/lib/resume-evidence.js, src/ResumeEvidenceCheck.jsx, tests/resume-evidence.test.js, scripts/resume-evidence-check.mjs, docs/ORIGINALITY-REVIEW.md, docs/PRODUCT.md, docs/JUDGING-QUALITY-REVIEW.md, https://help.tealhq.com/en/articles/12060992-using-the-job-matcher, https://help.huntr.co/en/articles/12241684-job-match-score
+**Artifacts** src/lib/resume-evidence.js, src/ResumeEvidenceCheck.jsx, tests/resume-evidence.test.js, scripts/resume-evidence-check.mjs, docs/PRODUCT.md, https://help.tealhq.com/en/articles/12060992-using-the-job-matcher, https://help.huntr.co/en/articles/12241684-job-match-score
 
 ## 117-resume-evidence-release · Test / Review / Document / Ship / Automate
 
@@ -2915,7 +2915,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Receipts preserve user-confirmed submitted text and listing context locally. They do not send applications or change status. Competitor overlap is documented.
 **Evidence type** Unspecified
-**Artifacts** src/lib/submission-receipts.js, src/SubmissionReceipts.jsx, tests/submission-receipts.test.js, scripts/application-listing-review-check.mjs, docs/ORIGINALITY-REVIEW.md
+**Artifacts** src/lib/submission-receipts.js, src/SubmissionReceipts.jsx, tests/submission-receipts.test.js, scripts/application-listing-review-check.mjs
 
 ## 133-telemetry-proof-audit · Understand / Plan / Build / Test / Review / Document / Ship / Automate
 
@@ -3378,7 +3378,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Map Himalayas expiry, exclude explicitly expired postings from index merges and cached explorer results, and preserve unknown expiry.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 154-expiry-browser-regression · Test / Review / Document
 
@@ -3400,7 +3400,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a fixture covering already-expired, soon-expiring and unknown-expiry listings.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 155-private-transcript-review · Plan / Build / Test / Review / Document / Automate
 
@@ -3422,7 +3422,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added a hash-bound review checklist and an optional reviewed appendix render path. Private transcripts remain outside Git.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 156-sample-profile-clarity · Understand / Plan / Build / Test / Review / Document
 
@@ -3444,7 +3444,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Sample profiles no longer display personal overlap scores or influence ranking. Profile editing starts without example claims and requires a country.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 157-production-build-verification · Understand / Plan / Build / Test / Review / Document / Ship / Automate
 
@@ -3466,7 +3466,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Added revision and asset hashes to the build and automated checks for production deployment. Feed publishing workflows also check the deployed revision.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 158-employer-concentration · Understand / Plan / Build / Test / Review / Document
 
@@ -3488,7 +3488,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** The dashboard shows concentration by source-provided employer names and compares the same measure with two baseline strategies.
 **Evidence type** Unspecified
-**Artifacts** 
+**Artifacts** No public artifact listed
 
 ## 159-resume-profile-guard · Understand / Plan / Build / Test / Review / Document
 
@@ -3906,7 +3906,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Refreshed the judging guide to disclose the observed continuity study's limited results and the worker release verification.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-QUALITY-REVIEW.md, docs/JUDGING.md
+**Artifacts** No public artifact listed
 
 ## 178-ats-claim-context · Understand / Plan / Build / Test / Review / Document
 
@@ -3977,7 +3977,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## 181-rubric-review-refresh · Review / Document
 
-**Task** Reconcile the judging guide with the latest ATS and restore evidence.
+**Task** Reconcile the ATS and restore evidence.
 
 **Recorded start** Unavailable
 **Recorded end** Unavailable
@@ -3985,9 +3985,9 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Reasoning effort** Unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
-**Effort decision** Review the existing reports without raising the subjective score.
+**Effort decision** Review the existing reports without changing the underlying measurements.
 **Acceptance check** The guide distinguishes curated regression results from general accuracy and human outcomes.
-**Capability fit** Repository and release evidence were checked against the judging guide.
+**Capability fit** Repository and release evidence were checked for consistency.
 **Token usage** Unavailable
 **Telemetry source** Desktop metadata not recorded for this work record.
 **Telemetry scope** Unspecified
@@ -3995,7 +3995,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Linked the latest claim-context comparison and legacy restore checks, preserving the limitations of each.
 **Evidence type** Unspecified
-**Artifacts** docs/JUDGING-QUALITY-REVIEW.md, evidence/benchmarks/ats-context-regression.json
+**Artifacts** evidence/benchmarks/ats-context-regression.json
 
 ## 182-live-release-audit · Test / Review / Document / Ship / Automate
 
@@ -4083,7 +4083,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Recorded overlapping multi-job preparation features. Refreshed the private metadata inventory and verified the draft includes recent milestones.
 **Evidence type** Unspecified
-**Artifacts** docs/ORIGINALITY-REVIEW.md
+**Artifacts** No public artifact listed
 
 ## 186-continuity-mixed-fixtures · Understand / Test / Review / Document
 
@@ -4369,7 +4369,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Document overlap with competing products, task-specific model evidence and remaining validation limits.
 **Evidence type** Unspecified
-**Artifacts** docs/CHALLENGE-IMPROVEMENTS.md, scripts/audit-judging-evidence.mjs
+**Artifacts** scripts/audit-evidence-coverage.mjs
 
 ## 199-evidence-map-portability · Test / Review / Document / Automate
 
@@ -4391,7 +4391,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Normalize CRLF in the stored map before comparing with generated JSON.
 **Evidence type** Unspecified
-**Artifacts** scripts/audit-judging-evidence.mjs, evidence/benchmarks/judging-evidence-map.json
+**Artifacts** scripts/audit-evidence-coverage.mjs, evidence/benchmarks/evidence-coverage-map.json
 
 ## 200-conflict-review-low · Review
 
@@ -4637,7 +4637,7 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 
 ## 211-final-production-audit · Test / Review / Document / Ship
 
-**Task** Audit live critical flows and reconcile the five judging criteria.
+**Task** Audit live critical flows and verify release evidence.
 
 **Recorded start** Unavailable
 **Recorded end** Unavailable
@@ -4645,8 +4645,8 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Reasoning effort** Unavailable
 **Requested model** Unspecified
 **Configured effort** Unspecified
-**Effort decision** Use live browser checks and existing evidence; retain the subjective score where evidence does not support an increase.
-**Acceptance check** Live revision and index verified. Self-assessment remains 92/100 with explicit limitations.
+**Effort decision** Use live browser checks and existing evidence to verify production flows.
+**Acceptance check** Live revision and index verified. The review records limitations separately.
 **Capability fit** Production verification and synthetic walkthroughs check deployment and critical flows.
 **Token usage** Unavailable
 **Telemetry source** No reconciled turn telemetry recorded.
@@ -4655,11 +4655,34 @@ Generated from reviewed session records. Missing telemetry is marked unavailable
 **Chat text** Omitted from public evidence.
 **Response / outcome** Live first steps, 15 synthetic persona steps, judge walkthrough and automated accessibility checks passed.
 **Evidence type** Unspecified
-**Artifacts** docs/FINAL-AUDIT-20261226.md, docs/JUDGING-QUALITY-REVIEW.md, scripts/persona-walkthrough.mjs, scripts/judge-demo.mjs
+**Artifacts** scripts/persona-walkthrough.mjs, scripts/judge-demo.mjs
+
+## 212-public-evidence-hygiene · Review / Document / Ship
+
+**Task** Separate public technical evidence from private review material.
+
+**Recorded start** Unavailable
+**Recorded end** Unavailable
+**Model** Unavailable
+**Reasoning effort** Unavailable
+**Requested model** Unspecified
+**Configured effort** Unspecified
+**Effort decision** Preserve public technical evidence and existing Git history.
+**Capability fit** Repository reference checks and evidence generation verify the public documentation remains usable.
+**Token usage** Unavailable
+**Telemetry source** No reconciled turn telemetry recorded.
+**Telemetry scope** Unspecified
+**Capabilities** Repository review, Documentation, Evidence generation
+**Chat text** Omitted from public evidence.
+**Response / outcome** Separated private review documents and retained reviewed technical evidence.
+**Evidence type** Unspecified
+**Artifacts** scripts/audit-evidence-coverage.mjs, evidence/benchmarks/evidence-coverage-map.json, scripts/evidence.mjs
 
 ## Recent commits
 
 ~~~text
+110670c Merge pull request #182 from ErBharatMalhotra/codex/final-production-audit
+e88e0f3 Record final live production and judging audit
 fd1470b Merge pull request #181 from ErBharatMalhotra/codex/feed-refresh-watchdog
 e52f2a5 Check overdue refreshes hourly and surface source freshness
 4205111 data: update employer board review queue
@@ -4670,6 +4693,4 @@ e52f2a5 Check overdue refreshes hourly and surface source freshness
 0552010 Merge pull request #178 from ErBharatMalhotra/codex/first-steps-experience
 01c77c0 Simplify first visit with guided, evidence-backed job steps
 144fb6c Merge pull request #177 from ErBharatMalhotra/codex/review-findings-20261226
-1afa0b7 Address independent conflict and replay review findings
-6bd98f3 Merge pull request #176 from ErBharatMalhotra/codex/map-check-line-endings-20261226
 ~~~

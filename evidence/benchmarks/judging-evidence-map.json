@@ -79,11 +79,9 @@
   "recordsWithCapabilityFit": 199,
   "references": [
     "docs/LOW-HIGH-REVIEW.md",
-    "docs/JUDGING-PROOF-AUDIT.md",
     "docs/REPEATED-EFFORT-REVIEW.md",
     "docs/CONTINUITY-REVIEW.md",
     "docs/JUDGE-WALKTHROUGH.md",
-    "docs/ORIGINALITY-REVIEW.md",
     "docs/USER-STUDY.md",
     "docs/RELEASE-READINESS.md",
     "docs/EVIDENCE.md",

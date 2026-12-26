@@ -25,7 +25,6 @@
   "artifacts": [
     "scripts/keyboard-accessibility-check.mjs",
     "evidence/benchmarks/keyboard-accessibility.json",
-    "docs/JUDGING-QUALITY-REVIEW.md",
     "evidence/sessions/110-narrator-and-field-keyboard-review.json"
   ],
   "telemetryScope": "Whole completed turn, including shared work."

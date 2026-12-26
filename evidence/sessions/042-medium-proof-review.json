@@ -29,7 +29,6 @@
     "Regression tests"
   ],
   "artifacts": [
-    "docs/JUDGING-PROOF-AUDIT.md",
     "tests/decision.test.js",
     "src/lib/decision.js"
   ]

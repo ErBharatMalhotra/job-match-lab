@@ -13,6 +13,13 @@
   "effortDecision": "Use provider documentation for feature comparison and a reproducible calculation for measured coverage.",
   "capabilityFit": "Web research identified overlapping products. Shell execution compared the planner against a frequency baseline on the stored index.",
   "responseSummary": "Across 30 synthetic scenarios the planner exceeded the baseline in 7 and tied in 23. No human participants were involved. Competitors advertise overlapping features. Full parity and real user outcomes remain unverified.",
-  "capabilities": ["Web research", "Repository editing", "Shell"],
-  "artifacts": ["docs/ORIGINALITY-REVIEW.md", "scripts/evaluate-usefulness.mjs", "evidence/benchmarks/usefulness-comparison.json"]
+  "capabilities": [
+    "Web research",
+    "Repository editing",
+    "Shell"
+  ],
+  "artifacts": [
+    "scripts/evaluate-usefulness.mjs",
+    "evidence/benchmarks/usefulness-comparison.json"
+  ]
 }

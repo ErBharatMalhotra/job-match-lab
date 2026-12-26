@@ -35,7 +35,7 @@ Repository instructions, the feed audit skill, browser checks and scheduled
 workflows provide examples of capabilities used for specific tasks.
 Model and effort metadata are recorded where observed. Historical turns
 predominantly used inherited medium effort, which limits comparisons between
-settings. The [judging audit](JUDGING.md) describes the evidence and remaining gaps.
+settings. The release evidence describes the evidence and remaining gaps.
 
 The skill simulator links changes in detected coverage to indexed postings and
 compares learning budgets. The [decision planner](DECISION-PLANNER.md) and

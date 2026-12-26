@@ -1,0 +1,97 @@
+{
+  "reviewedRecords": 212,
+  "stageCoverage": {
+    "Understand": {
+      "records": 120,
+      "recent": [
+        "198-challenge-evidence-review",
+        "204-first-steps-experience",
+        "206-task-guidance-research",
+        "208-coverage-audit"
+      ]
+    },
+    "Plan": {
+      "records": 102,
+      "recent": [
+        "204-first-steps-experience",
+        "206-task-guidance-research",
+        "208-coverage-audit",
+        "210-feed-refresh-watchdog"
+      ]
+    },
+    "Build": {
+      "records": 133,
+      "recent": [
+        "204-first-steps-experience",
+        "207-task-focus-validation",
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog"
+      ]
+    },
+    "Test": {
+      "records": 194,
+      "recent": [
+        "207-task-focus-validation",
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit"
+      ]
+    },
+    "Review": {
+      "records": 209,
+      "recent": [
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit",
+        "212-public-evidence-hygiene"
+      ]
+    },
+    "Document": {
+      "records": 185,
+      "recent": [
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit",
+        "212-public-evidence-hygiene"
+      ]
+    },
+    "Ship": {
+      "records": 95,
+      "recent": [
+        "209-recommendation-validation",
+        "210-feed-refresh-watchdog",
+        "211-final-production-audit",
+        "212-public-evidence-hygiene"
+      ]
+    },
+    "Automate": {
+      "records": 113,
+      "recent": [
+        "199-evidence-map-portability",
+        "205-first-steps-case",
+        "207-task-focus-validation",
+        "210-feed-refresh-watchdog"
+      ]
+    }
+  },
+  "recordsWithObservedModel": 83,
+  "recordsWithObservedEffort": 83,
+  "recordsWithCapabilityFit": 200,
+  "references": [
+    "docs/LOW-HIGH-REVIEW.md",
+    "docs/REPEATED-EFFORT-REVIEW.md",
+    "docs/CONTINUITY-REVIEW.md",
+    "docs/JUDGE-WALKTHROUGH.md",
+    "docs/USER-STUDY.md",
+    "docs/RELEASE-READINESS.md",
+    "docs/EVIDENCE.md",
+    "AGENTS.md",
+    "scripts/evaluate-source-conflicts.mjs",
+    "src/lib/decision-replay.js",
+    "scripts/persona-walkthrough.mjs",
+    "scripts/workspace-backup-check.mjs",
+    "scripts/source-observation-check.mjs",
+    "evidence/benchmarks/source-conflicts.json"
+  ],
+  "limitation": "Record counts can overlap across stages. File existence does not prove the quality of a claim or the quality of a task outcome."
+}
