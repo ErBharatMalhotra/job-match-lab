@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:33:09.737Z",
+  "generatedAt": "2026-12-26T13:39:29.981Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -96,9 +96,9 @@
       "state": "failed",
       "error": "HTTP 403",
       "requests": 1,
-      "checkedAt": "2026-12-26T06:33:09.737Z",
-      "consecutiveFailures": 3,
-      "retryAt": "2026-12-26T10:33:09.737Z",
+      "checkedAt": "2026-12-26T13:39:29.980Z",
+      "consecutiveFailures": 4,
+      "retryAt": "2026-12-26T21:39:29.981Z",
       "lastSuccessAt": "2026-12-25T04:53:21.681Z"
     }
   ],
@@ -161309,5 +161309,5 @@
     }
   ],
   "lastFeedAttemptAt": "2026-12-25T18:59:11.558Z",
-  "lastPartialRepairAt": "2026-12-26T06:33:09.737Z"
+  "lastPartialRepairAt": "2026-12-26T13:39:29.981Z"
 }

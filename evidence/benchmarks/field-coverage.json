@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:33:09.737Z",
+  "generatedAt": "2026-12-26T13:39:29.981Z",
   "method": "Heuristic fields; recent means observed within 48 hours at snapshot time. Retained includes unconfirmed and older records. Counts describe indexed postings only.",
   "fields": {
     "Technology": {
