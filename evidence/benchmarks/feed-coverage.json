@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:10:00.608Z",
+  "generatedAt": "2026-12-27T22:37:48.884Z",
   "totalIndexed": 4937,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
@@ -51,12 +51,6 @@
       "indexed": 1048,
       "recent": 150
     },
-    "RemoShift": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 120,
-      "recent": 0
-    },
     "Remote First Jobs": {
       "state": "ok",
       "fetched": 100,
@@ -69,25 +63,31 @@
       "indexed": 26,
       "recent": 1
     },
-    "RemoteCategory": {
+    "RemoShift": {
       "state": "failed",
       "fetched": 0,
-      "indexed": 113,
+      "indexed": 120,
       "recent": 0
+    },
+    "RemoteCategory": {
+      "state": "ok",
+      "fetched": 100,
+      "indexed": 113,
+      "recent": 100
     }
   },
   "fields": {
     "Technology": {
       "total": 843,
-      "recent": 149
+      "recent": 157
     },
     "Design & Creative": {
       "total": 110,
-      "recent": 25
+      "recent": 30
     },
     "Marketing & Content": {
       "total": 339,
-      "recent": 64
+      "recent": 67
     },
     "Sales & Business Development": {
       "total": 750,
@@ -95,15 +95,15 @@
     },
     "Customer Support": {
       "total": 329,
-      "recent": 61
+      "recent": 62
     },
     "Finance & Accounting": {
       "total": 348,
-      "recent": 70
+      "recent": 79
     },
     "People & HR": {
       "total": 187,
-      "recent": 44
+      "recent": 45
     },
     "Operations & Administration": {
       "total": 154,
@@ -111,31 +111,31 @@
     },
     "Product & Project": {
       "total": 339,
-      "recent": 81
+      "recent": 82
     },
     "Healthcare": {
       "total": 199,
-      "recent": 38
+      "recent": 45
     },
     "Education": {
       "total": 99,
-      "recent": 10
+      "recent": 16
     },
     "Legal & Compliance": {
       "total": 145,
-      "recent": 29
+      "recent": 38
     },
     "Engineering & Manufacturing": {
       "total": 383,
-      "recent": 58
+      "recent": 66
     },
     "Logistics & Supply Chain": {
       "total": 28,
-      "recent": 3
+      "recent": 4
     },
     "Science & Research": {
       "total": 54,
-      "recent": 15
+      "recent": 21
     },
     "Languages & Translation": {
       "total": 64,
@@ -143,7 +143,7 @@
     },
     "Other": {
       "total": 566,
-      "recent": 90
+      "recent": 125
     }
   }
 }

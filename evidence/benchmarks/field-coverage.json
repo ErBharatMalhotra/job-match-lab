@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T20:10:00.608Z",
+  "generatedAt": "2026-12-27T22:37:48.884Z",
   "method": "Heuristic fields; recent means observed within 48 hours at snapshot time. Retained includes unconfirmed and older records. Counts describe indexed postings only.",
   "fields": {
     "Technology": {
-      "recent": 149,
-      "retained": 694,
+      "recent": 157,
+      "retained": 686,
       "sources": {
         "arbeitnow": {
           "recent": 10,
@@ -35,8 +35,8 @@
           "retained": 5
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 8
+          "recent": 8,
+          "retained": 0
         },
         "remotejobs.org": {
           "recent": 18,
@@ -57,8 +57,8 @@
       }
     },
     "Design & Creative": {
-      "recent": 25,
-      "retained": 85,
+      "recent": 30,
+      "retained": 80,
       "sources": {
         "jobicy": {
           "recent": 3,
@@ -97,8 +97,8 @@
           "retained": 3
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 6
+          "recent": 5,
+          "retained": 1
         },
         "remoshift": {
           "recent": 0,
@@ -107,8 +107,8 @@
       }
     },
     "Marketing & Content": {
-      "recent": 64,
-      "retained": 275,
+      "recent": 67,
+      "retained": 272,
       "sources": {
         "jobicy": {
           "recent": 3,
@@ -147,8 +147,8 @@
           "retained": 2
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 3
+          "recent": 3,
+          "retained": 0
         },
         "remotive": {
           "recent": 3,
@@ -207,8 +207,8 @@
       }
     },
     "Customer Support": {
-      "recent": 61,
-      "retained": 268,
+      "recent": 62,
+      "retained": 267,
       "sources": {
         "jobicy": {
           "recent": 4,
@@ -239,8 +239,8 @@
           "retained": 9
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 1
+          "recent": 1,
+          "retained": 0
         },
         "remotive": {
           "recent": 2,
@@ -253,8 +253,8 @@
       }
     },
     "Finance & Accounting": {
-      "recent": 70,
-      "retained": 278,
+      "recent": 79,
+      "retained": 269,
       "sources": {
         "jobicy": {
           "recent": 6,
@@ -289,8 +289,8 @@
           "retained": 7
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 9
+          "recent": 9,
+          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -299,8 +299,8 @@
       }
     },
     "People & HR": {
-      "recent": 44,
-      "retained": 143,
+      "recent": 45,
+      "retained": 142,
       "sources": {
         "jobicy": {
           "recent": 6,
@@ -335,8 +335,8 @@
           "retained": 0
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 1
+          "recent": 1,
+          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -391,8 +391,8 @@
       }
     },
     "Product & Project": {
-      "recent": 81,
-      "retained": 258,
+      "recent": 82,
+      "retained": 257,
       "sources": {
         "arbeitnow": {
           "recent": 3,
@@ -423,8 +423,8 @@
           "retained": 9
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 1
+          "recent": 1,
+          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -433,8 +433,8 @@
       }
     },
     "Healthcare": {
-      "recent": 38,
-      "retained": 161,
+      "recent": 45,
+      "retained": 154,
       "sources": {
         "himalayas": {
           "recent": 24,
@@ -457,8 +457,8 @@
           "retained": 29
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 7
+          "recent": 7,
+          "retained": 0
         },
         "remote ok": {
           "recent": 0,
@@ -467,8 +467,8 @@
       }
     },
     "Education": {
-      "recent": 10,
-      "retained": 89,
+      "recent": 16,
+      "retained": 83,
       "sources": {
         "himalayas": {
           "recent": 6,
@@ -495,8 +495,8 @@
           "retained": 1
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 6
+          "recent": 6,
+          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -505,8 +505,8 @@
       }
     },
     "Legal & Compliance": {
-      "recent": 29,
-      "retained": 116,
+      "recent": 38,
+      "retained": 107,
       "sources": {
         "himalayas": {
           "recent": 16,
@@ -525,8 +525,8 @@
           "retained": 14
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 9
+          "recent": 9,
+          "retained": 0
         },
         "arbeitnow": {
           "recent": 0,
@@ -555,8 +555,8 @@
       }
     },
     "Engineering & Manufacturing": {
-      "recent": 58,
-      "retained": 325,
+      "recent": 66,
+      "retained": 317,
       "sources": {
         "arbeitnow": {
           "recent": 6,
@@ -595,8 +595,8 @@
           "retained": 2
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 10
+          "recent": 8,
+          "retained": 2
         },
         "remoshift": {
           "recent": 0,
@@ -609,8 +609,8 @@
       }
     },
     "Logistics & Supply Chain": {
-      "recent": 3,
-      "retained": 25,
+      "recent": 4,
+      "retained": 24,
       "sources": {
         "arbeitnow": {
           "recent": 1,
@@ -633,8 +633,8 @@
           "retained": 1
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 1
+          "recent": 1,
+          "retained": 0
         },
         "remoshift": {
           "recent": 0,
@@ -643,8 +643,8 @@
       }
     },
     "Science & Research": {
-      "recent": 15,
-      "retained": 39,
+      "recent": 21,
+      "retained": 33,
       "sources": {
         "himalayas": {
           "recent": 3,
@@ -667,8 +667,8 @@
           "retained": 1
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 6
+          "recent": 6,
+          "retained": 0
         },
         "remotejobs.org": {
           "recent": 0,
@@ -715,8 +715,8 @@
       }
     },
     "Other": {
-      "recent": 90,
-      "retained": 476,
+      "recent": 125,
+      "retained": 441,
       "sources": {
         "jobicy": {
           "recent": 25,
@@ -747,8 +747,8 @@
           "retained": 7
         },
         "remotecategory": {
-          "recent": 0,
-          "retained": 45
+          "recent": 35,
+          "retained": 10
         },
         "remoshift": {
           "recent": 0,
