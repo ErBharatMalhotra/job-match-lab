@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:22:25.451Z",
+  "generatedAt": "2026-12-27T06:50:40.018Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6961,6 +6961,40 @@
       "model": null,
       "responseSummary": "Add a plain-language practice flow with optional AI drafting, human verification and original listing links.",
       "file": "sessions/213-ai-preparation-guidance.json"
+    },
+    {
+      "id": "214-career-guide",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Ship / Automate",
+      "task": "Implement the approved Career Guide with field coverage, adjustable priorities and local scenario practice.",
+      "responseSummary": "Added a dashboard guide using recent indexed listings, editorial task examples, optional AI assistance assumptions and keyword feedback. Preserved confirmed skills and local practice drafts.",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "effortDecision": "Inherited settings. Used repository inspection, implementation and focused verification for the existing local workspace design.",
+      "telemetrySource": "Model, effort, token usage and exact session boundaries were not available in this turn.",
+      "capabilities": [
+        "Repository analysis",
+        "Implementation",
+        "Unit testing",
+        "Browser testing",
+        "CI automation",
+        "Documentation"
+      ],
+      "capabilityFit": "Unit tests check evidence filtering, preferences and scenario criteria. Browser checks cover desktop, mobile, draft persistence and unchanged confirmed skills.",
+      "acceptance": "428 tests passed across 74 files. Production build and desktop and mobile Career Guide browser checks passed locally.",
+      "evidenceType": "Reviewed implementation summary",
+      "artifacts": [
+        "src/CareerGuide.jsx",
+        "src/lib/career-guide.js",
+        "tests/career-guide.test.js",
+        "scripts/career-guide-check.mjs",
+        "docs/FIRST-STEPS.md",
+        ".github/workflows/ci.yml"
+      ],
+      "reviewedForPublic": true,
+      "file": "sessions/214-career-guide.json"
     }
   ]
 }

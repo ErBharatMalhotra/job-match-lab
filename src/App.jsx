@@ -1292,7 +1292,8 @@ export default function App({ initialAccount = null }) {
       </div>}
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
       {page === 'start' && <FirstSteps profile={profile} jobs={displayJobs} now={now}
-        loading={loading || !!loadError} onEdit={() => setModal(true)} onNavigate={navigate}/>}
+        loading={loading || !!loadError} onEdit={() => setModal(true)} onNavigate={navigate}
+        practiceStore={practiceStore} setPracticeStore={setPracticeStore}/>}
       {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} onReview={reviewSignal} onResetReview={resetReview} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
         onBrowse={() => { setSearchPreset(null); navigate('discover'); }}

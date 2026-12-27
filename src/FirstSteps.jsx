@@ -3,8 +3,9 @@ import { assistedScenario, firstSteps } from './lib/first-steps.js';
 import { safeUrl } from './lib/matching.js';
 import TaskFocus from './TaskFocus.jsx';
 import { skillNextStep } from './lib/skill-next-step.js';
+import CareerGuide from './CareerGuide.jsx';
 
-export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate }) {
+export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate, practiceStore, setPracticeStore }) {
   const [example, setExample] = useState(false);
   const [step, setStep] = useState(0);
   const [simple, setSimple] = useState(true);
@@ -31,6 +32,8 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
       </div>
       <p className="fine">No signup needed. Resume import is local. Review your skills before saving.</p>
     </div>
+    {result && <CareerGuide key={profile.isSample ? 'sample' : (profile.field || '') + ':' + (profile.headline || '')}
+      jobs={jobs} profile={profile} now={now} onNavigate={onNavigate} practiceStore={practiceStore} setPracticeStore={setPracticeStore}/>}
     {result && <div className="first-result">
       <div className="section-heading"><h2>{profile.isSample ? 'Sample result' : 'Your first result'}</h2>
         <button className="text-button" aria-pressed={simple} onClick={() => setSimple(!simple)}>{simple ? 'Show detail' : 'Explain simply'}</button></div>
