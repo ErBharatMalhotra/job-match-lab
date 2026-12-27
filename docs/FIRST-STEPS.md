@@ -1,5 +1,23 @@
 # First-time experience
 
+The Career Guide appears after a profile is available or the sample is opened.
+Choose a field, priority and practice time to compare a suggested skill with an
+alternative field. Suggestions use recent location supported indexed listings,
+detected mentions and overlap with confirmed skills. A two hour practice block
+is a planning estimate, not time to proficiency. The optional draft assumption
+weights editorial examples of decision skills. It does not measure AI exposure.
+
+Each field has a general example of AI assistance and a human decision. These
+are editorial examples, including when a specific role has no task map. The
+scenario checker looks for keywords and provides a sample answer. It cannot
+judge reasoning or certify a skill. Drafts for real profiles stay in the local
+workspace practice store. Sample drafts are temporary. The guide never changes
+confirmed skills. Original job links appear under **Why this suggestion?**.
+
+Run `npm run test:career-guide` against a production preview with `APP_URL` set
+to its address. The browser check covers desktop, mobile, draft persistence and
+unchanged profile skills.
+
 The default page and `#start` explain the workspace in plain language. Add a
 resume or select confirmed skills, review a first result, then browse jobs or
 open the learning planner. The sample walkthrough uses the existing example

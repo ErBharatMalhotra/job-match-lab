@@ -1,6 +1,7 @@
 import { APPLICATION_STATUSES } from './application-activity.js';
 import { validListingReviews } from './listing-skill-review.js';
 import { MAX_SUBMISSION_RECEIPTS } from './submission-receipts.js';
+import { JOB_FIELDS } from './fields.js';
 
 export const BACKUP_KEYS = [
   'jml-profile', 'jml-saved', 'jml-versions', 'jml-decision', 'jml-kits',
@@ -113,6 +114,13 @@ function validWorkspace(data) {
   if (!Object.values(practice.companyAnswers || {}).every(a => object(a) &&
       (typeof a.value === 'string' || Number.isSafeInteger(a.value)) && typeof a.reviewed === 'boolean' && integers(a.checks))) return false;
   if (practice.labEvidence !== undefined && (!Array.isArray(practice.labEvidence) || !practice.labEvidence.every(object))) return false;
+  if (practice.careerGuidePreferences !== undefined) {
+    const prefs = practice.careerGuidePreferences;
+    if (!object(prefs) || (prefs.field !== undefined && !JOB_FIELDS.includes(prefs.field)) ||
+        (prefs.priority !== undefined && !['balanced','growth','explore','judgment'].includes(prefs.priority)) ||
+        (prefs.hours !== undefined && (!Number.isFinite(prefs.hours) || prefs.hours < 0 || prefs.hours > 1000)) ||
+        (prefs.assumeAssistance !== undefined && typeof prefs.assumeAssistance !== 'boolean')) return false;
+  }
   return true;
 }
 
