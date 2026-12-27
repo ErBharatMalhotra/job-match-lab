@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T06:50:40.018Z",
+  "generatedAt": "2026-12-27T06:57:31.591Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -6995,6 +6995,35 @@
       ],
       "reviewedForPublic": true,
       "file": "sessions/214-career-guide.json"
+    },
+    {
+      "id": "215-career-guide-release",
+      "stage": "Test / Review / Document / Ship / Automate",
+      "task": "Verify the merged Career Guide release and live browser flow.",
+      "responseSummary": "Pull request 185 merged after both quality checks passed. The production revision verification succeeded and the Career Guide browser check passed against the live site on desktop and mobile.",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "effortDecision": "Used the existing production verification workflow and browser check to confirm the merged release.",
+      "telemetrySource": "GitHub Actions and local browser command results. Model, effort and token metadata unavailable.",
+      "capabilities": [
+        "GitHub pull requests",
+        "CI automation",
+        "Production verification",
+        "Browser testing"
+      ],
+      "capabilityFit": "The workflow checked the deployed revision. The browser check exercised the live guide, draft persistence and unchanged profile skills in isolated test contexts.",
+      "acceptance": "PR 185 merged as 3d52694784626a30be44eb397f3c39b08fb2b635. Production verification run 52071772306 succeeded. APP_URL=https://job-match-lab.pages.dev/ npm run test:career-guide passed.",
+      "evidenceType": "Reviewed release verification",
+      "artifacts": [
+        "https://github.com/ErBharatMalhotra/job-match-lab/pull/185",
+        "https://github.com/ErBharatMalhotra/job-match-lab/actions/runs/52071772306",
+        "scripts/career-guide-check.mjs"
+      ],
+      "reviewedForPublic": true,
+      "file": "sessions/215-career-guide-release.json"
     }
   ]
 }
