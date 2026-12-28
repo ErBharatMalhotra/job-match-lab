@@ -1,5 +1,14 @@
 # First-time experience
 
+The daily work plan puts up to three recent, location supported listings first.
+It explains detected skill matches and gaps, links to original sources, and
+offers a practice task when a shortlisted required cue and time budget support
+one. Users can review a role, inspect their resume and write a local practice
+sample. Marking a review or practice done never confirms a skill or submits an
+application. Applied, interviewed, offered and closed saved roles are omitted.
+The time estimates are planning assumptions. The queue resets its review marks
+on the next local day. Advanced tools remain available under the disclosure.
+
 The Career Guide appears after a profile is available or the sample is opened.
 Choose a field, priority and practice time to compare a suggested skill with an
 alternative field. Suggestions use recent location supported indexed listings,

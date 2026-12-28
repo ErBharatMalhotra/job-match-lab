@@ -14,6 +14,7 @@ try {
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173/', { waitUntil:'networkidle' });
   await page.getByRole('heading', { name:'Find your next remote job step' }).waitFor();
   await page.getByRole('button', { name:'Try a sample' }).click();
+  await page.getByText('Advanced career tools and explanations').click();
   await page.getByRole('heading', { name:'Sample result' }).waitFor();
   await page.getByText('Explore a career task with AI assumptions').click();
   await page.getByLabel('Example role').selectOption('project');
@@ -32,6 +33,7 @@ try {
   await dialog.getByText('Import added to this draft.', { exact:false }).waitFor();
   await dialog.getByLabel('Country', { exact:true }).selectOption('India');
   await dialog.getByRole('button', { name:'Save profile' }).click();
+  await page.getByText('Advanced career tools and explanations').click();
   await page.getByRole('heading', { name:'Your first result' }).waitFor();
   await page.getByRole('button', { name:'Browse remote jobs' }).click();
   await page.getByRole('heading', { name:'Explore remote jobs' }).waitFor();

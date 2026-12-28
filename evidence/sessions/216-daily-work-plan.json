@@ -1,0 +1,19 @@
+{
+  "id": "216-daily-work-plan",
+  "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+  "task": "Connect remote job review, skill practice and resume evidence in a simple daily workspace.",
+  "responseSummary": "Added a time-budgeted review queue based on recent location-supported listings, a practice draft and export, and direct listing and resume navigation. Kept advanced explanations collapsed and preserved local-only profile data.",
+  "startedAt": null,
+  "endedAt": null,
+  "model": null,
+  "reasoningEffort": null,
+  "tokens": null,
+  "effortDecision": "Used the available inherited coding session. Exact model, effort and token telemetry were not exposed in this work record.",
+  "telemetrySource": "Local code changes and command results; unavailable session metadata remains null.",
+  "capabilities": ["Repository inspection", "Code editing", "Unit testing", "Browser testing", "Build verification"],
+  "capabilityFit": "Existing matching and practice utilities kept the queue explainable. Browser checks exercised desktop and mobile navigation, draft persistence and export. CI now includes the new browser check.",
+  "acceptance": "npm test passed 431 tests across 75 files. npm run build passed. Daily plan, first steps, career guide, AI practice and task focus browser checks passed against the local production build. No production deployment was performed.",
+  "evidenceType": "Reviewed local implementation and verification",
+  "artifacts": ["src/lib/daily-plan.js", "src/DailyPlan.jsx", "tests/daily-plan.test.js", "scripts/daily-plan-check.mjs", "docs/FIRST-STEPS.md"],
+  "reviewedForPublic": true
+}

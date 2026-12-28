@@ -19,6 +19,7 @@ try {
     })));
     const url = (process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#start';
     await page.goto(url, { waitUntil:'networkidle' });
+    await page.getByText('Advanced career tools and explanations').click();
     await page.getByRole('heading', { name:'Your first result' }).waitFor();
     await page.getByText('Explore a career task with AI assumptions').click();
     await page.getByLabel('Example role').selectOption('project');

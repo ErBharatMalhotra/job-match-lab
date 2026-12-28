@@ -73,6 +73,7 @@ jobs:
           node scripts/first-steps-check.mjs
           node scripts/ai-practice-check.mjs
           npm run test:career-guide
+          npm run test:daily-plan
           node scripts/task-focus-demo.mjs
           node scripts/account-ui-check.mjs
           node scripts/linkedin-pdf-check.mjs

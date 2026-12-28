@@ -15,6 +15,7 @@ try {
     await page.goto((process.env.APP_URL || 'http://127.0.0.1:4173/').replace(/#.*$/, '') + '#start',
       { waitUntil:'networkidle' });
     await page.getByRole('button', { name:'Try a sample' }).click();
+    await page.getByText('Advanced career tools and explanations').click();
     const section = page.getByRole('region', { name:'How can I prepare for AI changing my work?' });
     await section.waitFor();
     const select = section.getByLabel('Skill to practise');

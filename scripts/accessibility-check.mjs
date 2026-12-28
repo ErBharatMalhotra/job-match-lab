@@ -27,6 +27,7 @@ try {
   await page.goto(url.replace(/#.*$/, '') + '#start', { waitUntil:'networkidle' });
   await scan(page, 'Start here');
   await page.getByRole('button', { name:'Try a sample' }).click();
+  await page.getByText('Advanced career tools and explanations').click();
   await scan(page, 'Guided sample');
   await page.getByText('Explore a career task with AI assumptions').click();
   await scan(page, 'Career task assumptions');

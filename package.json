@@ -22,6 +22,7 @@
     "test:source-observations": "node scripts/source-observation-check.mjs",
     "test:personas": "node scripts/persona-walkthrough.mjs",
     "test:career-guide": "node scripts/career-guide-check.mjs",
+    "test:daily-plan": "node scripts/daily-plan-check.mjs",
     "test:a11y": "node scripts/accessibility-check.mjs",
     "review:fields": "node scripts/review-fields.mjs",
     "review:fields:other": "node scripts/review-other-fields.mjs",

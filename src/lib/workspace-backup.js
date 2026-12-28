@@ -121,6 +121,12 @@ function validWorkspace(data) {
         (prefs.hours !== undefined && (!Number.isFinite(prefs.hours) || prefs.hours < 0 || prefs.hours > 1000)) ||
         (prefs.assumeAssistance !== undefined && typeof prefs.assumeAssistance !== 'boolean')) return false;
   }
+  if (practice.dailyPlanState !== undefined) {
+    const state = practice.dailyPlanState;
+    if (!object(state) || typeof state.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(state.day) ||
+        ![15,30,60].includes(state.minutes) || !strings(state.reviewed) || state.reviewed.length > 100 ||
+        typeof state.practice !== 'string') return false;
+  }
   return true;
 }
 

@@ -14,6 +14,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto((process.env.APP_URL || 'http://127.0.0.1:4387/').replace(/#.*$/, '') + '#start', { waitUntil:'networkidle' });
     await page.getByRole('button', { name:'Try a sample' }).click();
+    await page.getByText('Advanced career tools and explanations').click();
     const guide = page.getByRole('region', { name:'Your next career step' });
     await guide.waitFor();
     await guide.getByText('Adjust my preferences').click();
@@ -38,6 +39,7 @@ try {
       }));
     });
     await page.reload({ waitUntil:'networkidle' });
+    await page.getByText('Advanced career tools and explanations').click();
     const savedGuide = page.getByRole('region', { name:'Your next career step' });
     await savedGuide.waitFor();
     await savedGuide.getByText('Adjust my preferences').click();
@@ -49,6 +51,7 @@ try {
     await savedGuide.getByLabel('Practice field').selectOption('Customer Support');
     assert.equal(await savedGuide.getByLabel('Your response').inputValue(), 'Check the payment and follow up today.');
     await page.reload({ waitUntil:'networkidle' });
+    await page.getByText('Advanced career tools and explanations').click();
     await savedGuide.getByText('Try a practical scenario').click();
     await savedGuide.getByLabel('Practice field').selectOption('Customer Support');
     assert.equal(await savedGuide.getByLabel('Your response').inputValue(), 'Check the payment and follow up today.');

@@ -4,8 +4,9 @@ import { safeUrl } from './lib/matching.js';
 import TaskFocus from './TaskFocus.jsx';
 import { skillNextStep } from './lib/skill-next-step.js';
 import CareerGuide from './CareerGuide.jsx';
+import DailyPlan from './DailyPlan.jsx';
 
-export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate, practiceStore, setPracticeStore }) {
+export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate, practiceStore, setPracticeStore, onOpenJob, onResume, saved }) {
   const [example, setExample] = useState(false);
   const [step, setStep] = useState(0);
   const [simple, setSimple] = useState(true);
@@ -32,6 +33,9 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
       </div>
       <p className="fine">No signup needed. Resume import is local. Review your skills before saving.</p>
     </div>
+    {result && <DailyPlan key={profile.isSample ? 'sample' : (profile.field || '') + ':' + (profile.headline || '')}
+      jobs={jobs} profile={profile} now={now} store={practiceStore} setStore={setPracticeStore} onOpen={onOpenJob} onResume={onResume} onEdit={onEdit} saved={saved}/>}
+    {result && <details className="first-more"><summary>Advanced career tools and explanations</summary>
     {result && <CareerGuide key={profile.isSample ? 'sample' : (profile.field || '') + ':' + (profile.headline || '')}
       jobs={jobs} profile={profile} now={now} onNavigate={onNavigate} practiceStore={practiceStore} setPracticeStore={setPracticeStore}/>}
     {result && <div className="first-result">
@@ -89,6 +93,7 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
       <div className="first-actions"><button className="button primary" onClick={() => onNavigate('discover')}>Browse remote jobs</button>
         <button className="button secondary" onClick={() => onNavigate('decision')}>Explore learning options</button></div>
     </div>}
+    </details>}
     {profile.isSample && example && <div className="first-result" aria-label="Guided example">
       <p className="first-kicker">GUIDED EXAMPLE · STEP {step + 1} OF 3</p>
       <h2>{['Start with a profile', 'Check the evidence', 'Choose your next step'][step]}</h2>
