@@ -1,18 +1,25 @@
 # Job Match Lab
 
-A free-to-use remote job workspace with an Apply now or learn first dashboard,
-explainable skill simulator, local resume editor and application tracker.
+**A free remote-job discovery and application workspace.** Find relevant roles, understand skill gaps, practise for your next step and prepare applications in one place.
 
-[Open Job Match Lab](https://job-match-lab.pages.dev/) Â· [Decision dashboard](https://job-match-lab.pages.dev/#decision) Â· [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
+[Live app](https://job-match-lab.pages.dev/) | [Source feeds](docs/FEED-SOURCES.md) | [Quality checks](https://github.com/ErBharatMalhotra/job-match-lab/actions/workflows/ci.yml)
 
-[Account setup and privacy](docs/ACCOUNT-SETUP.md) Â·
-[90-second judge walkthrough](docs/JUDGE-WALKTHROUGH.md) Â·
-[Broad validation](docs/BROAD-VALIDATION.md) Â·
-[Codex evidence](evidence/EVIDENCE_PACK.md)
+## What you can do
 
-Explore [workspace tools](docs/WORKSPACE-TOOLS.md) for saved searches, application
-kits, interview calendars and pipeline filters. Alerts appear when you open the
-workspace with a refreshed index. Letters and notes stay in this browser.
+- **Daily work plan** — Review up to three relevant listings with a 15, 30 or 60 minute time budget.
+- **Discover jobs** — Search remote listings by field and location, inspect source links and review detected skill cues.
+- **Explore skill gaps** — Compare hypothetical skills and learning plans against indexed postings.
+- **Career guidance and practice** — Explore examples of AI-assisted work, practise a task and save your own work locally.
+- **Prepare applications** — Import a PDF, DOCX or text resume, tailor confirmed experience, check ATS cues and track applications.
+- **Keep your workspace private** — Resume and application data stay in your browser. Guest use requires no account or paid AI API.
+
+## Get started
+
+1. Open the live app and add your resume or confirmed skills.
+2. Set your country and review your daily plan.
+3. Open the original listing to verify requirements before applying.
+
+The index is refreshed by scheduled GitHub Actions. Coverage and availability vary by source. Skill mentions and location evidence can be incomplete and do not establish eligibility or predict hiring outcomes.
 
 ## Run locally
 
