@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:20:16.795Z",
+  "generatedAt": "2026-12-30T07:08:22.672Z",
   "totalIndexed": 4811,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
@@ -33,12 +33,6 @@
       "indexed": 181,
       "recent": 34
     },
-    "Arbeitnow UK": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 10,
-      "recent": 0
-    },
     "We Work Remotely": {
       "state": "ok",
       "fetched": 100,
@@ -50,12 +44,6 @@
       "fetched": 150,
       "indexed": 1049,
       "recent": 150
-    },
-    "RemoShift": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 120,
-      "recent": 0
     },
     "Remote First Jobs": {
       "state": "ok",
@@ -74,6 +62,18 @@
       "fetched": 100,
       "indexed": 116,
       "recent": 100
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 10,
+      "recent": 0
+    },
+    "RemoShift": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 120,
+      "recent": 0
     }
   },
   "fields": {
