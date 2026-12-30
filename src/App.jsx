@@ -1222,6 +1222,11 @@ export default function App({ initialAccount = null }) {
     window.scrollTo(0, 0);
   };
   const startResume = id => { setResumeJob(id); navigate('resume'); };
+  const addPracticeToResume = (bullet, id) => {
+    if (profile.isSample || !bullet) return;
+    setProfile(p => ({ ...p, bullets:[...new Set([...(p.bullets || []), bullet])] }));
+    startResume(id);
+  };
   const openDailyJob = job => { setSearchPreset({ openDetail:true }); setSelected(job.id); navigate('discover'); };
   const startKit = (job, source = 'all') => {
     if (!job) return;
@@ -1294,7 +1299,7 @@ export default function App({ initialAccount = null }) {
       {removed && <div className="notice" role="status">Application removed. <button className="text-button" onClick={undoRemove}>Undo</button> <button className="text-button" onClick={() => setRemoved(null)}>Dismiss</button></div>}
       {page === 'start' && <FirstSteps profile={profile} jobs={displayJobs} now={now}
         loading={loading || !!loadError} onEdit={() => setModal(true)} onNavigate={navigate}
-        practiceStore={practiceStore} setPracticeStore={setPracticeStore} onOpenJob={openDailyJob} onResume={startResume} saved={saved}/>}
+        practiceStore={practiceStore} setPracticeStore={setPracticeStore} onOpenJob={openDailyJob} onResume={startResume} onAddPractice={addPracticeToResume} saved={saved}/>}
       {page === 'discover' && <Discover key={JSON.stringify(searchPreset)} preset={searchPreset} onSaveSearch={saveSearch} onEdit={() => setModal(true)} onReview={reviewSignal} onResetReview={resetReview} profile={profile} jobs={displayJobs} saved={saved} toggleSave={toggleSave} selected={selected} setSelected={setSelected} setPage={navigate} startResume={startResume} startKit={startKit} loading={loading || !!loadError} now={now}/>}
       {page === 'searches' && <SavedSearches searches={searches} jobs={displayJobs} now={now} loading={loading || !!loadError}
         onBrowse={() => { setSearchPreset(null); navigate('discover'); }}

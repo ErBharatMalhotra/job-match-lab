@@ -1,7 +1,7 @@
 {
   "project": "Job Match Lab",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T04:32:13.284Z",
+  "generatedAt": "2026-12-30T10:24:21.356Z",
   "sessions": [
     {
       "id": "001-initial-build",
@@ -7056,6 +7056,37 @@
       ],
       "reviewedForPublic": true,
       "file": "sessions/216-daily-work-plan.json"
+    },
+    {
+      "id": "217-connected-practice",
+      "stage": "Understand / Plan / Build / Test / Review / Document / Automate",
+      "task": "Simplify the first visit and connect listing practice with reviewed resume evidence.",
+      "responseSummary": "Added a three-step preview, original skill exercises and checklists with listing context, and an explicit user-reviewed self-directed practice summary in Resume Studio.",
+      "startedAt": null,
+      "endedAt": null,
+      "model": null,
+      "reasoningEffort": null,
+      "tokens": null,
+      "effortDecision": "Used the inherited coding session for the bounded UI and data-flow change. Exact model and effort settings were unavailable.",
+      "telemetrySource": "Local command results and browser checks. Token usage was unavailable.",
+      "capabilities": [
+        "Live browser audit",
+        "Repository inspection",
+        "Code editing",
+        "Unit testing",
+        "Browser testing"
+      ],
+      "capabilityFit": "Live inspection identified generic practice and a missing path to resume evidence. Browser tests verified explicit review and unchanged confirmed skills.",
+      "acceptance": "npm test passed 433 tests across 76 files. Build passed. Daily plan and first steps browser checks passed on the local production build.",
+      "evidenceType": "Reviewed local implementation and verification",
+      "artifacts": [
+        "src/lib/daily-practice.js",
+        "src/DailyPlan.jsx",
+        "scripts/daily-plan-check.mjs",
+        "tests/daily-practice.test.js"
+      ],
+      "reviewedForPublic": true,
+      "file": "sessions/217-connected-practice.json"
     }
   ]
 }

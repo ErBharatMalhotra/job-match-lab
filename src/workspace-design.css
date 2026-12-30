@@ -220,6 +220,11 @@ footer { border-color: var(--line); color: var(--muted); }
 .first-steps { max-width: 880px; margin: 0 auto; display: grid; gap: 20px; }
 .first-intro, .first-result, .first-more { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: clamp(20px, 4vw, 38px); }
 .first-intro { background: linear-gradient(120deg, #e8f3ef, #fff 75%); }
+.journey-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 16px 0 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
+.journey-preview li { margin: 0; }
+.journey-preview strong, .journey-preview span { display: block; }
+.journey-preview span { color: var(--muted, #526969); font-size: .85rem; line-height: 1.4; margin-top: 4px; }
+@media (max-width: 600px) { .journey-preview { grid-template-columns: 1fr; gap: 10px; } }
 .first-intro h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; margin: 8px 0 14px; }
 .first-steps p { line-height: 1.55; }
 .first-kicker { color: var(--accent-dark); font-size: .75rem; letter-spacing: .1em; font-weight: 700; }

@@ -1,5 +1,12 @@
 # First-time experience
 
+The start page previews the three steps. The daily plan links an original
+practice task to a shortlisted listing's detected skill. Available templates
+include a checklist. Other skills use general guidance. Users can write a
+summary of completed work and explicitly confirm their review before adding
+it to their resume as self-directed practice. This never adds a confirmed skill.
+The listing context does not establish the employer's assessment requirements.
+
 The daily work plan puts up to three recent, location supported listings first.
 It explains detected skill matches and gaps, links to original sources, and
 offers a practice task when a shortlisted required cue and time budget support

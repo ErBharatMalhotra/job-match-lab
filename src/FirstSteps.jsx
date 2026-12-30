@@ -6,7 +6,7 @@ import { skillNextStep } from './lib/skill-next-step.js';
 import CareerGuide from './CareerGuide.jsx';
 import DailyPlan from './DailyPlan.jsx';
 
-export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate, practiceStore, setPracticeStore, onOpenJob, onResume, saved }) {
+export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavigate, practiceStore, setPracticeStore, onOpenJob, onResume, onAddPractice, saved }) {
   const [example, setExample] = useState(false);
   const [step, setStep] = useState(0);
   const [simple, setSimple] = useState(true);
@@ -32,9 +32,14 @@ export default function FirstSteps({ profile, jobs, now, loading, onEdit, onNavi
         {profile.isSample && <button className="button secondary" onClick={() => { setExample(true); setStep(0); }}>Try a sample</button>}
       </div>
       <p className="fine">No signup needed. Resume import is local. Review your skills before saving.</p>
+      <ol className="journey-preview" aria-label="How it works">
+        <li><strong>1 · Add your skills</strong><span>Import a resume or enter skills.</span></li>
+        <li><strong>2 · Review a role</strong><span>See matching skills and gaps.</span></li>
+        <li><strong>3 · Practise and apply</strong><span>Review your work before adding it to your resume.</span></li>
+      </ol>
     </div>
     {result && <DailyPlan key={profile.isSample ? 'sample' : (profile.field || '') + ':' + (profile.headline || '')}
-      jobs={jobs} profile={profile} now={now} store={practiceStore} setStore={setPracticeStore} onOpen={onOpenJob} onResume={onResume} onEdit={onEdit} saved={saved}/>}
+      jobs={jobs} profile={profile} now={now} store={practiceStore} setStore={setPracticeStore} onOpen={onOpenJob} onResume={onResume} onAddPractice={onAddPractice} onEdit={onEdit} saved={saved}/>}
     {result && <details className="first-more"><summary>Advanced career tools and explanations</summary>
     {result && <CareerGuide key={profile.isSample ? 'sample' : (profile.field || '') + ':' + (profile.headline || '')}
       jobs={jobs} profile={profile} now={now} onNavigate={onNavigate} practiceStore={practiceStore} setPracticeStore={setPracticeStore}/>}

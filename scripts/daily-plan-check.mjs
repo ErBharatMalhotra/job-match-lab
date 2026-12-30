@@ -36,6 +36,16 @@ try {
     await page.reload({ waitUntil:'networkidle' });
     await plan.getByText('1 of 3 reviews done', { exact:false }).waitFor();
     assert.equal(await plan.getByLabel('Your practice work').inputValue(), 'A query using fictional orders.');
+    await plan.getByText('Use reviewed work in my resume').click();
+    await plan.getByLabel('Resume summary', { exact:false }).fill('Validated invoice amounts and reported invalid rows using Python.');
+    const add = plan.getByRole('button', { name:'Add reviewed sample to resume' });
+    assert.equal(await add.isEnabled(), false);
+    await plan.getByLabel('I completed and reviewed this work against the checklist.').check();
+    await add.click();
+    await page.getByRole('heading', { name:'Resume studio', exact:false }).waitFor();
+    await page.locator('.paper p').filter({ hasText:'• Self-directed practice · Python:' }).waitFor();
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jml-profile')).skills), ['SQL']);
+    await page.goto(url + '#start', { waitUntil:'networkidle' });
     await plan.getByRole('button', { name:'Review listing' }).first().click();
     await page.locator('.detail').waitFor();
     await page.goto(url + '#start', { waitUntil:'networkidle' });
