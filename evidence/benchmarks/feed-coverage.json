@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T07:32:24.925Z",
-  "totalIndexed": 4942,
+  "generatedAt": "2027-01-01T22:29:38.165Z",
+  "totalIndexed": 5102,
   "method": "Field labels are heuristic. Recent means observed within 48 hours at snapshot time.",
   "sources": {
     "Himalayas": {
       "state": "ok",
       "fetched": 400,
-      "indexed": 1677,
-      "recent": 349
+      "indexed": 1797,
+      "recent": 319
     },
     "Jobicy": {
       "state": "ok",
@@ -18,25 +18,31 @@
     "Remotive": {
       "state": "ok",
       "fetched": 9,
-      "indexed": 12,
+      "indexed": 11,
       "recent": 9
     },
     "Remote OK": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 149,
+      "indexed": 150,
       "recent": 100
     },
     "Arbeitnow": {
       "state": "ok",
-      "fetched": 23,
+      "fetched": 25,
       "indexed": 170,
-      "recent": 23
+      "recent": 25
+    },
+    "Arbeitnow UK": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 10,
+      "recent": 0
     },
     "We Work Remotely": {
       "state": "ok",
       "fetched": 100,
-      "indexed": 158,
+      "indexed": 157,
       "recent": 99
     },
     "RemoteJobs.org": {
@@ -44,6 +50,12 @@
       "fetched": 150,
       "indexed": 1050,
       "recent": 150
+    },
+    "RemoShift": {
+      "state": "failed",
+      "fetched": 0,
+      "indexed": 120,
+      "recent": 0
     },
     "Remote First Jobs": {
       "state": "ok",
@@ -53,97 +65,85 @@
     },
     "Dev Global Jobs": {
       "state": "ok",
-      "fetched": 70,
-      "indexed": 85,
-      "recent": 70
+      "fetched": 54,
+      "indexed": 126,
+      "recent": 54
     },
     "RemoteCategory": {
-      "state": "ok",
-      "fetched": 100,
+      "state": "failed",
+      "fetched": 0,
       "indexed": 111,
-      "recent": 100
-    },
-    "Arbeitnow UK": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 10,
-      "recent": 0
-    },
-    "RemoShift": {
-      "state": "failed",
-      "fetched": 0,
-      "indexed": 120,
       "recent": 0
     }
   },
   "fields": {
     "Technology": {
-      "total": 889,
-      "recent": 191
+      "total": 882,
+      "recent": 162
     },
     "Design & Creative": {
-      "total": 110,
-      "recent": 30
+      "total": 119,
+      "recent": 32
     },
     "Marketing & Content": {
-      "total": 323,
-      "recent": 90
+      "total": 341,
+      "recent": 78
     },
     "Sales & Business Development": {
-      "total": 772,
-      "recent": 144
+      "total": 804,
+      "recent": 149
     },
     "Customer Support": {
-      "total": 347,
-      "recent": 63
+      "total": 357,
+      "recent": 75
     },
     "Finance & Accounting": {
-      "total": 347,
-      "recent": 82
+      "total": 363,
+      "recent": 69
     },
     "People & HR": {
-      "total": 156,
+      "total": 157,
       "recent": 36
     },
     "Operations & Administration": {
-      "total": 153,
-      "recent": 36
+      "total": 160,
+      "recent": 30
     },
     "Product & Project": {
-      "total": 328,
-      "recent": 67
+      "total": 336,
+      "recent": 65
     },
     "Healthcare": {
-      "total": 203,
-      "recent": 45
+      "total": 228,
+      "recent": 47
     },
     "Education": {
-      "total": 95,
-      "recent": 19
+      "total": 100,
+      "recent": 16
     },
     "Legal & Compliance": {
-      "total": 132,
-      "recent": 35
+      "total": 146,
+      "recent": 26
     },
     "Engineering & Manufacturing": {
-      "total": 350,
-      "recent": 75
+      "total": 363,
+      "recent": 68
     },
     "Logistics & Supply Chain": {
-      "total": 29,
-      "recent": 5
+      "total": 34,
+      "recent": 7
     },
     "Science & Research": {
-      "total": 50,
-      "recent": 15
+      "total": 48,
+      "recent": 7
     },
     "Languages & Translation": {
-      "total": 50,
-      "recent": 9
+      "total": 51,
+      "recent": 11
     },
     "Other": {
-      "total": 608,
-      "recent": 158
+      "total": 613,
+      "recent": 78
     }
   }
 }

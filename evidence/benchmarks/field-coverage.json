@@ -1,46 +1,46 @@
 {
-  "generatedAt": "2027-01-01T07:32:24.925Z",
+  "generatedAt": "2027-01-01T22:29:38.165Z",
   "method": "Heuristic fields; recent means observed within 48 hours at snapshot time. Retained includes unconfirmed and older records. Counts describe indexed postings only.",
   "fields": {
     "Technology": {
-      "recent": 191,
-      "retained": 698,
+      "recent": 162,
+      "retained": 720,
       "sources": {
         "dev global jobs": {
-          "recent": 6,
-          "retained": 2
+          "recent": 8,
+          "retained": 5
         },
         "himalayas": {
-          "recent": 52,
-          "retained": 180
+          "recent": 40,
+          "retained": 208
+        },
+        "jobicy": {
+          "recent": 8,
+          "retained": 113
         },
         "arbeitnow": {
           "recent": 6,
-          "retained": 29
-        },
-        "jobicy": {
-          "recent": 6,
-          "retained": 129
-        },
-        "we work remotely": {
-          "recent": 35,
-          "retained": 11
+          "retained": 28
         },
         "remote first jobs": {
-          "recent": 17,
-          "retained": 152
+          "recent": 16,
+          "retained": 150
         },
         "remote ok": {
-          "recent": 26,
-          "retained": 10
+          "recent": 24,
+          "retained": 12
         },
-        "remotecategory": {
-          "recent": 9,
-          "retained": 0
+        "we work remotely": {
+          "recent": 34,
+          "retained": 9
         },
         "remotejobs.org": {
-          "recent": 33,
-          "retained": 153
+          "recent": 25,
+          "retained": 155
+        },
+        "remotecategory": {
+          "recent": 0,
+          "retained": 9
         },
         "arbeitnow uk": {
           "recent": 0,
@@ -52,45 +52,45 @@
         },
         "remotive": {
           "recent": 1,
-          "retained": 3
+          "retained": 2
         }
       }
     },
     "Design & Creative": {
-      "recent": 30,
-      "retained": 80,
+      "recent": 32,
+      "retained": 87,
       "sources": {
-        "dev global jobs": {
-          "recent": 1,
-          "retained": 1
-        },
         "himalayas": {
-          "recent": 6,
-          "retained": 29
+          "recent": 11,
+          "retained": 32
+        },
+        "dev global jobs": {
+          "recent": 3,
+          "retained": 1
         },
         "jobicy": {
           "recent": 1,
-          "retained": 11
-        },
-        "remotecategory": {
-          "recent": 4,
-          "retained": 2
-        },
-        "remote first jobs": {
-          "recent": 3,
-          "retained": 16
+          "retained": 9
         },
         "remote ok": {
-          "recent": 2,
+          "recent": 3,
           "retained": 2
+        },
+        "remotecategory": {
+          "recent": 0,
+          "retained": 6
+        },
+        "remote first jobs": {
+          "recent": 0,
+          "retained": 18
+        },
+        "remotejobs.org": {
+          "recent": 4,
+          "retained": 10
         },
         "arbeitnow": {
           "recent": 0,
-          "retained": 4
-        },
-        "remotejobs.org": {
-          "recent": 3,
-          "retained": 9
+          "retained": 3
         },
         "we work remotely": {
           "recent": 10,
@@ -107,48 +107,48 @@
       }
     },
     "Marketing & Content": {
-      "recent": 90,
-      "retained": 233,
+      "recent": 78,
+      "retained": 263,
       "sources": {
-        "himalayas": {
-          "recent": 30,
-          "retained": 114
-        },
         "dev global jobs": {
-          "recent": 1,
+          "recent": 3,
           "retained": 1
         },
+        "himalayas": {
+          "recent": 18,
+          "retained": 130
+        },
         "jobicy": {
-          "recent": 3,
+          "recent": 6,
           "retained": 30
         },
         "arbeitnow": {
-          "recent": 6,
-          "retained": 7
+          "recent": 5,
+          "retained": 9
         },
         "remote first jobs": {
-          "recent": 14,
-          "retained": 30
+          "recent": 19,
+          "retained": 31
         },
         "remote ok": {
           "recent": 10,
-          "retained": 4
+          "retained": 3
+        },
+        "remotejobs.org": {
+          "recent": 8,
+          "retained": 49
         },
         "we work remotely": {
           "recent": 6,
           "retained": 3
-        },
-        "remotejobs.org": {
-          "recent": 14,
-          "retained": 40
         },
         "remoshift": {
           "recent": 0,
           "retained": 4
         },
         "remotecategory": {
-          "recent": 3,
-          "retained": 0
+          "recent": 0,
+          "retained": 3
         },
         "remotive": {
           "recent": 3,
@@ -157,40 +157,40 @@
       }
     },
     "Sales & Business Development": {
-      "recent": 144,
-      "retained": 628,
+      "recent": 149,
+      "retained": 655,
       "sources": {
         "dev global jobs": {
-          "recent": 9,
-          "retained": 1
+          "recent": 15,
+          "retained": 9
+        },
+        "arbeitnow": {
+          "recent": 2,
+          "retained": 26
         },
         "himalayas": {
-          "recent": 48,
-          "retained": 198
+          "recent": 42,
+          "retained": 217
         },
         "jobicy": {
-          "recent": 21,
-          "retained": 117
+          "recent": 23,
+          "retained": 112
+        },
+        "remote first jobs": {
+          "recent": 17,
+          "retained": 58
         },
         "we work remotely": {
           "recent": 8,
           "retained": 6
         },
-        "remote first jobs": {
-          "recent": 14,
-          "retained": 57
-        },
-        "arbeitnow": {
-          "recent": 0,
-          "retained": 27
-        },
         "remote ok": {
-          "recent": 12,
-          "retained": 6
+          "recent": 13,
+          "retained": 8
         },
         "remotejobs.org": {
-          "recent": 31,
-          "retained": 197
+          "recent": 28,
+          "retained": 200
         },
         "arbeitnow uk": {
           "recent": 0,
@@ -207,44 +207,44 @@
       }
     },
     "Customer Support": {
-      "recent": 63,
-      "retained": 284,
+      "recent": 75,
+      "retained": 282,
       "sources": {
         "himalayas": {
-          "recent": 28,
-          "retained": 146
-        },
-        "dev global jobs": {
-          "recent": 1,
-          "retained": 0
-        },
-        "we work remotely": {
-          "recent": 8,
-          "retained": 10
+          "recent": 32,
+          "retained": 148
         },
         "jobicy": {
           "recent": 4,
-          "retained": 17
+          "retained": 19
+        },
+        "we work remotely": {
+          "recent": 8,
+          "retained": 11
+        },
+        "dev global jobs": {
+          "recent": 0,
+          "retained": 1
         },
         "remote first jobs": {
-          "recent": 2,
-          "retained": 25
+          "recent": 3,
+          "retained": 26
         },
         "remote ok": {
-          "recent": 11,
-          "retained": 2
+          "recent": 12,
+          "retained": 0
         },
         "arbeitnow": {
           "recent": 0,
           "retained": 3
         },
         "remotejobs.org": {
-          "recent": 6,
-          "retained": 65
+          "recent": 14,
+          "retained": 57
         },
         "remotecategory": {
-          "recent": 1,
-          "retained": 0
+          "recent": 0,
+          "retained": 1
         },
         "remotive": {
           "recent": 2,
@@ -257,44 +257,44 @@
       }
     },
     "Finance & Accounting": {
-      "recent": 82,
-      "retained": 265,
+      "recent": 69,
+      "retained": 294,
       "sources": {
-        "dev global jobs": {
-          "recent": 6,
-          "retained": 0
-        },
         "himalayas": {
-          "recent": 38,
-          "retained": 125
-        },
-        "jobicy": {
-          "recent": 3,
-          "retained": 22
-        },
-        "remote first jobs": {
-          "recent": 3,
-          "retained": 40
+          "recent": 33,
+          "retained": 140
         },
         "we work remotely": {
           "recent": 10,
           "retained": 13
         },
-        "remote ok": {
-          "recent": 2,
-          "retained": 4
+        "jobicy": {
+          "recent": 3,
+          "retained": 19
+        },
+        "dev global jobs": {
+          "recent": 0,
+          "retained": 6
+        },
+        "remote first jobs": {
+          "recent": 13,
+          "retained": 37
         },
         "remotejobs.org": {
-          "recent": 13,
-          "retained": 54
+          "recent": 8,
+          "retained": 62
+        },
+        "remote ok": {
+          "recent": 2,
+          "retained": 3
         },
         "arbeitnow": {
           "recent": 0,
           "retained": 2
         },
         "remotecategory": {
-          "recent": 7,
-          "retained": 2
+          "recent": 0,
+          "retained": 9
         },
         "remoshift": {
           "recent": 0,
@@ -304,19 +304,23 @@
     },
     "People & HR": {
       "recent": 36,
-      "retained": 120,
+      "retained": 121,
       "sources": {
+        "dev global jobs": {
+          "recent": 2,
+          "retained": 0
+        },
         "himalayas": {
-          "recent": 23,
-          "retained": 45
+          "recent": 21,
+          "retained": 52
         },
         "jobicy": {
-          "recent": 1,
-          "retained": 13
+          "recent": 2,
+          "retained": 12
         },
         "remote first jobs": {
-          "recent": 2,
-          "retained": 20
+          "recent": 4,
+          "retained": 16
         },
         "remote ok": {
           "recent": 2,
@@ -324,23 +328,19 @@
         },
         "arbeitnow": {
           "recent": 0,
-          "retained": 4
+          "retained": 3
         },
         "remotejobs.org": {
-          "recent": 6,
+          "recent": 4,
           "retained": 34
-        },
-        "dev global jobs": {
-          "recent": 0,
-          "retained": 1
         },
         "we work remotely": {
           "recent": 1,
           "retained": 1
         },
         "remotecategory": {
-          "recent": 1,
-          "retained": 0
+          "recent": 0,
+          "retained": 1
         },
         "remoshift": {
           "recent": 0,
@@ -349,39 +349,39 @@
       }
     },
     "Operations & Administration": {
-      "recent": 36,
-      "retained": 117,
+      "recent": 30,
+      "retained": 130,
       "sources": {
-        "dev global jobs": {
-          "recent": 3,
-          "retained": 2
-        },
         "himalayas": {
           "recent": 17,
-          "retained": 48
+          "retained": 61
         },
-        "jobicy": {
-          "recent": 3,
-          "retained": 15
-        },
-        "arbeitnow": {
+        "dev global jobs": {
           "recent": 1,
           "retained": 3
         },
         "remote first jobs": {
-          "recent": 3,
-          "retained": 27
+          "recent": 4,
+          "retained": 22
+        },
+        "jobicy": {
+          "recent": 0,
+          "retained": 18
+        },
+        "remote ok": {
+          "recent": 5,
+          "retained": 1
+        },
+        "arbeitnow": {
+          "recent": 0,
+          "retained": 4
         },
         "remotejobs.org": {
-          "recent": 4,
+          "recent": 2,
           "retained": 16
         },
         "we work remotely": {
           "recent": 0,
-          "retained": 1
-        },
-        "remote ok": {
-          "recent": 4,
           "retained": 1
         },
         "remoshift": {
@@ -395,44 +395,44 @@
       }
     },
     "Product & Project": {
-      "recent": 67,
-      "retained": 261,
+      "recent": 65,
+      "retained": 271,
       "sources": {
-        "dev global jobs": {
-          "recent": 4,
-          "retained": 0
-        },
         "himalayas": {
-          "recent": 25,
-          "retained": 74
+          "recent": 23,
+          "retained": 91
         },
         "jobicy": {
-          "recent": 7,
+          "recent": 10,
           "retained": 33
         },
+        "arbeitnow": {
+          "recent": 1,
+          "retained": 9
+        },
+        "dev global jobs": {
+          "recent": 0,
+          "retained": 4
+        },
         "remote first jobs": {
-          "recent": 4,
-          "retained": 82
+          "recent": 3,
+          "retained": 76
+        },
+        "remote ok": {
+          "recent": 11,
+          "retained": 4
         },
         "we work remotely": {
           "recent": 7,
           "retained": 5
         },
-        "arbeitnow": {
-          "recent": 0,
-          "retained": 11
-        },
-        "remote ok": {
-          "recent": 10,
-          "retained": 5
-        },
         "remotejobs.org": {
-          "recent": 9,
-          "retained": 47
+          "recent": 10,
+          "retained": 44
         },
         "remotecategory": {
-          "recent": 1,
-          "retained": 0
+          "recent": 0,
+          "retained": 1
         },
         "remoshift": {
           "recent": 0,
@@ -441,32 +441,40 @@
       }
     },
     "Healthcare": {
-      "recent": 45,
-      "retained": 158,
+      "recent": 47,
+      "retained": 181,
       "sources": {
         "himalayas": {
-          "recent": 24,
-          "retained": 92
+          "recent": 22,
+          "retained": 103
         },
         "jobicy": {
           "recent": 10,
-          "retained": 20
+          "retained": 29
+        },
+        "dev global jobs": {
+          "recent": 1,
+          "retained": 0
+        },
+        "we work remotely": {
+          "recent": 1,
+          "retained": 0
         },
         "arbeitnow": {
           "recent": 2,
           "retained": 2
         },
         "remote first jobs": {
-          "recent": 1,
-          "retained": 7
-        },
-        "remotecategory": {
-          "recent": 8,
-          "retained": 1
+          "recent": 0,
+          "retained": 6
         },
         "remotejobs.org": {
+          "recent": 11,
+          "retained": 31
+        },
+        "remotecategory": {
           "recent": 0,
-          "retained": 35
+          "retained": 9
         },
         "remote ok": {
           "recent": 0,
@@ -475,36 +483,36 @@
       }
     },
     "Education": {
-      "recent": 19,
-      "retained": 76,
+      "recent": 16,
+      "retained": 84,
       "sources": {
-        "dev global jobs": {
-          "recent": 1,
-          "retained": 0
-        },
         "himalayas": {
-          "recent": 8,
-          "retained": 62
+          "recent": 11,
+          "retained": 63
+        },
+        "dev global jobs": {
+          "recent": 0,
+          "retained": 1
+        },
+        "remote first jobs": {
+          "recent": 2,
+          "retained": 1
         },
         "jobicy": {
+          "recent": 0,
+          "retained": 4
+        },
+        "remotejobs.org": {
+          "recent": 2,
+          "retained": 5
+        },
+        "we work remotely": {
           "recent": 1,
           "retained": 3
         },
-        "remote first jobs": {
-          "recent": 1,
-          "retained": 0
-        },
-        "remotejobs.org": {
-          "recent": 0,
-          "retained": 8
-        },
-        "we work remotely": {
-          "recent": 2,
-          "retained": 2
-        },
         "remotecategory": {
-          "recent": 6,
-          "retained": 0
+          "recent": 0,
+          "retained": 6
         },
         "remoshift": {
           "recent": 0,
@@ -513,24 +521,28 @@
       }
     },
     "Legal & Compliance": {
-      "recent": 35,
-      "retained": 97,
+      "recent": 26,
+      "retained": 120,
       "sources": {
         "himalayas": {
-          "recent": 16,
-          "retained": 42
+          "recent": 11,
+          "retained": 57
         },
         "jobicy": {
           "recent": 2,
-          "retained": 5
-        },
-        "remotecategory": {
-          "recent": 11,
-          "retained": 1
+          "retained": 6
         },
         "remote first jobs": {
-          "recent": 2,
-          "retained": 16
+          "recent": 5,
+          "retained": 15
+        },
+        "remotecategory": {
+          "recent": 0,
+          "retained": 12
+        },
+        "remotejobs.org": {
+          "recent": 5,
+          "retained": 24
         },
         "remote ok": {
           "recent": 3,
@@ -538,15 +550,7 @@
         },
         "arbeitnow": {
           "recent": 0,
-          "retained": 5
-        },
-        "remotejobs.org": {
-          "recent": 1,
-          "retained": 24
-        },
-        "dev global jobs": {
-          "recent": 0,
-          "retained": 1
+          "retained": 3
         },
         "arbeitnow uk": {
           "recent": 0,
@@ -563,44 +567,44 @@
       }
     },
     "Engineering & Manufacturing": {
-      "recent": 75,
-      "retained": 275,
+      "recent": 68,
+      "retained": 295,
       "sources": {
         "dev global jobs": {
-          "recent": 4,
-          "retained": 1
-        },
-        "himalayas": {
-          "recent": 17,
-          "retained": 69
-        },
-        "jobicy": {
-          "recent": 4,
-          "retained": 54
-        },
-        "we work remotely": {
-          "recent": 4,
-          "retained": 2
-        },
-        "arbeitnow": {
-          "recent": 4,
-          "retained": 14
-        },
-        "remote first jobs": {
-          "recent": 13,
-          "retained": 36
-        },
-        "remote ok": {
-          "recent": 10,
+          "recent": 9,
           "retained": 4
         },
-        "remotecategory": {
-          "recent": 7,
-          "retained": 2
+        "himalayas": {
+          "recent": 15,
+          "retained": 73
+        },
+        "jobicy": {
+          "recent": 11,
+          "retained": 49
+        },
+        "arbeitnow": {
+          "recent": 2,
+          "retained": 18
+        },
+        "remote first jobs": {
+          "recent": 8,
+          "retained": 48
+        },
+        "we work remotely": {
+          "recent": 5,
+          "retained": 1
+        },
+        "remote ok": {
+          "recent": 9,
+          "retained": 4
         },
         "remotejobs.org": {
-          "recent": 11,
-          "retained": 87
+          "recent": 8,
+          "retained": 83
+        },
+        "remotecategory": {
+          "recent": 0,
+          "retained": 9
         },
         "arbeitnow uk": {
           "recent": 0,
@@ -617,28 +621,28 @@
       }
     },
     "Logistics & Supply Chain": {
-      "recent": 5,
-      "retained": 24,
+      "recent": 7,
+      "retained": 27,
       "sources": {
         "himalayas": {
-          "recent": 3,
-          "retained": 10
+          "recent": 4,
+          "retained": 12
+        },
+        "arbeitnow": {
+          "recent": 1,
+          "retained": 1
         },
         "remote first jobs": {
           "recent": 1,
-          "retained": 6
-        },
-        "jobicy": {
-          "recent": 0,
-          "retained": 2
+          "retained": 7
         },
         "remotejobs.org": {
           "recent": 1,
           "retained": 3
         },
-        "arbeitnow": {
+        "jobicy": {
           "recent": 0,
-          "retained": 1
+          "retained": 2
         },
         "remotecategory": {
           "recent": 0,
@@ -651,40 +655,40 @@
       }
     },
     "Science & Research": {
-      "recent": 15,
-      "retained": 35,
+      "recent": 7,
+      "retained": 41,
       "sources": {
-        "dev global jobs": {
-          "recent": 1,
-          "retained": 0
-        },
         "himalayas": {
           "recent": 1,
-          "retained": 9
+          "retained": 7
         },
         "jobicy": {
           "recent": 1,
-          "retained": 3
+          "retained": 4
         },
-        "arbeitnow": {
-          "recent": 1,
-          "retained": 2
+        "dev global jobs": {
+          "recent": 0,
+          "retained": 1
         },
         "remote first jobs": {
           "recent": 1,
-          "retained": 11
+          "retained": 9
+        },
+        "arbeitnow": {
+          "recent": 0,
+          "retained": 3
         },
         "remotejobs.org": {
           "recent": 1,
-          "retained": 4
+          "retained": 5
         },
         "remote ok": {
           "recent": 2,
           "retained": 3
         },
         "remotecategory": {
-          "recent": 6,
-          "retained": 0
+          "recent": 0,
+          "retained": 6
         },
         "remoshift": {
           "recent": 0,
@@ -697,70 +701,66 @@
       }
     },
     "Languages & Translation": {
-      "recent": 9,
-      "retained": 41,
+      "recent": 11,
+      "retained": 40,
       "sources": {
         "himalayas": {
-          "recent": 1,
-          "retained": 18
-        },
-        "remote first jobs": {
-          "recent": 8,
-          "retained": 1
-        },
-        "jobicy": {
-          "recent": 0,
-          "retained": 6
-        },
-        "remotejobs.org": {
-          "recent": 0,
+          "recent": 7,
           "retained": 15
         },
-        "arbeitnow": {
+        "jobicy": {
+          "recent": 3,
+          "retained": 3
+        },
+        "remote first jobs": {
           "recent": 0,
-          "retained": 1
+          "retained": 8
+        },
+        "remotejobs.org": {
+          "recent": 1,
+          "retained": 14
         }
       }
     },
     "Other": {
-      "recent": 158,
-      "retained": 450,
+      "recent": 78,
+      "retained": 535,
       "sources": {
-        "dev global jobs": {
-          "recent": 33,
-          "retained": 5
-        },
         "himalayas": {
+          "recent": 11,
+          "retained": 69
+        },
+        "dev global jobs": {
           "recent": 12,
-          "retained": 67
+          "retained": 36
         },
         "jobicy": {
-          "recent": 33,
-          "retained": 120
+          "recent": 16,
+          "retained": 138
         },
         "arbeitnow": {
-          "recent": 3,
-          "retained": 32
+          "recent": 6,
+          "retained": 31
         },
         "remote first jobs": {
-          "recent": 11,
-          "retained": 74
+          "recent": 4,
+          "retained": 72
         },
         "remote ok": {
-          "recent": 6,
-          "retained": 6
+          "recent": 4,
+          "retained": 8
+        },
+        "remotejobs.org": {
+          "recent": 18,
+          "retained": 108
         },
         "we work remotely": {
           "recent": 7,
           "retained": 3
         },
         "remotecategory": {
-          "recent": 36,
-          "retained": 2
-        },
-        "remotejobs.org": {
-          "recent": 17,
-          "retained": 109
+          "recent": 0,
+          "retained": 38
         },
         "remoshift": {
           "recent": 0,
