@@ -1,11 +1,1318 @@
 {
   "lastScan": {
-    "at": "2026-12-31T11:36:16.468Z",
+    "at": "2027-01-01T11:52:03.822Z",
     "searches": 12,
-    "repositoriesRead": 23,
+    "repositoriesRead": 31,
     "issues": []
   },
   "candidates": [
+    {
+      "provider": "ashby",
+      "slug": "atlan",
+      "boardUrl": "https://jobs.ashbyhq.com/atlan",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:08.907Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "atlys",
+      "boardUrl": "https://jobs.ashbyhq.com/atlys",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:10.055Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "bolna",
+      "boardUrl": "https://jobs.ashbyhq.com/bolna",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:11.252Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "certa",
+      "boardUrl": "https://jobs.ashbyhq.com/certa",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "cognition",
+      "boardUrl": "https://jobs.ashbyhq.com/cognition",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "company",
+      "boardUrl": "https://jobs.ashbyhq.com/company",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/IAmSaxena28/gartner-job-watcher"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "deepgram",
+      "boardUrl": "https://jobs.ashbyhq.com/deepgram",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "doit",
+      "boardUrl": "https://jobs.ashbyhq.com/doit",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-30T11:17:09.941Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/enghossamelsawy/android-job-watch"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-30T11:17:17.451Z",
+        "state": "unconfirmed"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "elevenlabs",
+      "boardUrl": "https://jobs.ashbyhq.com/elevenlabs",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "ema",
+      "boardUrl": "https://jobs.ashbyhq.com/ema",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "gigaml",
+      "boardUrl": "https://jobs.ashbyhq.com/gigaml",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "handshake",
+      "boardUrl": "https://jobs.ashbyhq.com/handshake",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/DereC4/internships-and-newgrad",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-25T11:07:09.386Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "harvey",
+      "boardUrl": "https://jobs.ashbyhq.com/harvey",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "kong",
+      "boardUrl": "https://jobs.ashbyhq.com/kong",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "lyzr",
+      "boardUrl": "https://jobs.ashbyhq.com/lyzr",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "notion",
+      "boardUrl": "https://jobs.ashbyhq.com/notion",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-28T12:29:35.423Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "ashby",
+      "slug": "openai",
+      "boardUrl": "https://jobs.ashbyhq.com/openai",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api",
+        "https://github.com/kalil0321/ats-scrapers",
+        "https://github.com/Prithvi-Satish/job-monitor"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "sarvam",
+      "boardUrl": "https://jobs.ashbyhq.com/sarvam",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "smallest",
+      "boardUrl": "https://jobs.ashbyhq.com/smallest",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "snowflake",
+      "boardUrl": "https://jobs.ashbyhq.com/snowflake",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "supabase",
+      "boardUrl": "https://jobs.ashbyhq.com/supabase",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "Tekion",
+      "boardUrl": "https://jobs.ashbyhq.com/Tekion",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "ashby",
+      "slug": "zapier",
+      "boardUrl": "https://jobs.ashbyhq.com/zapier",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "acme",
+      "boardUrl": "https://job-boards.greenhouse.io/acme",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-28T12:29:29.107Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/Uday-Shakya/job-autoapply",
+        "https://github.com/ai-job-search-dev/ai-job-search"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-28T12:29:29.332Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "addepar1",
+      "boardUrl": "https://job-boards.greenhouse.io/addepar1",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:04.039Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "agoda",
+      "boardUrl": "https://job-boards.greenhouse.io/agoda",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:05.125Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "airbnb",
+      "boardUrl": "https://job-boards.greenhouse.io/airbnb",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:06.327Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "alphasense",
+      "boardUrl": "https://job-boards.greenhouse.io/alphasense",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "anthropic",
+      "boardUrl": "https://job-boards.greenhouse.io/anthropic",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api",
+        "https://github.com/vermedinam/jobs.daily.finder",
+        "https://github.com/sayshirak/ats-jobs-scraper"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:33.385Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "arcesiumllc",
+      "boardUrl": "https://job-boards.greenhouse.io/arcesiumllc",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "bitgo",
+      "boardUrl": "https://job-boards.greenhouse.io/bitgo",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "BOARD",
+      "boardUrl": "https://job-boards.greenhouse.io/BOARD",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-30T11:17:09.941Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/z9wbntrzv5-cyber/Job-watch"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-30T11:17:10.199Z",
+        "state": "http_404"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "celonis",
+      "boardUrl": "https://job-boards.greenhouse.io/celonis",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "chargepoint",
+      "boardUrl": "https://job-boards.greenhouse.io/chargepoint",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "cloudflare",
+      "boardUrl": "https://boards.greenhouse.io/cloudflare",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-24T10:56:25.516Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "coinbase",
+      "boardUrl": "https://job-boards.greenhouse.io/coinbase",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "commerceiq",
+      "boardUrl": "https://job-boards.greenhouse.io/commerceiq",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "commvault",
+      "boardUrl": "https://job-boards.greenhouse.io/commvault",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "company",
+      "boardUrl": "https://job-boards.greenhouse.io/company",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:34:27.083Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/vermedinam/jobs.daily.finder",
+        "https://github.com/jagannath410/job-discovery-agent",
+        "https://github.com/IAmSaxena28/gartner-job-watcher"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-24T10:56:26.614Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "couchbaseinc",
+      "boardUrl": "https://job-boards.greenhouse.io/couchbaseinc",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "coupang",
+      "boardUrl": "https://job-boards.greenhouse.io/coupang",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "databricks",
+      "boardUrl": "https://job-boards.greenhouse.io/databricks",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "devrev",
+      "boardUrl": "https://job-boards.greenhouse.io/devrev",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "druva",
+      "boardUrl": "https://job-boards.greenhouse.io/druva",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "elastic",
+      "boardUrl": "https://job-boards.greenhouse.io/elastic",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "figma",
+      "boardUrl": "https://boards.greenhouse.io/figma",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "fivetran",
+      "boardUrl": "https://job-boards.greenhouse.io/fivetran",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "gitlab",
+      "boardUrl": "https://boards.greenhouse.io/gitlab",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/Ghazi-AO/company-jobs-api-examples",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "glance",
+      "boardUrl": "https://job-boards.greenhouse.io/glance",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "gleanwork",
+      "boardUrl": "https://job-boards.greenhouse.io/gleanwork",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "gomotive",
+      "boardUrl": "https://job-boards.greenhouse.io/gomotive",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "gravitonresearchcapital",
+      "boardUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "groww",
+      "boardUrl": "https://job-boards.greenhouse.io/groww",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "hackerrank",
+      "boardUrl": "https://job-boards.greenhouse.io/hackerrank",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "harnessinc",
+      "boardUrl": "https://job-boards.greenhouse.io/harnessinc",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "imc",
+      "boardUrl": "https://job-boards.greenhouse.io/imc",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "inmobi",
+      "boardUrl": "https://job-boards.greenhouse.io/inmobi",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "jumptrading",
+      "boardUrl": "https://job-boards.greenhouse.io/jumptrading",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "launchdarkly",
+      "boardUrl": "https://job-boards.greenhouse.io/launchdarkly",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "miqdigital",
+      "boardUrl": "https://job-boards.greenhouse.io/miqdigital",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "mixpanel",
+      "boardUrl": "https://job-boards.greenhouse.io/mixpanel",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "mongodb",
+      "boardUrl": "https://job-boards.greenhouse.io/mongodb",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "netskope",
+      "boardUrl": "https://job-boards.greenhouse.io/netskope",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "newrelic",
+      "boardUrl": "https://job-boards.greenhouse.io/newrelic",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "observeai",
+      "boardUrl": "https://job-boards.greenhouse.io/observeai",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "okta",
+      "boardUrl": "https://job-boards.greenhouse.io/okta",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "oportun",
+      "boardUrl": "https://job-boards.greenhouse.io/oportun",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "purestorage",
+      "boardUrl": "https://job-boards.greenhouse.io/purestorage",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "boardUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "sigmoid",
+      "boardUrl": "https://job-boards.greenhouse.io/sigmoid",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "smartsheet",
+      "boardUrl": "https://job-boards.greenhouse.io/smartsheet",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "sumologic",
+      "boardUrl": "https://job-boards.greenhouse.io/sumologic",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "tide",
+      "boardUrl": "https://job-boards.greenhouse.io/tide",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "tripactions",
+      "boardUrl": "https://job-boards.greenhouse.io/tripactions",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "turing",
+      "boardUrl": "https://job-boards.greenhouse.io/turing",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "twilio",
+      "boardUrl": "https://job-boards.greenhouse.io/twilio",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "yugabyte",
+      "boardUrl": "https://job-boards.greenhouse.io/yugabyte",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "slug": "zscaler",
+      "boardUrl": "https://job-boards.greenhouse.io/zscaler",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "acceldata",
+      "boardUrl": "https://jobs.lever.co/acceldata",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:06.700Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "lever",
+      "slug": "company",
+      "boardUrl": "https://jobs.lever.co/company",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:25:32.965Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/YashShah1432/Job-Copilot",
+        "https://github.com/thomaslgrega/kansei",
+        "https://github.com/AnandS1807/job-watcher"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-23T07:25:35.789Z",
+        "state": "http_404"
+      }
+    },
+    {
+      "provider": "lever",
+      "slug": "coupa",
+      "boardUrl": "https://jobs.lever.co/coupa",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:07.788Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "lever",
+      "slug": "cred",
+      "boardUrl": "https://jobs.lever.co/cred",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-29T11:41:11.814Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/Nothing-001/job-tracker",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-29T11:41:15.598Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "lever",
+      "slug": "dnb",
+      "boardUrl": "https://jobs.lever.co/dnb",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:08.837Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "lever",
+      "slug": "entrata",
+      "boardUrl": "https://jobs.lever.co/entrata",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "fampay",
+      "boardUrl": "https://jobs.lever.co/fampay",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "gohighlevel",
+      "boardUrl": "https://jobs.lever.co/gohighlevel",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "greenlight",
+      "boardUrl": "https://jobs.lever.co/greenlight",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "hevodata",
+      "boardUrl": "https://jobs.lever.co/hevodata",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "meesho",
+      "boardUrl": "https://jobs.lever.co/meesho",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "metabase",
+      "boardUrl": "https://jobs.lever.co/metabase",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "mindtickle",
+      "boardUrl": "https://jobs.lever.co/mindtickle",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "netomi",
+      "boardUrl": "https://jobs.lever.co/netomi",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "nium",
+      "boardUrl": "https://jobs.lever.co/nium",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "pattern",
+      "boardUrl": "https://jobs.lever.co/pattern",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "lever",
+      "slug": "paytm",
+      "boardUrl": "https://jobs.lever.co/paytm",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Cermaticom",
+      "boardUrl": "https://jobs.smartrecruiters.com/Cermaticom",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:11.539Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "COMPANY",
+      "boardUrl": "https://jobs.smartrecruiters.com/COMPANY",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-30T11:17:09.941Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/z9wbntrzv5-cyber/Job-watch",
+        "https://github.com/IAmSaxena28/gartner-job-watcher"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-30T11:17:20.042Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Endava",
+      "boardUrl": "https://jobs.smartrecruiters.com/Endava",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-30T11:17:09.941Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/vermedinam/jobs.daily.finder",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-31T11:36:24.130Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Experian",
+      "boardUrl": "https://jobs.smartrecruiters.com/Experian",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:12.610Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Freshworks",
+      "boardUrl": "https://jobs.smartrecruiters.com/Freshworks",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2027-01-01T11:52:13.804Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "LinkedIn3",
+      "boardUrl": "https://jobs.smartrecruiters.com/LinkedIn3",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-25T11:07:11.968Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Nagarro1",
+      "boardUrl": "https://jobs.smartrecruiters.com/Nagarro1",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "NielsenIQ",
+      "boardUrl": "https://jobs.smartrecruiters.com/NielsenIQ",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-25T11:06:56.400Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/Prithvi-Satish/job-monitor",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india",
+        "https://github.com/vermedinam/jobs.daily.finder"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-26T10:38:15.626Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "PHONEPELIMITED",
+      "boardUrl": "https://jobs.smartrecruiters.com/PHONEPELIMITED",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Sutherland",
+      "boardUrl": "https://jobs.smartrecruiters.com/Sutherland",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "WesternDigital",
+      "boardUrl": "https://jobs.smartrecruiters.com/WesternDigital",
+      "status": "needs_review",
+      "firstSeenAt": "2026-12-23T07:17:28.290Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/sohamb17/internship-watcher",
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ],
+      "endpointCheck": {
+        "at": "2026-12-27T10:44:29.890Z",
+        "state": "reachable"
+      }
+    },
+    {
+      "provider": "smartrecruiters",
+      "slug": "Wise",
+      "boardUrl": "https://jobs.smartrecruiters.com/Wise",
+      "status": "needs_review",
+      "firstSeenAt": "2027-01-01T11:52:03.822Z",
+      "lastSeenAt": "2027-01-01T11:52:03.822Z",
+      "repositories": [
+        "https://github.com/karthikrshet/awesome-tech-jobs-india"
+      ]
+    },
     {
       "provider": "ashby",
       "slug": "aevius",
@@ -133,22 +1440,6 @@
     },
     {
       "provider": "ashby",
-      "slug": "handshake",
-      "boardUrl": "https://jobs.ashbyhq.com/handshake",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher",
-        "https://github.com/DereC4/internships-and-newgrad"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-25T11:07:09.386Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "ashby",
       "slug": "heron-power",
       "boardUrl": "https://jobs.ashbyhq.com/heron-power",
       "status": "needs_review",
@@ -235,21 +1526,6 @@
       "repositories": [
         "https://github.com/antoniduong17-ship-it/accounting-internships"
       ]
-    },
-    {
-      "provider": "ashby",
-      "slug": "notion",
-      "boardUrl": "https://jobs.ashbyhq.com/notion",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-28T12:29:35.423Z",
-        "state": "reachable"
-      }
     },
     {
       "provider": "ashby",
@@ -402,23 +1678,6 @@
     },
     {
       "provider": "greenhouse",
-      "slug": "anthropic",
-      "boardUrl": "https://job-boards.greenhouse.io/anthropic",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api",
-        "https://github.com/vermedinam/jobs.daily.finder",
-        "https://github.com/sayshirak/ats-jobs-scraper"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-23T07:25:33.385Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "greenhouse",
       "slug": "asteraearlycareer2027",
       "boardUrl": "https://job-boards.greenhouse.io/asteraearlycareer2027",
       "status": "needs_review",
@@ -476,21 +1735,6 @@
       ],
       "endpointCheck": {
         "at": "2026-12-23T07:25:35.750Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "cloudflare",
-      "boardUrl": "https://boards.greenhouse.io/cloudflare",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-24T10:56:25.516Z",
         "state": "reachable"
       }
     },
@@ -608,17 +1852,6 @@
       "boardUrl": "https://job-boards.greenhouse.io/fccincinnati",
       "status": "needs_review",
       "firstSeenAt": "2026-12-29T11:41:11.814Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher"
-      ]
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "figma",
-      "boardUrl": "https://boards.greenhouse.io/figma",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
       "lastSeenAt": "2026-12-31T11:36:16.468Z",
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
@@ -1371,21 +2604,6 @@
     },
     {
       "provider": "smartrecruiters",
-      "slug": "LinkedIn3",
-      "boardUrl": "https://jobs.smartrecruiters.com/LinkedIn3",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-25T11:07:11.968Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "smartrecruiters",
       "slug": "llnl",
       "boardUrl": "https://jobs.smartrecruiters.com/llnl",
       "status": "needs_review",
@@ -1432,36 +2650,6 @@
       }
     },
     {
-      "provider": "smartrecruiters",
-      "slug": "WesternDigital",
-      "boardUrl": "https://jobs.smartrecruiters.com/WesternDigital",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-31T11:36:16.468Z",
-      "repositories": [
-        "https://github.com/sohamb17/internship-watcher"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-27T10:44:29.890Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "ashby",
-      "slug": "doit",
-      "boardUrl": "https://jobs.ashbyhq.com/doit",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-30T11:17:09.941Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/enghossamelsawy/android-job-watch"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-30T11:17:17.451Z",
-        "state": "unconfirmed"
-      }
-    },
-    {
       "provider": "ashby",
       "slug": "hypercubic",
       "boardUrl": "https://jobs.ashbyhq.com/hypercubic",
@@ -1505,54 +2693,6 @@
       "endpointCheck": {
         "at": "2026-12-28T12:29:34.192Z",
         "state": "reachable"
-      }
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "BOARD",
-      "boardUrl": "https://job-boards.greenhouse.io/BOARD",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-30T11:17:09.941Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/z9wbntrzv5-cyber/Job-watch"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-30T11:17:10.199Z",
-        "state": "http_404"
-      }
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "company",
-      "boardUrl": "https://job-boards.greenhouse.io/company",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:34:27.083Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/vermedinam/jobs.daily.finder",
-        "https://github.com/jagannath410/job-discovery-agent"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-24T10:56:26.614Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "lever",
-      "slug": "company",
-      "boardUrl": "https://jobs.lever.co/company",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:25:32.965Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/YashShah1432/Job-Copilot",
-        "https://github.com/thomaslgrega/kansei",
-        "https://github.com/AnandS1807/job-watcher"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-23T07:25:35.789Z",
-        "state": "http_404"
       }
     },
     {
@@ -1613,36 +2753,6 @@
       ],
       "endpointCheck": {
         "at": "2026-12-30T11:17:17.733Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "smartrecruiters",
-      "slug": "COMPANY",
-      "boardUrl": "https://jobs.smartrecruiters.com/COMPANY",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-30T11:17:09.941Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/z9wbntrzv5-cyber/Job-watch"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-30T11:17:20.042Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "smartrecruiters",
-      "slug": "Endava",
-      "boardUrl": "https://jobs.smartrecruiters.com/Endava",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-30T11:17:09.941Z",
-      "lastSeenAt": "2026-12-30T11:17:09.941Z",
-      "repositories": [
-        "https://github.com/vermedinam/jobs.daily.finder"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-31T11:36:24.130Z",
         "state": "reachable"
       }
     },
@@ -1782,19 +2892,6 @@
         "at": "2026-12-31T11:36:23.839Z",
         "state": "reachable"
       }
-    },
-    {
-      "provider": "ashby",
-      "slug": "openai",
-      "boardUrl": "https://jobs.ashbyhq.com/openai",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-29T11:41:11.814Z",
-      "repositories": [
-        "https://github.com/tucawang/greenhouse-lever-ashby-jobs-api",
-        "https://github.com/kalil0321/ats-scrapers",
-        "https://github.com/Prithvi-Satish/job-monitor"
-      ]
     },
     {
       "provider": "ashby",
@@ -2194,21 +3291,6 @@
     },
     {
       "provider": "lever",
-      "slug": "cred",
-      "boardUrl": "https://jobs.lever.co/cred",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-29T11:41:11.814Z",
-      "lastSeenAt": "2026-12-29T11:41:11.814Z",
-      "repositories": [
-        "https://github.com/Nothing-001/job-tracker"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-29T11:41:15.598Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "lever",
       "slug": "dodmg",
       "boardUrl": "https://jobs.lever.co/dodmg",
       "status": "needs_review",
@@ -2358,21 +3440,6 @@
     },
     {
       "provider": "smartrecruiters",
-      "slug": "NielsenIQ",
-      "boardUrl": "https://jobs.smartrecruiters.com/NielsenIQ",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-25T11:06:56.400Z",
-      "lastSeenAt": "2026-12-29T11:41:11.814Z",
-      "repositories": [
-        "https://github.com/Prithvi-Satish/job-monitor"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-26T10:38:15.626Z",
-        "state": "reachable"
-      }
-    },
-    {
-      "provider": "smartrecruiters",
       "slug": "Veolia",
       "boardUrl": "https://jobs.smartrecruiters.com/Veolia",
       "status": "needs_review",
@@ -2426,21 +3493,6 @@
       "repositories": [
         "https://github.com/sohamb17/internship-watcher"
       ]
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "acme",
-      "boardUrl": "https://job-boards.greenhouse.io/acme",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-28T12:29:29.107Z",
-      "lastSeenAt": "2026-12-28T12:29:29.107Z",
-      "repositories": [
-        "https://github.com/Uday-Shakya/job-autoapply"
-      ],
-      "endpointCheck": {
-        "at": "2026-12-28T12:29:29.332Z",
-        "state": "reachable"
-      }
     },
     {
       "provider": "greenhouse",
@@ -2680,17 +3732,6 @@
         "at": "2026-12-27T10:44:22.395Z",
         "state": "reachable"
       }
-    },
-    {
-      "provider": "greenhouse",
-      "slug": "gitlab",
-      "boardUrl": "https://boards.greenhouse.io/gitlab",
-      "status": "needs_review",
-      "firstSeenAt": "2026-12-23T07:17:28.290Z",
-      "lastSeenAt": "2026-12-23T07:34:27.083Z",
-      "repositories": [
-        "https://github.com/Ghazi-AO/company-jobs-api-examples"
-      ]
     },
     {
       "provider": "greenhouse",
