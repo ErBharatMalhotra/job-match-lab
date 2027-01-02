@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:59:23.821Z",
+  "generatedAt": "2027-01-02T18:41:22.073Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -42,17 +42,6 @@
       "lastSuccessAt": "2027-01-01T22:29:32.489Z"
     },
     {
-      "source": "Arbeitnow UK",
-      "state": "failed",
-      "error": "Source cooldown active",
-      "requests": 0,
-      "checkedAt": "2027-01-01T22:29:32.490Z",
-      "consecutiveFailures": 10,
-      "retryAt": "2027-01-02T07:32:24.842Z",
-      "lastSuccessAt": "2026-12-25T04:53:21.681Z",
-      "skipped": true
-    },
-    {
       "source": "We Work Remotely",
       "state": "ok",
       "records": 100,
@@ -67,17 +56,6 @@
       "requests": 3,
       "checkedAt": "2027-01-01T22:29:36.227Z",
       "lastSuccessAt": "2027-01-01T22:29:36.227Z"
-    },
-    {
-      "source": "RemoShift",
-      "state": "failed",
-      "error": "Source cooldown active",
-      "requests": 0,
-      "checkedAt": "2027-01-01T22:29:36.227Z",
-      "consecutiveFailures": 11,
-      "retryAt": "2027-01-02T07:32:24.925Z",
-      "lastSuccessAt": "2026-12-23T06:36:04.425Z",
-      "skipped": true
     },
     {
       "source": "Remote First Jobs",
@@ -102,6 +80,26 @@
       "requests": 2,
       "checkedAt": "2027-01-02T06:59:23.821Z",
       "lastSuccessAt": "2027-01-02T06:59:23.821Z"
+    },
+    {
+      "source": "Arbeitnow UK",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2027-01-02T18:41:21.979Z",
+      "consecutiveFailures": 11,
+      "retryAt": "2027-01-03T18:41:21.980Z",
+      "lastSuccessAt": "2026-12-25T04:53:21.681Z"
+    },
+    {
+      "source": "RemoShift",
+      "state": "failed",
+      "error": "HTTP 403",
+      "requests": 1,
+      "checkedAt": "2027-01-02T18:41:22.073Z",
+      "consecutiveFailures": 12,
+      "retryAt": "2027-01-03T18:41:22.073Z",
+      "lastSuccessAt": "2026-12-23T06:36:04.425Z"
     }
   ],
   "jobs": [
@@ -162272,5 +162270,5 @@
     }
   ],
   "lastFeedAttemptAt": "2027-01-01T22:29:06.071Z",
-  "lastPartialRepairAt": "2027-01-02T06:59:23.821Z"
+  "lastPartialRepairAt": "2027-01-02T18:41:22.073Z"
 }
