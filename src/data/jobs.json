@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T22:29:38.165Z",
+  "generatedAt": "2027-01-02T06:59:23.821Z",
   "sourceStatus": [
     {
       "source": "Himalayas",
@@ -97,13 +97,11 @@
     },
     {
       "source": "RemoteCategory",
-      "state": "failed",
-      "requests": 1,
-      "error": "Expected JSON but received HTML",
-      "checkedAt": "2027-01-01T22:29:38.154Z",
-      "consecutiveFailures": 1,
-      "retryAt": "2027-01-01T23:29:38.154Z",
-      "lastSuccessAt": "2026-12-31T23:56:00.821Z"
+      "state": "ok",
+      "records": 100,
+      "requests": 2,
+      "checkedAt": "2027-01-02T06:59:23.821Z",
+      "lastSuccessAt": "2027-01-02T06:59:23.821Z"
     }
   ],
   "jobs": [
@@ -14367,6 +14365,27 @@
       "firstSeenAt": "2027-01-01T22:29:29.177Z",
       "lastSeenAt": "2027-01-01T22:29:29.177Z",
       "lastCheckedAt": "2027-01-01T22:29:29.177Z",
+      "feedState": "seen",
+      "changes": []
+    },
+    {
+      "id": "remotecategory:micro1/senior-fraud-prevention-engineer",
+      "source": "RemoteCategory",
+      "title": "Senior Fraud Prevention Engineer",
+      "company": "micro1",
+      "location": "Worldwide",
+      "url": "https://remotecategory.com/jobs/micro1/senior-fraud-prevention-engineer",
+      "publishedAt": "2027-01-01T00:00:00.000Z",
+      "type": "Not specified",
+      "remote": true,
+      "field": "Engineering & Manufacturing",
+      "category": "Technology",
+      "skills": [],
+      "skillEvidence": {},
+      "sourceKey": "remotecategory",
+      "firstSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
       "feedState": "seen",
       "changes": []
     },
@@ -33540,9 +33559,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -33561,9 +33580,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -33582,9 +33601,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70038,9 +70057,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70059,9 +70078,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70084,9 +70103,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70105,9 +70124,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70126,9 +70145,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70147,9 +70166,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70168,9 +70187,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -70189,9 +70208,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-29T18:20:16.783Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -136566,9 +136585,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-25T18:59:41.642Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -136587,9 +136606,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-25T18:59:41.642Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -143634,9 +143653,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -151659,9 +151678,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -151680,9 +151699,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -151701,9 +151720,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -151722,9 +151741,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -151747,9 +151766,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-24T13:10:48.860Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -154644,9 +154663,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-23T06:36:05.866Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -154665,9 +154684,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-23T06:36:05.866Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -154686,9 +154705,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-23T06:36:05.866Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -154707,9 +154726,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-23T06:36:05.866Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -154728,9 +154747,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-23T06:36:05.866Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155292,9 +155311,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155313,9 +155332,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155334,9 +155353,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155355,9 +155374,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155533,9 +155552,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155554,9 +155573,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155575,9 +155594,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155596,9 +155615,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155617,9 +155636,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155638,9 +155657,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155659,9 +155678,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155680,9 +155699,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155701,9 +155720,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155722,9 +155741,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155743,9 +155762,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155764,9 +155783,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155785,9 +155804,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155806,9 +155825,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155827,9 +155846,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155848,9 +155867,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155869,9 +155888,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155890,9 +155909,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155911,9 +155930,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -155932,9 +155951,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156054,9 +156073,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156075,9 +156094,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156100,9 +156119,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156121,9 +156140,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156142,9 +156161,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156163,9 +156182,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156184,9 +156203,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156205,9 +156224,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156226,9 +156245,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156247,9 +156266,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156268,9 +156287,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156527,9 +156546,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156548,9 +156567,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156569,9 +156588,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156590,9 +156609,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156611,9 +156630,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156632,9 +156651,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156653,9 +156672,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156674,9 +156693,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156695,9 +156714,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156716,9 +156735,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156737,9 +156756,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156758,9 +156777,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156779,9 +156798,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156800,9 +156819,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156821,9 +156840,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156842,9 +156861,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156863,9 +156882,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156977,9 +156996,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -156998,9 +157017,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157019,9 +157038,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157040,9 +157059,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157061,9 +157080,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157082,9 +157101,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157103,9 +157122,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157124,9 +157143,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157145,9 +157164,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157166,9 +157185,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157187,9 +157206,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157208,9 +157227,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157233,9 +157252,9 @@
       },
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157409,9 +157428,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157430,9 +157449,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157451,9 +157470,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157472,9 +157491,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157493,9 +157512,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157514,9 +157533,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157535,9 +157554,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157556,9 +157575,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157577,9 +157596,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157598,9 +157617,9 @@
       "skillEvidence": {},
       "sourceKey": "remotecategory",
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
-      "lastSeenAt": "2026-12-31T23:56:00.821Z",
-      "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "lastSeenAt": "2027-01-02T06:59:23.821Z",
+      "lastCheckedAt": "2027-01-02T06:59:23.821Z",
+      "feedState": "seen",
       "changes": []
     },
     {
@@ -157621,7 +157640,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-31T23:56:00.821Z",
       "lastCheckedAt": "2026-12-31T23:56:00.821Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -157642,7 +157661,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-30T21:42:30.091Z",
       "lastCheckedAt": "2026-12-30T21:42:30.091Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -157663,7 +157682,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-30T21:42:30.091Z",
       "lastCheckedAt": "2026-12-30T21:42:30.091Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -157684,7 +157703,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-30T21:42:30.091Z",
       "lastCheckedAt": "2026-12-30T21:42:30.091Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -157995,7 +158014,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158020,7 +158039,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158041,7 +158060,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158062,7 +158081,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158083,7 +158102,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158104,7 +158123,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158125,7 +158144,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -158146,7 +158165,7 @@
       "firstSeenAt": "2026-12-20T11:23:59.495Z",
       "lastSeenAt": "2026-12-28T18:14:18.729Z",
       "lastCheckedAt": "2026-12-28T18:14:18.729Z",
-      "feedState": "source_unavailable",
+      "feedState": "not_in_latest_feed",
       "changes": []
     },
     {
@@ -162252,5 +162271,6 @@
       "changes": []
     }
   ],
-  "lastFeedAttemptAt": "2027-01-01T22:29:06.071Z"
+  "lastFeedAttemptAt": "2027-01-01T22:29:06.071Z",
+  "lastPartialRepairAt": "2027-01-02T06:59:23.821Z"
 }
